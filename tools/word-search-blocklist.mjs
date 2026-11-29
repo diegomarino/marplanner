@@ -25,6 +25,7 @@ pecado pecados religion biblia iglesia iglesias cristo cristiano cristianos cris
 dios dioses evangelio sacerdote sacerdotes obispo cardenal misa
 mentira falso falsa culpa culpable verguenza viuda huir
 espada espadas flecha bala balas disparo disparar escopeta rifle sable hacha machete veneno
+penal penas sufrir sufrido espada
 trafico intimidad intimo dosis bar virgen sacrificio lucha luchas luchar caliente
 `);
 

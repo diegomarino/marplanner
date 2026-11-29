@@ -2,7 +2,7 @@
   "source": {
     "name": "Datamuse API",
     "urlPattern": "https://api.datamuse.com/words?sp=<two letters>*&md=f&max=1000&v=es",
-    "generatedAt": "2026-11-29T16:27:36.292Z",
+    "generatedAt": "2026-11-29T20:06:22.419Z",
     "language": "es"
   },
   "filters": {
@@ -932,7 +932,6 @@
       "cuestiones",
       "municipal",
       "mala",
-      "penal",
       "recurso",
       "menores",
       "notas",
@@ -1581,10 +1580,10 @@
       "integral",
       "propone",
       "parque",
-      "lider"
+      "lider",
+      "correr"
     ],
     "hard": [
-      "correr",
       "generar",
       "asiento",
       "argumento",
@@ -2086,7 +2085,6 @@
       "bajar",
       "ruta",
       "digital",
-      "sufrir",
       "prima",
       "olvidado",
       "pagos",
@@ -2241,7 +2239,6 @@
       "prisa",
       "terrenos",
       "teniente",
-      "sufrido",
       "recoge",
       "cifra",
       "ejemplares",
@@ -2353,7 +2350,6 @@
       "historicas",
       "aprendido",
       "provoca",
-      "penas",
       "situado",
       "empresario",
       "blancas",
@@ -2623,7 +2619,11 @@
       "azules",
       "obligados",
       "ordenador",
-      "quimica"
+      "quimica",
+      "tablas",
+      "cercana",
+      "motivacion",
+      "rayos"
     ]
   },
   "allWithFrequency": [
@@ -6266,10 +6266,6 @@
     {
       "word": "mala",
       "freq": 66.20522
-    },
-    {
-      "word": "penal",
-      "freq": 66.182089
     },
     {
       "word": "recurso",
@@ -10876,10 +10872,6 @@
       "freq": 27.981036
     },
     {
-      "word": "sufrir",
-      "freq": 27.965655
-    },
-    {
       "word": "prima",
       "freq": 27.947481
     },
@@ -11496,10 +11488,6 @@
       "freq": 26.04827
     },
     {
-      "word": "sufrido",
-      "freq": 26.028774
-    },
-    {
       "word": "recoge",
       "freq": 26.023337
     },
@@ -11942,10 +11930,6 @@
     {
       "word": "provoca",
       "freq": 24.439424
-    },
-    {
-      "word": "penas",
-      "freq": 24.429691
     },
     {
       "word": "situado",
@@ -13026,6 +13010,22 @@
     {
       "word": "quimica",
       "freq": 21.107491
+    },
+    {
+      "word": "tablas",
+      "freq": 21.102054
+    },
+    {
+      "word": "cercana",
+      "freq": 21.101874
+    },
+    {
+      "word": "motivacion",
+      "freq": 21.098689
+    },
+    {
+      "word": "rayos",
+      "freq": 21.09163
     }
   ]
 }
