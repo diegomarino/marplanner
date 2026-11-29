@@ -815,6 +815,7 @@
             "lint excludes local storage, worktrees and generated reports",
             "TypeScript lint understands type members and rejects unused bindings",
             "type-aware lint rejects ignored and misplaced promises",
+            "client code fills message placeholders with interpolate(), not .replace",
             "TypeScript suppression requires a reason and rejects blanket escapes",
             "lint suppressions require named rules and a reason",
             "lint command rejects a blanket suppression that hides the policy rule itself"

@@ -334,6 +334,22 @@ const RECIPE_CONSTANT_SELECTOR = [
 // shared constant can therefore meet FR-014 while remaining invisible to this SC-011 rule.
 // Any of the above is a false negative, not a false positive: this is a lint NET tightened around
 // the measured, decidable core, not an adversary-proof accessibility auditor.
+// Placeholder fills must go through the one-pass `interpolate()`: a `.replace`/`.replaceAll`
+// call with a string pattern like "{name}" expands `$$`, `$&`, `` $` `` and `$'` in the value and
+// chained calls re-scan inserted text. Shared by every client block below (arrays do not merge).
+const PLACEHOLDER_REPLACE_CALL =
+  "CallExpression[callee.type='MemberExpression'][callee.property.name=/^replace(All)?$/]";
+const PLACEHOLDER_REPLACE_SELECTOR = [
+  {
+    // `arguments.0` attributes, not `:first-child`: the callee counts as the first child.
+    selector:
+      `${PLACEHOLDER_REPLACE_CALL}[arguments.0.type='Literal']:not([arguments.0.regex])[arguments.0.value=/\\{\\w+\\}/], ` +
+      `${PLACEHOLDER_REPLACE_CALL}[arguments.0.type='TemplateLiteral'][arguments.0.expressions.length=0][arguments.0.quasis.0.value.raw=/\\{\\w+\\}/]`,
+    message:
+      'Fill message placeholders with interpolate() from "@/i18n/interpolate" (literal values, one pass).',
+  },
+];
+
 const SC011_ERROR_TEXT_TOKEN_SOURCE = "\\btext-(?:destructive|red-[0-9]{2,3})\\b";
 const SC011_SELECTOR = [
   {
@@ -749,6 +765,7 @@ export default [
         ...INV05_NO_RESTRICTED_SYNTAX,
         ...RECIPE_CONSTANT_SELECTOR,
         ...SC011_SELECTOR,
+        ...PLACEHOLDER_REPLACE_SELECTOR,
       ],
     },
   },
@@ -761,7 +778,12 @@ export default [
   {
     files: ["src/client/lib/recipes.ts"],
     rules: {
-      "no-restricted-syntax": ["error", ...INV05_NO_RESTRICTED_SYNTAX, ...SC011_SELECTOR],
+      "no-restricted-syntax": [
+        "error",
+        ...INV05_NO_RESTRICTED_SYNTAX,
+        ...SC011_SELECTOR,
+        ...PLACEHOLDER_REPLACE_SELECTOR,
+      ],
     },
   },
   // FR-015 exception paths re-declare the INV-05 selectors while omitting the three FR-014
@@ -783,6 +805,7 @@ export default [
               ...INV05_NO_RESTRICTED_SYNTAX,
               ...RECIPE_CONSTANT_SELECTOR,
               ...SC011_SELECTOR,
+              ...PLACEHOLDER_REPLACE_SELECTOR,
             ],
           },
         },
