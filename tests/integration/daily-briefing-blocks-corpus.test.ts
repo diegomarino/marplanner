@@ -4,6 +4,7 @@ import {
   drawingPromptsCorpus,
   numberFactsCorpus,
   riddlesCorpus,
+  vocabularyCorpus,
   wouldYouRathersCorpus,
 } from "../../src/server/modules/daily-briefing/corpora/index";
 import { CorpusBlockParamError } from "../../src/server/modules/daily-briefing/blocks/context";
@@ -253,6 +254,27 @@ describe("daily-briefing corpus block generators", () => {
       expect(es.prompt).toBe(drawingPromptsCorpus.es[idx].text);
     });
 
+    it("wordOfDay: language es picks the Spanish corpus, per level, never the English one", () => {
+      const spanish = new Set(vocabularyCorpus.es.map((entry) => entry.word));
+      for (const level of ["L1", "L2", "L3", "L4"]) {
+        const es = generateWordOfDay({
+          date: DATE,
+          memberId: "m1",
+          params: { language: "es", level },
+        });
+        const pool = vocabularyCorpus.es.filter((entry) => entry.level === level);
+        expect(spanish.has(es.word)).toBe(true);
+        expect(pool.map((entry) => entry.word)).toContain(es.word);
+        expect(["sustantivo", "adjetivo", "verbo", "adverbio"]).toContain(es.type);
+        const en = generateWordOfDay({
+          date: DATE,
+          memberId: "m1",
+          params: { language: "en", level },
+        });
+        expect(spanish.has(en.word)).toBe(false);
+      }
+    });
+
     it("defaulting (no language param) always resolves the en variant", () => {
       const defaulted = generateAnimalFact({ date: DATE, memberId: "m1" });
       const explicitEn = generateAnimalFact({
@@ -269,10 +291,6 @@ describe("daily-briefing corpus block generators", () => {
       [
         "dadJoke",
         () => generateDadJoke({ date: DATE, memberId: "m1", params: { language: "es" } }),
-      ],
-      [
-        "wordOfDay",
-        () => generateWordOfDay({ date: DATE, memberId: "m1", params: { language: "es" } }),
       ],
       ["trivia", () => generateTrivia({ date: DATE, memberId: "m1", params: { language: "es" } })],
       ["riddle", () => generateRiddle({ date: DATE, memberId: "m1", params: { language: "es" } })],

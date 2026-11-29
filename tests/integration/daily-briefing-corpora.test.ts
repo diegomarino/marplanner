@@ -43,12 +43,30 @@ describe("daily-briefing corpora", () => {
       });
     });
 
-    it("vocabulary: 398 entries", () => {
-      expect(vocabularyCorpus).toHaveLength(398);
-      expect(vocabularyCorpus[0]).toMatchObject({
+    it("vocabulary: 398 entries (en), 400 entries (es)", () => {
+      expect(vocabularyCorpus.en).toHaveLength(398);
+      expect(vocabularyCorpus.es).toHaveLength(400);
+      expect(vocabularyCorpus.en[0]).toMatchObject({
         word: expect.any(String),
         level: expect.stringMatching(/^L[1-4]$/),
       });
+    });
+
+    it("vocabulary (es): 100 unique words per level, Spanish types, stressed-syllable pronunciation", () => {
+      const entries = vocabularyCorpus.es;
+      expect(new Set(entries.map((entry) => entry.word)).size).toBe(entries.length);
+      for (const level of ["L1", "L2", "L3", "L4"]) {
+        expect(entries.filter((entry) => entry.level === level)).toHaveLength(100);
+      }
+      for (const entry of entries) {
+        expect(["sustantivo", "adjetivo", "verbo", "adverbio"]).toContain(entry.type);
+        expect(entry.definition.length).toBeGreaterThan(10);
+        expect(entry.example).toEqual(expect.any(String));
+        // "ma-ri-PO-sa": syllables joined by hyphens, exactly one stressed syllable in capitals.
+        const syllables = (entry.pronunciation ?? "").split("-");
+        expect(syllables.filter((syllable) => /^[A-ZÑ]+$/.test(syllable))).toHaveLength(1);
+        expect(syllables.join("").toLowerCase()).toMatch(/^[a-zñ]+$/);
+      }
     });
 
     it("animal facts: 484 entries (en), 484 entries (es)", () => {
@@ -185,13 +203,18 @@ describe("daily-briefing corpora", () => {
       expect(isCorpusLanguageAvailable("riddle", "es")).toBe(false);
     });
 
-    it("trivia and wordOfDay (vocabulary) are EN-only", () => {
+    it("trivia is EN-only", () => {
       expect(isCorpusLanguageAvailable("trivia", "es")).toBe(false);
-      expect(isCorpusLanguageAvailable("wordOfDay", "es")).toBe(false);
     });
 
-    it("the 4 translated corpora accept both en and es", () => {
-      for (const type of ["animalFact", "numberFact", "drawingPrompt", "wouldYouRather"] as const) {
+    it("the 5 Spanish-capable corpora accept both en and es", () => {
+      for (const type of [
+        "animalFact",
+        "numberFact",
+        "drawingPrompt",
+        "wouldYouRather",
+        "wordOfDay",
+      ] as const) {
         expect(isCorpusLanguageAvailable(type, "en")).toBe(true);
         expect(isCorpusLanguageAvailable(type, "es")).toBe(true);
       }
@@ -208,7 +231,7 @@ describe("daily-briefing corpora", () => {
       { en: boolean; es: boolean }
     > = {
       dadJoke: { en: true, es: false },
-      wordOfDay: { en: true, es: false },
+      wordOfDay: { en: true, es: true },
       animalFact: { en: true, es: true },
       numberFact: { en: true, es: true },
       trivia: { en: true, es: false },
