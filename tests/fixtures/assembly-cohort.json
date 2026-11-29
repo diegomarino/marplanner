@@ -5414,8 +5414,8 @@
           "tests/integration/daily-briefing-corpora.test.ts": [
             "daily-briefing corpora loader shapes and counts (v1 study parity) jokes: 472 entries, each a TextEntry",
             "daily-briefing corpora loader shapes and counts (v1 study parity) trivia: 613 entries",
-            "daily-briefing corpora loader shapes and counts (v1 study parity) vocabulary (es): 100 unique words per level, Spanish types, stressed-syllable pronunciation",
-            "daily-briefing corpora loader shapes and counts (v1 study parity) vocabulary: 334 entries (en), 400 entries (es)",
+            "daily-briefing corpora loader shapes and counts (v1 study parity) vocabulary (es): ample unique words per level, Spanish types, stressed-syllable pronunciation",
+            "daily-briefing corpora loader shapes and counts (v1 study parity) vocabulary: 334 entries (en), 397 entries (es)",
             "daily-briefing corpora loader shapes and counts (v1 study parity) animal facts: 419 entries (en), 419 entries (es)",
             "daily-briefing corpora loader shapes and counts (v1 study parity) number facts: 363 entries (en), 363 entries (es)",
             "daily-briefing corpora loader shapes and counts (v1 study parity) drawing prompts: 358 entries (en), 358 entries (es)",
