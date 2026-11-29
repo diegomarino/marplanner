@@ -5452,7 +5452,7 @@
             "daily-briefing corpora corpus-availability map (FR-008/FR-009) wouldYouRather + en -> available:true",
             "daily-briefing corpora corpus-availability map (FR-008/FR-009) wouldYouRather + es -> available:true",
             "daily-briefing corpora corpus-availability map (FR-008/FR-009) wordSearch + en -> available:true",
-            "daily-briefing corpora corpus-availability map (FR-008/FR-009) wordSearch + es -> available:false",
+            "daily-briefing corpora corpus-availability map (FR-008/FR-009) wordSearch + es -> available:true",
             "daily-briefing corpora corpus-availability map (FR-008/FR-009) drawingPrompt + en -> available:true",
             "daily-briefing corpora corpus-availability map (FR-008/FR-009) drawingPrompt + es -> available:true",
             "daily-briefing corpora corpus-availability map (FR-008/FR-009) a non-corpus block type (e.g. message) never accepts a language override (FR-008)",
