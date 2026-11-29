@@ -75,6 +75,11 @@ pronunciation kept per word, reshaped to
 `{word, level, type, definition, example, pronunciation}`. This file is distributed under
 the same license. (The API's own GPL-3.0 license covers its server code, not this data.)
 
+**`vocabulary-entries.es.json` (400 entries).** Written for Marplanner: 100 Spanish
+words per level with original definitions, example sentences and syllable-split
+pronunciations. It is not translated from `vocabulary-entries.json` and not copied from
+any dictionary, so it is covered by Marplanner's license.
+
 **`number-facts.json` (366 entries).** Retrieved on 2026-06-12 (commit fe71295) from
 `number-trivia.com` math and trivia responses; 18 numbers the service did not answer
 use the script's own arithmetic sentences. `number-trivia.com` publishes no terms,

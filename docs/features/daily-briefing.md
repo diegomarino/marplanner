@@ -50,6 +50,11 @@ the member is paused instead of generating.
   derived value absent; the read falls back to Printing's host API.
 - A regenerated raster must never be printed by an in-flight job claimed before regeneration.
 - A corpus-absent block offers no language selector and never degrades to English.
+- Spanish corpora (`.es.json`) exist for `animalFact`, `numberFact`, `drawingPrompt`,
+  `wouldYouRather` and `wordOfDay`. The `wordOfDay` Spanish list is not a translation of the
+  English one: it holds 100 Spanish words per level (L1-L4) chosen for children in Spain, with
+  Spanish part-of-speech labels (`sustantivo`, `adjetivo`, `verbo`, `adverbio`) and a
+  syllable-split pronunciation with the stressed syllable in capitals (`ma-ri-PO-sa`).
 
 ## Requirements
 

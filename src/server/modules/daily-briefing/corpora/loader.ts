@@ -33,7 +33,8 @@ import type { CorpusLanguage } from "./block-types";
 import jokesJson from "./jokes.json";
 import riddlesJson from "./riddles.json";
 import triviaQuestionsJson from "./trivia-questions.json";
-import vocabularyEntriesJson from "./vocabulary-entries.json";
+import vocabularyEntriesEnJson from "./vocabulary-entries.json";
+import vocabularyEntriesEsJson from "./vocabulary-entries.es.json";
 import animalFactsEnJson from "./animal-facts.json";
 import animalFactsEsJson from "./animal-facts.es.json";
 import numberFactsEnJson from "./number-facts.json";
@@ -49,10 +50,13 @@ import phonicsWordsJson from "./phonics-words.json";
 export const dadJokesCorpus = jokesJson as TextEntry[];
 export const riddlesCorpus = riddlesJson as RiddleEntry[];
 export const triviaCorpus = triviaQuestionsJson as TriviaEntry[];
-export const vocabularyCorpus = vocabularyEntriesJson as VocabularyEntry[];
 export const phonicsCorpus = phonicsWordsJson as PhonicsWordEntry[];
 
 // ── EN + ES corpora (INV-06: language variant = the `.es.json` sibling) ─────────────
+export const vocabularyCorpus: Record<CorpusLanguage, VocabularyEntry[]> = {
+  en: vocabularyEntriesEnJson as VocabularyEntry[],
+  es: vocabularyEntriesEsJson as VocabularyEntry[],
+};
 export const animalFactsCorpus: Record<CorpusLanguage, AnimalFactEntry[]> = {
   en: animalFactsEnJson as AnimalFactEntry[],
   es: animalFactsEsJson as AnimalFactEntry[],

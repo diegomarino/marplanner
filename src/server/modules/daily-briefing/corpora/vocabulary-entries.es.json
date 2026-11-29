@@ -1,0 +1,3202 @@
+[
+  {
+    "word": "casa",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Lugar donde vive una familia.",
+    "example": "Mi casa tiene un jardín pequeño.",
+    "pronunciation": "CA-sa"
+  },
+  {
+    "word": "perro",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Animal doméstico que ladra y mueve la cola cuando está contento.",
+    "example": "El perro corre detrás de la pelota.",
+    "pronunciation": "PE-rro"
+  },
+  {
+    "word": "gato",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Animal doméstico de bigotes largos que maúlla.",
+    "example": "El gato duerme al sol en el sofá.",
+    "pronunciation": "GA-to"
+  },
+  {
+    "word": "sol",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Estrella que da luz y calor a la Tierra.",
+    "example": "Hoy hay sol y no necesito abrigo.",
+    "pronunciation": "SOL"
+  },
+  {
+    "word": "luna",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Astro que brilla en el cielo por la noche.",
+    "example": "La luna llena parece una moneda gigante.",
+    "pronunciation": "LU-na"
+  },
+  {
+    "word": "agua",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Líquido transparente que bebemos y que llena los ríos y el mar.",
+    "example": "Bebo agua después de jugar al fútbol.",
+    "pronunciation": "A-gua"
+  },
+  {
+    "word": "pan",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Alimento que se hace con harina y se cuece en el horno.",
+    "example": "Desayuno pan con tomate y aceite.",
+    "pronunciation": "PAN"
+  },
+  {
+    "word": "leche",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Bebida blanca que dan las vacas y otros animales.",
+    "example": "Tomo un vaso de leche antes de ir al cole.",
+    "pronunciation": "LE-che"
+  },
+  {
+    "word": "manzana",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Fruta redonda de piel roja, verde o amarilla.",
+    "example": "De postre me como una manzana.",
+    "pronunciation": "man-ZA-na"
+  },
+  {
+    "word": "plátano",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Fruta alargada, amarilla por fuera y blanda por dentro.",
+    "example": "El mono pela un plátano.",
+    "pronunciation": "PLA-ta-no"
+  },
+  {
+    "word": "naranja",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Fruta redonda de color naranja con mucho zumo.",
+    "example": "Mi padre exprime una naranja para el desayuno.",
+    "pronunciation": "na-RAN-ja"
+  },
+  {
+    "word": "fresa",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Fruta pequeña, roja y muy dulce.",
+    "example": "La tarta lleva fresas por encima.",
+    "pronunciation": "FRE-sa"
+  },
+  {
+    "word": "libro",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Conjunto de hojas con letras y dibujos para leer.",
+    "example": "Leo un libro antes de dormir.",
+    "pronunciation": "LI-bro"
+  },
+  {
+    "word": "lápiz",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Objeto con mina para escribir y dibujar que se puede borrar.",
+    "example": "Le saco punta al lápiz.",
+    "pronunciation": "LA-piz"
+  },
+  {
+    "word": "mesa",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Mueble con patas sobre el que comemos o hacemos los deberes.",
+    "example": "Pongo los platos en la mesa.",
+    "pronunciation": "ME-sa"
+  },
+  {
+    "word": "silla",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Asiento con respaldo para una persona.",
+    "example": "Me siento en la silla azul.",
+    "pronunciation": "SI-lla"
+  },
+  {
+    "word": "puerta",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Parte de una casa que se abre y se cierra para entrar y salir.",
+    "example": "Alguien llama a la puerta.",
+    "pronunciation": "PUER-ta"
+  },
+  {
+    "word": "ventana",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Hueco con cristal en la pared por donde entra la luz.",
+    "example": "Miro la lluvia por la ventana.",
+    "pronunciation": "ven-TA-na"
+  },
+  {
+    "word": "cama",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Mueble donde nos acostamos para dormir.",
+    "example": "Mi cama tiene una manta de rayas.",
+    "pronunciation": "CA-ma"
+  },
+  {
+    "word": "coche",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Vehículo de cuatro ruedas para viajar por carretera.",
+    "example": "Vamos a la playa en coche.",
+    "pronunciation": "CO-che"
+  },
+  {
+    "word": "bici",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Vehículo de dos ruedas que avanza al mover los pedales.",
+    "example": "Aprendí a ir en bici sin ruedines.",
+    "pronunciation": "BI-ci"
+  },
+  {
+    "word": "pelota",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Objeto redondo que se lanza y se golpea para jugar.",
+    "example": "Pásame la pelota, por favor.",
+    "pronunciation": "pe-LO-ta"
+  },
+  {
+    "word": "muñeca",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Juguete con forma de persona pequeña.",
+    "example": "Peino a mi muñeca antes de salir.",
+    "pronunciation": "mu-ÑE-ca"
+  },
+  {
+    "word": "amigo",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Persona a la que queremos y con quien nos gusta jugar.",
+    "example": "Mi amigo vive en el piso de abajo.",
+    "pronunciation": "a-MI-go"
+  },
+  {
+    "word": "mamá",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Forma cariñosa de llamar a la madre.",
+    "example": "Mi mamá me lee un cuento por la noche.",
+    "pronunciation": "ma-MA"
+  },
+  {
+    "word": "papá",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Forma cariñosa de llamar al padre.",
+    "example": "Mi papá prepara tortitas los domingos.",
+    "pronunciation": "pa-PA"
+  },
+  {
+    "word": "hermano",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Chico que tiene los mismos padres que tú.",
+    "example": "Mi hermano mayor juega al baloncesto.",
+    "pronunciation": "her-MA-no"
+  },
+  {
+    "word": "abuela",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Madre de tu padre o de tu madre.",
+    "example": "Mi abuela cocina unas croquetas riquísimas.",
+    "pronunciation": "a-BUE-la"
+  },
+  {
+    "word": "niño",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Persona que todavía es pequeña y no ha crecido del todo.",
+    "example": "El niño dibuja un barco con rotuladores.",
+    "pronunciation": "NI-ño"
+  },
+  {
+    "word": "escuela",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Lugar al que van los niños para aprender.",
+    "example": "Voy a la escuela andando con mis amigos.",
+    "pronunciation": "es-CUE-la"
+  },
+  {
+    "word": "árbol",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Planta muy alta con tronco, ramas y hojas.",
+    "example": "El pájaro hizo su nido en el árbol.",
+    "pronunciation": "AR-bol"
+  },
+  {
+    "word": "flor",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Parte de la planta de colores vivos y buen olor.",
+    "example": "Le regalo una flor a mi madre.",
+    "pronunciation": "FLOR"
+  },
+  {
+    "word": "pájaro",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Animal con plumas y alas que suele cantar.",
+    "example": "Un pájaro canta en la rama.",
+    "pronunciation": "PA-ja-ro"
+  },
+  {
+    "word": "pez",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Animal que vive en el agua, respira por branquias y nada.",
+    "example": "El pez rojo da vueltas en la pecera.",
+    "pronunciation": "PEZ"
+  },
+  {
+    "word": "vaca",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Animal grande de granja que da leche.",
+    "example": "La vaca come hierba en el prado.",
+    "pronunciation": "VA-ca"
+  },
+  {
+    "word": "caballo",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Animal fuerte y veloz que las personas pueden montar.",
+    "example": "El caballo galopa por el campo.",
+    "pronunciation": "ca-BA-llo"
+  },
+  {
+    "word": "conejo",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Animal de orejas largas que da saltos y come zanahorias.",
+    "example": "El conejo salta dentro de su jaula.",
+    "pronunciation": "co-NE-jo"
+  },
+  {
+    "word": "tortuga",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Animal lento que lleva un caparazón sobre la espalda.",
+    "example": "La tortuga esconde la cabeza en su caparazón.",
+    "pronunciation": "tor-TU-ga"
+  },
+  {
+    "word": "mariposa",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Insecto con cuatro alas grandes y de muchos colores.",
+    "example": "Una mariposa se posó en mi mano.",
+    "pronunciation": "ma-ri-PO-sa"
+  },
+  {
+    "word": "estrella",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Punto brillante que vemos en el cielo cuando es de noche.",
+    "example": "Pido un deseo a la primera estrella.",
+    "pronunciation": "es-TRE-lla"
+  },
+  {
+    "word": "nube",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Masa blanca o gris que flota en el cielo.",
+    "example": "Esa nube tiene forma de conejo.",
+    "pronunciation": "NU-be"
+  },
+  {
+    "word": "lluvia",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Agua que cae del cielo en gotas.",
+    "example": "La lluvia moja el patio del colegio.",
+    "pronunciation": "LLU-via"
+  },
+  {
+    "word": "mar",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Gran extensión de agua salada.",
+    "example": "Me baño en el mar con mi prima.",
+    "pronunciation": "MAR"
+  },
+  {
+    "word": "playa",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Orilla del mar cubierta de arena.",
+    "example": "En la playa hacemos castillos de arena.",
+    "pronunciation": "PLA-ya"
+  },
+  {
+    "word": "montaña",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Elevación muy alta del terreno.",
+    "example": "Subimos a la montaña con mochilas ligeras.",
+    "pronunciation": "mon-TA-ña"
+  },
+  {
+    "word": "río",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Corriente de agua que baja hasta el mar.",
+    "example": "El río pasa por debajo del puente.",
+    "pronunciation": "RI-o"
+  },
+  {
+    "word": "rojo",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que tiene el color de los tomates maduros.",
+    "example": "Me pongo la gorra roja para salir.",
+    "pronunciation": "RO-jo"
+  },
+  {
+    "word": "azul",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que tiene el color del cielo cuando no hay nubes.",
+    "example": "El mar hoy está muy azul.",
+    "pronunciation": "a-ZUL"
+  },
+  {
+    "word": "verde",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que tiene el color de la hierba.",
+    "example": "La rana es verde y salta muy alto.",
+    "pronunciation": "VER-de"
+  },
+  {
+    "word": "amarillo",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que tiene el color de los limones.",
+    "example": "Pinto el sol de color amarillo.",
+    "pronunciation": "a-ma-RI-llo"
+  },
+  {
+    "word": "grande",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que tiene un tamaño mayor de lo normal.",
+    "example": "El elefante es un animal muy grande.",
+    "pronunciation": "GRAN-de"
+  },
+  {
+    "word": "pequeño",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que tiene un tamaño menor de lo normal.",
+    "example": "Tengo un ratón de peluche muy pequeño.",
+    "pronunciation": "pe-QUE-ño"
+  },
+  {
+    "word": "feliz",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que siente mucha alegría.",
+    "example": "Estoy feliz porque hoy es sábado.",
+    "pronunciation": "fe-LIZ"
+  },
+  {
+    "word": "triste",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que siente pena y tiene ganas de llorar.",
+    "example": "Se puso triste porque se le escapó el globo.",
+    "pronunciation": "TRIS-te"
+  },
+  {
+    "word": "rápido",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que se mueve o hace algo en poco tiempo.",
+    "example": "El guepardo es un animal muy rápido.",
+    "pronunciation": "RA-pi-do"
+  },
+  {
+    "word": "lento",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que se mueve o hace algo despacio.",
+    "example": "El caracol es lento pero nunca se rinde.",
+    "pronunciation": "LEN-to"
+  },
+  {
+    "word": "frío",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que tiene poca temperatura.",
+    "example": "El helado está muy frío.",
+    "pronunciation": "FRI-o"
+  },
+  {
+    "word": "caliente",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que tiene mucha temperatura.",
+    "example": "Soplo la sopa porque está caliente.",
+    "pronunciation": "ca-LIEN-te"
+  },
+  {
+    "word": "bonito",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que resulta agradable de ver.",
+    "example": "Qué dibujo tan bonito has hecho.",
+    "pronunciation": "bo-NI-to"
+  },
+  {
+    "word": "limpio",
+    "level": "L1",
+    "type": "adjetivo",
+    "definition": "Que no tiene suciedad.",
+    "example": "Tengo las manos limpias después de lavarlas.",
+    "pronunciation": "LIM-pio"
+  },
+  {
+    "word": "jugar",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Hacer algo para divertirse.",
+    "example": "Me gusta jugar en el parque con mis amigos.",
+    "pronunciation": "ju-GAR"
+  },
+  {
+    "word": "correr",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Ir deprisa moviendo las piernas.",
+    "example": "Corro por el patio a la hora del recreo.",
+    "pronunciation": "co-RRER"
+  },
+  {
+    "word": "saltar",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Elevarse del suelo con un impulso.",
+    "example": "Me encanta saltar a la comba.",
+    "pronunciation": "sal-TAR"
+  },
+  {
+    "word": "comer",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Masticar y tragar alimentos.",
+    "example": "Hoy vamos a comer a casa de los abuelos.",
+    "pronunciation": "co-MER"
+  },
+  {
+    "word": "beber",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Tomar un líquido por la boca.",
+    "example": "Debemos beber agua cuando hace calor.",
+    "pronunciation": "be-BER"
+  },
+  {
+    "word": "dormir",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Descansar con los ojos cerrados y sin darse cuenta de lo que pasa.",
+    "example": "Me voy a dormir pronto porque mañana hay cole.",
+    "pronunciation": "dor-MIR"
+  },
+  {
+    "word": "cantar",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Hacer música con la voz.",
+    "example": "Nos gusta cantar en el coche.",
+    "pronunciation": "can-TAR"
+  },
+  {
+    "word": "bailar",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Mover el cuerpo al ritmo de la música.",
+    "example": "Bailo con mi prima en la fiesta.",
+    "pronunciation": "bai-LAR"
+  },
+  {
+    "word": "dibujar",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Hacer figuras sobre un papel con lápices o colores.",
+    "example": "Voy a dibujar un dragón verde.",
+    "pronunciation": "di-bu-JAR"
+  },
+  {
+    "word": "leer",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Mirar las letras de un texto y entender lo que dicen.",
+    "example": "Aprendí a leer con cuentos de animales.",
+    "pronunciation": "le-ER"
+  },
+  {
+    "word": "escribir",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Hacer letras y palabras sobre un papel.",
+    "example": "Practico para escribir mi nombre con letra bonita.",
+    "pronunciation": "es-cri-BIR"
+  },
+  {
+    "word": "abrir",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Quitar lo que tapa o cierra algo para poder ver dentro.",
+    "example": "Abro la caja para ver el regalo.",
+    "pronunciation": "a-BRIR"
+  },
+  {
+    "word": "mirar",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Dirigir los ojos hacia algo para verlo.",
+    "example": "Me gusta mirar los peces del acuario.",
+    "pronunciation": "mi-RAR"
+  },
+  {
+    "word": "nadar",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Moverse por el agua con los brazos y las piernas.",
+    "example": "Aprendí a nadar en la piscina del barrio.",
+    "pronunciation": "na-DAR"
+  },
+  {
+    "word": "reír",
+    "level": "L1",
+    "type": "verbo",
+    "definition": "Mostrar alegría con la cara y con sonidos divertidos.",
+    "example": "Mi hermano me hace reír con sus bromas.",
+    "pronunciation": "re-IR"
+  },
+  {
+    "word": "ayer",
+    "level": "L1",
+    "type": "adverbio",
+    "definition": "En el día anterior a hoy.",
+    "example": "Ayer fuimos al zoo con la clase.",
+    "pronunciation": "a-YER"
+  },
+  {
+    "word": "hoy",
+    "level": "L1",
+    "type": "adverbio",
+    "definition": "En el día en el que estamos.",
+    "example": "Hoy tengo clase de música.",
+    "pronunciation": "HOY"
+  },
+  {
+    "word": "mañana",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Parte del día que va desde que sale el sol hasta el mediodía.",
+    "example": "Por la mañana desayuno cereales con leche.",
+    "pronunciation": "ma-ÑA-na"
+  },
+  {
+    "word": "noche",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Parte del día en la que ya no hay luz del sol.",
+    "example": "De noche se ven las estrellas.",
+    "pronunciation": "NO-che"
+  },
+  {
+    "word": "aquí",
+    "level": "L1",
+    "type": "adverbio",
+    "definition": "En este lugar donde estoy.",
+    "example": "Deja la mochila aquí, junto a la puerta.",
+    "pronunciation": "a-QUI"
+  },
+  {
+    "word": "allí",
+    "level": "L1",
+    "type": "adverbio",
+    "definition": "En un lugar que está lejos de mí.",
+    "example": "El parque está allí, al final de la calle.",
+    "pronunciation": "a-LLI"
+  },
+  {
+    "word": "cerca",
+    "level": "L1",
+    "type": "adverbio",
+    "definition": "A poca distancia.",
+    "example": "Mi cole está cerca de mi casa.",
+    "pronunciation": "CER-ca"
+  },
+  {
+    "word": "lejos",
+    "level": "L1",
+    "type": "adverbio",
+    "definition": "A mucha distancia.",
+    "example": "La luna está muy lejos de la Tierra.",
+    "pronunciation": "LE-jos"
+  },
+  {
+    "word": "despacio",
+    "level": "L1",
+    "type": "adverbio",
+    "definition": "Con poca velocidad, sin prisa.",
+    "example": "Cruzo la calle despacio y miro a los dos lados.",
+    "pronunciation": "des-PA-cio"
+  },
+  {
+    "word": "helado",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Postre dulce y frío que se toma en cucurucho o en vasito.",
+    "example": "Quiero un helado de chocolate.",
+    "pronunciation": "e-LA-do"
+  },
+  {
+    "word": "chocolate",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Dulce marrón que se hace con cacao.",
+    "example": "En invierno tomo chocolate caliente con churros.",
+    "pronunciation": "cho-co-LA-te"
+  },
+  {
+    "word": "galleta",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Dulce pequeño y crujiente que se moja en la leche.",
+    "example": "Mojo la galleta en el vaso de leche.",
+    "pronunciation": "ga-LLE-ta"
+  },
+  {
+    "word": "sopa",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Comida caliente con caldo, fideos o verduras.",
+    "example": "La sopa de fideos está muy rica.",
+    "pronunciation": "SO-pa"
+  },
+  {
+    "word": "queso",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Alimento que se hace con leche cuajada.",
+    "example": "Pongo queso en el bocadillo.",
+    "pronunciation": "QUE-so"
+  },
+  {
+    "word": "huevo",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Alimento redondeado que ponen las gallinas.",
+    "example": "Desayuno un huevo cocido.",
+    "pronunciation": "HUE-vo"
+  },
+  {
+    "word": "zapato",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Calzado que cubre el pie.",
+    "example": "Me ato el zapato con un lazo doble.",
+    "pronunciation": "za-PA-to"
+  },
+  {
+    "word": "camiseta",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Prenda ligera que cubre el cuerpo y los hombros.",
+    "example": "Mi camiseta tiene un dinosaurio dibujado.",
+    "pronunciation": "ca-mi-SE-ta"
+  },
+  {
+    "word": "gorro",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Prenda que se pone en la cabeza para abrigar.",
+    "example": "Llevo un gorro de lana cuando nieva.",
+    "pronunciation": "GO-rro"
+  },
+  {
+    "word": "mochila",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Bolsa que se lleva colgada a la espalda.",
+    "example": "Meto el cuaderno en la mochila.",
+    "pronunciation": "mo-CHI-la"
+  },
+  {
+    "word": "globo",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Bolsa de goma que se infla con aire y flota.",
+    "example": "Inflo un globo rojo para la fiesta.",
+    "pronunciation": "GLO-bo"
+  },
+  {
+    "word": "regalo",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Cosa que se da a alguien por cariño.",
+    "example": "Abro un regalo de cumpleaños.",
+    "pronunciation": "re-GA-lo"
+  },
+  {
+    "word": "cuento",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Historia corta para leer o para escuchar.",
+    "example": "Mi padre me lee un cuento cada noche.",
+    "pronunciation": "CUEN-to"
+  },
+  {
+    "word": "canción",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Música con letra para cantar.",
+    "example": "Hoy aprendimos una canción nueva en clase.",
+    "pronunciation": "can-CION"
+  },
+  {
+    "word": "parque",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Terreno con árboles y juegos donde la gente pasea.",
+    "example": "Voy al parque con mi perro.",
+    "pronunciation": "PAR-que"
+  },
+  {
+    "word": "juguete",
+    "level": "L1",
+    "type": "sustantivo",
+    "definition": "Objeto con el que se divierten los niños.",
+    "example": "Guardo cada juguete en su caja.",
+    "pronunciation": "ju-GUE-te"
+  },
+  {
+    "word": "valiente",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que se enfrenta a sus miedos y no se echa atrás.",
+    "example": "Fue muy valiente al hablar delante de toda la clase.",
+    "pronunciation": "va-LIEN-te"
+  },
+  {
+    "word": "curioso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que tiene muchas ganas de saber y de descubrir cosas nuevas.",
+    "example": "Mi hermana es muy curiosa y pregunta el porqué de todo.",
+    "pronunciation": "cu-RIO-so"
+  },
+  {
+    "word": "travieso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que hace pequeñas travesuras sin mala intención.",
+    "example": "El gatito travieso se escondió dentro del zapato.",
+    "pronunciation": "tra-VIE-so"
+  },
+  {
+    "word": "tímido",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que le da vergüenza hablar o estar con gente nueva.",
+    "example": "Al principio estaba tímido, pero luego hizo amigos.",
+    "pronunciation": "TI-mi-do"
+  },
+  {
+    "word": "generoso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que comparte lo que tiene con los demás.",
+    "example": "Es muy generoso y siempre reparte sus caramelos.",
+    "pronunciation": "ge-ne-RO-so"
+  },
+  {
+    "word": "cansado",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que tiene pocas fuerzas después de hacer un esfuerzo.",
+    "example": "Volví cansado de la excursión y me dormí enseguida.",
+    "pronunciation": "can-SA-do"
+  },
+  {
+    "word": "enfadado",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que siente rabia porque algo no le ha gustado.",
+    "example": "Estaba enfadado porque se rompió su torre de bloques.",
+    "pronunciation": "en-fa-DA-do"
+  },
+  {
+    "word": "asustado",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que siente miedo por algo que pasa de repente.",
+    "example": "El cachorro, asustado, se escondió bajo la mesa.",
+    "pronunciation": "a-sus-TA-do"
+  },
+  {
+    "word": "orgulloso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que se siente muy contento por algo bueno que ha logrado.",
+    "example": "Mi madre está orgullosa de mis notas.",
+    "pronunciation": "or-gu-LLO-so"
+  },
+  {
+    "word": "paciente",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que sabe esperar con calma sin enfadarse.",
+    "example": "Hay que ser paciente para ver crecer una planta.",
+    "pronunciation": "pa-CIEN-te"
+  },
+  {
+    "word": "divertido",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que hace pasar un rato alegre y gracioso.",
+    "example": "La obra de teatro fue muy divertida.",
+    "pronunciation": "di-ver-TI-do"
+  },
+  {
+    "word": "silencioso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que no hace ruido.",
+    "example": "La biblioteca es un lugar silencioso.",
+    "pronunciation": "si-len-CIO-so"
+  },
+  {
+    "word": "ruidoso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que hace mucho ruido.",
+    "example": "El camión de la basura es muy ruidoso.",
+    "pronunciation": "rui-DO-so"
+  },
+  {
+    "word": "húmedo",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Un poco mojado.",
+    "example": "La toalla sigue húmeda de la piscina.",
+    "pronunciation": "HU-me-do"
+  },
+  {
+    "word": "esponjoso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Blando y lleno de pequeños huecos de aire, como una esponja.",
+    "example": "El bizcocho me salió muy esponjoso.",
+    "pronunciation": "es-pon-JO-so"
+  },
+  {
+    "word": "brillante",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que despide mucha luz o reluce.",
+    "example": "La estrella más brillante apareció al anochecer.",
+    "pronunciation": "bri-LLAN-te"
+  },
+  {
+    "word": "suave",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Agradable al tocar, sin partes duras ni rugosas.",
+    "example": "El pelo de mi conejo es muy suave.",
+    "pronunciation": "SUA-ve"
+  },
+  {
+    "word": "áspero",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Poco suave al tocarlo, con la superficie rugosa.",
+    "example": "La corteza del pino es áspera.",
+    "pronunciation": "AS-pe-ro"
+  },
+  {
+    "word": "pesado",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que cuesta levantar porque tiene mucho peso.",
+    "example": "La maleta está muy pesada para mí.",
+    "pronunciation": "pe-SA-do"
+  },
+  {
+    "word": "ligero",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que pesa muy poco.",
+    "example": "Esta mochila es ligera como una pluma.",
+    "pronunciation": "li-GE-ro"
+  },
+  {
+    "word": "ancho",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que tiene mucha distancia de un lado a otro.",
+    "example": "El río es ancho en esta parte.",
+    "pronunciation": "AN-cho"
+  },
+  {
+    "word": "estrecho",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que tiene poca distancia de un lado a otro.",
+    "example": "El pasillo es tan estrecho que solo cabe una persona.",
+    "pronunciation": "es-TRE-cho"
+  },
+  {
+    "word": "redondo",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que tiene forma de círculo o de bola.",
+    "example": "La pizza es redonda como una luna.",
+    "pronunciation": "re-DON-do"
+  },
+  {
+    "word": "vacío",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que no tiene nada dentro.",
+    "example": "La caja de galletas está vacía.",
+    "pronunciation": "va-CI-o"
+  },
+  {
+    "word": "lleno",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que no admite más cosas porque está completo.",
+    "example": "El autobús iba lleno de niños de excursión.",
+    "pronunciation": "LLE-no"
+  },
+  {
+    "word": "peligroso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que puede hacernos daño.",
+    "example": "Es peligroso cruzar con el semáforo en rojo.",
+    "pronunciation": "pe-li-GRO-so"
+  },
+  {
+    "word": "delicioso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que tiene un sabor muy rico.",
+    "example": "La tarta de la abuela estaba deliciosa.",
+    "pronunciation": "de-li-CIO-so"
+  },
+  {
+    "word": "perezoso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que no tiene ganas de moverse ni de hacer esfuerzos.",
+    "example": "Mi gato es tan perezoso que duerme casi todo el día.",
+    "pronunciation": "pe-re-ZO-so"
+  },
+  {
+    "word": "goloso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Al que le gustan mucho los dulces.",
+    "example": "Soy muy goloso y me encanta el flan.",
+    "pronunciation": "go-LO-so"
+  },
+  {
+    "word": "juguetón",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Al que le encanta jugar y moverse.",
+    "example": "Mi cachorro es muy juguetón y no para quieto.",
+    "pronunciation": "ju-gue-TON"
+  },
+  {
+    "word": "cariñoso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que demuestra mucho cariño con abrazos y besos.",
+    "example": "Mi tía es muy cariñosa con todos.",
+    "pronunciation": "ca-ri-ÑO-so"
+  },
+  {
+    "word": "amable",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que trata a los demás con educación y simpatía.",
+    "example": "El vecino es muy amable y siempre nos saluda.",
+    "pronunciation": "a-MA-ble"
+  },
+  {
+    "word": "sincero",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que dice siempre la verdad.",
+    "example": "Fue sincero y contó lo que había pasado.",
+    "pronunciation": "sin-CE-ro"
+  },
+  {
+    "word": "ordenado",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que tiene cada cosa en su sitio.",
+    "example": "Mi cuarto está ordenado y limpio.",
+    "pronunciation": "or-de-NA-do"
+  },
+  {
+    "word": "alegre",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que muestra o siente mucha felicidad.",
+    "example": "La música alegre nos animó a bailar.",
+    "pronunciation": "a-LE-gre"
+  },
+  {
+    "word": "aburrido",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que cansa porque no tiene gracia ni emoción.",
+    "example": "La tarde se hizo aburrida sin juegos.",
+    "pronunciation": "a-bu-RRI-do"
+  },
+  {
+    "word": "extraño",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que resulta raro y poco habitual.",
+    "example": "Escuché un ruido extraño en el desván.",
+    "pronunciation": "ex-TRA-ño"
+  },
+  {
+    "word": "misterioso",
+    "level": "L2",
+    "type": "adjetivo",
+    "definition": "Que esconde un secreto difícil de explicar.",
+    "example": "Encontramos un cofre misterioso en la arena.",
+    "pronunciation": "mis-te-RIO-so"
+  },
+  {
+    "word": "aventura",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Viaje o experiencia emocionante con cosas inesperadas.",
+    "example": "Nuestra excursión fue una gran aventura.",
+    "pronunciation": "a-ven-TU-ra"
+  },
+  {
+    "word": "tesoro",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Conjunto de monedas, joyas u objetos de mucho valor.",
+    "example": "Dibujamos un mapa para buscar el tesoro.",
+    "pronunciation": "te-SO-ro"
+  },
+  {
+    "word": "isla",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Trozo de tierra rodeado de agua por todas partes.",
+    "example": "Fuimos en barco a una isla pequeña.",
+    "pronunciation": "IS-la"
+  },
+  {
+    "word": "bosque",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Lugar con muchos árboles juntos.",
+    "example": "En el bosque hay setas y ardillas.",
+    "pronunciation": "BOS-que"
+  },
+  {
+    "word": "selva",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Bosque muy espeso y húmedo de lugares cálidos.",
+    "example": "En la selva viven monos y loros de colores.",
+    "pronunciation": "SEL-va"
+  },
+  {
+    "word": "desierto",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Lugar muy seco con poca lluvia y mucha arena.",
+    "example": "En el desierto hace calor de día y frío de noche.",
+    "pronunciation": "de-SIER-to"
+  },
+  {
+    "word": "volcán",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Montaña con un agujero por donde puede salir roca derretida.",
+    "example": "Visitamos un volcán que lleva siglos dormido.",
+    "pronunciation": "vol-CAN"
+  },
+  {
+    "word": "cueva",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Hueco grande y profundo bajo la tierra o en una roca.",
+    "example": "Entramos a la cueva con una linterna.",
+    "pronunciation": "CUE-va"
+  },
+  {
+    "word": "puente",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Construcción que sirve para cruzar un río o una carretera.",
+    "example": "Cruzamos el puente a pie.",
+    "pronunciation": "PUEN-te"
+  },
+  {
+    "word": "castillo",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Edificio grande con torres y muros gruesos.",
+    "example": "Visitamos un castillo con un foso y una torre muy alta.",
+    "pronunciation": "cas-TI-llo"
+  },
+  {
+    "word": "dragón",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Animal imaginario con alas, cola y que echa fuego.",
+    "example": "En el cuento, el dragón era amigo de los niños.",
+    "pronunciation": "dra-GON"
+  },
+  {
+    "word": "barco",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Vehículo grande que flota y viaja por el agua.",
+    "example": "El barco salió del puerto por la mañana.",
+    "pronunciation": "BAR-co"
+  },
+  {
+    "word": "arcoíris",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Arco de colores que sale en el cielo cuando llueve y hay sol.",
+    "example": "Vimos un arcoíris enorme después de la tormenta.",
+    "pronunciation": "ar-co-I-ris"
+  },
+  {
+    "word": "trueno",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Ruido fuerte que se oye en el cielo durante una tormenta.",
+    "example": "El trueno hizo temblar los cristales.",
+    "pronunciation": "TRUE-no"
+  },
+  {
+    "word": "niebla",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Nube muy baja que casi no deja ver.",
+    "example": "Con tanta niebla no se veía el final de la calle.",
+    "pronunciation": "NIE-bla"
+  },
+  {
+    "word": "charco",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Poca agua que se queda en el suelo después de llover.",
+    "example": "Salté en el charco con mis botas de agua.",
+    "pronunciation": "CHAR-co"
+  },
+  {
+    "word": "hormiga",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Insecto muy pequeño que trabaja en grupo y vive bajo tierra.",
+    "example": "Una hormiga cargaba una miga enorme.",
+    "pronunciation": "hor-MI-ga"
+  },
+  {
+    "word": "abeja",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Insecto con rayas que vuela de flor en flor y hace miel.",
+    "example": "La abeja zumbaba sobre las flores.",
+    "pronunciation": "a-BE-ja"
+  },
+  {
+    "word": "araña",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Animal pequeño de ocho patas que teje una tela.",
+    "example": "La araña tejió su tela entre dos ramas.",
+    "pronunciation": "a-RA-ña"
+  },
+  {
+    "word": "rana",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Animal pequeño que salta y croa cerca del agua.",
+    "example": "La rana saltó desde una hoja al estanque.",
+    "pronunciation": "RA-na"
+  },
+  {
+    "word": "ardilla",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Animal pequeño de cola peluda que guarda piñones.",
+    "example": "La ardilla trepó por el tronco con una nuez.",
+    "pronunciation": "ar-DI-lla"
+  },
+  {
+    "word": "delfín",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Animal marino muy listo que salta fuera del agua.",
+    "example": "Un delfín nadaba junto al barco.",
+    "pronunciation": "del-FIN"
+  },
+  {
+    "word": "mono",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Animal ágil que trepa a los árboles y se cuelga de las ramas.",
+    "example": "El mono se columpiaba de rama en rama.",
+    "pronunciation": "MO-no"
+  },
+  {
+    "word": "zorro",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Animal del bosque de cola peluda y orejas puntiagudas.",
+    "example": "El zorro cruzó el camino al anochecer.",
+    "pronunciation": "ZO-rro"
+  },
+  {
+    "word": "búho",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Ave nocturna de ojos grandes que ulula.",
+    "example": "El búho abrió los ojos en la oscuridad.",
+    "pronunciation": "BU-ho"
+  },
+  {
+    "word": "erizo",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Animal pequeño cubierto de púas que se hace una bola.",
+    "example": "El erizo se enrolló al oír un ruido.",
+    "pronunciation": "e-RI-zo"
+  },
+  {
+    "word": "panadería",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Tienda donde se vende el pan.",
+    "example": "Compro la barra de pan en la panadería.",
+    "pronunciation": "pa-na-de-RI-a"
+  },
+  {
+    "word": "biblioteca",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Lugar con muchos libros que se pueden leer o pedir prestados.",
+    "example": "Saqué un libro de dinosaurios de la biblioteca.",
+    "pronunciation": "bi-blio-TE-ca"
+  },
+  {
+    "word": "mercado",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Lugar con puestos donde se compran frutas, verduras y otros productos.",
+    "example": "Mi abuelo compra la fruta en el mercado.",
+    "pronunciation": "mer-CA-do"
+  },
+  {
+    "word": "granja",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Lugar en el campo donde se crían animales y se cultivan plantas.",
+    "example": "En la granja vimos gallinas, cerdos y ovejas.",
+    "pronunciation": "GRAN-ja"
+  },
+  {
+    "word": "semáforo",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Aparato con luces roja, ámbar y verde que ordena el paso.",
+    "example": "Espero en el semáforo hasta que se ponga verde.",
+    "pronunciation": "se-MA-fo-ro"
+  },
+  {
+    "word": "calcetín",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Prenda que cubre el pie y se pone dentro del zapato.",
+    "example": "He perdido un calcetín de rayas.",
+    "pronunciation": "cal-ce-TIN"
+  },
+  {
+    "word": "bufanda",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Prenda larga que se enrolla al cuello para abrigar.",
+    "example": "Me puse la bufanda porque hacía frío.",
+    "pronunciation": "bu-FAN-da"
+  },
+  {
+    "word": "paraguas",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Objeto con varillas y tela que nos protege de la lluvia.",
+    "example": "Abro el paraguas para no mojarme.",
+    "pronunciation": "pa-RA-guas"
+  },
+  {
+    "word": "linterna",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Aparato portátil que da luz con una pila.",
+    "example": "Con la linterna iluminé el fondo de la tienda de campaña.",
+    "pronunciation": "lin-TER-na"
+  },
+  {
+    "word": "brújula",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Instrumento con una aguja que siempre señala el norte.",
+    "example": "La brújula nos ayudó a encontrar el camino.",
+    "pronunciation": "BRU-ju-la"
+  },
+  {
+    "word": "mapa",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Dibujo que representa un lugar visto desde arriba.",
+    "example": "Seguimos el mapa hasta la fuente.",
+    "pronunciation": "MA-pa"
+  },
+  {
+    "word": "columpio",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Asiento colgado de cuerdas en el que nos balanceamos.",
+    "example": "Me balanceo en el columpio del parque.",
+    "pronunciation": "co-LUM-pio"
+  },
+  {
+    "word": "tobogán",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Rampa lisa por la que nos deslizamos para bajar.",
+    "example": "Me tiré por el tobogán más alto.",
+    "pronunciation": "to-bo-GAN"
+  },
+  {
+    "word": "disfraz",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Ropa especial que nos convierte en otro personaje.",
+    "example": "Mi disfraz de astronauta tiene un casco brillante.",
+    "pronunciation": "dis-FRAZ"
+  },
+  {
+    "word": "sorpresa",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Cosa inesperada que nos deja asombrados.",
+    "example": "Mis amigos me prepararon una sorpresa.",
+    "pronunciation": "sor-PRE-sa"
+  },
+  {
+    "word": "secreto",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Cosa que no se cuenta a nadie.",
+    "example": "Guardo el secreto de mi mejor amiga.",
+    "pronunciation": "se-CRE-to"
+  },
+  {
+    "word": "idea",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Pensamiento que se nos ocurre para hacer algo.",
+    "example": "Tuve una idea para decorar la clase.",
+    "pronunciation": "i-DE-a"
+  },
+  {
+    "word": "pregunta",
+    "level": "L2",
+    "type": "sustantivo",
+    "definition": "Frase con la que pedimos una respuesta.",
+    "example": "La maestra respondió a mi pregunta.",
+    "pronunciation": "pre-GUN-ta"
+  },
+  {
+    "word": "imaginar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Formar en la mente algo que no estamos viendo.",
+    "example": "Me gusta imaginar que vivo en una nave espacial.",
+    "pronunciation": "i-ma-gi-NAR"
+  },
+  {
+    "word": "descubrir",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Encontrar algo que estaba oculto o que no se conocía.",
+    "example": "Quiero descubrir cómo funciona este reloj.",
+    "pronunciation": "des-cu-BRIR"
+  },
+  {
+    "word": "explorar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Recorrer un lugar para conocerlo bien.",
+    "example": "Fuimos a explorar la orilla del río.",
+    "pronunciation": "ex-plo-RAR"
+  },
+  {
+    "word": "recordar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Tener presente en la memoria algo del pasado.",
+    "example": "Recuerdo el nombre de todos mis compañeros.",
+    "pronunciation": "re-cor-DAR"
+  },
+  {
+    "word": "ayudar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Hacer algo para que otra persona lo tenga más fácil.",
+    "example": "Ayudo a mi padre a poner la mesa.",
+    "pronunciation": "a-yu-DAR"
+  },
+  {
+    "word": "compartir",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Dar una parte de lo que tenemos para que otros lo disfruten.",
+    "example": "Me gusta compartir mis juguetes con los demás.",
+    "pronunciation": "com-par-TIR"
+  },
+  {
+    "word": "construir",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Hacer algo juntando piezas o materiales.",
+    "example": "Vamos a construir una casita de madera.",
+    "pronunciation": "cons-TRUIR"
+  },
+  {
+    "word": "trepar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Subir a un sitio alto agarrándose con manos y pies.",
+    "example": "El gato trepó al árbol en un momento.",
+    "pronunciation": "tre-PAR"
+  },
+  {
+    "word": "tropezar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Dar un golpe con el pie en algo y casi caerse.",
+    "example": "Tropecé con una piedra y casi me caigo.",
+    "pronunciation": "tro-pe-ZAR"
+  },
+  {
+    "word": "susurrar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Hablar muy bajito para que solo escuche una persona.",
+    "example": "Mi amiga me susurró un secreto al oído.",
+    "pronunciation": "su-su-RRAR"
+  },
+  {
+    "word": "gritar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Hablar muy alto y con fuerza.",
+    "example": "No hace falta gritar, te escucho bien.",
+    "pronunciation": "gri-TAR"
+  },
+  {
+    "word": "abrazar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Rodear a alguien con los brazos con cariño.",
+    "example": "Corrí a abrazar a mi abuela.",
+    "pronunciation": "a-bra-ZAR"
+  },
+  {
+    "word": "preparar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Dejar algo listo para poder usarlo.",
+    "example": "Voy a preparar la merienda.",
+    "pronunciation": "pre-pa-RAR"
+  },
+  {
+    "word": "pintar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Cubrir algo con colores usando pincel o rotulador.",
+    "example": "Me gusta pintar paisajes con acuarelas.",
+    "pronunciation": "pin-TAR"
+  },
+  {
+    "word": "saludar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Decir hola o hacer un gesto amistoso al ver a alguien.",
+    "example": "Siempre saludo a la vecina en el ascensor.",
+    "pronunciation": "sa-lu-DAR"
+  },
+  {
+    "word": "esconder",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Poner algo en un sitio donde no se vea.",
+    "example": "Voy a esconder el regalo en el armario.",
+    "pronunciation": "es-con-DER"
+  },
+  {
+    "word": "buscar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Intentar encontrar algo mirando por todas partes.",
+    "example": "Busco mi cuaderno por toda la casa.",
+    "pronunciation": "bus-CAR"
+  },
+  {
+    "word": "soñar",
+    "level": "L2",
+    "type": "verbo",
+    "definition": "Ver imágenes e historias en la mente mientras dormimos.",
+    "example": "Anoche soñé que volaba sobre la ciudad.",
+    "pronunciation": "so-ÑAR"
+  },
+  {
+    "word": "amistad",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Cariño y confianza que une a dos o más personas.",
+    "example": "Nuestra amistad empezó el primer día de clase.",
+    "pronunciation": "a-mis-TAD"
+  },
+  {
+    "word": "valentía",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Capacidad de actuar con decisión a pesar del miedo.",
+    "example": "Tuvo mucha valentía al decir la verdad.",
+    "pronunciation": "va-len-TI-a"
+  },
+  {
+    "word": "honestidad",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Forma de ser de quien dice la verdad y actúa con justicia.",
+    "example": "Su honestidad hizo que todos confiaran en ella.",
+    "pronunciation": "ho-nes-ti-DAD"
+  },
+  {
+    "word": "respeto",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Trato amable y atento hacia las personas y sus ideas.",
+    "example": "En clase mostramos respeto por las opiniones de todos.",
+    "pronunciation": "res-PE-to"
+  },
+  {
+    "word": "esfuerzo",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Energía y empeño que ponemos para conseguir algo difícil.",
+    "example": "Con mucho esfuerzo logró aprender a nadar.",
+    "pronunciation": "es-FUER-zo"
+  },
+  {
+    "word": "paciencia",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Capacidad de esperar con calma o de aguantar algo difícil.",
+    "example": "Hace falta paciencia para armar un puzle enorme.",
+    "pronunciation": "pa-CIEN-cia"
+  },
+  {
+    "word": "curiosidad",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Deseo de saber y de aprender cosas nuevas.",
+    "example": "La curiosidad la llevó a abrir el viejo baúl.",
+    "pronunciation": "cu-rio-si-DAD"
+  },
+  {
+    "word": "imaginación",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Capacidad de inventar historias e imágenes en la mente.",
+    "example": "Con tanta imaginación, convirtió una caja en nave espacial.",
+    "pronunciation": "i-ma-gi-na-CION"
+  },
+  {
+    "word": "memoria",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Capacidad de recordar lo que hemos vivido o aprendido.",
+    "example": "Tiene tan buena memoria que recuerda todos los cumpleaños.",
+    "pronunciation": "me-MO-ria"
+  },
+  {
+    "word": "costumbre",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Cosa que se hace con frecuencia y casi sin pensar.",
+    "example": "Mi costumbre es leer un rato antes de dormir.",
+    "pronunciation": "cos-TUM-bre"
+  },
+  {
+    "word": "tradición",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Costumbre que pasa de padres a hijos durante muchos años.",
+    "example": "Comer las uvas en Nochevieja es una tradición.",
+    "pronunciation": "tra-di-CION"
+  },
+  {
+    "word": "comunidad",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Grupo de personas que viven juntas o comparten intereses.",
+    "example": "Toda la comunidad ayudó a limpiar el parque.",
+    "pronunciation": "co-mu-ni-DAD"
+  },
+  {
+    "word": "vecindario",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Conjunto de personas que viven en las casas cercanas.",
+    "example": "En mi vecindario celebramos una fiesta cada verano.",
+    "pronunciation": "ve-cin-DA-rio"
+  },
+  {
+    "word": "frontera",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Línea que separa dos países o territorios.",
+    "example": "Cruzamos la frontera por un puente sobre el río.",
+    "pronunciation": "fron-TE-ra"
+  },
+  {
+    "word": "horizonte",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Línea lejana donde parece que se juntan el cielo y la tierra.",
+    "example": "El barco se perdió en el horizonte.",
+    "pronunciation": "ho-ri-ZON-te"
+  },
+  {
+    "word": "paisaje",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Extensión de terreno que se ve desde un lugar.",
+    "example": "Desde la cima se ve un paisaje precioso.",
+    "pronunciation": "pai-SA-je"
+  },
+  {
+    "word": "ecosistema",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Conjunto de seres vivos y del lugar donde viven y se relacionan.",
+    "example": "Una charca es un ecosistema lleno de vida.",
+    "pronunciation": "e-co-sis-TE-ma"
+  },
+  {
+    "word": "clima",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Tiempo que suele hacer en un lugar a lo largo del año.",
+    "example": "En mi región el clima es cálido y seco.",
+    "pronunciation": "CLI-ma"
+  },
+  {
+    "word": "estación",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Cada una de las cuatro épocas del año, como el otoño.",
+    "example": "Mi estación favorita es la primavera.",
+    "pronunciation": "es-ta-CION"
+  },
+  {
+    "word": "cosecha",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Conjunto de frutos que se recogen del campo.",
+    "example": "La cosecha de uvas fue muy buena este año.",
+    "pronunciation": "co-SE-cha"
+  },
+  {
+    "word": "manantial",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Lugar donde el agua brota de la tierra de forma natural.",
+    "example": "Bebimos agua fresca de un manantial.",
+    "pronunciation": "ma-nan-TIAL"
+  },
+  {
+    "word": "meseta",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Terreno llano y elevado.",
+    "example": "Castilla está situada sobre una gran meseta.",
+    "pronunciation": "me-SE-ta"
+  },
+  {
+    "word": "península",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Trozo de tierra rodeado de agua por todos lados menos por uno.",
+    "example": "España y Portugal forman una península.",
+    "pronunciation": "pe-NIN-su-la"
+  },
+  {
+    "word": "archipiélago",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Conjunto de islas cercanas entre sí.",
+    "example": "Canarias es un archipiélago del océano Atlántico.",
+    "pronunciation": "ar-chi-PIE-la-go"
+  },
+  {
+    "word": "glaciar",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Gran masa de hielo que se desliza muy despacio por una montaña.",
+    "example": "El glaciar brillaba bajo el sol de la cumbre.",
+    "pronunciation": "gla-CIAR"
+  },
+  {
+    "word": "cordillera",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Cadena larga de montañas.",
+    "example": "Los Pirineos son una cordillera entre España y Francia.",
+    "pronunciation": "cor-di-LLE-ra"
+  },
+  {
+    "word": "gravedad",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Fuerza que atrae los objetos hacia el suelo.",
+    "example": "Por la gravedad, la manzana cayó del árbol.",
+    "pronunciation": "gra-ve-DAD"
+  },
+  {
+    "word": "energía",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Fuerza que permite mover cosas, dar calor o encender luz.",
+    "example": "Los paneles solares producen energía del sol.",
+    "pronunciation": "e-ner-GI-a"
+  },
+  {
+    "word": "fósil",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Resto de un ser vivo muy antiguo convertido en piedra.",
+    "example": "Encontré un fósil con forma de concha.",
+    "pronunciation": "FO-sil"
+  },
+  {
+    "word": "órbita",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Camino que sigue un astro alrededor de otro.",
+    "example": "La Tierra recorre su órbita alrededor del Sol.",
+    "pronunciation": "OR-bi-ta"
+  },
+  {
+    "word": "eclipse",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Momento en que un astro tapa la luz de otro.",
+    "example": "Vimos el eclipse de luna con unas gafas especiales.",
+    "pronunciation": "e-CLIP-se"
+  },
+  {
+    "word": "galaxia",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Enorme conjunto de estrellas, polvo y planetas.",
+    "example": "Nuestro sistema solar está en la Vía Láctea, una galaxia.",
+    "pronunciation": "ga-LA-xia"
+  },
+  {
+    "word": "microscopio",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Aparato que agranda cosas muy pequeñas para poder verlas.",
+    "example": "Con el microscopio vimos una gota de agua llena de vida.",
+    "pronunciation": "mi-cros-CO-pio"
+  },
+  {
+    "word": "invento",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Objeto nuevo creado por una persona ingeniosa.",
+    "example": "El teléfono fue un invento muy importante.",
+    "pronunciation": "in-VEN-to"
+  },
+  {
+    "word": "experimento",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Prueba que se hace para comprobar cómo funciona algo.",
+    "example": "En el experimento mezclamos vinagre y bicarbonato.",
+    "pronunciation": "ex-pe-ri-MEN-to"
+  },
+  {
+    "word": "hipótesis",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Explicación que se propone y se debe comprobar.",
+    "example": "Nuestra hipótesis era que las plantas crecen mejor con luz.",
+    "pronunciation": "hi-PO-te-sis"
+  },
+  {
+    "word": "leyenda",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Relato antiguo que mezcla hechos reales con cosas imaginarias.",
+    "example": "La leyenda cuenta que un gigante construyó ese puente.",
+    "pronunciation": "le-YEN-da"
+  },
+  {
+    "word": "refrán",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Frase corta y popular que da un consejo.",
+    "example": "«A quien madruga, Dios le ayuda» es un refrán.",
+    "pronunciation": "re-FRAN"
+  },
+  {
+    "word": "fábula",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Cuento breve con animales que deja una enseñanza.",
+    "example": "En la fábula, la hormiga trabaja y la cigarra canta.",
+    "pronunciation": "FA-bu-la"
+  },
+  {
+    "word": "poeta",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Persona que escribe poemas.",
+    "example": "La poeta leyó sus versos en el patio del colegio.",
+    "pronunciation": "po-E-ta"
+  },
+  {
+    "word": "rima",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Parecido entre los sonidos finales de dos versos.",
+    "example": "«Luna» y «cuna» forman una rima.",
+    "pronunciation": "RI-ma"
+  },
+  {
+    "word": "narrador",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Persona que cuenta una historia.",
+    "example": "El narrador del cuento imitaba todas las voces.",
+    "pronunciation": "na-rra-DOR"
+  },
+  {
+    "word": "biografía",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Libro que cuenta la vida de una persona.",
+    "example": "Leí la biografía de una científica famosa.",
+    "pronunciation": "bio-gra-FI-a"
+  },
+  {
+    "word": "melodía",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Conjunto de notas que forman una música agradable.",
+    "example": "Silbaba una melodía alegre por el camino.",
+    "pronunciation": "me-lo-DI-a"
+  },
+  {
+    "word": "orquesta",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Grupo grande de músicos que tocan juntos.",
+    "example": "La orquesta tocó una pieza con violines y trompetas.",
+    "pronunciation": "or-QUES-ta"
+  },
+  {
+    "word": "escultura",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Figura hecha tallando o modelando un material.",
+    "example": "En la plaza hay una escultura de bronce.",
+    "pronunciation": "es-cul-TU-ra"
+  },
+  {
+    "word": "retrato",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Dibujo o fotografía de una persona.",
+    "example": "Pinté un retrato de mi abuelo.",
+    "pronunciation": "re-TRA-to"
+  },
+  {
+    "word": "acuarela",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Pintura que se mezcla con agua y deja colores suaves.",
+    "example": "Pinté el cielo con acuarela azul.",
+    "pronunciation": "a-cua-RE-la"
+  },
+  {
+    "word": "investigar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Buscar datos para descubrir cómo es o cómo funciona algo.",
+    "example": "Vamos a investigar cómo viven las abejas.",
+    "pronunciation": "in-ves-ti-GAR"
+  },
+  {
+    "word": "comparar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Fijarse en lo que se parece y en lo que se diferencia entre dos cosas.",
+    "example": "Comparamos el tamaño de las dos hojas.",
+    "pronunciation": "com-pa-RAR"
+  },
+  {
+    "word": "inventar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Crear algo nuevo que antes no existía.",
+    "example": "Quiero inventar un juego para toda la familia.",
+    "pronunciation": "in-ven-TAR"
+  },
+  {
+    "word": "convencer",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Lograr con razones que alguien cambie de opinión.",
+    "example": "Logré convencer a mi padre para ir al museo.",
+    "pronunciation": "con-ven-CER"
+  },
+  {
+    "word": "organizar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Poner las cosas en orden y planear cómo hacerlas.",
+    "example": "Vamos a organizar una fiesta sorpresa.",
+    "pronunciation": "or-ga-ni-ZAR"
+  },
+  {
+    "word": "resolver",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Encontrar la solución de un problema.",
+    "example": "Pude resolver el problema de matemáticas.",
+    "pronunciation": "re-sol-VER"
+  },
+  {
+    "word": "mejorar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Hacer que algo sea mejor de lo que era.",
+    "example": "Practico cada día para mejorar mi letra.",
+    "pronunciation": "me-jo-RAR"
+  },
+  {
+    "word": "adivinar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Descubrir algo sin saberlo de antemano, solo con pistas.",
+    "example": "¿Puedes adivinar qué hay dentro de la caja?",
+    "pronunciation": "a-di-vi-NAR"
+  },
+  {
+    "word": "deducir",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Sacar una conclusión a partir de unas pistas.",
+    "example": "Por las huellas pudimos deducir que había pasado un perro.",
+    "pronunciation": "de-du-CIR"
+  },
+  {
+    "word": "observar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Mirar algo con mucha atención.",
+    "example": "Observamos las nubes para saber si llovería.",
+    "pronunciation": "ob-ser-VAR"
+  },
+  {
+    "word": "describir",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Contar cómo es algo con detalle.",
+    "example": "Intenta describir tu dibujo con palabras.",
+    "pronunciation": "des-cri-BIR"
+  },
+  {
+    "word": "proteger",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Cuidar algo para que no sufra daño.",
+    "example": "Un casco sirve para proteger la cabeza.",
+    "pronunciation": "pro-te-GER"
+  },
+  {
+    "word": "reciclar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Aprovechar los materiales usados para hacer cosas nuevas.",
+    "example": "En casa aprendimos a reciclar el papel y el vidrio.",
+    "pronunciation": "re-ci-CLAR"
+  },
+  {
+    "word": "colaborar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Trabajar junto a otras personas para lograr un fin común.",
+    "example": "Todos debemos colaborar en las tareas de casa.",
+    "pronunciation": "co-la-bo-RAR"
+  },
+  {
+    "word": "agradecer",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Dar las gracias por algo que nos han hecho o dado.",
+    "example": "Quiero agradecer a mi tía su ayuda.",
+    "pronunciation": "a-gra-de-CER"
+  },
+  {
+    "word": "disculparse",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Pedir perdón por haber hecho algo mal.",
+    "example": "Debo disculparme con mi amigo por lo que dije.",
+    "pronunciation": "dis-cul-PAR-se"
+  },
+  {
+    "word": "exagerar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Hacer que algo parezca más grande o importante de lo que es.",
+    "example": "Le gusta exagerar y dice que su perro es gigante.",
+    "pronunciation": "e-xa-ge-RAR"
+  },
+  {
+    "word": "sospechar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Pensar que algo puede ser cierto por ciertas pistas.",
+    "example": "Empecé a sospechar al ver las migas en el suelo.",
+    "pronunciation": "sos-pe-CHAR"
+  },
+  {
+    "word": "ahorrar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Guardar dinero o recursos para usarlos más adelante.",
+    "example": "Quiero ahorrar para comprarme unos patines.",
+    "pronunciation": "a-ho-RRAR"
+  },
+  {
+    "word": "increíble",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Tan extraordinario que cuesta creerlo.",
+    "example": "El mago hizo un truco increíble.",
+    "pronunciation": "in-cre-I-ble"
+  },
+  {
+    "word": "enorme",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Muy grande, mucho más de lo normal.",
+    "example": "En el zoo vimos un hipopótamo enorme.",
+    "pronunciation": "e-NOR-me"
+  },
+  {
+    "word": "diminuto",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Muy pequeño.",
+    "example": "Una hormiga diminuta cruzaba el camino.",
+    "pronunciation": "di-mi-NU-to"
+  },
+  {
+    "word": "resistente",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que aguanta bien los golpes, el peso o el paso del tiempo.",
+    "example": "La mochila es resistente y no se rompe.",
+    "pronunciation": "re-sis-TEN-te"
+  },
+  {
+    "word": "flexible",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que se dobla con facilidad sin romperse.",
+    "example": "La rama del sauce es muy flexible.",
+    "pronunciation": "fle-XI-ble"
+  },
+  {
+    "word": "transparente",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que deja pasar la luz y permite ver a través.",
+    "example": "El cristal de la ventana es transparente.",
+    "pronunciation": "trans-pa-REN-te"
+  },
+  {
+    "word": "sensible",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que nota y siente con facilidad lo que ocurre alrededor.",
+    "example": "Es muy sensible y se emociona con las canciones.",
+    "pronunciation": "sen-SI-ble"
+  },
+  {
+    "word": "tenaz",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que no se rinde hasta conseguir lo que quiere.",
+    "example": "Es tenaz y entrena todos los días.",
+    "pronunciation": "te-NAZ"
+  },
+  {
+    "word": "prudente",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que piensa antes de actuar para evitar problemas.",
+    "example": "Es prudente llevar casco al ir en bici.",
+    "pronunciation": "pru-DEN-te"
+  },
+  {
+    "word": "ingenioso",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que tiene facilidad para inventar soluciones listas.",
+    "example": "Fue muy ingeniosa al construir un puente con palillos.",
+    "pronunciation": "in-ge-NIO-so"
+  },
+  {
+    "word": "solidario",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que ayuda a los demás sin esperar nada.",
+    "example": "Los vecinos solidarios recogieron comida para el comedor.",
+    "pronunciation": "so-li-DA-rio"
+  },
+  {
+    "word": "sostenible",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que se puede mantener sin gastar ni dañar el planeta.",
+    "example": "Ir andando al colegio es una costumbre sostenible.",
+    "pronunciation": "sos-te-NI-ble"
+  },
+  {
+    "word": "auténtico",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que es verdadero y no una copia.",
+    "example": "El cuadro auténtico está en el museo.",
+    "pronunciation": "au-TEN-ti-co"
+  },
+  {
+    "word": "minucioso",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que cuida hasta el último detalle.",
+    "example": "Hizo un dibujo minucioso de cada hoja.",
+    "pronunciation": "mi-nu-CIO-so"
+  },
+  {
+    "word": "veloz",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que se mueve a mucha velocidad.",
+    "example": "El guepardo es el animal terrestre más veloz.",
+    "pronunciation": "ve-LOZ"
+  },
+  {
+    "word": "escaso",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que hay muy poco de ello.",
+    "example": "Con la sequía, el agua era escasa.",
+    "pronunciation": "es-CA-so"
+  },
+  {
+    "word": "abundante",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que hay mucho de ello.",
+    "example": "Tras la lluvia, la hierba creció abundante.",
+    "pronunciation": "a-bun-DAN-te"
+  },
+  {
+    "word": "humilde",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que no presume de lo que sabe ni de lo que tiene.",
+    "example": "Aunque ganó la carrera, fue muy humilde.",
+    "pronunciation": "hu-MIL-de"
+  },
+  {
+    "word": "audaz",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que se atreve a hacer cosas nuevas y difíciles.",
+    "example": "Un explorador audaz cruzó el río en una balsa.",
+    "pronunciation": "au-DAZ"
+  },
+  {
+    "word": "ágil",
+    "level": "L3",
+    "type": "adjetivo",
+    "definition": "Que se mueve con facilidad y rapidez.",
+    "example": "La gimnasta es muy ágil.",
+    "pronunciation": "A-gil"
+  },
+  {
+    "word": "enseguida",
+    "level": "L3",
+    "type": "adverbio",
+    "definition": "Inmediatamente, sin tardar nada.",
+    "example": "Dijo que vendría enseguida.",
+    "pronunciation": "en-se-GUI-da"
+  },
+  {
+    "word": "apenas",
+    "level": "L3",
+    "type": "adverbio",
+    "definition": "Casi no, o con mucha dificultad.",
+    "example": "Apenas se oía la música desde mi cuarto.",
+    "pronunciation": "a-PE-nas"
+  },
+  {
+    "word": "probablemente",
+    "level": "L3",
+    "type": "adverbio",
+    "definition": "Con mucha posibilidad de que ocurra.",
+    "example": "Probablemente mañana llueva.",
+    "pronunciation": "pro-ba-ble-MEN-te"
+  },
+  {
+    "word": "pronto",
+    "level": "L3",
+    "type": "adverbio",
+    "definition": "Dentro de poco tiempo.",
+    "example": "Pronto llegarán las vacaciones.",
+    "pronunciation": "PRON-to"
+  },
+  {
+    "word": "obstáculo",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Cosa que dificulta o impide el paso o el logro de algo.",
+    "example": "El caballo saltó el obstáculo sin tocarlo.",
+    "pronunciation": "obs-TA-cu-lo"
+  },
+  {
+    "word": "solución",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Respuesta o manera de arreglar un problema.",
+    "example": "Entre todos encontramos la solución al acertijo.",
+    "pronunciation": "so-lu-CION"
+  },
+  {
+    "word": "diversidad",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Gran variedad de cosas distintas.",
+    "example": "En mi clase hay mucha diversidad de países y culturas.",
+    "pronunciation": "di-ver-si-DAD"
+  },
+  {
+    "word": "ingrediente",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Cada uno de los alimentos que se mezclan para hacer una receta.",
+    "example": "El huevo es un ingrediente de la tortilla.",
+    "pronunciation": "in-gre-DIEN-te"
+  },
+  {
+    "word": "explorador",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Persona que viaja a lugares poco conocidos para descubrirlos.",
+    "example": "El explorador dibujó un mapa de la selva.",
+    "pronunciation": "ex-plo-ra-DOR"
+  },
+  {
+    "word": "hábitat",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Lugar donde vive de forma natural una planta o un animal.",
+    "example": "El hábitat del oso polar es el Ártico.",
+    "pronunciation": "HA-bi-tat"
+  },
+  {
+    "word": "planeta",
+    "level": "L3",
+    "type": "sustantivo",
+    "definition": "Astro grande que gira alrededor de una estrella.",
+    "example": "Saturno es el planeta de los anillos.",
+    "pronunciation": "pla-NE-ta"
+  },
+  {
+    "word": "comprender",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Entender el significado o las razones de algo.",
+    "example": "Ahora comprendo cómo funciona el truco.",
+    "pronunciation": "com-pren-DER"
+  },
+  {
+    "word": "perseverar",
+    "level": "L3",
+    "type": "verbo",
+    "definition": "Seguir intentando algo sin rendirse.",
+    "example": "Si quieres aprender a patinar, debes perseverar.",
+    "pronunciation": "per-se-ve-RAR"
+  },
+  {
+    "word": "efímero",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que dura muy poco tiempo.",
+    "example": "Las pompas de jabón son efímeras: brillan un instante y desaparecen.",
+    "pronunciation": "e-FI-me-ro"
+  },
+  {
+    "word": "perspicaz",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que se da cuenta de las cosas con rapidez y agudeza.",
+    "example": "La detective, perspicaz, notó una pista que nadie había visto.",
+    "pronunciation": "pers-pi-CAZ"
+  },
+  {
+    "word": "vehemente",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que expresa sus ideas con mucha fuerza y pasión.",
+    "example": "Defendió su proyecto con palabras vehementes.",
+    "pronunciation": "ve-he-MEN-te"
+  },
+  {
+    "word": "sutil",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Delicado y difícil de notar.",
+    "example": "Entre los dos cuadros había una diferencia sutil.",
+    "pronunciation": "su-TIL"
+  },
+  {
+    "word": "ecuánime",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que juzga con calma y sin tomar partido.",
+    "example": "El árbitro fue ecuánime con los dos equipos.",
+    "pronunciation": "e-CUA-ni-me"
+  },
+  {
+    "word": "lúgubre",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Triste, oscuro y que da un poco de miedo.",
+    "example": "La casa abandonada tenía un aspecto lúgubre.",
+    "pronunciation": "LU-gu-bre"
+  },
+  {
+    "word": "taciturno",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Callado y poco hablador, a menudo pensativo.",
+    "example": "Era un chico taciturno que prefería observar.",
+    "pronunciation": "ta-ci-TUR-no"
+  },
+  {
+    "word": "locuaz",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que habla mucho y con soltura.",
+    "example": "Mi tío es tan locuaz que cuenta historias durante horas.",
+    "pronunciation": "lo-CUAZ"
+  },
+  {
+    "word": "diligente",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que hace sus tareas con cuidado y rapidez.",
+    "example": "Una alumna diligente entregó los deberes a tiempo.",
+    "pronunciation": "di-li-GEN-te"
+  },
+  {
+    "word": "austero",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Sencillo y sin lujos ni adornos.",
+    "example": "La habitación era austera: una cama y una mesa.",
+    "pronunciation": "aus-TE-ro"
+  },
+  {
+    "word": "ingenuo",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que cree lo que le dicen sin sospechar nada.",
+    "example": "Fue ingenuo al creer que la broma era verdad.",
+    "pronunciation": "in-GE-nuo"
+  },
+  {
+    "word": "sagaz",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Muy listo para descubrir lo que otros no ven.",
+    "example": "La zorra del cuento era sagaz y engañó al lobo.",
+    "pronunciation": "sa-GAZ"
+  },
+  {
+    "word": "fortuito",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que ocurre por casualidad, sin planearlo.",
+    "example": "Nuestro encuentro fue fortuito, en una tienda.",
+    "pronunciation": "for-TUI-to"
+  },
+  {
+    "word": "inexorable",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que no se puede detener ni evitar.",
+    "example": "El paso del tiempo es inexorable.",
+    "pronunciation": "i-ne-xo-RA-ble"
+  },
+  {
+    "word": "inminente",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que está a punto de ocurrir.",
+    "example": "El cielo oscuro anunciaba una tormenta inminente.",
+    "pronunciation": "i-mi-NEN-te"
+  },
+  {
+    "word": "precario",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Poco seguro y que puede fallar o romperse.",
+    "example": "El puente de madera tenía un equilibrio precario.",
+    "pronunciation": "pre-CA-rio"
+  },
+  {
+    "word": "insólito",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Muy raro y poco frecuente.",
+    "example": "Fue insólito ver nevar en la playa.",
+    "pronunciation": "in-SO-li-to"
+  },
+  {
+    "word": "resiliente",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que se recupera con fuerza después de una dificultad.",
+    "example": "Las plantas resilientes vuelven a brotar tras el incendio.",
+    "pronunciation": "re-si-LIEN-te"
+  },
+  {
+    "word": "indómito",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que no se deja dominar ni domar.",
+    "example": "Un potro indómito corría libre por la pradera.",
+    "pronunciation": "in-DO-mi-to"
+  },
+  {
+    "word": "sereno",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Tranquilo y sin nervios.",
+    "example": "Se mantuvo sereno durante toda la prueba.",
+    "pronunciation": "se-RE-no"
+  },
+  {
+    "word": "apacible",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Suave, tranquilo y agradable.",
+    "example": "Pasamos una tarde apacible junto al lago.",
+    "pronunciation": "a-pa-CI-ble"
+  },
+  {
+    "word": "cándido",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Sencillo y sincero, sin malicia.",
+    "example": "Su sonrisa cándida alegraba a todos.",
+    "pronunciation": "CAN-di-do"
+  },
+  {
+    "word": "fugaz",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que pasa muy deprisa.",
+    "example": "Pedí un deseo al ver una estrella fugaz.",
+    "pronunciation": "fu-GAZ"
+  },
+  {
+    "word": "ubicuo",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que está en todas partes a la vez.",
+    "example": "Los móviles son ubicuos hoy en día.",
+    "pronunciation": "u-BI-cuo"
+  },
+  {
+    "word": "melancolía",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Tristeza suave y tranquila que viene con el recuerdo.",
+    "example": "Sintió melancolía al ver fotos del verano pasado.",
+    "pronunciation": "me-lan-co-LI-a"
+  },
+  {
+    "word": "nostalgia",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Sentimiento cariñoso y un poco triste por algo que se vivió.",
+    "example": "La nostalgia lo invadió al volver a su antiguo barrio.",
+    "pronunciation": "nos-TAL-gia"
+  },
+  {
+    "word": "anhelo",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Deseo muy intenso de conseguir algo.",
+    "example": "Su mayor anhelo era conocer el mar.",
+    "pronunciation": "a-NE-lo"
+  },
+  {
+    "word": "vestigio",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Señal o resto que queda de algo antiguo.",
+    "example": "En el campo encontraron vestigios de un poblado romano.",
+    "pronunciation": "ves-TI-gio"
+  },
+  {
+    "word": "paradoja",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Afirmación que parece absurda pero que puede ser cierta.",
+    "example": "Es una paradoja que un edificio tan grande parezca ligero.",
+    "pronunciation": "pa-ra-DO-ja"
+  },
+  {
+    "word": "dilema",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Situación en la que hay que elegir entre dos opciones difíciles.",
+    "example": "Tenía un dilema: ir al cumpleaños o al partido.",
+    "pronunciation": "di-LE-ma"
+  },
+  {
+    "word": "metáfora",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Forma de hablar que compara dos cosas sin usar «como».",
+    "example": "«Tus ojos son dos luceros» es una metáfora.",
+    "pronunciation": "me-TA-fo-ra"
+  },
+  {
+    "word": "alegoría",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Historia en la que cada elemento representa una idea.",
+    "example": "La fábula es una alegoría sobre la importancia de la paciencia.",
+    "pronunciation": "a-le-go-RI-a"
+  },
+  {
+    "word": "utopía",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Lugar o sociedad ideal que se imagina perfecto.",
+    "example": "Soñaban con una utopía donde nadie pasara hambre.",
+    "pronunciation": "u-to-PI-a"
+  },
+  {
+    "word": "quimera",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Cosa que se imagina como posible pero no lo es.",
+    "example": "Volar sin alas parecía una quimera.",
+    "pronunciation": "qui-ME-ra"
+  },
+  {
+    "word": "albor",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Primera luz del día, cuando empieza a amanecer.",
+    "example": "Salimos de excursión al albor del día.",
+    "pronunciation": "al-BOR"
+  },
+  {
+    "word": "ocaso",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Momento en que el sol se esconde por el horizonte.",
+    "example": "Contemplamos el ocaso desde la playa.",
+    "pronunciation": "o-CA-so"
+  },
+  {
+    "word": "penumbra",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Luz muy débil en un lugar casi oscuro.",
+    "example": "En la penumbra del desván apenas veíamos los baúles.",
+    "pronunciation": "pe-NUM-bra"
+  },
+  {
+    "word": "resplandor",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Luz muy intensa y brillante.",
+    "example": "El resplandor de la luna iluminaba el patio.",
+    "pronunciation": "res-plan-DOR"
+  },
+  {
+    "word": "sigilo",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Cuidado que se pone para no hacer ruido.",
+    "example": "El gato avanzó con sigilo hacia la ventana.",
+    "pronunciation": "si-GI-lo"
+  },
+  {
+    "word": "bullicio",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Ruido alegre que hace mucha gente reunida.",
+    "example": "El bullicio del mercado llenaba la plaza.",
+    "pronunciation": "bu-LLI-cio"
+  },
+  {
+    "word": "travesía",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Viaje largo, sobre todo por mar o por aire.",
+    "example": "La travesía en barco duró tres días.",
+    "pronunciation": "tra-ve-SI-a"
+  },
+  {
+    "word": "odisea",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Viaje o aventura larga, llena de dificultades.",
+    "example": "Llegar a casa con la nevada fue toda una odisea.",
+    "pronunciation": "o-di-SE-a"
+  },
+  {
+    "word": "epopeya",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Hazaña grande contada con admiración.",
+    "example": "El viaje de los exploradores fue una epopeya.",
+    "pronunciation": "e-po-PE-ya"
+  },
+  {
+    "word": "vorágine",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Mezcla confusa de mucha actividad o movimiento.",
+    "example": "Se perdió en la vorágine de las fiestas.",
+    "pronunciation": "vo-RA-gi-ne"
+  },
+  {
+    "word": "laberinto",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Lugar con muchos caminos y pasillos en el que es fácil perderse.",
+    "example": "Nos costó encontrar la salida del laberinto de setos.",
+    "pronunciation": "la-be-RIN-to"
+  },
+  {
+    "word": "espejismo",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Imagen engañosa que se ve en el desierto, como un lago que no existe.",
+    "example": "El viajero creyó ver un lago, pero era un espejismo.",
+    "pronunciation": "es-pe-JIS-mo"
+  },
+  {
+    "word": "destello",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Luz breve y brillante.",
+    "example": "Un destello de sol se reflejó en el cristal.",
+    "pronunciation": "des-TE-llo"
+  },
+  {
+    "word": "ímpetu",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Fuerza y energía con que se hace algo.",
+    "example": "Empezó el proyecto con mucho ímpetu.",
+    "pronunciation": "IM-pe-tu"
+  },
+  {
+    "word": "empeño",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Esfuerzo constante para lograr un objetivo.",
+    "example": "Con empeño consiguió aprender a tocar el piano.",
+    "pronunciation": "em-PE-ño"
+  },
+  {
+    "word": "afán",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Deseo muy fuerte y esfuerzo para conseguir algo.",
+    "example": "Estudia con afán de aprender más cada día.",
+    "pronunciation": "a-FAN"
+  },
+  {
+    "word": "templanza",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Calma y equilibrio para no dejarse llevar por los nervios.",
+    "example": "Mostró templanza cuando todos se pusieron nerviosos.",
+    "pronunciation": "tem-PLAN-za"
+  },
+  {
+    "word": "sabiduría",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Conocimiento profundo que se une a una buena manera de juzgar.",
+    "example": "La sabiduría de mi abuelo nos ayuda a decidir.",
+    "pronunciation": "sa-bi-du-RI-a"
+  },
+  {
+    "word": "perplejidad",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Sensación de quien no sabe qué pensar ante algo inesperado.",
+    "example": "Nos miramos con perplejidad ante el misterioso mensaje.",
+    "pronunciation": "per-ple-ji-DAD"
+  },
+  {
+    "word": "desentrañar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Descubrir el sentido de algo difícil de entender.",
+    "example": "Quiero desentrañar el misterio del mensaje en clave.",
+    "pronunciation": "de-sen-tra-ÑAR"
+  },
+  {
+    "word": "vislumbrar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Ver algo de forma poco clara, a lo lejos o apenas.",
+    "example": "A lo lejos vislumbramos las luces del pueblo.",
+    "pronunciation": "vis-lum-BRAR"
+  },
+  {
+    "word": "esbozar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Hacer un dibujo o plan solo con los trazos principales.",
+    "example": "Esbocé el mapa del tesoro en un papel.",
+    "pronunciation": "es-bo-ZAR"
+  },
+  {
+    "word": "anhelar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Desear algo con muchas ganas.",
+    "example": "Anhelo que lleguen las vacaciones de verano.",
+    "pronunciation": "a-ne-LAR"
+  },
+  {
+    "word": "enmendar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Corregir un error o arreglar lo que estaba mal.",
+    "example": "Quiso enmendar su error pidiendo disculpas.",
+    "pronunciation": "en-men-DAR"
+  },
+  {
+    "word": "sortear",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Evitar un obstáculo con habilidad.",
+    "example": "El ciclista logró sortear las piedras del camino.",
+    "pronunciation": "sor-te-AR"
+  },
+  {
+    "word": "aplacar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Calmar algo o a alguien que estaba muy alterado.",
+    "example": "Una canción suave logró aplacar al bebé.",
+    "pronunciation": "a-pla-CAR"
+  },
+  {
+    "word": "deslumbrar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Dejar a alguien sin ver un momento por una luz muy fuerte.",
+    "example": "Los faros del coche me deslumbraron un instante.",
+    "pronunciation": "des-lum-BRAR"
+  },
+  {
+    "word": "escudriñar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Mirar o investigar algo con mucha atención.",
+    "example": "Escudriñé el cielo buscando la primera estrella.",
+    "pronunciation": "es-cu-dri-ÑAR"
+  },
+  {
+    "word": "fomentar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Impulsar algo para que crezca o se desarrolle.",
+    "example": "En clase fomentamos el gusto por la lectura.",
+    "pronunciation": "fo-men-TAR"
+  },
+  {
+    "word": "desvanecerse",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Desaparecer poco a poco.",
+    "example": "El arcoíris se desvaneció cuando salió el sol.",
+    "pronunciation": "des-va-ne-CER-se"
+  },
+  {
+    "word": "cavilar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Pensar algo con mucha atención y durante largo rato.",
+    "example": "Cavilé toda la tarde cómo resolver el enigma.",
+    "pronunciation": "ca-vi-LAR"
+  },
+  {
+    "word": "ensimismarse",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Quedarse absorto en los propios pensamientos.",
+    "example": "Al mirar el mar, se ensimismó sin darse cuenta.",
+    "pronunciation": "en-si-mis-MAR-se"
+  },
+  {
+    "word": "merodear",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Andar por un lugar sin rumbo fijo, curioseando.",
+    "example": "Un gato merodeaba por el patio.",
+    "pronunciation": "me-ro-de-AR"
+  },
+  {
+    "word": "sosegar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Calmar a alguien que está nervioso o agitado.",
+    "example": "La música ayuda a sosegar el ánimo.",
+    "pronunciation": "so-se-GAR"
+  },
+  {
+    "word": "hilvanar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Unir ideas o hechos en orden para formar un conjunto.",
+    "example": "Supo hilvanar una historia con los datos que tenía.",
+    "pronunciation": "il-va-NAR"
+  },
+  {
+    "word": "menospreciar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Dar a algo menos valor del que merece.",
+    "example": "No debemos menospreciar el esfuerzo de nadie.",
+    "pronunciation": "me-nos-pre-CIAR"
+  },
+  {
+    "word": "zozobrar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Hundirse un barco o estar a punto de hacerlo.",
+    "example": "El velero estuvo a punto de zozobrar con las olas.",
+    "pronunciation": "zo-zo-BRAR"
+  },
+  {
+    "word": "paulatinamente",
+    "level": "L4",
+    "type": "adverbio",
+    "definition": "De forma lenta y poco a poco.",
+    "example": "El cielo se fue aclarando paulatinamente.",
+    "pronunciation": "pau-la-ti-na-MEN-te"
+  },
+  {
+    "word": "súbitamente",
+    "level": "L4",
+    "type": "adverbio",
+    "definition": "De repente, sin avisar.",
+    "example": "La luz se apagó súbitamente.",
+    "pronunciation": "su-bi-ta-MEN-te"
+  },
+  {
+    "word": "sigilosamente",
+    "level": "L4",
+    "type": "adverbio",
+    "definition": "Con mucho cuidado para no hacer ruido.",
+    "example": "Entró sigilosamente para no despertar al bebé.",
+    "pronunciation": "si-gi-lo-sa-MEN-te"
+  },
+  {
+    "word": "cabalmente",
+    "level": "L4",
+    "type": "adverbio",
+    "definition": "De manera completa y exacta.",
+    "example": "Entendió cabalmente las normas del juego.",
+    "pronunciation": "ca-bal-MEN-te"
+  },
+  {
+    "word": "enigmático",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que encierra un misterio y cuesta comprender.",
+    "example": "La Mona Lisa tiene una sonrisa enigmática.",
+    "pronunciation": "e-nig-MA-ti-co"
+  },
+  {
+    "word": "etéreo",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Muy ligero y delicado, casi como si no fuera de este mundo.",
+    "example": "La niebla etérea cubría el valle al amanecer.",
+    "pronunciation": "e-TE-re-o"
+  },
+  {
+    "word": "colosal",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "De tamaño extraordinariamente grande.",
+    "example": "Una ola colosal rompió contra el espigón.",
+    "pronunciation": "co-lo-SAL"
+  },
+  {
+    "word": "inagotable",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que no se acaba nunca.",
+    "example": "Los niños tenían una energía inagotable.",
+    "pronunciation": "i-na-go-TA-ble"
+  },
+  {
+    "word": "inquebrantable",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que no se rompe ni se debilita.",
+    "example": "Tenía una confianza inquebrantable en su equipo.",
+    "pronunciation": "in-que-bran-TA-ble"
+  },
+  {
+    "word": "diáfano",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Claro y que deja pasar la luz con total limpieza.",
+    "example": "El agua del arroyo era tan diáfana que se veían los guijarros.",
+    "pronunciation": "DIA-fa-no"
+  },
+  {
+    "word": "pletórico",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Lleno de energía, alegría o salud.",
+    "example": "Salió pletórico de la prueba de natación.",
+    "pronunciation": "ple-TO-ri-co"
+  },
+  {
+    "word": "vigoroso",
+    "level": "L4",
+    "type": "adjetivo",
+    "definition": "Que tiene fuerza y energía.",
+    "example": "El árbol vigoroso resistió el viento.",
+    "pronunciation": "vi-go-RO-so"
+  },
+  {
+    "word": "umbral",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Parte inferior de una puerta, por donde se entra a un lugar.",
+    "example": "Se detuvo en el umbral antes de entrar.",
+    "pronunciation": "um-BRAL"
+  },
+  {
+    "word": "vaivén",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Movimiento de ida y vuelta.",
+    "example": "El vaivén de las olas me hizo dormir.",
+    "pronunciation": "vai-VEN"
+  },
+  {
+    "word": "estela",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Rastro que deja algo que se mueve.",
+    "example": "El barco dejó una estela blanca en el agua.",
+    "pronunciation": "es-TE-la"
+  },
+  {
+    "word": "desenlace",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Final de una historia, donde se resuelve lo que ocurría.",
+    "example": "El desenlace de la película nos sorprendió a todos.",
+    "pronunciation": "de-sen-LA-ce"
+  },
+  {
+    "word": "hazaña",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Acción valiente y fuera de lo común.",
+    "example": "Cruzar el río a nado fue toda una hazaña.",
+    "pronunciation": "ha-ZA-ña"
+  },
+  {
+    "word": "vendaval",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Viento muy fuerte.",
+    "example": "Un vendaval arrancó las hojas de los árboles.",
+    "pronunciation": "ven-da-VAL"
+  },
+  {
+    "word": "ensueño",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Imagen o historia bonita que se imagina despierto.",
+    "example": "Vivía en un ensueño mientras miraba las estrellas.",
+    "pronunciation": "en-SUE-ño"
+  },
+  {
+    "word": "bruma",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Niebla suave y ligera, sobre todo en el mar.",
+    "example": "La bruma cubría el puerto al amanecer.",
+    "pronunciation": "BRU-ma"
+  },
+  {
+    "word": "ribera",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Tierra que está a la orilla de un río o del mar.",
+    "example": "Paseamos por la ribera del río.",
+    "pronunciation": "ri-BE-ra"
+  },
+  {
+    "word": "semblante",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Expresión de la cara que muestra un estado de ánimo.",
+    "example": "Su semblante alegre contagiaba a todos.",
+    "pronunciation": "sem-BLAN-te"
+  },
+  {
+    "word": "armonía",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Unión agradable de sonidos o de personas que se llevan bien.",
+    "example": "La clase trabajó en armonía para preparar la obra.",
+    "pronunciation": "ar-mo-NI-a"
+  },
+  {
+    "word": "constancia",
+    "level": "L4",
+    "type": "sustantivo",
+    "definition": "Firmeza para seguir haciendo algo durante mucho tiempo.",
+    "example": "Con constancia aprendió a tocar la guitarra.",
+    "pronunciation": "cons-TAN-cia"
+  },
+  {
+    "word": "contemplar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Mirar algo con atención y placer.",
+    "example": "Me gusta contemplar el mar desde la playa.",
+    "pronunciation": "con-tem-PLAR"
+  },
+  {
+    "word": "atesorar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Guardar con cariño algo de valor.",
+    "example": "Atesoro las cartas que me escribió mi abuela.",
+    "pronunciation": "a-te-so-RAR"
+  },
+  {
+    "word": "ahondar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Profundizar en algo para conocerlo mejor.",
+    "example": "Quiero ahondar en la historia de mi ciudad.",
+    "pronunciation": "a-hon-DAR"
+  },
+  {
+    "word": "forjar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Crear algo importante con esfuerzo y constancia.",
+    "example": "Con esfuerzo se forjó un futuro brillante.",
+    "pronunciation": "for-JAR"
+  },
+  {
+    "word": "rebosar",
+    "level": "L4",
+    "type": "verbo",
+    "definition": "Salirse un líquido por los bordes porque no cabe más.",
+    "example": "El vaso rebosó de limonada.",
+    "pronunciation": "re-bo-SAR"
+  }
+]
