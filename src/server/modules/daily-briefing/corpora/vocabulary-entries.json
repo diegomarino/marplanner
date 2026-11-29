@@ -16,14 +16,6 @@
     "pronunciation": "/əˈləʊn/"
   },
   {
-    "word": "bad",
-    "level": "L1",
-    "type": "adjective",
-    "definition": "Unfavorable; negative; not good.",
-    "example": "Abducting children is bad for mothers.",
-    "pronunciation": "/bæːd/"
-  },
-  {
     "word": "big",
     "level": "L1",
     "type": "adjective",
@@ -46,14 +38,6 @@
     "definition": "Blue clothing",
     "example": "The boys in blue marched to the pipers.",
     "pronunciation": "/bluː/"
-  },
-  {
-    "word": "brave",
-    "level": "L1",
-    "type": "verb",
-    "definition": "To encounter with courage and fortitude, to defy, to provoke.",
-    "example": "After braving tricks on the high-dive, he braved a jump off the first diving platform.",
-    "pronunciation": "/bɹeɪv/"
   },
   {
     "word": "bright",
@@ -150,14 +134,6 @@
     "definition": "The process by which something is dried.",
     "example": "This towel is still damp: I think it needs another dry.",
     "pronunciation": "/dɹaɪ/"
-  },
-  {
-    "word": "early",
-    "level": "L1",
-    "type": "adjective",
-    "definition": "At a time in advance of the usual or expected event.",
-    "example": "at eleven, we went for an early lunch;  she began reading at an early age;  his mother suffered an early death",
-    "pronunciation": "/ˈɜː.li/"
   },
   {
     "word": "empty",
@@ -280,22 +256,6 @@
     "pronunciation": "/ˈhæpiː/"
   },
   {
-    "word": "hard",
-    "level": "L1",
-    "type": "noun",
-    "definition": "Hard labor.",
-    "example": "The prisoners were sentenced to three years' hard.",
-    "pronunciation": "/hɑːd/"
-  },
-  {
-    "word": "heavy",
-    "level": "L1",
-    "type": "noun",
-    "definition": "A villain or bad guy; the one responsible for evil or aggressive acts.",
-    "example": "With his wrinkled, uneven face, the actor always seemed to play the heavy in films.",
-    "pronunciation": "/ˈhe.vi/"
-  },
-  {
     "word": "high",
     "level": "L1",
     "type": "noun",
@@ -320,30 +280,6 @@
     "pronunciation": "[hʊudʒ]"
   },
   {
-    "word": "hungry",
-    "level": "L1",
-    "type": "adjective",
-    "definition": "Affected by hunger; desiring of food; having a physical need for food.",
-    "example": "My kids go to bed hungry every night because I haven't got any money.",
-    "pronunciation": "/ˈhʌŋ.ɡɹi/"
-  },
-  {
-    "word": "kind",
-    "level": "L1",
-    "type": "noun",
-    "definition": "A type, race or category; a group of entities that have common characteristics such that they may be grouped together.",
-    "example": "This is a strange kind of tobacco.",
-    "pronunciation": "/kaɪnd/"
-  },
-  {
-    "word": "last",
-    "level": "L1",
-    "type": "adjective",
-    "definition": "Final, ultimate, coming after all others of its kind.",
-    "example": "“Eyes Wide Shut” was the last film to be directed by Stanley Kubrick.",
-    "pronunciation": "/last/"
-  },
-  {
     "word": "late",
     "level": "L1",
     "type": "adjective",
@@ -360,14 +296,6 @@
     "pronunciation": "/lʌɪt/"
   },
   {
-    "word": "lost",
-    "level": "L1",
-    "type": "verb",
-    "definition": "To cause (something) to cease to be in one's possession or capability due to unfortunate or unknown circumstances, events or reasons.",
-    "example": "He lost his hearing in the explosion.",
-    "pronunciation": "/lɒst/"
-  },
-  {
     "word": "loud",
     "level": "L1",
     "type": "adjective",
@@ -382,14 +310,6 @@
     "definition": "Something that is low; a low point.",
     "example": "Economic growth has hit a new low.",
     "pronunciation": "/ləʊ/"
-  },
-  {
-    "word": "lucky",
-    "level": "L1",
-    "type": "adjective",
-    "definition": "(of people) Favoured by luck; fortunate; having good success or good fortune",
-    "example": "The downed pilot is very lucky to be alive.",
-    "pronunciation": "/ˈlʌki/"
   },
   {
     "word": "messy",
@@ -464,14 +384,6 @@
     "pronunciation": "/pɪŋk/"
   },
   {
-    "word": "plain",
-    "level": "L1",
-    "type": "adjective",
-    "definition": "Not unusually beautiful; unattractive.",
-    "example": "Throughout high school she worried that she had a rather plain face.",
-    "pronunciation": "/pleɪn/"
-  },
-  {
     "word": "purple",
     "level": "L1",
     "type": "noun",
@@ -544,14 +456,6 @@
     "pronunciation": "/ˈɹaʊnd/"
   },
   {
-    "word": "sad",
-    "level": "L1",
-    "type": "adjective",
-    "definition": "Unfashionable; socially inadequate or undesirable.",
-    "example": "I can't believe you use drugs; you're so sad!",
-    "pronunciation": "/sæd/"
-  },
-  {
     "word": "safe",
     "level": "L1",
     "type": "adjective",
@@ -614,14 +518,6 @@
     "definition": "A silly person.",
     "example": null,
     "pronunciation": "/ˈsɪli/"
-  },
-  {
-    "word": "sleepy",
-    "level": "L1",
-    "type": "adjective",
-    "definition": "Tending to induce sleep; soporific.",
-    "example": "a sleepy drink or potion",
-    "pronunciation": "/ˈsliːpi/"
   },
   {
     "word": "slow",
@@ -694,14 +590,6 @@
     "definition": "(of a person) Having a vertical extent greater than the average. For example, somebody with a height of over 6 feet would generally be considered to be tall.",
     "example": "Being tall is an advantage in basketball.",
     "pronunciation": "/tɔːl/"
-  },
-  {
-    "word": "thick",
-    "level": "L1",
-    "type": "noun",
-    "definition": "The thickest, or most active or intense, part of something.",
-    "example": "It was mayhem in the thick of battle.",
-    "pronunciation": "/θɪk/"
   },
   {
     "word": "thin",
@@ -784,14 +672,6 @@
     "pronunciation": "/ɹɒŋ/"
   },
   {
-    "word": "yellow",
-    "level": "L1",
-    "type": "adjective",
-    "definition": "Related to the Liberal Democrats.",
-    "example": "2012 March 2, Andrew Grice, \"Yellow rebels take on Clegg over NHS 'betrayal'\", The Independent",
-    "pronunciation": "/jɛlə/"
-  },
-  {
     "word": "young",
     "level": "L1",
     "type": "noun",
@@ -838,14 +718,6 @@
     "definition": "Having a feeling of anxiety or disquietude; extremely concerned, especially about something that will happen in the future or that is unknown.",
     "example": "I could tell she was anxious as she was biting her nails.",
     "pronunciation": "/ˈaŋ(k)ʃəs/"
-  },
-  {
-    "word": "beautiful",
-    "level": "L2",
-    "type": "noun",
-    "definition": "Someone who is beautiful. Can be used as a term of address.",
-    "example": "Hey, beautiful!",
-    "pronunciation": "/ˈbjuːtɪfəl/"
   },
   {
     "word": "bored",
@@ -976,14 +848,6 @@
     "pronunciation": "/ˈdeɪnd͡ʒ(ə)ɹəs/"
   },
   {
-    "word": "delicate",
-    "level": "L2",
-    "type": "noun",
-    "definition": "A delicate item of clothing, especially underwear or lingerie.",
-    "example": "Don't put that in with your jeans: it's a delicate!",
-    "pronunciation": "/ˈdɛlɪkət/"
-  },
-  {
     "word": "difficult",
     "level": "L2",
     "type": "adjective",
@@ -1040,14 +904,6 @@
     "pronunciation": "/ɪkˈsplɔː/"
   },
   {
-    "word": "familiar",
-    "level": "L2",
-    "type": "noun",
-    "definition": "An attendant spirit, often in animal or demon form.",
-    "example": "The witch’s familiar was a black cat.",
-    "pronunciation": "/fəˈmɪl.i.ə/"
-  },
-  {
     "word": "famous",
     "level": "L2",
     "type": "adjective",
@@ -1086,22 +942,6 @@
     "definition": "Located outside a country or place, especially one's own.",
     "example": "He liked visiting foreign cities.",
     "pronunciation": "/ˈfɒɹən/"
-  },
-  {
-    "word": "fragile",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Easily broken or destroyed, and thus often of subtle or intricate structure.",
-    "example": "He is a very fragile person and gets easily depressed.",
-    "pronunciation": "/ˈfɹædʒaɪl/"
-  },
-  {
-    "word": "friendly",
-    "level": "L2",
-    "type": "noun",
-    "definition": "A game which is of no consequence in terms of ranking, betting etc.",
-    "example": "This match is merely a friendly, so don't worry too much about it.",
-    "pronunciation": "/ˈfɹɛndli/"
   },
   {
     "word": "generous",
@@ -1176,14 +1016,6 @@
     "pronunciation": "/ˈɒnɪst/"
   },
   {
-    "word": "hopeful",
-    "level": "L2",
-    "type": "noun",
-    "definition": "Someone who is hoping for success or victory, especially as a candidate in a political election.",
-    "example": "Several presidential hopefuls are campaigning in New Hampshire this week.",
-    "pronunciation": "/ˈhəʊpfəl/"
-  },
-  {
     "word": "hoping",
     "level": "L2",
     "type": "verb",
@@ -1216,14 +1048,6 @@
     "pronunciation": "/ˈdʒɔɪfəl/"
   },
   {
-    "word": "lazy",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Unwilling to do work or make an effort; disinclined to exertion.",
-    "example": "Get out of bed, you lazy lout!",
-    "pronunciation": "/ˈleɪzi/"
-  },
-  {
     "word": "lonely",
     "level": "L2",
     "type": "adjective",
@@ -1254,14 +1078,6 @@
     "definition": "To fail to hit.",
     "example": "I missed the target.",
     "pronunciation": "/ˈmɪsɪŋ/"
-  },
-  {
-    "word": "modern",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Pertaining to a current or recent time and style; not ancient.",
-    "example": "Our online interactive game is a modern approach to teaching about gum disease.  Although it was built in the 1600s, the building still has a very modern look.",
-    "pronunciation": "/ˈmɒd(ə)n/"
   },
   {
     "word": "moving",
@@ -1320,22 +1136,6 @@
     "pronunciation": "/ˈpeɪʃənt/"
   },
   {
-    "word": "peaceful",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Not at war or disturbed by strife or turmoil.",
-    "example": "peaceful protest",
-    "pronunciation": "/ˈpiːsfəl/"
-  },
-  {
-    "word": "playful",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Liking play, prone to play frequently, such as a child or kitten; rather sportive.",
-    "example": "Actually, we are pretty playful in our romantic life.",
-    "pronunciation": "/ˈpleɪfəl/"
-  },
-  {
     "word": "polite",
     "level": "L2",
     "type": "adjective",
@@ -1382,22 +1182,6 @@
     "definition": "Feeling honoured (by something); feeling happy or satisfied about an event or fact; gratified.",
     "example": "I am proud of Sivu’s schoolwork.",
     "pronunciation": "/pɹaʊd/"
-  },
-  {
-    "word": "restless",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Not allowing or affording rest.",
-    "example": "The night before his wedding was a restless one.",
-    "pronunciation": "/ˈɹɛstləs/"
-  },
-  {
-    "word": "rude",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Bad-mannered.",
-    "example": "Karen broke up with Fred because he was often rude to her.",
-    "pronunciation": "/ɹʉːd/"
   },
   {
     "word": "serious",
@@ -1456,36 +1240,12 @@
     "pronunciation": "/steɪl/"
   },
   {
-    "word": "strange",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Not normal; odd, unusual, surprising, out of the ordinary.",
-    "example": "He thought it strange that his girlfriend wore shorts in the winter.",
-    "pronunciation": "/ˈstɹeɪnd͡ʒ/"
-  },
-  {
-    "word": "stubborn",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Refusing to move or to change one's opinion; obstinate; firmly resisting; persistent in doing something.",
-    "example": "Blood can make a very stubborn stain on fabrics if not washed properly.",
-    "pronunciation": "/ˈstʌbən/"
-  },
-  {
     "word": "surprised",
     "level": "L2",
     "type": "verb",
     "definition": "To cause (someone) to feel unusually alarmed or delighted by something unexpected.",
     "example": "It surprises me that I owe twice as much as I thought I did.",
     "pronunciation": "/səˈpɹaɪzd/"
-  },
-  {
-    "word": "terrible",
-    "level": "L2",
-    "type": "adjective",
-    "definition": "Dreadful; causing terror, alarm and fear; awesome",
-    "example": "The witch gave him a terrible curse.",
-    "pronunciation": "/ˈtɛ.ɹə.bl̩/"
   },
   {
     "word": "thankful",
@@ -1560,14 +1320,6 @@
     "pronunciation": "/ˈjuːs.ləs/"
   },
   {
-    "word": "usual",
-    "level": "L2",
-    "type": "noun",
-    "definition": "A specific good or service (e.g. a drink) that someone typically orders.",
-    "example": "I'll just have the usual.",
-    "pronunciation": "/ˈjuːʒʊəl/"
-  },
-  {
     "word": "waiting",
     "level": "L2",
     "type": "verb",
@@ -1638,22 +1390,6 @@
     "definition": "To estimate or value highly; to hold in high esteem.",
     "example": "He had always admired the work ethos and family values of his friend.",
     "pronunciation": "/ədˈmaɪə/"
-  },
-  {
-    "word": "ambiguous",
-    "level": "L3",
-    "type": "adjective",
-    "definition": "Open to multiple interpretations.",
-    "example": "The politician was criticized for his ambiguous statements and lack of precision.",
-    "pronunciation": "/æmˈbɪɡjuəs/"
-  },
-  {
-    "word": "ambition",
-    "level": "L3",
-    "type": "noun",
-    "definition": "Eager or inordinate desire for some object that confers distinction, as preferment, honor, superiority, political power, or literary fame; desire to distinguish one's self from other people.",
-    "example": "My son, John, wants to be a firefighter very much. He has a lot of ambition.",
-    "pronunciation": "/æmˈbɪ.ʃən/"
   },
   {
     "word": "analyze",
@@ -1736,14 +1472,6 @@
     "pronunciation": "/kɒmpɹɪˈhɛnd/"
   },
   {
-    "word": "conceive",
-    "level": "L3",
-    "type": "verb",
-    "definition": "To become pregnant (with).",
-    "example": "Assisted procreation can help those trying to conceive.",
-    "pronunciation": "/kənˈsiːv/"
-  },
-  {
     "word": "concrete",
     "level": "L3",
     "type": "noun",
@@ -1758,14 +1486,6 @@
     "definition": "A result of actions, especially if such a result is unwanted or unpleasant.",
     "example": "I'm warning you. If you don't get me the report on time, there will be consequences.",
     "pronunciation": "/ˈkɒnsɪkwɛns/"
-  },
-  {
-    "word": "consistent",
-    "level": "L3",
-    "type": "adjective",
-    "definition": "Of a regularly occurring, dependable nature.",
-    "example": "He is very consistent in his political choices: economy good or bad, he always votes Labour!",
-    "pronunciation": "/kənˈsɪstənt/"
   },
   {
     "word": "contradict",
@@ -1840,14 +1560,6 @@
     "pronunciation": "/dɪsˈkʌɹɪd͡ʒ/"
   },
   {
-    "word": "distinguish",
-    "level": "L3",
-    "type": "verb",
-    "definition": "To make oneself noticeably different or better from others through accomplishments.",
-    "example": "The soldier distinguished himself in combat and received a medal.",
-    "pronunciation": "/dɪsˈtɪŋɡwɪʃ/"
-  },
-  {
     "word": "dramatic",
     "level": "L3",
     "type": "adjective",
@@ -1870,22 +1582,6 @@
     "definition": "(sometimes followed by on or upon, and then the object of the preposition) to expand/enlarge in detail",
     "example": "Could you elaborate on the plot for your novel for me?",
     "pronunciation": "/ɪˈlæbəɹeɪt/"
-  },
-  {
-    "word": "empathy",
-    "level": "L3",
-    "type": "noun",
-    "definition": "Identification with or understanding of the thoughts, feelings, or emotional state of another person.",
-    "example": "She had a lot of empathy for her neighbor; she knew what it was like to lose a parent too.",
-    "pronunciation": "/ˈɛmpəθi/"
-  },
-  {
-    "word": "emphasize",
-    "level": "L3",
-    "type": "verb",
-    "definition": "To stress, give emphasis or extra weight to (something).",
-    "example": "His two-fingered gesture emphasized what he had told his boss to do with his job.",
-    "pronunciation": "/ˈɛm.fə.saɪz/"
   },
   {
     "word": "encourage",
@@ -2014,14 +1710,6 @@
     "definition": "(usually in the plural) A possible effect or result of a decision or action.",
     "example": "There are serious implications for the environment of such reforms.",
     "pronunciation": "/ˌɪmpləˈkeɪʃən/"
-  },
-  {
-    "word": "inevitable",
-    "level": "L3",
-    "type": "adjective",
-    "definition": "Impossible to avoid or prevent.",
-    "example": "We were going so fast that the collision was inevitable.",
-    "pronunciation": "/ɪnˈɛvɪtəbəl/"
   },
   {
     "word": "infer",
@@ -2192,28 +1880,12 @@
     "pronunciation": "/pɹɪˈdɪkt/"
   },
   {
-    "word": "prejudice",
-    "level": "L3",
-    "type": "noun",
-    "definition": "An irrational hostile attitude, fear or hatred towards a particular group, race or religion.",
-    "example": "I am free of all prejudices. I hate everyone equally.",
-    "pronunciation": "/ˈpɹɛd͡ʒədɪs/"
-  },
-  {
     "word": "prioritize",
     "level": "L3",
     "type": "verb",
     "definition": "To arrange or list a group of things in order of priority or importance.",
     "example": null,
     "pronunciation": "/pɹaɪˈɒɹətaɪz/"
-  },
-  {
-    "word": "reassure",
-    "level": "L3",
-    "type": "verb",
-    "definition": "To assure anew; to restore confidence to; to free from fear or self-doubt.",
-    "example": "The boy's mother reassured him that there was no monster hiding under the bed.",
-    "pronunciation": "/ɹiəˈʃʊə(ɹ)/"
   },
   {
     "word": "reliable",
@@ -2248,14 +1920,6 @@
     "pronunciation": null
   },
   {
-    "word": "resolve",
-    "level": "L3",
-    "type": "noun",
-    "definition": "Determination; will power.",
-    "example": "It took all my resolve to go through with the surgery.",
-    "pronunciation": "/ɹiːˈzɒlv/"
-  },
-  {
     "word": "scrutinize",
     "level": "L3",
     "type": "verb",
@@ -2288,14 +1952,6 @@
     "pronunciation": "/ˈstɪmjʊleɪt/"
   },
   {
-    "word": "strategy",
-    "level": "L3",
-    "type": "noun",
-    "definition": "The science and art of military command as applied to the overall planning and conduct of warfare.",
-    "example": null,
-    "pronunciation": "/ˈstɹætədʒi/"
-  },
-  {
     "word": "subtle",
     "level": "L3",
     "type": "adjective",
@@ -2318,22 +1974,6 @@
     "definition": "To prepare a summary of (something).",
     "example": "Jim was asked to summarize the document by Wednesday.",
     "pronunciation": "/ˈsʌməˌɹaɪz/"
-  },
-  {
-    "word": "suppress",
-    "level": "L3",
-    "type": "verb",
-    "definition": "To put an end to, especially with force, to crush, do away with; to prohibit, subdue.",
-    "example": "Political dissent was brutally suppressed.",
-    "pronunciation": "/səˈpɹɛs/"
-  },
-  {
-    "word": "sustain",
-    "level": "L3",
-    "type": "verb",
-    "definition": "To maintain, or keep in existence.",
-    "example": "The city came under sustained attack by enemy forces.",
-    "pronunciation": "/səˈsteɪn/"
   },
   {
     "word": "synthesize",
@@ -2432,36 +2072,12 @@
     "pronunciation": "/əˈnæ.kɹə.nɪ.z(ə)m/"
   },
   {
-    "word": "axiom",
-    "level": "L4",
-    "type": "noun",
-    "definition": "An established principle in some artistic practice or science that is universally received.",
-    "example": "The axioms of political economy cannot be considered absolute truths.",
-    "pronunciation": "/ˈaks.ɪ.əm/"
-  },
-  {
-    "word": "belligerent",
-    "level": "L4",
-    "type": "noun",
-    "definition": "A state or other armed participant in warfare",
-    "example": "The UN sent a treaty proposal to the belligerents.",
-    "pronunciation": "/bəˈlɪdʒ.(ə).ɹənt/"
-  },
-  {
     "word": "bombastic",
     "level": "L4",
     "type": "adjective",
     "definition": "(of a person, their language or writing) showy in speech and given to using flowery or elaborate terms; grandiloquent; pompous",
     "example": null,
     "pronunciation": "/bɒmˈbæs.tɪk/"
-  },
-  {
-    "word": "capricious",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Impulsive and unpredictable; determined by chance, impulse, or whim",
-    "example": "I almost died in a capricious winter storm.",
-    "pronunciation": "/kəˈpɹɪʃəs/"
   },
   {
     "word": "circumlocution",
@@ -2608,14 +2224,6 @@
     "pronunciation": "/fæˈstɪdi.əs/"
   },
   {
-    "word": "fatuous",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Obnoxiously stupid, vacantly silly, content in one's foolishness.",
-    "example": null,
-    "pronunciation": "/ˈfæt.ju.əs/"
-  },
-  {
     "word": "garrulous",
     "level": "L4",
     "type": "adjective",
@@ -2630,14 +2238,6 @@
     "definition": "(of a person, their language or writing) given to using language in a showy way by using an excessive amount of difficult words to impress others; bombastic; turgid",
     "example": null,
     "pronunciation": "/ɡɹænˈdɪl.ə.kwənt/"
-  },
-  {
-    "word": "hegemony",
-    "level": "L4",
-    "type": "noun",
-    "definition": "Domination, influence, or authority over another, especially by one political group over a society or by one nation over others.",
-    "example": null,
-    "pronunciation": "/hɪˈdʒɛm.ə.ni/"
   },
   {
     "word": "ignominious",
@@ -2680,28 +2280,12 @@
     "pronunciation": "/ɪˈnɪmɪkəl/"
   },
   {
-    "word": "insidious",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Intending to entrap; alluring but harmful.",
-    "example": "Hansel and Gretel were lured by the witch’s insidious gingerbread house.",
-    "pronunciation": "/ɪnˈsɪdi.əs/"
-  },
-  {
     "word": "intransigent",
     "level": "L4",
     "type": "adjective",
     "definition": "Unwilling to compromise or moderate a position; unreasonable",
     "example": "Don't waste your time trying to change his mind: he's completely intransigent.",
     "pronunciation": "/ɪnˈtɹæn.sə.d͡ʒənt/"
-  },
-  {
-    "word": "inveterate",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Firmly established from having been around for a long time; of long standing",
-    "example": "an inveterate disease",
-    "pronunciation": "/ɪnˈvɛtəɹɪt/"
   },
   {
     "word": "jocular",
@@ -2734,14 +2318,6 @@
     "definition": "Sluggish, slow",
     "example": null,
     "pronunciation": "/ləˈθɑɹdʒɪk/"
-  },
-  {
-    "word": "licentious",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Lacking restraint, or ignoring societal standards, particularly in sexual conduct.",
-    "example": null,
-    "pronunciation": null
   },
   {
     "word": "loquacious",
@@ -2792,36 +2368,12 @@
     "pronunciation": "/ˌmɛɹəˈtɹɪʃəs/"
   },
   {
-    "word": "mnemonic",
-    "level": "L4",
-    "type": "noun",
-    "definition": "Anything (especially something in verbal form) used to help remember something.",
-    "example": "To remember the colours of the rainbow, use the mnemonic \"Richard of York gave battle in vain\" (red, orange, yellow, green, blue, indigo, violet).",
-    "pronunciation": "/nəˈmɒnɪk/"
-  },
-  {
     "word": "morose",
     "level": "L4",
     "type": "adjective",
     "definition": "Sullen, gloomy; showing a brooding ill humour.",
     "example": null,
     "pronunciation": "/məˈɹəʊs/"
-  },
-  {
-    "word": "narcissistic",
-    "level": "L4",
-    "type": "noun",
-    "definition": "A narcissist.",
-    "example": null,
-    "pronunciation": "/ˌnɑː.sɪˈsɪs.tɪk/"
-  },
-  {
-    "word": "nefarious",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Sinful, villainous, criminal, or wicked, especially when noteworthy or notorious for such characteristics.",
-    "example": "Aliens have a nefarious connotation in many science fiction books.",
-    "pronunciation": "/nɛˈfɛəɹi.əs/"
   },
   {
     "word": "nonchalant",
@@ -2832,28 +2384,12 @@
     "pronunciation": "/ˈnɒn.ʃəl.ənt/"
   },
   {
-    "word": "numinous",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Of or relating to a numen (divinity); indicating the presence of a divinity.",
-    "example": "His interest in numinous objects led him on a quest for the Holy Grail.",
-    "pronunciation": "/ˈnjuːmɪnəs/"
-  },
-  {
     "word": "obdurate",
     "level": "L4",
     "type": "verb",
     "definition": "To harden; to obdure.",
     "example": null,
     "pronunciation": "/-ət/"
-  },
-  {
-    "word": "obfuscate",
-    "level": "L4",
-    "type": "verb",
-    "definition": "To deliberately make more confusing in order to conceal the truth.",
-    "example": "Before leaving the scene, the murderer set a fire in order to obfuscate any evidence of their identity.",
-    "pronunciation": "/ˈɒbfəskeɪt/"
   },
   {
     "word": "obsequious",
@@ -2968,14 +2504,6 @@
     "pronunciation": "/pɹoʊˈpɪʃəs/"
   },
   {
-    "word": "pusillanimous",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Showing ignoble cowardice, or contemptible timidity.",
-    "example": null,
-    "pronunciation": "/pjuːsəlˈænəməs/"
-  },
-  {
     "word": "querulous",
     "level": "L4",
     "type": "adjective",
@@ -3016,22 +2544,6 @@
     "pronunciation": "/ˈɹɛtɪsənt/"
   },
   {
-    "word": "sanctimonious",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Making a show of being morally better than others, especially hypocritically pious.",
-    "example": null,
-    "pronunciation": "/ˌsæŋk.təˈməʊ.ni.əs/"
-  },
-  {
-    "word": "sanguine",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Characterized by abundance and active circulation of blood.",
-    "example": "a sanguine bodily temperament",
-    "pronunciation": "/ˈsæŋ.ɡwɪn/"
-  },
-  {
     "word": "sardonic",
     "level": "L4",
     "type": "adjective",
@@ -3046,14 +2558,6 @@
     "definition": "Pertaining to or given to the use of overly long words.",
     "example": "Our dinner guest was so sesquipedalian that no one could understand what he said.",
     "pronunciation": "/ˌsɛskwɪpɪˈdeɪlɪən/"
-  },
-  {
-    "word": "soliloquy",
-    "level": "L4",
-    "type": "noun",
-    "definition": "The act of a character speaking to themselves so as to reveal their thoughts to the audience.",
-    "example": "At the end of the second act the main villain gave a soliloquy detailing his plans to attack the protagonist.",
-    "pronunciation": "/səˈlɪləkwi/"
   },
   {
     "word": "sophistry",
@@ -3110,22 +2614,6 @@
     "definition": "A fearful state; a state of concern or hesitation.",
     "example": "I decided, with considerable trepidation, to let him drive my car without me.",
     "pronunciation": "/ˌtɹɛp.ɪˈdeɪ.ʃən/"
-  },
-  {
-    "word": "truculent",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Cruel or savage.",
-    "example": "The truculent soldiers gave us a steely-eyed stare.",
-    "pronunciation": "/ˈtɹʌkjʊlənt/"
-  },
-  {
-    "word": "ubiquitous",
-    "level": "L4",
-    "type": "adjective",
-    "definition": "Being everywhere at once: omnipresent.",
-    "example": "To Hindus, Jews, Christians, and Muslims, God is ubiquitous.",
-    "pronunciation": "/juːˈbɪk.wə.təs/"
   },
   {
     "word": "unctuous",

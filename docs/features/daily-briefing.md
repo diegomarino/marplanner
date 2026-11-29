@@ -64,6 +64,15 @@ the member is paused instead of generating.
   function words, proper nouns, English loanwords and adult, violent, drug and alcohol
   words removed (`tools/word-search-blocklist.mjs`) for the 6–12 audience.
 
+## Corpus content
+
+The bundled corpora are curated for children around ages 6–12. Unsuitable entries are
+removed in full, including entries whose answer options, definitions or examples contain
+adult content. Word-search pools and their frequency list share the same exclusions.
+English and Spanish siblings retain matching positions (or matching numbers for number
+facts); filtering adds no replacement content. Previously generated snapshots retain their
+stored content until explicitly regenerated.
+
 ## Requirements
 
 ### Functional Requirements

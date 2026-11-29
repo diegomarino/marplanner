@@ -424,20 +424,20 @@ describe("daily-briefing corpus block generators", () => {
    */
   describe("wordOfDay pronunciation vs the render adapter (P1, D2 review)", () => {
     it("an entry WITH a pronunciation adapts cleanly and carries the key", () => {
-      // 2026-09-08 / L2 -> "honest", pronunciation "/ˈɒnɪst/" (frozen, verified below too).
+      // 2026-09-08 / L2 -> "dull" in the child-safe corpus (frozen below too).
       const result = generateWordOfDay({ date: DATE, memberId: "m1", params: { level: "L2" } });
-      expect(result.pronunciation).toBe("/ˈɒnɪst/");
+      expect(result.pronunciation).toBe("/dəl/");
       expect(() => adaptBlockData("wordOfDay", result)).not.toThrow();
       const adapted = adaptBlockData("wordOfDay", result) as Record<string, unknown>;
-      expect(adapted.pronunciation).toBe("/ˈɒnɪst/");
+      expect(adapted.pronunciation).toBe("/dəl/");
     });
 
     it("an entry WITHOUT a pronunciation adapts cleanly with the key ABSENT (the P1 repro case)", () => {
-      // 2026-01-19 / L3 -> "persevere", pronunciation AND example both null in the raw corpus
+      // 2026-01-30 / L3 -> "persevere", pronunciation AND example both null in the raw corpus
       // entry (reproduced live, D2) — the null `example` was already adapter-safe; the
       // null `pronunciation` was NOT, before this fix.
       const result = generateWordOfDay({
-        date: "2026-01-19",
+        date: "2026-01-30",
         memberId: "m1",
         params: { level: "L3" },
       });
@@ -453,33 +453,33 @@ describe("daily-briefing corpus block generators", () => {
   /** / (D2): the suite above proves determinism (same input -> same output twice)
    * but never pins WHICH content a fixed recipe selects — a mutant that changes a seed literal,
    * drops `memberId` from a member-scoped recipe, or swaps a default could still pass every
-   * determinism check. These pin the EXACT v1-parity output for fixed inputs (independently
+   * determinism check. These pin the EXACT filtered-corpus output for fixed inputs (independently
    * verified against the corpus files by index, not just re-run through the same code path).
    */
   describe("frozen seed-recipe pins (v1-parity, D2 review P2-1/P2-2)", () => {
     it("dadJoke: `${date}|joke` selects a pinned entry for 2026-09-08", () => {
       expect(generateDadJoke({ date: DATE, memberId: "m1" })).toEqual({
-        text: "What do you call a crowd of ducks? A quack mob.",
+        text: "I lost a game of Scrabble to my friend. He had a way with words.",
       });
     });
 
     it("riddle: `${date}|riddle` selects a pinned entry for 2026-09-08", () => {
       expect(generateRiddle({ date: DATE, memberId: "m1" })).toEqual({
-        question: "What comes once in a year, twice in a week, but never in a day?",
-        answer: "The letter E.",
+        question: "What is full of holes but still holds water?",
+        answer: "A sponge.",
       });
     });
 
     it("animalFact: `${date}|animalFact` selects a pinned entry for 2026-09-08", () => {
       expect(generateAnimalFact({ date: DATE, memberId: "m1" })).toEqual({
-        text: "Lemurs use scent glands on their wrists and chests to mark territory and communicate social status.",
-        animal: "lemur",
+        text: "Red pandas mark territory with scent glands near the base of their tail and use scent posts throughout their range.",
+        animal: "redpanda",
       });
     });
 
     it("drawingPrompt: `${date}|drawingPrompt` selects a pinned entry for 2026-09-08", () => {
       expect(generateDrawingPrompt({ date: DATE, memberId: "m1" })).toEqual({
-        prompt: "Draw a fox baking bread with a tiny apron on",
+        prompt: "Draw a baby dragon hatching from an egg",
         requiresDrawingSpace: true,
       });
     });
@@ -487,12 +487,11 @@ describe("daily-briefing corpus block generators", () => {
     it('wordOfDay: `${date}|wordOfDay|${level}` (the literal "wordOfDay" segment included) selects a pinned entry', () => {
       const result = generateWordOfDay({ date: DATE, memberId: "m1", params: { level: "L2" } });
       expect(result).toEqual({
-        word: "honest",
-        type: "adjective",
-        definition:
-          "(of a person or institution) Scrupulous with regard to telling the truth; not given to swindling, lying, or fraud; upright.",
-        example: "We’re the most honest people you will ever come across.",
-        pronunciation: "/ˈɒnɪst/",
+        word: "dull",
+        type: "verb",
+        definition: "To render dull; to remove or blunt an edge or something that was sharp.",
+        example: "Years of misuse have dulled the tools.",
+        pronunciation: "/dəl/",
       });
     });
 
@@ -500,28 +499,28 @@ describe("daily-briefing corpus block generators", () => {
       const memberA = generateWordSearch({ date: DATE, memberId: "member-A" });
       const memberB = generateWordSearch({ date: DATE, memberId: "member-B" });
       expect(memberA.words).toEqual([
-        "UNIT",
-        "RENT",
-        "BEARD",
-        "FORTE",
-        "ZOO",
-        "VERS",
-        "GRIT",
-        "GLARE",
-        "NORSE",
-        "SAME",
+        "BLAST",
+        "QUIA",
+        "WAT",
+        "VIRUS",
+        "ZULU",
+        "FOND",
+        "ANS",
+        "KERN",
+        "WINDS",
+        "DIM",
       ]);
       expect(memberB.words).toEqual([
-        "TOMMY",
-        "WARE",
-        "LATER",
-        "BEGIN",
-        "DIMLY",
-        "FOUR",
-        "HACK",
-        "COMES",
-        "FOG",
-        "TON",
+        "GRANT",
+        "WAN",
+        "GLIDE",
+        "FOX",
+        "VEST",
+        "HAIL",
+        "PLAN",
+        "JUNK",
+        "MER",
+        "INCH",
       ]);
       // The pinned lists themselves are the proof: not merely different grids, but different
       // WORD LISTS — the selection seed (not just the placement seed) carries memberId.

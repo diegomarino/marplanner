@@ -26,14 +26,23 @@ import {
  */
 describe("daily-briefing corpora", () => {
   describe("loader shapes and counts (v1 study parity)", () => {
-    it("jokes: 588 entries, each a TextEntry", () => {
-      expect(dadJokesCorpus).toHaveLength(588);
+    it("jokes: 472 entries, each a TextEntry", () => {
+      expect(dadJokesCorpus).toHaveLength(472);
       expect(dadJokesCorpus[0]).toHaveProperty("text");
       expect(typeof dadJokesCorpus[0].text).toBe("string");
     });
 
-    it("trivia: 832 entries", () => {
-      expect(triviaCorpus).toHaveLength(832);
+    it("trivia: 613 entries", () => {
+      expect(triviaCorpus).toHaveLength(613);
+      for (const difficulty of ["easy", "medium", "hard"]) {
+        expect(
+          triviaCorpus.filter((entry) => entry.difficulty === difficulty).length
+        ).toBeGreaterThan(100);
+      }
+      // Answer options need the same review as questions (the original cocktail bug).
+      expect(JSON.stringify(triviaCorpus)).not.toMatch(
+        /Sex on the Beach|Pablo Escobar|Dead Space|Resident Evil 3|Herero genocide/i
+      );
       expect(triviaCorpus[0]).toMatchObject({
         question: expect.any(String),
         correctAnswer: expect.any(String),
@@ -43,9 +52,19 @@ describe("daily-briefing corpora", () => {
       });
     });
 
-    it("vocabulary: 398 entries (en), 400 entries (es)", () => {
-      expect(vocabularyCorpus.en).toHaveLength(398);
+    it("vocabulary: 334 entries (en), 400 entries (es)", () => {
+      expect(vocabularyCorpus.en).toHaveLength(334);
       expect(vocabularyCorpus.es).toHaveLength(400);
+      for (const language of ["en", "es"] as const) {
+        for (const level of ["L1", "L2", "L3", "L4"]) {
+          expect(
+            vocabularyCorpus[language].filter((entry) => entry.level === level).length
+          ).toBeGreaterThan(50);
+        }
+      }
+      expect(JSON.stringify(vocabularyCorpus.en)).not.toMatch(
+        /Abducting children|Eyes Wide Shut|use drugs|sexual conduct|the murderer/i
+      );
       expect(vocabularyCorpus.en[0]).toMatchObject({
         word: expect.any(String),
         level: expect.stringMatching(/^L[1-4]$/),
@@ -69,24 +88,24 @@ describe("daily-briefing corpora", () => {
       }
     });
 
-    it("animal facts: 484 entries (en), 484 entries (es)", () => {
-      expect(animalFactsCorpus.en).toHaveLength(484);
-      expect(animalFactsCorpus.es).toHaveLength(484);
+    it("animal facts: 419 entries (en), 419 entries (es)", () => {
+      expect(animalFactsCorpus.en).toHaveLength(419);
+      expect(animalFactsCorpus.es).toHaveLength(419);
     });
 
-    it("number facts: 366 entries (en), 366 entries (es)", () => {
-      expect(numberFactsCorpus.en).toHaveLength(366);
-      expect(numberFactsCorpus.es).toHaveLength(366);
+    it("number facts: 363 entries (en), 363 entries (es)", () => {
+      expect(numberFactsCorpus.en).toHaveLength(363);
+      expect(numberFactsCorpus.es).toHaveLength(363);
     });
 
-    it("drawing prompts: 365 entries (en), 365 entries (es)", () => {
-      expect(drawingPromptsCorpus.en).toHaveLength(365);
-      expect(drawingPromptsCorpus.es).toHaveLength(365);
+    it("drawing prompts: 358 entries (en), 358 entries (es)", () => {
+      expect(drawingPromptsCorpus.en).toHaveLength(358);
+      expect(drawingPromptsCorpus.es).toHaveLength(358);
     });
 
-    it("would-you-rathers: 201 entries (en), 201 entries (es)", () => {
-      expect(wouldYouRathersCorpus.en).toHaveLength(201);
-      expect(wouldYouRathersCorpus.es).toHaveLength(201);
+    it("would-you-rathers: 188 entries (en), 188 entries (es)", () => {
+      expect(wouldYouRathersCorpus.en).toHaveLength(188);
+      expect(wouldYouRathersCorpus.es).toHaveLength(188);
     });
 
     it("riddles: EN-only corpus, non-empty", () => {
@@ -99,9 +118,20 @@ describe("daily-briefing corpora", () => {
     });
 
     it("word-search pools: non-empty for every difficulty", () => {
-      expect(getWordSearchPool("easy").length).toBeGreaterThan(0);
-      expect(getWordSearchPool("medium").length).toBeGreaterThan(0);
-      expect(getWordSearchPool("hard").length).toBeGreaterThan(0);
+      for (const [difficulty, minLength, maxLength] of [
+        ["easy", 3, 5],
+        ["medium", 4, 7],
+        ["hard", 5, 10],
+      ] as const) {
+        const pool = getWordSearchPool(difficulty);
+        // The hardest profile samples 70 candidates before placement.
+        expect(
+          pool.filter((word) => word.length >= minLength && word.length <= maxLength).length
+        ).toBeGreaterThan(70);
+        for (const word of ["analingus", "blowjob", "dildo", "meth", "porn", "xanax"]) {
+          expect(pool).not.toContain(word);
+        }
+      }
     });
   });
 
@@ -144,7 +174,7 @@ describe("daily-briefing corpora", () => {
       const idxDay1 = hashSeed("2026-09-08|joke") % dadJokesCorpus.length;
       const idxDay2 = hashSeed("2026-09-09|joke") % dadJokesCorpus.length;
       // Not a mathematical guarantee (a hash collision on the modulus is possible), but a
-      // 588-entry pool makes an accidental collision on ANY two adjacent-day probes vanishingly
+      // 472-entry pool makes an accidental collision on ANY two adjacent-day probes vanishingly
       // unlikely — if this ever flakes, the recipe (not the test) is the first suspect.
       expect(idxDay1).not.toBe(idxDay2);
     });

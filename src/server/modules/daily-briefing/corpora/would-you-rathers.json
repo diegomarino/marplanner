@@ -50,9 +50,7 @@
   { "optionA": "be a famous chef", "optionB": "be a famous explorer" },
   { "optionA": "know every fact about dinosaurs", "optionB": "know every fact about space" },
   { "optionA": "have a jetpack", "optionB": "have a hoverboard" },
-  { "optionA": "live in the jungle", "optionB": "live in the Arctic with polar bears" },
   { "optionA": "eat breakfast for every meal", "optionB": "eat dessert before every meal" },
-  { "optionA": "be able to control fire", "optionB": "be able to control water" },
   {
     "optionA": "have a library with every book ever written",
     "optionB": "have a cinema that plays any movie instantly"
@@ -187,7 +185,6 @@
     "optionA": "walk barefoot in soft green moss",
     "optionB": "run on warm golden sand at the beach"
   },
-  { "optionA": "explore a volcano island", "optionB": "explore a frozen glacier" },
   {
     "optionA": "sleep under the stars in a meadow",
     "optionB": "sleep under the stars in a desert"
@@ -254,10 +251,6 @@
   },
 
   {
-    "optionA": "climb the highest mountain in the world",
-    "optionB": "dive to the deepest part of the ocean"
-  },
-  {
     "optionA": "explore an ancient ruin hidden in the jungle",
     "optionB": "discover a new island no one has ever seen"
   },
@@ -266,18 +259,9 @@
     "optionB": "travel the world in a hot air balloon"
   },
   {
-    "optionA": "be the first person to walk on Mars",
-    "optionB": "be the first person to swim in a hidden underwater ocean"
-  },
-  {
     "optionA": "explore a lost city buried under sand",
     "optionB": "find a sunken ship full of ancient maps"
   },
-  {
-    "optionA": "trek through a jungle with a guide robot",
-    "optionB": "sail through an iceberg canyon on a kayak"
-  },
-
   {
     "optionA": "have rainbow-coloured hair",
     "optionB": "have glittery skin that shimmers in sunlight"
@@ -346,8 +330,6 @@
     "optionA": "have a sports training ground in your garden",
     "optionB": "have a private skate park just for you and your friends"
   },
-  { "optionA": "surf a 10-metre wave", "optionB": "ski down the steepest mountain run" },
-
   {
     "optionA": "have a spaceship you can pilot yourself",
     "optionB": "have a time machine you can use once a month"
@@ -427,10 +409,6 @@
     "optionB": "have a pet that can sing but only lullabies"
   },
   {
-    "optionA": "travel to the bottom of the grand canyon",
-    "optionB": "travel to the top of a thundercloud"
-  },
-  {
     "optionA": "be able to make flowers bloom by touching them",
     "optionB": "be able to make it rain by clapping"
   },
@@ -441,10 +419,6 @@
   {
     "optionA": "always have perfect aim when throwing things",
     "optionB": "always catch anything thrown at you"
-  },
-  {
-    "optionA": "be able to hold your breath for ten minutes",
-    "optionB": "be able to run for an hour without stopping"
   },
   {
     "optionA": "have a garden gnome that guards your secrets",
@@ -506,7 +480,6 @@
     "optionA": "have a trophy room full of your achievements",
     "optionB": "have a scrapbook that magically records all your best memories"
   },
-  { "optionA": "ride a rollercoaster on the moon", "optionB": "go bungee jumping above a rainbow" },
   {
     "optionA": "have your own island for a summer",
     "optionB": "have your own mountain cabin for a winter"
@@ -537,14 +510,9 @@
     "optionB": "explore a cave full of ancient paintings"
   },
 
-  { "optionA": "be able to control lightning", "optionB": "be able to control wind" },
   {
     "optionA": "have a robot chef that makes anything you describe",
     "optionB": "have a robot gardener that grows anything you plant"
-  },
-  {
-    "optionA": "be able to hold your breath underwater for five minutes",
-    "optionB": "be able to survive in freezing cold without shivering"
   },
   {
     "optionA": "have a telescope that can see any planet up close",
@@ -567,7 +535,6 @@
     "optionA": "have a pillow that gives you good dreams",
     "optionB": "have an alarm clock that wakes you up perfectly every time"
   },
-  { "optionA": "only travel by zip-line", "optionB": "only travel by canoe" },
   {
     "optionA": "have shoes that let you run on walls",
     "optionB": "have shoes that let you run on water"

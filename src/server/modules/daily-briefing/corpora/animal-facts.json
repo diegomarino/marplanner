@@ -20,14 +20,6 @@
     "animal": "tortoise"
   },
   {
-    "text": "Bombardier beetles heat a mix of chemicals in a special chamber in their abdomen to eject a scalding spray at predators.",
-    "animal": "beetle"
-  },
-  {
-    "text": "The temperature at which sea turtle eggs incubate determines the sex of the hatchlings — warmer nests produce more females.",
-    "animal": "turtle"
-  },
-  {
     "text": "Cuttlefish pass versions of the marshmallow test — they wait longer for a preferred prey if they know a better option is coming.",
     "animal": "cuttlefish"
   },
@@ -74,10 +66,6 @@
   {
     "text": "Meerkats use around 30 different sounds to convey specific messages, from predator alerts to contact calls.",
     "animal": "meerkat"
-  },
-  {
-    "text": "Flamingos are highly social and form flocks of thousands. They synchronize their courtship dances across the whole group.",
-    "animal": "flamingo"
   },
   {
     "text": "Moles dig tunnel networks of up to 200 meters per day using powerful, outward-facing forelegs shaped like shovels.",
@@ -172,10 +160,6 @@
     "animal": "seahorse"
   },
   {
-    "text": "Tortoise eggs are temperature-sensitive: warmer nests tend to produce more females, while cooler nests produce more males.",
-    "animal": "tortoise"
-  },
-  {
     "text": "A cat's purr vibrates at frequencies between 25 and 150 Hz, which researchers believe may promote bone density and healing.",
     "animal": "cat"
   },
@@ -184,20 +168,12 @@
     "animal": "whale"
   },
   {
-    "text": "Despite looking like larvae, axolotls are sexually mature and can reproduce while still retaining their juvenile body form.",
-    "animal": "axolotl"
-  },
-  {
     "text": "Giraffes only sleep about 30 minutes a day in total, often in short bursts of just a few minutes.",
     "animal": "giraffe"
   },
   {
     "text": "The diving bell spider builds an underwater air bubble from silk, allowing it to breathe and live entirely underwater.",
     "animal": "spider"
-  },
-  {
-    "text": "Porcupine quills have microscopic backward-facing barbs that make them very difficult to remove once embedded.",
-    "animal": "porcupine"
   },
   {
     "text": "Giraffes hum to each other at night using low-frequency vocalizations only recently discovered and confirmed by researchers.",
@@ -258,10 +234,6 @@
   {
     "text": "Pandas are solitary animals with large home ranges and communicate primarily through scent marking.",
     "animal": "panda"
-  },
-  {
-    "text": "Honey badger skin is so thick it can resist bee stings, porcupine quills, and even machete blows in some documented cases.",
-    "animal": "honeybadger"
   },
   {
     "text": "Cheetahs are the fastest land animals, reaching speeds of up to 112 km/h in short bursts during chases.",
@@ -356,10 +328,6 @@
     "animal": "manta"
   },
   {
-    "text": "A chameleon's tongue can be up to twice the length of its body and accelerates faster than a jet fighter.",
-    "animal": "chameleon"
-  },
-  {
     "text": "Dogs can understand around 250 words and gestures and can count to around five, according to animal cognition research.",
     "animal": "dog"
   },
@@ -400,16 +368,8 @@
     "animal": "mole"
   },
   {
-    "text": "Fireflies synchronize their flashes in some species — thousands of males flash in unison to attract females.",
-    "animal": "firefly"
-  },
-  {
     "text": "One jellyfish species, Turritopsis dohrnii, can revert to its juvenile polyp stage after reaching adulthood, theoretically repeating its life cycle.",
     "animal": "jellyfish"
-  },
-  {
-    "text": "Komodo dragons can smell carrion up to 10 km away using their forked tongue to sample the air.",
-    "animal": "komodo"
   },
   {
     "text": "Cats have a third eyelid, and when it becomes visible it often signals the cat is not feeling well.",
@@ -418,10 +378,6 @@
   {
     "text": "Raccoons are highly adaptable and thrive in cities, using urban resources while remaining largely nocturnal.",
     "animal": "raccoon"
-  },
-  {
-    "text": "Female Komodo dragons can reproduce without mating, through a process called parthenogenesis, producing only male offspring.",
-    "animal": "komodo"
   },
   {
     "text": "Hermit crabs live in abandoned shells and must find a larger shell as they grow. They sometimes form chains to trade shells in sequence.",
@@ -466,10 +422,6 @@
   {
     "text": "Some parrot species can live for over 80 years, outliving their human owners.",
     "animal": "parrot"
-  },
-  {
-    "text": "Young albatrosses spend several years at sea without ever touching land before returning to breed for the first time.",
-    "animal": "albatross"
   },
   {
     "text": "Giraffes have the same number of neck vertebrae as most other mammals — just seven — but each bone can be over 25 cm long.",
@@ -652,16 +604,8 @@
     "animal": "otter"
   },
   {
-    "text": "Naked mole rats are extraordinarily resistant to cancer — researchers have studied them for insights into cancer prevention.",
-    "animal": "molertat"
-  },
-  {
     "text": "Wild boars are highly intelligent and have been used in some research as successfully as dogs in scent-detection tasks.",
     "animal": "boar"
-  },
-  {
-    "text": "Cassowaries are the world's most dangerous bird, capable of delivering a powerful kick with dagger-like claws on their feet.",
-    "animal": "cassowary"
   },
   {
     "text": "A sloth's slow metabolism means it can survive on very little food — mostly leaves that would be toxic to most other animals.",
@@ -678,10 +622,6 @@
   {
     "text": "A cheetah can go from 0 to 100 km/h in about three seconds — faster than most sports cars.",
     "animal": "cheetah"
-  },
-  {
-    "text": "Seahorse pairs greet each other each morning with a synchronized color-change dance that can last several minutes.",
-    "animal": "seahorse"
   },
   {
     "text": "Clownfish are highly territorial and will charge at fish many times their size to defend their anemone home.",
@@ -708,19 +648,11 @@
     "animal": "elephant"
   },
   {
-    "text": "Naked mole rats are the only cold-blooded mammals — they cannot regulate body temperature and rely on their environment for warmth.",
-    "animal": "molertat"
-  },
-  {
     "text": "Arctic foxes have the warmest fur of any animal tested — they can sleep comfortably at temperatures as low as minus 70 degrees Celsius.",
     "animal": "fox"
   },
   {
     "text": "The axolotl is native only to a single lake complex near Mexico City and is critically endangered in the wild.",
-    "animal": "axolotl"
-  },
-  {
-    "text": "Axolotls can regenerate entire limbs, portions of their heart, and even parts of their brain with no scarring.",
     "animal": "axolotl"
   },
   {
@@ -744,20 +676,8 @@
     "animal": "snowleopard"
   },
   {
-    "text": "Eagles are monogamous and often return to the same nest year after year, adding new sticks and materials each season.",
-    "animal": "eagle"
-  },
-  {
     "text": "Mother rhinos are fiercely protective and will charge at threats many times their size to defend their calves.",
     "animal": "rhino"
-  },
-  {
-    "text": "Vampire bats are the only mammals that feed exclusively on blood, and they share blood meals with hungry roostmates.",
-    "animal": "bat"
-  },
-  {
-    "text": "Moles store live earthworms in larder tunnels, biting their heads to paralyze them but keep them fresh for later.",
-    "animal": "mole"
   },
   {
     "text": "Octopuses are masters of camouflage and can change both the color and texture of their skin in under a second.",
@@ -770,10 +690,6 @@
   {
     "text": "A platypus's bill contains thousands of electroreceptors that detect the electric fields produced by the muscles of prey underwater.",
     "animal": "platypus"
-  },
-  {
-    "text": "The club-like appendages of a mantis shrimp are made of a material so tough that engineers study it to design better body armor.",
-    "animal": "mantisshrimp"
   },
   {
     "text": "The peregrine falcon is the fastest animal on Earth, reaching dive speeds of over 320 km/h.",
@@ -796,16 +712,8 @@
     "animal": "meerkat"
   },
   {
-    "text": "Each firefly species has a unique flash pattern, and females choose mates partly based on the timing and intensity of the flash.",
-    "animal": "firefly"
-  },
-  {
     "text": "Hummingbirds can see into the ultraviolet spectrum, allowing them to spot nectar-rich flowers invisible to human eyes.",
     "animal": "hummingbird"
-  },
-  {
-    "text": "Lemurs are found only on Madagascar and have a highly developed sense of smell used for communication and mate recognition.",
-    "animal": "lemur"
   },
   {
     "text": "Crows and ravens use sticks, wire, and other objects as tools, shaping them to retrieve food from hard-to-reach places.",
@@ -836,10 +744,6 @@
     "animal": "penguin"
   },
   {
-    "text": "After spawning, Pacific salmon decompose in the streams, fertilizing the surrounding forest with marine nutrients carried from the ocean.",
-    "animal": "salmon"
-  },
-  {
     "text": "Sea otters hold hands while sleeping so that they don't drift apart. These groups are called rafts.",
     "animal": "otter"
   },
@@ -850,10 +754,6 @@
   {
     "text": "Dogs have a third eyelid, the nictitating membrane, that sweeps across the eye from the inner corner to keep it clean.",
     "animal": "dog"
-  },
-  {
-    "text": "Male platypuses have venomous spurs on their hind legs. The venom is powerful enough to cause intense pain in humans.",
-    "animal": "platypus"
   },
   {
     "text": "Chimpanzees can recognize themselves in a mirror — one of the few non-human species to pass the mirror self-recognition test.",
@@ -908,10 +808,6 @@
     "animal": "hummingbird"
   },
   {
-    "text": "The sonic snap of a pistol shrimp is louder than a gunshot and can stun or kill small prey from a distance.",
-    "animal": "pistolshrimp"
-  },
-  {
     "text": "The bombardier beetle generates its defensive spray at nearly 100 degrees Celsius through a rapid exothermic chemical reaction.",
     "animal": "beetle"
   },
@@ -964,10 +860,6 @@
     "animal": "frog"
   },
   {
-    "text": "A jellyfish's tentacles can still sting after the animal has died, even if the tentacle has been separated from the body.",
-    "animal": "jellyfish"
-  },
-  {
     "text": "Hummingbirds are the only birds that can fly backwards, upside down, and hover in place with precision.",
     "animal": "hummingbird"
   },
@@ -1012,10 +904,6 @@
     "animal": "whale"
   },
   {
-    "text": "Kangaroo mothers can pause the development of an embryo until the older joey leaves the pouch — a process called embryonic diapause.",
-    "animal": "kangaroo"
-  },
-  {
     "text": "Giant clams can weigh over 200 kilograms and live for over a century, filtering hundreds of liters of water each day.",
     "animal": "clam"
   },
@@ -1046,10 +934,6 @@
   {
     "text": "Dragonflies spend most of their lives underwater as nymphs, sometimes for several years, before emerging as adults for just a few months.",
     "animal": "dragonfly"
-  },
-  {
-    "text": "Moray eels have a second set of jaws inside their throat, called pharyngeal jaws, that grab prey and pull it inward.",
-    "animal": "eel"
   },
   {
     "text": "Chameleons don't change color to camouflage — they primarily change to communicate mood, temperature, and social status.",
@@ -1108,10 +992,6 @@
     "animal": "wolf"
   },
   {
-    "text": "European eels migrate up to 6,000 km across the Atlantic to breed in the Sargasso Sea, then their young drift back on ocean currents.",
-    "animal": "eel"
-  },
-  {
     "text": "Border collies are widely considered the most intelligent dog breed, capable of learning the names of over 1,000 objects.",
     "animal": "dog"
   },
@@ -1140,10 +1020,6 @@
     "animal": "snowleopard"
   },
   {
-    "text": "Sperm whales have the largest brain of any animal that has ever lived, weighing up to eight kilograms.",
-    "animal": "whale"
-  },
-  {
     "text": "Baby tortoises hatch fully formed and independent — the mother does not stay to raise them.",
     "animal": "tortoise"
   },
@@ -1164,10 +1040,6 @@
     "animal": "shark"
   },
   {
-    "text": "Clownfish are all born male. The dominant fish in a group can change sex to become female when the previous female dies.",
-    "animal": "clownfish"
-  },
-  {
     "text": "During cold nights, hummingbirds enter a state called torpor — a mini-hibernation where their metabolism drops by 95 percent.",
     "animal": "hummingbird"
   },
@@ -1180,24 +1052,12 @@
     "animal": "crow"
   },
   {
-    "text": "Terns are fiercely protective of their nesting colonies and will dive-bomb and strike any animal, including humans, that approaches.",
-    "animal": "tern"
-  },
-  {
     "text": "Kangaroos use their tail as a fifth limb when moving slowly and as a powerful balance point during high-speed bounding.",
     "animal": "kangaroo"
   },
   {
-    "text": "Salmon change color dramatically during spawning season, turning from silver to vivid red or green depending on the species.",
-    "animal": "salmon"
-  },
-  {
     "text": "Giraffe calves are born dropping nearly two meters to the ground, and can run within hours of birth.",
     "animal": "giraffe"
-  },
-  {
-    "text": "Albatross pairs bond for life, returning to the same mate and nest site year after year after months apart at sea.",
-    "animal": "albatross"
   },
   {
     "text": "Little blue penguins, the world's smallest penguin species, stand only about 30 centimeters tall.",
@@ -1240,18 +1100,6 @@
     "animal": "cat"
   },
   {
-    "text": "Army ants are blind but march in enormous columns, following scent trails left by the ants ahead of them.",
-    "animal": "ant"
-  },
-  {
-    "text": "A mother octopus guards her eggs without eating for weeks, and often dies shortly after they hatch.",
-    "animal": "octopus"
-  },
-  {
-    "text": "Orca whales, also called killer whales, are actually the largest members of the dolphin family.",
-    "animal": "whale"
-  },
-  {
     "text": "Pigeons can recognize themselves in mirrors and distinguish between photographs of different humans and objects.",
     "animal": "pigeon"
   },
@@ -1272,28 +1120,12 @@
     "animal": "cassowary"
   },
   {
-    "text": "Crows use traffic to crack nuts, placing them on roads for passing cars to run over, then waiting for a red light to collect them.",
-    "animal": "crow"
-  },
-  {
-    "text": "The bolas spider mimics moth pheromones to lure male moths, then swings a sticky ball on a silk thread to catch them.",
-    "animal": "spider"
-  },
-  {
-    "text": "Wolves live in family groups called packs, typically led by a breeding pair, and cooperate to raise pups and hunt large prey.",
-    "animal": "wolf"
-  },
-  {
     "text": "A blue whale's heart is roughly the size of a small car and beats only five to six times per minute.",
     "animal": "whale"
   },
   {
     "text": "Most chameleon species are found only on the island of Madagascar, where they have evolved into an extraordinary variety of forms.",
     "animal": "chameleon"
-  },
-  {
-    "text": "Naked mole rats can live over 30 years — ten times longer than similar-sized rodents — and show few signs of aging.",
-    "animal": "molertat"
   },
   {
     "text": "Pistol shrimp often pair with goby fish — the shrimp digs a shared burrow while the fish watches for danger and signals with its tail.",
@@ -1324,20 +1156,12 @@
     "animal": "eagle"
   },
   {
-    "text": "Seahorses are the only animal species where the male carries and gives birth to the young.",
-    "animal": "seahorse"
-  },
-  {
     "text": "Hippos spend most of the day in water to stay cool and moist, emerging at night to graze on grasses.",
     "animal": "hippo"
   },
   {
     "text": "Whales are descended from land-dwelling mammals that returned to the sea roughly 50 million years ago.",
     "animal": "whale"
-  },
-  {
-    "text": "Komodo dragons have venom glands between their teeth that deliver anticoagulant compounds, as confirmed by researchers in 2009.",
-    "animal": "komodo"
   },
   {
     "text": "Crocodiles cannot chew — they swallow rocks as ballast and to help grind food in their stomach.",
@@ -1354,10 +1178,6 @@
   {
     "text": "A falcon's eye has two foveas — focal points — allowing it to see forward and to the side with equal sharpness simultaneously.",
     "animal": "falcon"
-  },
-  {
-    "text": "Kangaroos can have two joeys at different developmental stages at the same time — one in the pouch, one still in the womb.",
-    "animal": "kangaroo"
   },
   {
     "text": "Monarch butterflies use a time-compensated sun compass to navigate south, adjusting their flight path as the sun moves across the sky.",
@@ -1398,10 +1218,6 @@
   {
     "text": "Meerkats post sentinel guards who scan the horizon for predators while the rest of the group forages safely.",
     "animal": "meerkat"
-  },
-  {
-    "text": "Elephants have been documented visiting the bones of deceased relatives and touching them gently with their trunks.",
-    "animal": "elephant"
   },
   {
     "text": "Red pandas mark territory with scent glands near the base of their tail and use scent posts throughout their range.",
@@ -1480,16 +1296,8 @@
     "animal": "tardigrade"
   },
   {
-    "text": "Chimpanzees have been observed seeking out and eating specific plants when they are ill, suggesting a basic form of self-medication.",
-    "animal": "chimpanzee"
-  },
-  {
     "text": "Most spiders have eight eyes, though the number and arrangement varies by species. Some cave-dwelling spiders have no eyes at all.",
     "animal": "spider"
-  },
-  {
-    "text": "Falcons have a notch in their beak called a tomial tooth, used to sever the spinal cord of prey quickly.",
-    "animal": "falcon"
   },
   {
     "text": "A sloth's slow movement is actually a survival strategy — predators that rely on motion to spot prey often overlook them entirely.",
@@ -1544,10 +1352,6 @@
     "animal": "raccoon"
   },
   {
-    "text": "Owls regurgitate the indigestible parts of their prey — bones, fur, and feathers — in compact pellets.",
-    "animal": "owl"
-  },
-  {
     "text": "Firefly larvae are also bioluminescent and use their glow to warn predators that they taste unpleasant.",
     "animal": "firefly"
   },
@@ -1560,16 +1364,8 @@
     "animal": "crow"
   },
   {
-    "text": "Axolotls can grow back a damaged eye lens with nearly perfect accuracy, a feat impossible for most vertebrates.",
-    "animal": "axolotl"
-  },
-  {
     "text": "Gorillas build a new nest to sleep in each night, bending branches and leaves into a comfortable platform.",
     "animal": "gorilla"
-  },
-  {
-    "text": "Sea stars can regenerate lost arms — and in some species, a single severed arm can grow into an entirely new animal.",
-    "animal": "starfish"
   },
   {
     "text": "A colony of Mexican free-tailed bats can consume several tons of insects on a single summer night.",
@@ -1582,10 +1378,6 @@
   {
     "text": "Domestic cats are crepuscular and are most active at dawn and dusk, though many adapt to their owner's schedule.",
     "animal": "cat"
-  },
-  {
-    "text": "Male cuttlefish can display a female coloration on one side of their body to sneak past rival males while courting a female on the other.",
-    "animal": "cuttlefish"
   },
   {
     "text": "A giraffe's tongue is about 50 cm long and dark blue-purple in color, possibly an adaptation to protect it from sunburn.",
@@ -1624,10 +1416,6 @@
     "animal": "whale"
   },
   {
-    "text": "Naked mole rats live in eusocial colonies like bees or ants, with a queen who is the only one to reproduce.",
-    "animal": "molertat"
-  },
-  {
     "text": "Some butterfly species migrate thousands of kilometers. The monarch butterfly travels up to 4,800 km between Canada and Mexico.",
     "animal": "butterfly"
   },
@@ -1637,10 +1425,6 @@
   },
   {
     "text": "Mantises can rotate their heads 180 degrees — the only insect capable of looking over its own shoulder.",
-    "animal": "mantis"
-  },
-  {
-    "text": "Mantises are the only insects known to hunt and catch birds regularly, using a strike faster than the eye can follow.",
     "animal": "mantis"
   },
   {
@@ -1656,20 +1440,12 @@
     "animal": "cuttlefish"
   },
   {
-    "text": "Salmon return to the exact stream where they were born to reproduce, navigating thousands of kilometers by sense of smell.",
-    "animal": "salmon"
-  },
-  {
     "text": "The queen bee can lay up to 2,000 eggs per day during peak season — more than her own body weight in eggs each day.",
     "animal": "bee"
   },
   {
     "text": "Horses have the largest eyes of any land mammal and can see nearly 360 degrees around them.",
     "animal": "horse"
-  },
-  {
-    "text": "Young Komodo dragons spend their first years living in trees to avoid being eaten by adults on the ground.",
-    "animal": "komodo"
   },
   {
     "text": "Wombats have cartilaginous plates on their rump, which they use to block the entrance to their burrow against predators.",
@@ -1684,16 +1460,8 @@
     "animal": "wolf"
   },
   {
-    "text": "Naked mole rats can survive up to 18 minutes with no oxygen by switching to a fructose-based metabolic pathway.",
-    "animal": "molertat"
-  },
-  {
     "text": "Crows have been observed leaving gifts — small shiny objects or food — for humans who regularly feed them.",
     "animal": "crow"
-  },
-  {
-    "text": "Pigeons were used to carry messages in both World Wars and had a success rate of around 95 percent in delivering them.",
-    "animal": "pigeon"
   },
   {
     "text": "Horses have a memory comparable to elephants — they can recognize individual humans and other horses years after separation.",
@@ -1714,10 +1482,6 @@
   {
     "text": "A newborn elephant can stand within minutes of birth and is guided and supported by the whole herd.",
     "animal": "elephant"
-  },
-  {
-    "text": "Baby platypuses hatch from eggs and lap up milk that oozes through the mother's skin — she has no nipples.",
-    "animal": "platypus"
   },
   {
     "text": "Sea otters eat about 25 percent of their body weight in food each day to maintain their body temperature in cold water.",
@@ -1752,10 +1516,6 @@
     "animal": "mantis"
   },
   {
-    "text": "Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs that was still edible.",
-    "animal": "bee"
-  },
-  {
     "text": "There are about 30 known species of clownfish, and each tends to associate with specific species of sea anemone.",
     "animal": "clownfish"
   },
@@ -1784,16 +1544,8 @@
     "animal": "hippo"
   },
   {
-    "text": "During metamorphosis, a caterpillar's body dissolves almost entirely into a soup of cells before reorganizing into a butterfly.",
-    "animal": "butterfly"
-  },
-  {
     "text": "Lyrebird tail feathers are shaped like the Greek instrument the lyre and take up to seven years to grow fully.",
     "animal": "lyrebird"
-  },
-  {
-    "text": "Honeybees die after stinging a human because their barbed stinger gets stuck and tears away from their abdomen.",
-    "animal": "bee"
   },
   {
     "text": "All domestic dog breeds are descended from wolves, with the two sharing about 99.9 percent of their mitochondrial DNA.",
@@ -1840,10 +1592,6 @@
     "animal": "owl"
   },
   {
-    "text": "Porcupines cannot shoot their quills — a predator must touch them to be impaled, as the quills release on contact.",
-    "animal": "porcupine"
-  },
-  {
     "text": "Elephants are the only mammals that cannot jump, due to their immense weight and bone structure.",
     "animal": "elephant"
   },
@@ -1866,10 +1614,6 @@
   {
     "text": "Rhinos have poor eyesight but an excellent sense of smell and hearing, which they rely on to detect danger.",
     "animal": "rhino"
-  },
-  {
-    "text": "Foxes make a wide range of sounds — over 40 different calls, including a distinctive scream-like bark used during mating season.",
-    "animal": "fox"
   },
   {
     "text": "Gorillas share about 98.3 percent of their DNA with humans, making them one of our closest living relatives.",
@@ -1910,10 +1654,6 @@
   {
     "text": "The geoduck clam is among the longest-lived animals on Earth, with some individuals living over 160 years.",
     "animal": "clam"
-  },
-  {
-    "text": "A sea star's mouth is on its underside, and it can push its stomach out of its body to digest food externally.",
-    "animal": "starfish"
   },
   {
     "text": "Flamingos are not pink by nature — they get their color from carotenoid pigments in the algae and crustaceans they eat.",
