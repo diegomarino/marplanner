@@ -56,6 +56,8 @@ test("client code fills message placeholders with interpolate(), not .replace", 
     'export const a = "x {name}".replace("{name}", "v");',
     'export const a = "x {name}".replaceAll("{name}", "v");',
     "export const a = 'x {n}'.replace(`{n}`, 'v');",
+    'export const a = "x {name}".replace(/\\{name\\}/g, "v");',
+    'export const a = "x {name}".replace(/{name}/g, "v");',
   ];
   // Every client block that redeclares no-restricted-syntax must keep the selector.
   for (const filePath of ["src/client/i18n/interpolate.ts", "src/client/lib/recipes.ts"]) {
@@ -67,8 +69,9 @@ test("client code fills message placeholders with interpolate(), not .replace", 
   }
   for (const code of [
     'export const a = "x".replace("name", "v");',
-    'export const a = "x {name}".replace(/\\{name\\}/g, "v");',
-    'export const a = "x".replace(/{name}/g, "v");',
+    'export const a = "x {name}".replace(/\\{(\\w+)\\}/g, (m) => m);',
+    'export const a = "x {name}".replace(/\\{name\\}/g, () => "v");',
+    'export const a = "x".replace(/name/g, "v");',
     'export const a = "x".replace(`{${"n"}}`, "v");',
   ]) {
     assert.deepEqual(rule(await messages(code, "src/client/i18n/interpolate.ts")), [], code);

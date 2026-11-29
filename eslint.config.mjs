@@ -344,6 +344,9 @@ const PLACEHOLDER_REPLACE_SELECTOR = [
     // `arguments.0` attributes, not `:first-child`: the callee counts as the first child.
     selector:
       `${PLACEHOLDER_REPLACE_CALL}[arguments.0.type='Literal']:not([arguments.0.regex])[arguments.0.value=/\\{\\w+\\}/], ` +
+      // A placeholder-shaped regex is flagged too unless the replacer is a function (as in
+      // interpolate()): a replacement string expands `$&` etc. for regex patterns as well.
+      `${PLACEHOLDER_REPLACE_CALL}[arguments.0.regex.pattern=/^\\\\?\\{\\w+\\\\?\\}$/]:not([arguments.1.type=/^(ArrowFunctionExpression|FunctionExpression)$/]), ` +
       `${PLACEHOLDER_REPLACE_CALL}[arguments.0.type='TemplateLiteral'][arguments.0.expressions.length=0][arguments.0.quasis.0.value.raw=/\\{\\w+\\}/]`,
     message:
       'Fill message placeholders with interpolate() from "@/i18n/interpolate" (literal values, one pass).',
