@@ -2,7 +2,7 @@
   "source": {
     "name": "Datamuse API",
     "urlPattern": "https://api.datamuse.com/words?sp=<two letters>*&md=f&max=1000&v=es",
-    "generatedAt": "2026-11-29T16:08:56.364Z",
+    "generatedAt": "2026-11-29T16:27:36.292Z",
     "language": "es"
   },
   "filters": {
@@ -1803,7 +1803,6 @@
       "pertenece",
       "viviendas",
       "facultades",
-      "espada",
       "corriendo",
       "castellano",
       "actitudes",
@@ -2623,7 +2622,8 @@
       "aprovechar",
       "azules",
       "obligados",
-      "ordenador"
+      "ordenador",
+      "quimica"
     ]
   },
   "allWithFrequency": [
@@ -9744,10 +9744,6 @@
       "freq": 33.253726
     },
     {
-      "word": "espada",
-      "freq": 33.247417
-    },
-    {
       "word": "corriendo",
       "freq": 33.217558
     },
@@ -13026,6 +13022,10 @@
     {
       "word": "ordenador",
       "freq": 21.118816
+    },
+    {
+      "word": "quimica",
+      "freq": 21.107491
     }
   ]
 }

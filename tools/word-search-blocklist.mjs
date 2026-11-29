@@ -24,6 +24,7 @@ corrupcion policia policias juez jueces tribunal tribunales sentencia sentencias
 pecado pecados religion biblia iglesia iglesias cristo cristiano cristianos cristiana jesus jesucristo
 dios dioses evangelio sacerdote sacerdotes obispo cardenal misa
 mentira falso falsa culpa culpable verguenza viuda huir
+espada espadas flecha bala balas disparo disparar escopeta rifle sable hacha machete veneno
 trafico intimidad intimo dosis bar virgen sacrificio lucha luchas luchar caliente
 `);
 
