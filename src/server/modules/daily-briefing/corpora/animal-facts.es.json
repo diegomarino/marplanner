@@ -184,10 +184,6 @@
     "text": "Se ha observado que las ballenas jorobadas forman grupos de hasta 200 individuos, los grupos más grandes jamás registrados para las ballenas barbadas."
   },
   {
-    "animal": "ajolote",
-    "text": "A pesar de parecer larvas, los ajolotes son sexualmente maduros y pueden reproducirse mientras aún conservan su forma corporal juvenil."
-  },
-  {
     "animal": "jirafa",
     "text": "Las jirafas solo duermen unos 30 minutos al día en total, a menudo en breves ráfagas de solo unos minutos."
   },
@@ -258,10 +254,6 @@
   {
     "animal": "panda",
     "text": "Los pandas son animales solitarios con grandes áreas de hogar y se comunican principalmente mediante marcas de olor."
-  },
-  {
-    "animal": "tejón melero",
-    "text": "La piel del tejón melero es tan gruesa que puede resistir picaduras de abeja, púas de puercoespín e incluso golpes de machete en algunos casos documentados."
   },
   {
     "animal": "guepardo",
@@ -406,10 +398,6 @@
   {
     "animal": "medusa",
     "text": "Una especie de medusa, la Turritopsis dohrnii, puede volver a su etapa de pólipo juvenil tras llegar a la edad adulta, repitiendo teóricamente su ciclo de vida."
-  },
-  {
-    "animal": "dragón de Komodo",
-    "text": "Los dragones de Komodo pueden oler carroña hasta a 10 km de distancia usando su lengua bífida para captar el aire."
   },
   {
     "animal": "gato",
@@ -660,10 +648,6 @@
     "text": "Los jabalíes son muy inteligentes y se han utilizado en algunas investigaciones con el mismo éxito que los perros en tareas de detección de olores."
   },
   {
-    "animal": "casuario",
-    "text": "Los casuarios son las aves más peligrosas del mundo, capaces de dar una patada poderosa con garras similares a dagas en sus patas."
-  },
-  {
     "animal": "perezoso",
     "text": "El metabolismo lento de un perezoso significa que puede sobrevivir con muy poca comida, principalmente hojas que serían tóxicas para la mayoría de los otros animales."
   },
@@ -752,14 +736,6 @@
     "text": "Las madres rinocerontes son ferozmente protectoras y cargarán contra amenazas que son muchas veces más grandes que ellas para defender a sus crías."
   },
   {
-    "animal": "murciélago",
-    "text": "Los murciélagos vampiros son los únicos mamíferos que se alimentan exclusivamente de sangre, y comparten las comidas de sangre con otros compañeros de refugio con hambre."
-  },
-  {
-    "animal": "topo",
-    "text": "Los topos almacenan lombrices de tierra vivas en túneles de despensa, mordiéndoles la cabeza para paralizarlas pero mantenerlas frescas para después."
-  },
-  {
     "animal": "pulpo",
     "text": "Los pulpos son maestros del camuflaje y pueden cambiar tanto el color como la textura de su piel en menos de un segundo."
   },
@@ -836,10 +812,6 @@
     "text": "Los pingüinos son muy sociales y viven en grandes colonias llamadas guarderías, que a veces alcanzan millones de individuos."
   },
   {
-    "animal": "salmón",
-    "text": "Después de desovar, los salmones del Pacífico se descomponen en los arroyos, fertilizando el bosque circundante con nutrientes marinos traídos del océano."
-  },
-  {
     "animal": "nutria",
     "text": "Las nutrias marinas se agarran de las manos mientras duermen para no separarse por la corriente. Estos grupos se llaman balsas."
   },
@@ -850,10 +822,6 @@
   {
     "animal": "perro",
     "text": "Los perros tienen un tercer párpado, la membrana nictitante, que barre el ojo desde la esquina interna para mantenerlo limpio."
-  },
-  {
-    "animal": "ornitorrinco",
-    "text": "Los machos de ornitorrinco tienen espolones venenosos en sus patas traseras. El veneno es lo suficientemente potente como para causar un dolor intenso en los humanos."
   },
   {
     "animal": "chimpancé",
@@ -908,10 +876,6 @@
     "text": "Los colibríes tienen una excelente memoria para las flores y pueden recordar cada flor que han visitado, así como hace cuánto tiempo."
   },
   {
-    "animal": "camarón pistola",
-    "text": "El chasquido sónico de un camarón pistola es más fuerte que un disparo y puede aturdir o matar a presas pequeñas a distancia."
-  },
-  {
     "animal": "escarabajo",
     "text": "El escarabajo bombardero genera su rocío defensivo a casi 100 grados Celsius mediante una rápida reacción química exotérmica."
   },
@@ -962,10 +926,6 @@
   {
     "animal": "rana",
     "text": "Las ranas dardo venenosas tienen colores brillantes para advertir a los depredadores que son tóxicas, una estrategia llamada aposematismo."
-  },
-  {
-    "animal": "medusa",
-    "text": "Los tentáculos de una medusa pueden seguir picando después de que el animal haya muerto, incluso si el tentáculo se ha separado del cuerpo."
   },
   {
     "animal": "colibrí",
@@ -1046,10 +1006,6 @@
   {
     "animal": "libélula",
     "text": "Las libélulas pasan la mayor parte de su vida bajo el agua como ninfas, a veces durante varios años, antes de emerger como adultos durante solo unos pocos meses."
-  },
-  {
-    "animal": "anguila",
-    "text": "Las morenas tienen un segundo juego de mandíbulas en la garganta, llamadas mandíbulas faríngeas, que agarran a la presa y la arrastran hacia el interior."
   },
   {
     "animal": "camaleón",
@@ -1164,10 +1120,6 @@
     "text": "Los tiburones ballena, los peces más grandes de la Tierra, son filtradores dóciles que se alimentan principalmente de plancton y peces pequeños."
   },
   {
-    "animal": "pez payaso",
-    "text": "Todos los peces payaso nacen machos. El pez dominante de un grupo puede cambiar de sexo para convertirse en hembra cuando la hembra anterior muere."
-  },
-  {
     "animal": "colibrí",
     "text": "Durante las noches frías, los colibríes entran en un estado llamado letargo, una mini-hibernación en la que su metabolismo cae un 95 por ciento."
   },
@@ -1178,10 +1130,6 @@
   {
     "animal": "cuervo",
     "text": "Los cuervos a veces usan ramitas como sondas, demostrando que pueden planificar con antelación y elegir la herramienta adecuada para una tarea."
-  },
-  {
-    "text": "Los charranes protegen ferozmente sus colonias de anidación y se lanzan en picado para atacar a cualquier animal, incluidos los humanos, que se acerque.",
-    "animal": "charrán"
   },
   {
     "text": "Los canguros usan su cola como un quinto miembro cuando se desplazan lentamente y como un poderoso punto de equilibrio durante sus saltos a alta velocidad.",
@@ -1242,10 +1190,6 @@
   {
     "text": "Las hormigas legionarias son ciegas, pero marchan en columnas enormes, siguiendo los rastros de olor dejados por las hormigas que van delante de ellas.",
     "animal": "hormiga"
-  },
-  {
-    "text": "Una madre pulpo cuida sus huevos sin comer durante semanas y, a menudo, muere poco después de que estos eclosionan.",
-    "animal": "pulpo"
   },
   {
     "text": "Las orcas, también llamadas ballenas asesinas, son en realidad los miembros más grandes de la familia de los delfines.",
@@ -1400,10 +1344,6 @@
     "animal": "suricata"
   },
   {
-    "text": "Se ha documentado que los elefantes visitan los huesos de sus parientes fallecidos y los tocan suavemente con sus trompas.",
-    "animal": "elefante"
-  },
-  {
     "text": "Los pandas rojos marcan su territorio con glándulas odoríferas cerca de la base de su cola y utilizan marcadores de olor a lo largo de su área de distribución.",
     "animal": "panda rojo"
   },
@@ -1488,10 +1428,6 @@
     "animal": "araña"
   },
   {
-    "text": "Los halcones tienen una muesca en su pico llamada diente tomial, que sirve para cortar rápidamente la médula espinal de sus presas.",
-    "animal": "halcón"
-  },
-  {
     "text": "El movimiento lento de un perezoso es en realidad una estrategia de supervivencia; los depredadores que dependen del movimiento para detectar presas suelen pasarlos por alto por completo.",
     "animal": "perezoso"
   },
@@ -1544,10 +1480,6 @@
     "animal": "mapache"
   },
   {
-    "text": "Los búhos regurgitan las partes indigeribles de sus presas —huesos, pelaje y plumas— en bolos compactos.",
-    "animal": "búho"
-  },
-  {
     "text": "Las larvas de luciérnaga también son bioluminiscentes y usan su brillo para advertir a los depredadores que tienen un sabor desagradable.",
     "animal": "luciérnaga"
   },
@@ -1566,10 +1498,6 @@
   {
     "text": "Los gorilas construyen un nido nuevo cada noche para dormir, doblando ramas y hojas para formar una plataforma cómoda.",
     "animal": "gorila"
-  },
-  {
-    "text": "Las estrellas de mar pueden regenerar sus brazos perdidos —y en algunas especies, un solo brazo cortado puede convertirse en un animal completamente nuevo.",
-    "animal": "estrella de mar"
   },
   {
     "text": "Una colonia de murciélagos de cola libre mexicana puede consumir varias toneladas de insectos en una sola noche de verano.",
@@ -1640,10 +1568,6 @@
     "animal": "mantis"
   },
   {
-    "text": "Las mantis son los únicos insectos conocidos que cazan pájaros con regularidad, utilizando un ataque más rápido de lo que el ojo puede seguir.",
-    "animal": "mantis"
-  },
-  {
     "text": "Algunas especies de ranas en climas fríos pueden sobrevivir estando casi completamente congeladas durante el invierno, descongelándose en primavera sin ningún daño.",
     "animal": "rana"
   },
@@ -1666,10 +1590,6 @@
   {
     "text": "Los caballos tienen los ojos más grandes de cualquier mamífero terrestre y pueden ver casi 360 grados a su alrededor.",
     "animal": "caballo"
-  },
-  {
-    "text": "Los jóvenes dragones de Komodo pasan sus primeros años viviendo en los árboles para evitar ser devorados por los adultos en el suelo.",
-    "animal": "dragón de Komodo"
   },
   {
     "text": "Los wombats tienen placas cartilaginosas en su grupa, que utilizan para bloquear la entrada de su madriguera contra los depredadores.",
@@ -1784,16 +1704,8 @@
     "animal": "hipopótamo"
   },
   {
-    "text": "Durante la metamorfosis, el cuerpo de una oruga se disuelve casi por completo en una sopa de células antes de reorganizarse en una mariposa.",
-    "animal": "mariposa"
-  },
-  {
     "text": "Las plumas de la cola del ave lira tienen la forma del instrumento griego, la lira, y tardan hasta siete años en crecer por completo.",
     "animal": "ave lira"
-  },
-  {
-    "text": "Las abejas melíferas mueren después de picar a un humano porque su aguijón con púas se queda atrapado y se desprende de su abdomen.",
-    "animal": "abeja"
   },
   {
     "text": "Todas las razas de perros domésticos descienden de los lobos, compartiendo ambos aproximadamente el 99,9 por ciento de su ADN mitocondrial.",
@@ -1838,10 +1750,6 @@
   {
     "text": "Los ojos de un búho no son esféricos, sino que tienen forma de tubo, lo que significa que los búhos no pueden mover sus ojos en sus órbitas.",
     "animal": "búho"
-  },
-  {
-    "text": "Los puercoespines no pueden disparar sus púas; un depredador debe tocarlos para quedar empalado, ya que las púas se sueltan al contacto.",
-    "animal": "puercoespín"
   },
   {
     "text": "Los elefantes son los únicos mamíferos que no pueden saltar, debido a su inmenso peso y su estructura ósea.",
@@ -1910,10 +1818,6 @@
   {
     "text": "La almeja geoduck es uno de los animales con mayor longevidad en la Tierra, con algunos individuos que viven más de 160 años.",
     "animal": "almeja"
-  },
-  {
-    "text": "La boca de una estrella de mar está en su parte inferior, y puede sacar su estómago de su cuerpo para digerir el alimento externamente.",
-    "animal": "estrella de mar"
   },
   {
     "text": "Los flamencos no son rosas por naturaleza; obtienen su color de los pigmentos carotenoides de las algas y los crustáceos que comen.",

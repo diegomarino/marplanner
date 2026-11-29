@@ -1110,11 +1110,6 @@
     "kind": "math"
   },
   {
-    "number": 223,
-    "fact": "223 is a long prime, a strong prime, a lucky prime and a sexy prime (with 229).",
-    "kind": "math"
-  },
-  {
     "number": 224,
     "fact": "224 is the sum of four consecutive primes (47 + 53 + 59 + 61).",
     "kind": "math"
@@ -1137,11 +1132,6 @@
   {
     "number": 228,
     "fact": "228 is the number of ways, up to rotation and reflection, of dissecting a regular 11-gon into 9 triangles.",
-    "kind": "math"
-  },
-  {
-    "number": 229,
-    "fact": "229 is a regular prime, a long prime, a twin prime (with 227), a cousin prime, and a sexy prime.",
     "kind": "math"
   },
   {
@@ -1633,11 +1623,6 @@
     "number": 327,
     "fact": "327 is the largest number n so that n, 2n, and 3n together contain every digit from 1-9 exactly once.",
     "kind": "math"
-  },
-  {
-    "number": 328,
-    "fact": "328 is the weight in pounds of an ovarian cyst removed from a woman in Galveston, Texas, in 1905, a world record.",
-    "kind": "trivia"
   },
   {
     "number": 329,

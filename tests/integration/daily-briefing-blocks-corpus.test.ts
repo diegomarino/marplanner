@@ -363,6 +363,28 @@ describe("daily-briefing corpus block generators", () => {
       expect(first.number).toBe(166);
     });
 
+    it("missing day-of-year facts reuse the next safe fact in both languages", () => {
+      for (const [ordinal, expectedNumber] of [
+        [223, 224],
+        [229, 230],
+        [328, 329],
+      ]) {
+        const date = new Date(Date.UTC(2026, 0, ordinal)).toISOString().slice(0, 10);
+        expect(dayOfYear(date)).toBe(ordinal);
+        for (const language of ["en", "es"] as const) {
+          expect(numberFactsCorpus[language].some((entry) => entry.number === ordinal)).toBe(false);
+          const result = generateNumberFact({ date, memberId: "m1", params: { language } });
+          expect(result.number).toBe(expectedNumber);
+          expect(result).toEqual(
+            numberFactsCorpus[language].find((entry) => entry.number === expectedNumber)
+          );
+          expect(generateNumberFact({ date, memberId: "m2", params: { language } })).toEqual(
+            result
+          );
+        }
+      }
+    });
+
     it("a date NOT sharing the day-of-year selects a different entry", () => {
       const day1 = generateNumberFact({ date: "2026-01-01", memberId: "m1" });
       const day2 = generateNumberFact({ date: "2026-01-02", memberId: "m1" });
@@ -424,20 +446,20 @@ describe("daily-briefing corpus block generators", () => {
    */
   describe("wordOfDay pronunciation vs the render adapter (P1, D2 review)", () => {
     it("an entry WITH a pronunciation adapts cleanly and carries the key", () => {
-      // 2026-09-08 / L2 -> "honest", pronunciation "/ˈɒnɪst/" (frozen, verified below too).
+      // 2026-09-08 / L2 -> "active" in the child-safe corpus (frozen below too).
       const result = generateWordOfDay({ date: DATE, memberId: "m1", params: { level: "L2" } });
-      expect(result.pronunciation).toBe("/ˈɒnɪst/");
+      expect(result.pronunciation).toBe("/ˈæk.tɪv/");
       expect(() => adaptBlockData("wordOfDay", result)).not.toThrow();
       const adapted = adaptBlockData("wordOfDay", result) as Record<string, unknown>;
-      expect(adapted.pronunciation).toBe("/ˈɒnɪst/");
+      expect(adapted.pronunciation).toBe("/ˈæk.tɪv/");
     });
 
     it("an entry WITHOUT a pronunciation adapts cleanly with the key ABSENT (the P1 repro case)", () => {
-      // 2026-01-19 / L3 -> "persevere", pronunciation AND example both null in the raw corpus
+      // 2026-05-07 / L3 -> "persevere", pronunciation AND example both null in the raw corpus
       // entry (reproduced live, D2) — the null `example` was already adapter-safe; the
       // null `pronunciation` was NOT, before this fix.
       const result = generateWordOfDay({
-        date: "2026-01-19",
+        date: "2026-05-07",
         memberId: "m1",
         params: { level: "L3" },
       });
@@ -453,33 +475,33 @@ describe("daily-briefing corpus block generators", () => {
   /** / (D2): the suite above proves determinism (same input -> same output twice)
    * but never pins WHICH content a fixed recipe selects — a mutant that changes a seed literal,
    * drops `memberId` from a member-scoped recipe, or swaps a default could still pass every
-   * determinism check. These pin the EXACT v1-parity output for fixed inputs (independently
+   * determinism check. These pin the EXACT filtered-corpus output for fixed inputs (independently
    * verified against the corpus files by index, not just re-run through the same code path).
    */
   describe("frozen seed-recipe pins (v1-parity, D2 review P2-1/P2-2)", () => {
     it("dadJoke: `${date}|joke` selects a pinned entry for 2026-09-08", () => {
       expect(generateDadJoke({ date: DATE, memberId: "m1" })).toEqual({
-        text: "What do you call a crowd of ducks? A quack mob.",
+        text: "What do you call a laughing motorcycle? A Yamaha-ha-ha.",
       });
     });
 
     it("riddle: `${date}|riddle` selects a pinned entry for 2026-09-08", () => {
       expect(generateRiddle({ date: DATE, memberId: "m1" })).toEqual({
-        question: "What comes once in a year, twice in a week, but never in a day?",
-        answer: "The letter E.",
+        question: "What is full of holes but still holds water?",
+        answer: "A sponge.",
       });
     });
 
     it("animalFact: `${date}|animalFact` selects a pinned entry for 2026-09-08", () => {
       expect(generateAnimalFact({ date: DATE, memberId: "m1" })).toEqual({
-        text: "Lemurs use scent glands on their wrists and chests to mark territory and communicate social status.",
-        animal: "lemur",
+        text: "Dolphins use echolocation, emitting clicks that bounce off objects and return to help them navigate and find food.",
+        animal: "dolphin",
       });
     });
 
     it("drawingPrompt: `${date}|drawingPrompt` selects a pinned entry for 2026-09-08", () => {
       expect(generateDrawingPrompt({ date: DATE, memberId: "m1" })).toEqual({
-        prompt: "Draw a fox baking bread with a tiny apron on",
+        prompt: "Draw a cat driving a racing car",
         requiresDrawingSpace: true,
       });
     });
@@ -487,12 +509,12 @@ describe("daily-briefing corpus block generators", () => {
     it('wordOfDay: `${date}|wordOfDay|${level}` (the literal "wordOfDay" segment included) selects a pinned entry', () => {
       const result = generateWordOfDay({ date: DATE, memberId: "m1", params: { level: "L2" } });
       expect(result).toEqual({
-        word: "honest",
+        word: "active",
         type: "adjective",
         definition:
-          "(of a person or institution) Scrupulous with regard to telling the truth; not given to swindling, lying, or fraud; upright.",
-        example: "We’re the most honest people you will ever come across.",
-        pronunciation: "/ˈɒnɪst/",
+          "Having the power or quality of acting; causing change; communicating action or motion; acting;—opposed to passive, that receives.",
+        example: "certain active principles",
+        pronunciation: "/ˈæk.tɪv/",
       });
     });
 
@@ -500,28 +522,28 @@ describe("daily-briefing corpus block generators", () => {
       const memberA = generateWordSearch({ date: DATE, memberId: "member-A" });
       const memberB = generateWordSearch({ date: DATE, memberId: "member-B" });
       expect(memberA.words).toEqual([
-        "UNIT",
-        "RENT",
-        "BEARD",
-        "FORTE",
-        "ZOO",
-        "VERS",
-        "GRIT",
-        "GLARE",
-        "NORSE",
-        "SAME",
+        "RESIN",
+        "ANGLO",
+        "KEY",
+        "BLOOD",
+        "QUE",
+        "HAZY",
+        "TOTEM",
+        "KENT",
+        "VEGA",
+        "TOBY",
       ]);
       expect(memberB.words).toEqual([
-        "TOMMY",
-        "WARE",
-        "LATER",
-        "BEGIN",
-        "DIMLY",
-        "FOUR",
-        "HACK",
+        "MENU",
+        "YARN",
         "COMES",
-        "FOG",
-        "TON",
+        "FEE",
+        "MEME",
+        "FOLEY",
+        "SAW",
+        "GLORY",
+        "WITH",
+        "JOIN",
       ]);
       // The pinned lists themselves are the proof: not merely different grids, but different
       // WORD LISTS — the selection seed (not just the placement seed) carries memberId.

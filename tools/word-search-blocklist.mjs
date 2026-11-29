@@ -1,32 +1,55 @@
-/** Kid-safe and Spanish-only filters for `build-word-search-corpus.mjs --language es`.
- * Every entry is the accent-folded spelling. The audience is children 6-12 on a family kiosk.
+/** Word-search safety filters and Spanish-language curation for the corpus builder.
+ * Spanish entries use the accent-folded spelling. The audience is children 6-12 on a family kiosk.
  * The list was built by reading the 3000 most frequent folded Datamuse candidates.
  */
 const set = (text) => new Set(text.split(/\s+/).filter(Boolean));
 
-/** Profanity, sexual, drug/alcohol/tobacco, violent, frightening or other adult topics, insults. */
+/** Reviewed English exclusions: profanity/insults, slurs, sexual terms, drugs/alcohol
+ * and graphic violence. Neutral civics, religion, family, health and history words stay.
+ */
+export const BLOCKED_EN = set(`
+anal analingus anilingus anisette anorgasmia antiblack antigoyism anus beaner bemerded benis
+bestiality bestialize bewhore blackamoor blackcock blackie blackmoor blacky bloodbath bloodfest
+bloodlust bloodplay bloodsport blowjob bludgeoned blumpkin concubinal concubine condom dick dickache
+dickhead dickhole dicksucker dickwad dildo dimwit dimwitted dink dipshit dipsomania dirtbag dirtbird
+disablist disembowel dismember distillery emasculate embowel emboweling enculade feague fecal
+fecally feck fecking feculence feculency feculent feederism fellate fellatio feminazi feticism
+fetish fetishic fetishism fetishist fock footplay foreplay foreskin fornicate fornicated fornicator
+fouter glans gloryhole grappa greaseball gringa gringo grog groid grool grundel grundle halfassed
+halfwit halfwitted handjob harakiri harelipped harikari harikiri harlot harlotry harlots hasbian
+hatefuck incest incestuous inebriant inebriate inebriated inebriety intoxicant jackass jackasses
+jackhole jacksy jagoff jailbait jap japie jawboner jerko jerkoff jewboy jewing jobbie jobby jocko
+joi jonesing joypop joypopper juggs jugulate jugulation juicehead junkhead junkie kaffir kafir kak
+keister kike kinkier kinkiest kinkiness kinkster kinky kneegrow knobber knobbing knobhead kraut
+krunk kvass labia labium ladyboy lascious lascivious latakia laudanum lubricious lubricity lubricous
+lupanar lupanarian lustful lustfully lusting lustious lustsome lustuous mead meadery melomel merkin
+merotic mescal mesorchium meth metheglin methhead mexicunt mezcal necromania necrophile needledick
+neger negress negroid negroni negrophile nobber nogger noods nookie nooky nork opiate orchotomy
+ordure ordurous orgasm orgasmed orgasmic orgiast orgiastic orgy overlusty oversexed ponyplay porn
+porngrind porniness porno pornocracy pornology pornstache porntoon porny postfuck poteen pothead
+potulent qat quaalude quadroon quarteroon quean queane queef queerbait queint quickie quicky quim
+quintroon quiteron rectum retard retarded saala salacious salacity sambo sambuca sancerre sandnigger
+sangria sanies sanious satyriasis sauterne solera temulent tenga tobacco toddy tokay toke torchecul
+tosser tossicated tosspot tosticated unbirthing undersexed unigenital vag vagina vaginal vaginality
+vaginant vaginate vaginismus vaginoid vagitarian vajayjay vajazzling vasotomy venery vibrator vin
+vinage vino vinous virgin virginal virginity viscerate vivisector wackjob wacko wang wanger wank
+wanka wanker wankette wankhead wankstain wankster wanky wargasm wigga wigger willy wine wineglass
+winer winesop wino wiseass xanax xanny xtasy xtc xxx xxxx xxxxx xylazine yaba yabbo yabos yaoi
+yarbles yellowskin yid yif yiff yohimbe yohimbine yoni yonic youngcel yquem zaddy zambo zaza zentai
+zigeuner zina zinfandel zipperhead zob zog zol zolpidem zonked zooerastia zooerasty zoolagnia
+zoophile zoophilia zoophilic zoophilism zoosadism zoosexual zoosperm zooted zythum
+`);
+
+/** Spanish exclusions follow the same narrow policy; ordinary illness, death,
+ * government, religion and family vocabulary is not an adult-content category.
+ */
 export const BLOCKED_ES = set(`
-sexo sexual sexuales sexualidad violacion erotico porno amante desnudo embarazo aborto prostitucion
-mierda joder culo cabron puta pene polla teta idiota estupido tonto loco loca locura feo gordo
-alcohol cerveza vino bebidas beber borracho tabaco cigarro fumar droga drogas sustancia sustancias
+sexo sexual sexuales sexualidad violacion erotico porno desnudo prostitucion
+mierda joder culo cabron puta pene polla teta idiota estupido tonto
+alcohol cerveza vino borracho tabaco cigarro fumar droga drogas
 marihuana cocaina heroina narcotrafico
-violencia violento violenta muerte muerto muerta muertos muertas murio muere morir mortalidad
-guerra guerras guerrero guerreros batalla soldado soldados ejercito militar militares armada armadas
-armado armas arma bomba pistola fusil cuchillo navaja ataque ataques atacar asesinato asesino matar
-mato mataron golpe golpes golpear herida heridas herido lesion lesiones tortura suicidio crimen
-criminal delito ladron robo secuestro victima victimas terror terrorismo horror horrible
-sangre odio rabia ira venganza cruel crueldad infierno diablo demonio tumba cadaver cementerio
-carcel prision condena castigo exilio dictadura esclavo esclavitud verdugo horca
-dolor dolores angustia ansiedad miedo temor amenaza amenazas peligro peligroso tragedia misera miseria
-pobreza pobre pobres hambre
-cancer enfermedad enfermo fiebre estres trastorno trastornos sindrome virus hospital cirugia
-corrupcion policia policias juez jueces tribunal tribunales sentencia sentencias ejecucion fiscal fiscales
-pecado pecados religion biblia iglesia iglesias cristo cristiano cristianos cristiana jesus jesucristo
-dios dioses evangelio sacerdote sacerdotes obispo cardenal misa
-mentira falso falsa culpa culpable verguenza viuda huir
-espada espadas flecha bala balas disparo disparar escopeta rifle sable hacha machete veneno
-penal penas sufrir sufrido espada
-trafico intimidad intimo dosis bar virgen sacrificio lucha luchas luchar caliente
+tortura
+bar virgen
 `);
 
 /** Obvious non-Spanish tokens: English words and fragments, Latin, abbreviations, web junk. */

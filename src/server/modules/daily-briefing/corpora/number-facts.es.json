@@ -1110,11 +1110,6 @@
     "kind": "math"
   },
   {
-    "number": 223,
-    "fact": "223 es un primo largo, un primo fuerte, un primo afortunado y un primo sexy (con 229).",
-    "kind": "math"
-  },
-  {
     "number": 224,
     "fact": "224 es la suma de cuatro primos consecutivos (47 + 53 + 59 + 61).",
     "kind": "math"
@@ -1137,11 +1132,6 @@
   {
     "number": 228,
     "fact": "228 es el número de formas, hasta rotación y reflexión, de descomponer un polígono regular de 11 lados en 9 triángulos.",
-    "kind": "math"
-  },
-  {
-    "number": 229,
-    "fact": "229 es un primo regular, un primo largo, un primo gemelo (con 227), un primo primo y un primo sexy.",
     "kind": "math"
   },
   {
@@ -1633,11 +1623,6 @@
     "number": 327,
     "fact": "327 es el mayor número n tal que n, 2n y 3n contienen juntos cada dígito del 1 al 9 exactamente una vez.",
     "kind": "math"
-  },
-  {
-    "number": 328,
-    "fact": "328 es el peso en libras de un quiste ovárico extraído de una mujer en Galveston, Texas, en 1905, un récord mundial.",
-    "kind": "trivia"
   },
   {
     "number": 329,

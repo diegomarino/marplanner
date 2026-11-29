@@ -64,6 +64,23 @@ the member is paused instead of generating.
   function words, proper nouns, English loanwords and adult, violent, drug and alcohol
   words removed (`tools/word-search-blocklist.mjs`) for the 6–12 audience.
 
+## Corpus content
+
+The bundled corpora are curated for children around ages 6–12. Unsuitable entries are
+removed in full, including entries whose answer options, definitions or examples contain
+adult content. Word-search pools and their frequency list share a narrower policy: only profanity and
+insults, slurs, sexual terms, drugs/alcohol and graphic violence are excluded. Neutral
+politics, government, religion, marriage/family, illness, death and history words remain.
+The rebuild tool applies the English and Spanish sets in
+`tools/word-search-blocklist.mjs`; its cached rebuild tests cover both exclusions and
+neutral vocabulary retention.
+English and Spanish siblings retain matching positions (or matching numbers for number
+facts); filtering adds no replacement content. When a number fact is missing for the current
+day of the year, the block reuses the next remaining fact by number in the selected language,
+wrapping to the first fact if needed. It displays that fact’s actual number.
+Previously generated snapshots retain their
+stored content until explicitly regenerated.
+
 ## Requirements
 
 ### Functional Requirements

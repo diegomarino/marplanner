@@ -63,11 +63,6 @@
     "difficulty": "easy"
   },
   {
-    "question": "I am light as a feather, but the strongest person cannot hold me for more than five minutes. What am I?",
-    "answer": "Breath.",
-    "difficulty": "easy"
-  },
-  {
     "question": "I have cities but no houses, forests but no trees, and water but no fish. What am I?",
     "answer": "A map.",
     "difficulty": "medium"
@@ -115,11 +110,6 @@
     "difficulty": "medium"
   },
   {
-    "question": "I go in dry and come out wet, the longer I am in, the stronger I get. What am I?",
-    "answer": "A tea bag.",
-    "difficulty": "medium"
-  },
-  {
     "question": "What has one head, one foot, and four legs?",
     "answer": "A bed.",
     "difficulty": "medium"
@@ -132,11 +122,6 @@
   {
     "question": "What can you hold without touching it?",
     "answer": "A conversation.",
-    "difficulty": "medium"
-  },
-  {
-    "question": "I am always hungry and must always be fed. The finger I touch will soon turn red. What am I?",
-    "answer": "Fire.",
     "difficulty": "medium"
   },
   {
@@ -199,11 +184,6 @@
   {
     "question": "What walks on four legs in the morning, two legs at noon, and three legs in the evening?",
     "answer": "A human.",
-    "difficulty": "hard"
-  },
-  {
-    "question": "The one who makes it sells it. The one who buys it never uses it. The one who uses it never knows they are using it. What is it?",
-    "answer": "A coffin.",
     "difficulty": "hard"
   },
   {

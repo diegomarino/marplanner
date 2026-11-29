@@ -120,16 +120,8 @@
     "optionB": "tener una tabla flotante"
   },
   {
-    "optionA": "vivir en la selva",
-    "optionB": "vivir en el Ártico con osos polares"
-  },
-  {
     "optionA": "desayunar en cada comida",
     "optionB": "comer postre antes de cada comida"
-  },
-  {
-    "optionA": "ser capaz de controlar el fuego",
-    "optionB": "ser capaz de controlar el agua"
   },
   {
     "optionA": "tener una biblioteca con todos los libros jamás escritos",
@@ -336,10 +328,6 @@
     "optionB": "correr sobre arena dorada y cálida en la playa"
   },
   {
-    "optionA": "explorar una isla volcánica",
-    "optionB": "explorar un glaciar helado"
-  },
-  {
     "optionA": "dormir bajo las estrellas en un prado",
     "optionB": "dormir bajo las estrellas en un desierto"
   },
@@ -408,10 +396,6 @@
     "optionB": "celebrar cada logro con una comida favorita"
   },
   {
-    "optionA": "escalar la montaña más alta del mundo",
-    "optionB": "bucear hasta la parte más profunda del océano"
-  },
-  {
     "optionA": "explorar una antigua ruina oculta en la jungla",
     "optionB": "descubrir una nueva isla que nadie ha visto nunca"
   },
@@ -420,16 +404,8 @@
     "optionB": "viajar por el mundo en un globo aerostático"
   },
   {
-    "optionA": "ser la primera persona en caminar por Marte",
-    "optionB": "ser la primera persona en nadar en un océano submarino oculto"
-  },
-  {
     "optionA": "explorar una ciudad perdida enterrada bajo la arena",
     "optionB": "encontrar un barco hundido lleno de mapas antiguos"
-  },
-  {
-    "optionA": "hacer una travesía por una jungla con un robot guía",
-    "optionB": "navegar por un cañón de hielo en un kayak"
   },
   {
     "optionA": "tener el cabello de colores del arcoíris",
@@ -502,10 +478,6 @@
   {
     "optionA": "tener un campo de entrenamiento deportivo en tu jardín",
     "optionB": "tener un skate park privado solo para ti y tus amigos"
-  },
-  {
-    "optionA": "surfear una ola de 10 metros",
-    "optionB": "esquiar por la pista de montaña más empinada"
   },
   {
     "optionA": "tener una nave espacial que puedas pilotar tú mismo",
@@ -600,10 +572,6 @@
     "optionB": "tener una mascota que pueda cantar pero solo canciones de cuna"
   },
   {
-    "optionA": "viajar al fondo del Gran Cañón",
-    "optionB": "viajar a la cima de una nube de tormenta"
-  },
-  {
     "optionA": "ser capaz de hacer florecer las flores al tocarlas",
     "optionB": "ser capaz de hacer que llueva al aplaudir"
   },
@@ -614,10 +582,6 @@
   {
     "optionA": "tener siempre puntería perfecta al lanzar cosas",
     "optionB": "atrapar siempre cualquier cosa que te lancen"
-  },
-  {
-    "optionA": "ser capaz de aguantar la respiración durante diez minutos",
-    "optionB": "ser capaz de correr durante una hora sin parar"
   },
   {
     "optionA": "tener un gnomo de jardín que custodie tus secretos",
@@ -680,10 +644,6 @@
     "optionB": "tener un álbum de recortes que registre mágicamente todos tus mejores recuerdos"
   },
   {
-    "optionA": "montar en una montaña rusa en la luna",
-    "optionB": "hacer bungee jumping sobre un arcoíris"
-  },
-  {
     "optionA": "tener tu propia isla durante un verano",
     "optionB": "tener tu propia cabaña de montaña durante un invierno"
   },
@@ -716,16 +676,8 @@
     "optionB": "explorar una cueva llena de pinturas antiguas"
   },
   {
-    "optionA": "ser capaz de controlar los rayos",
-    "optionB": "ser capaz de controlar el viento"
-  },
-  {
     "optionA": "tener un chef robot que prepare cualquier cosa que describas",
     "optionB": "tener un jardinero robot que cultive cualquier cosa que plantes"
-  },
-  {
-    "optionA": "ser capaz de aguantar la respiración bajo el agua durante cinco minutos",
-    "optionB": "ser capaz de sobrevivir en un frío glacial sin temblar"
   },
   {
     "optionA": "tener un telescopio que pueda ver cualquier planeta de cerca",
@@ -750,10 +702,6 @@
   {
     "optionA": "tener una almohada que te dé buenos sueños",
     "optionB": "tener un despertador que te despierte perfectamente cada vez"
-  },
-  {
-    "optionA": "viajar únicamente en tirolina",
-    "optionB": "viajar únicamente en canoa"
   },
   {
     "optionA": "tener zapatos que te permitan correr por paredes",

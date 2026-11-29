@@ -6,7 +6,8 @@ trivia-questions.json
   (https://creativecommons.org/licenses/by-sa/4.0/). This file is distributed under
   the same license.
   Changes: HTML entities decoded, duplicate questions removed, answer options sorted,
-  reshaped to {question, correctAnswer, options, difficulty, category}.
+  reshaped to {question, correctAnswer, options, difficulty, category}; entries
+  unsuitable for children removed.
 
 vocabulary-entries.json
   Definitions, examples and pronunciations from Wiktionary (https://en.wiktionary.org/),
@@ -16,12 +17,14 @@ vocabulary-entries.json
   (https://creativecommons.org/licenses/by-sa/3.0/). This file is distributed under the
   same license.
   Changes: one definition, example and pronunciation kept per word, reshaped to
-  {word, level, type, definition, example, pronunciation}.
+  {word, level, type, definition, example, pronunciation}; entries unsuitable for
+  children removed.
 
 vocabulary-entries.es.json
   Written for Marplanner: the words, definitions, example sentences and syllable-split
   pronunciations are original text, not translated from vocabulary-entries.json and not
   copied from any dictionary. Covered by Marplanner's license.
+  Changes: entries unsuitable for children removed.
 
 number-facts.json
   Math and trivia facts from number-trivia.com, retrieved 2026-06-12; 18 numbers the
@@ -38,6 +41,8 @@ word-search-corpus.json
   Words and frequency data from the Datamuse API (https://www.datamuse.com/api/),
   retrieved 2026-06-10; Datamuse documents Google Books Ngrams as the source of its
   frequency data.
+  Changes: adult words excluded from pools and frequency data using the English
+  safety set in tools/word-search-blocklist.mjs.
 
 word-search-corpus.es.json
   Spanish words and frequency data from the Datamuse API (https://www.datamuse.com/api/,
@@ -46,6 +51,7 @@ word-search-corpus.es.json
   Changes: accents and diaeresis folded to A-Z, words with n-tilde, function words,
   proper nouns, English loanwords and adult, violent, drug and alcohol words removed;
   only the most frequent words kept. Rebuilt by tools/build-word-search-corpus.mjs.
+  Neutral politics, religion, family, illness, death and history words are retained.
 
 All other corpora in this directory are part of Marplanner and covered by its license.
 

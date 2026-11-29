@@ -750,12 +750,6 @@
     "tricky": false
   },
   {
-    "word": "shot",
-    "level": "L2",
-    "graphemes": ["sh", "o", "t"],
-    "tricky": false
-  },
-  {
     "word": "shock",
     "level": "L2",
     "graphemes": ["sh", "o", "ck"],
@@ -1263,12 +1257,6 @@
     "word": "which",
     "level": "L2",
     "graphemes": ["wh", "i", "ch"],
-    "tricky": false
-  },
-  {
-    "word": "whip",
-    "level": "L2",
-    "graphemes": ["wh", "i", "p"],
     "tricky": false
   },
   {
