@@ -98,6 +98,13 @@ documentation requests for public applications. The import requests
 builds frequency-ranked pools; Datamuse documents Google Books Ngrams as the source
 of its frequency data. No definitions are included.
 
+**`word-search-corpus.es.json`.** Retrieved on 2026-11-29 (`generatedAt` in the file)
+from the same [Datamuse API](https://www.datamuse.com/api/) with its Spanish vocabulary
+(`v=es`) and the same frequency source. Words are folded to the letters A–Z (accents and
+diaeresis dropped, words with ñ excluded), filtered for children (adult, violent, drug and
+alcohol words, proper nouns, loanwords, function words) and cut to the most frequent
+entries by `tools/build-word-search-corpus.mjs`. No definitions are included.
+
 ## Blonde ponytail icon
 
 The chore catalog includes a blonde recoloring of the CC0 OpenClipart

@@ -51,10 +51,18 @@ the member is paused instead of generating.
 - A regenerated raster must never be printed by an in-flight job claimed before regeneration.
 - A corpus-absent block offers no language selector and never degrades to English.
 - Spanish corpora (`.es.json`) exist for `animalFact`, `numberFact`, `drawingPrompt`,
-  `wouldYouRather` and `wordOfDay`. The `wordOfDay` Spanish list is not a translation of the
+  `wouldYouRather`, `wordOfDay` and `wordSearch`; `dadJoke`, `trivia`, `riddle` and `phonics`
+  are English-only. The `wordOfDay` Spanish list is not a translation of the
   English one: it holds 100 Spanish words per level (L1-L4) chosen for children in Spain, with
   Spanish part-of-speech labels (`sustantivo`, `adjetivo`, `verbo`, `adverbio`) and a
   syllable-split pronunciation with the stressed syllable in capitals (`ma-ri-PO-sa`).
+- The Spanish word search (`word-search-corpus.es.json`) uses Datamuse's Spanish
+  vocabulary, built by `tools/build-word-search-corpus.mjs --language es`. The grid alphabet
+  is A–Z: accents and diaeresis are folded (`á`→`a`, `ü`→`u`) as word searches
+  traditionally do, and words with `ñ` are excluded (folding would change them, `año`→`ano`,
+  and the random filler has no `ñ`). Pools are limited to the most frequent words, with
+  function words, proper nouns, English loanwords and adult, violent, drug and alcohol
+  words removed (`tools/word-search-blocklist.mjs`) for the 6–12 audience.
 
 ## Requirements
 

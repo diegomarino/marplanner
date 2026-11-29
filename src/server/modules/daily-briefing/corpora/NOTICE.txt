@@ -39,6 +39,14 @@ word-search-corpus.json
   retrieved 2026-06-10; Datamuse documents Google Books Ngrams as the source of its
   frequency data.
 
+word-search-corpus.es.json
+  Spanish words and frequency data from the Datamuse API (https://www.datamuse.com/api/,
+  `v=es` Spanish vocabulary), retrieved 2026-11-29; Datamuse documents Google Books Ngrams
+  as the source of its frequency data.
+  Changes: accents and diaeresis folded to A-Z, words with n-tilde, function words,
+  proper nouns, English loanwords and adult, violent, drug and alcohol words removed;
+  only the most frequent words kept. Rebuilt by tools/build-word-search-corpus.mjs.
+
 All other corpora in this directory are part of Marplanner and covered by its license.
 
 phonics-words.json is one of them: its words and grapheme segmentation were written for

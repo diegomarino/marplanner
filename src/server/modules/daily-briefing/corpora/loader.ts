@@ -43,7 +43,8 @@ import drawingPromptsEnJson from "./drawing-prompts.json";
 import drawingPromptsEsJson from "./drawing-prompts.es.json";
 import wouldYouRathersEnJson from "./would-you-rathers.json";
 import wouldYouRathersEsJson from "./would-you-rathers.es.json";
-import wordSearchCorpusJson from "./word-search-corpus.json";
+import wordSearchCorpusEnJson from "./word-search-corpus.json";
+import wordSearchCorpusEsJson from "./word-search-corpus.es.json";
 import phonicsWordsJson from "./phonics-words.json";
 
 // ── EN-only corpora ──────────────────────────────────────────────────────────
@@ -75,8 +76,15 @@ export const wouldYouRathersCorpus: Record<CorpusLanguage, WouldYouRatherEntry[]
 };
 
 // ── Word search (v1 `word-search-corpus.ts` port — same `pools`-only accessor) ──────────────────
-const wordSearchRaw = wordSearchCorpusJson as WordSearchCorpusShape;
+const wordSearchRaw: Record<CorpusLanguage, WordSearchCorpusShape> = {
+  en: wordSearchCorpusEnJson as WordSearchCorpusShape,
+  es: wordSearchCorpusEsJson as WordSearchCorpusShape,
+};
 
-export function getWordSearchPool(difficulty: WordSearchDifficulty): string[] {
-  return wordSearchRaw.pools[difficulty] ?? [];
+/** Pool of the `en` (default) or `es` word list; `es` words are accent-folded A-Z, no ñ. */
+export function getWordSearchPool(
+  difficulty: WordSearchDifficulty,
+  language: CorpusLanguage = "en"
+): string[] {
+  return wordSearchRaw[language].pools[difficulty] ?? [];
 }
