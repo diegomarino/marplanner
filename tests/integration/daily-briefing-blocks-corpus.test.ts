@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   animalFactsCorpus,
+  getWordSearchPool,
   drawingPromptsCorpus,
   numberFactsCorpus,
   riddlesCorpus,
@@ -286,6 +287,43 @@ describe("daily-briefing corpus block generators", () => {
     });
   });
 
+  describe("wordSearch language (es corpus)", () => {
+    it.each(["easy", "medium", "hard"] as const)(
+      "es %s puzzles draw their words from the Spanish pool, folded to A-Z",
+      (difficulty) => {
+        const es = generateWordSearch({
+          date: DATE,
+          memberId: "m1",
+          params: { difficulty, language: "es" },
+        });
+        const spanish = new Set(getWordSearchPool(difficulty, "es").map((w) => w.toUpperCase()));
+        const english = new Set(getWordSearchPool(difficulty, "en").map((w) => w.toUpperCase()));
+        expect(es.words.length).toBeGreaterThan(0);
+        for (const word of es.words) expect(spanish.has(word)).toBe(true);
+        expect(es.words.some((word) => !english.has(word))).toBe(true);
+        expect(es.grid.flat().every((cell) => /^[A-Z]$/.test(cell))).toBe(true);
+      }
+    );
+
+    it("the Spanish pools hold no accented letters, ñ or non-letters", () => {
+      for (const difficulty of ["easy", "medium", "hard"] as const) {
+        const pool = getWordSearchPool(difficulty, "es");
+        expect(pool.length).toBeGreaterThan(300);
+        expect(pool.every((word) => /^[a-z]{3,10}$/.test(word))).toBe(true);
+      }
+    });
+
+    it("an unset language still resolves the English pool", () => {
+      const defaulted = generateWordSearch({ date: DATE, memberId: "m1" });
+      const explicitEn = generateWordSearch({
+        date: DATE,
+        memberId: "m1",
+        params: { language: "en" },
+      });
+      expect(defaulted).toEqual(explicitEn);
+    });
+  });
+
   describe("assert-throw on a language without a corpus (no English-fallback degradation)", () => {
     it.each([
       [
@@ -294,10 +332,6 @@ describe("daily-briefing corpus block generators", () => {
       ],
       ["trivia", () => generateTrivia({ date: DATE, memberId: "m1", params: { language: "es" } })],
       ["riddle", () => generateRiddle({ date: DATE, memberId: "m1", params: { language: "es" } })],
-      [
-        "wordSearch",
-        () => generateWordSearch({ date: DATE, memberId: "m1", params: { language: "es" } }),
-      ],
     ] as const)(
       "%s: an illegal es request throws CorpusBlockParamError, never falls back",
       (_type, run) => {

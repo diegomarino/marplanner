@@ -5,7 +5,7 @@
 import { fisherYates, getWordSearchPool, hashSeed, withSeededMathRandom } from "../corpora";
 import type { CorpusBlockType, WordSearchDifficulty } from "../corpora";
 import {
-  assertCorpusLanguageAvailable,
+  resolveCorpusLanguage,
   CorpusBlockParamError,
   type CorpusGenerationContext,
 } from "./context";
@@ -92,7 +92,7 @@ function filterWordsForProfile(words: readonly string[], profile: WordSearchProf
  * into it) — it does not, and cannot, prove the CALLER is serial, since that is the contract.
  */
 export function generateWordSearch(ctx: CorpusGenerationContext): WordSearchData {
-  assertCorpusLanguageAvailable(TYPE, ctx.params); // EN word list only; throws on an illegal "es"
+  const language = resolveCorpusLanguage(TYPE, ctx.params);
 
   const requested = ctx.params?.difficulty;
   let difficulty: WordSearchDifficulty;
@@ -107,7 +107,7 @@ export function generateWordSearch(ctx: CorpusGenerationContext): WordSearchData
   }
 
   const profile = WORD_SEARCH_PROFILES[difficulty];
-  const pool = filterWordsForProfile(getWordSearchPool(profile.difficulty), profile);
+  const pool = filterWordsForProfile(getWordSearchPool(profile.difficulty, language), profile);
 
   const selectionSeed = hashSeed(`${ctx.date}|${ctx.memberId}|wordSearch|${profile.difficulty}`);
   const candidates = fisherYates(pool, selectionSeed).slice(

@@ -238,7 +238,7 @@ describe("daily-briefing corpora", () => {
       riddle: { en: true, es: false },
       phonics: { en: true, es: false },
       wouldYouRather: { en: true, es: true },
-      wordSearch: { en: true, es: false },
+      wordSearch: { en: true, es: true },
       drawingPrompt: { en: true, es: true },
     };
 
