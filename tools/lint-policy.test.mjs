@@ -50,6 +50,34 @@ test("type-aware lint rejects ignored and misplaced promises", async () => {
   }
 });
 
+test("client code fills message placeholders with interpolate(), not .replace", async () => {
+  const rule = (found) => found.filter((m) => m.ruleId === "no-restricted-syntax");
+  const hit = [
+    'export const a = "x {name}".replace("{name}", "v");',
+    'export const a = "x {name}".replaceAll("{name}", "v");',
+    "export const a = 'x {n}'.replace(`{n}`, 'v');",
+    'export const a = "x {name}".replace(/\\{name\\}/g, "v");',
+    'export const a = "x {name}".replace(/{name}/g, "v");',
+  ];
+  // Every client block that redeclares no-restricted-syntax must keep the selector.
+  for (const filePath of ["src/client/i18n/interpolate.ts", "src/client/lib/recipes.ts"]) {
+    for (const code of hit) {
+      const found = rule(await messages(code, filePath));
+      assert.equal(found.length, 1, `${filePath}: ${code}`);
+      assert.match(found[0].message, /interpolate\(\)/);
+    }
+  }
+  for (const code of [
+    'export const a = "x".replace("name", "v");',
+    'export const a = "x {name}".replace(/\\{(\\w+)\\}/g, (m) => m);',
+    'export const a = "x {name}".replace(/\\{name\\}/g, () => "v");',
+    'export const a = "x".replace(/name/g, "v");',
+    'export const a = "x".replace(`{${"n"}}`, "v");',
+  ]) {
+    assert.deepEqual(rule(await messages(code, "src/client/i18n/interpolate.ts")), [], code);
+  }
+});
+
 test("TypeScript suppression requires a reason and rejects blanket escapes", async () => {
   for (const directive of ["@ts-ignore", "@ts-nocheck", "@ts-expect-error"]) {
     const found = await messages(`// ${directive}\nexport const value = 1;`);
