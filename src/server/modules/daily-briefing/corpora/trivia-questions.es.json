@@ -1,0 +1,4389 @@
+[
+  {
+    "question": "¿Cuál es el símbolo químico del helio?",
+    "correctAnswer": "He",
+    "options": ["H", "He", "Hg", "Hs"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué elemento químico, el número 11 de la tabla periódica, tiene el símbolo Na?",
+    "correctAnswer": "Sodio",
+    "options": ["Carbono", "Plomo", "Nitrógeno", "Sodio"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "«A3», «B1» y «Legal» son nombres típicos de tamaños de qué objeto?",
+    "correctAnswer": "Papel",
+    "options": ["Aviones", "Libros de leyes", "Papel", "Pantallas de móvil"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿El «Stadium of Light» es el estadio de qué equipo de fútbol?",
+    "correctAnswer": "Sunderland FC",
+    "options": ["FC Barcelona", "Manchester United", "Paris Saint-Germain", "Sunderland FC"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "El 71 % de la superficie de la Tierra está formado por…",
+    "correctAnswer": "Agua",
+    "options": ["Continentes", "Desiertos", "Bosques", "Agua"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Más o menos cuántos países hay en el mundo?",
+    "correctAnswer": "200",
+    "options": ["100", "200", "300", "500"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "Según la leyenda, los antiguos griegos construyeron un enorme modelo de madera de un animal para entrar en Troya. ¿De qué animal?",
+    "correctAnswer": "Caballo",
+    "options": ["Elefante", "Cabra", "Caballo", "Lobo"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "Según el Libro del Génesis, en el Antiguo Testamento, ¿cuántos días tardó Dios en crear el mundo?",
+    "correctAnswer": "Seis",
+    "options": ["Uno", "Siete", "Seis", "Doce"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Todas estas son lenguas fino-ugrias EXCEPTO:",
+    "correctAnswer": "Samoyedo",
+    "options": ["Estonio", "Finés", "Húngaro", "Samoyedo"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Para combatir qué se toman normalmente los antibióticos?",
+    "correctAnswer": "Infecciones bacterianas",
+    "options": ["Infecciones bacterianas", "Migrañas", "Dolores musculares", "Virus"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Por definición, ¿dónde vive un animal abisopelágico?",
+    "correctAnswer": "En el fondo del océano",
+    "options": [
+      "En el fondo del océano",
+      "En el desierto",
+      "Dentro de un árbol",
+      "En la cima de una montaña"
+    ],
+    "difficulty": "easy",
+    "category": "Animales"
+  },
+  {
+    "question": "El hielo seco es la forma sólida de ¿qué sustancia?",
+    "correctAnswer": "Dióxido de carbono",
+    "options": ["Amoníaco", "Dióxido de carbono", "Nitrógeno", "Oxígeno"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿En qué galaxia está la Tierra?",
+    "correctAnswer": "La Vía Láctea",
+    "options": ["El Agujero Negro", "El Galaxy Note", "La Galaxia de Marte", "La Vía Láctea"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Groenlandia forma parte de ¿qué reino?",
+    "correctAnswer": "Dinamarca",
+    "options": ["Dinamarca", "Noruega", "Suecia", "Reino Unido"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuántos barcos gemelos tuvo el Titanic?",
+    "correctAnswer": "2",
+    "options": ["1", "2", "3", "4"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuántos huesos tiene el cuerpo humano?",
+    "correctAnswer": "206",
+    "options": ["200", "203", "206", "209"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Con cuántos países tiene frontera México?",
+    "correctAnswer": "3",
+    "options": ["1", "2", "3", "4"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Con cuántos países comparte frontera terrestre Estados Unidos?",
+    "correctAnswer": "2",
+    "options": ["1", "2", "3", "4"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuántos grados tiene una circunferencia completa?",
+    "correctAnswer": "360",
+    "options": ["180", "360", "720", "90"],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuántas patas tienen las mariposas?",
+    "correctAnswer": "6",
+    "options": ["0", "2", "4", "6"],
+    "difficulty": "easy",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Cuántas letras tiene el alfabeto inglés?",
+    "correctAnswer": "26",
+    "options": ["23", "24", "26", "28"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuántos alunizajes tripulados ha habido?",
+    "correctAnswer": "6",
+    "options": ["1", "3", "6", "7"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuántas lunas tiene Plutón?",
+    "correctAnswer": "Cinco",
+    "options": ["Cinco", "Una", "Tres", "Dos"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántas lunas tiene la Tierra?",
+    "correctAnswer": "1",
+    "options": ["0", "1", "2", "3"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántos planetas hay en el Sistema Solar?",
+    "correctAnswer": "8",
+    "options": ["10", "11", "8", "9"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántos planetas forman nuestro Sistema Solar?",
+    "correctAnswer": "8",
+    "options": ["6", "7", "8", "9"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántos jugadores hay en un equipo de fútbol?",
+    "correctAnswer": "11",
+    "options": ["10", "11", "8", "9"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuántos lados tiene un heptágono?",
+    "correctAnswer": "7",
+    "options": ["5", "6", "7", "8"],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuántos lados tiene un pentágono?",
+    "correctAnswer": "5",
+    "options": ["4", "5", "6", "9"],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuántos lados tiene un trapecio?",
+    "correctAnswer": "4",
+    "options": ["3", "4", "5", "6"],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuántos jugadores de fútbol debe haber a la vez en el campo?",
+    "correctAnswer": "22",
+    "options": ["20", "22", "24", "26"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuántos dientes tiene un conejo adulto?",
+    "correctAnswer": "28",
+    "options": ["24", "26", "28", "30"],
+    "difficulty": "easy",
+    "category": "Animales"
+  },
+  {
+    "question": "Las células humanas suelen tener ¿cuántas copias de cada gen?",
+    "correctAnswer": "2",
+    "options": ["1", "2", "3", "4"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "En «Katamari Damacy» controlas a un personaje conocido como:",
+    "correctAnswer": "El Príncipe",
+    "options": ["Foomin", "Fujio", "Ichigo", "El Príncipe"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "En 1453 cayó una ciudad muy importante. ¿Cuál?",
+    "correctAnswer": "Constantinopla",
+    "options": ["Atenas", "Constantinopla", "Hamburgo", "Roma"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "En 1720, Inglaterra estaba llena de deudas y se vio envuelta en la burbuja de los Mares del Sur. ¿Quién fue su principal cerebro?",
+    "correctAnswer": "John Blunt",
+    "options": ["Daniel Defoe", "John Blunt", "John Churchill", "Robert Harley"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "En 1939, Reino Unido y Francia declararon la guerra a Alemania después de que invadiera ¿qué país?",
+    "correctAnswer": "Polonia",
+    "options": ["Austria", "Checoslovaquia", "Hungría", "Polonia"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "En aerodinámica, ¿qué fuerza empuja un objeto hacia arriba?",
+    "correctAnswer": "Sustentación",
+    "options": ["Resistencia", "Sustentación", "Empuje", "Peso"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "En el Mundial de fútbol de 2014, ¿cuál fue el resultado final del partido Brasil - Alemania?",
+    "correctAnswer": "1-7",
+    "options": ["1-5", "1-6", "1-7", "2-6"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿En qué deporte se usa un «volante»?",
+    "correctAnswer": "Bádminton",
+    "options": ["Bádminton", "Críquet", "Rugby", "Tenis de mesa"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿En qué año se produjo el crac de la Bolsa de Wall Street?",
+    "correctAnswer": "1929",
+    "options": ["1925", "1929", "1930", "1932"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué ciudad de la India está el Taj Mahal?",
+    "correctAnswer": "Agra",
+    "options": ["Agra", "Faridabad", "Bombay", "Thane"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿En qué país está la ciudad de Río de Janeiro?",
+    "correctAnswer": "Brasil",
+    "options": ["Brasil", "Chile", "Perú", "Venezuela"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿En qué país se construyó la Estatua de la Libertad antes de enviarla a Estados Unidos?",
+    "correctAnswer": "Francia",
+    "options": ["Inglaterra", "Francia", "Alemania", "España"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué año invadió Irak a Kuwait?",
+    "correctAnswer": "1990",
+    "options": ["1986", "1988", "1990", "1992"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué año salió de la cárcel Nelson Mandela?",
+    "correctAnswer": "1990",
+    "options": ["1980", "1990", "1992", "1994"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "El uranio natural está formado sobre todo por ¿qué isótopo?",
+    "correctAnswer": "238",
+    "options": ["233", "235", "238", "239"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿En qué calle empezó el Gran Incendio de Londres de 1666?",
+    "correctAnswer": "Pudding Lane",
+    "options": [
+      "Baker Street",
+      "Las Casas del Parlamento",
+      "Pudding Lane",
+      "La catedral de San Pablo"
+    ],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "La rinoplastia es una operación quirúrgica en ¿qué parte del cuerpo humano?",
+    "correctAnswer": "La nariz",
+    "options": ["La barbilla", "Las orejas", "El cuello", "La nariz"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "Las estrellas están formadas sobre todo por hidrógeno y ¿qué otro gas?",
+    "correctAnswer": "Helio",
+    "options": ["Argón", "Helio", "Nitrógeno", "Oxígeno"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "El tipo «hada» debutó en ¿qué generación de los juegos principales de Pokémon?",
+    "correctAnswer": "6.ª",
+    "options": ["2.ª", "4.ª", "6.ª", "7.ª"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Los Alpes son una cordillera de ¿qué continente?",
+    "correctAnswer": "Europa",
+    "options": ["África", "Asia", "Europa", "Norteamérica"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "El Corán es el libro sagrado de ¿qué religión abrahámica?",
+    "correctAnswer": "Islam",
+    "options": ["Cristianismo", "Islam", "Judaísmo", "Rastafarismo"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "La ceremonia de clausura de los Juegos Olímpicos de Río 2016 se celebró en ¿qué fecha?",
+    "correctAnswer": "21 de agosto",
+    "options": ["17 de agosto", "19 de agosto", "21 de agosto", "23 de agosto"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿En qué ciudad está la Space Needle?",
+    "correctAnswer": "Seattle",
+    "options": ["Los Ángeles", "Seattle", "Toronto", "Vancouver"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "La Liga de Campeones de la UEFA es una competición anual de clubes de ¿qué continente?",
+    "correctAnswer": "Europa",
+    "options": ["África", "Asia", "Europa", "Sudamérica"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "La mayor diferencia entre una célula eucariota y una procariota es:",
+    "correctAnswer": "La presencia o ausencia de núcleo",
+    "options": [
+      "La forma de reproducirse",
+      "El tamaño total",
+      "La presencia o ausencia de núcleo",
+      "La presencia o ausencia de ciertos orgánulos"
+    ],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "El cuerpo de la Esfinge egipcia se basó en ¿qué animal?",
+    "correctAnswer": "León",
+    "options": ["Toro", "Perro", "Caballo", "León"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿En qué año se produjo el colapso de la Unión Soviética?",
+    "correctAnswer": "1991",
+    "options": ["1891", "1990", "1991", "1992"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Con qué país tiene frontera Belice?",
+    "correctAnswer": "Guatemala",
+    "options": ["Guatemala", "Kenia", "Laos", "Perú"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos elementos hace que la sangre humana sea roja?",
+    "correctAnswer": "Hierro",
+    "options": ["Cobalto", "Cobre", "Iridio", "Hierro"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántas cavidades tiene el corazón humano?",
+    "correctAnswer": "4",
+    "options": ["2", "3", "4", "6"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "La frontera compartida más larga del mundo está entre ¿qué dos países?",
+    "correctAnswer": "Canadá y Estados Unidos",
+    "options": [
+      "Canadá y Estados Unidos",
+      "Chile y Argentina",
+      "India y Pakistán",
+      "Rusia y China"
+    ],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos es el nombre médico, en latín, del ombligo?",
+    "correctAnswer": "Umbilicus",
+    "options": ["Nares", "Nevus", "Paxillus", "Umbilicus"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "El prefijo métrico «atto-» hace una medida ¿cuánto más pequeña que la unidad base?",
+    "correctAnswer": "Una trillonésima",
+    "options": [
+      "Una milmillonésima",
+      "Una milbillonésima",
+      "Una trillonésima",
+      "Una cuatrillonésima"
+    ],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "Este elemento, sometido a un calor y una presión extremos, forma diamantes.",
+    "correctAnswer": "Carbono",
+    "options": ["Carbono", "Hidrógeno", "Nitrógeno", "Oxígeno"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "La tripofobia es el miedo a…",
+    "correctAnswer": "los grupos de agujeros",
+    "options": [
+      "comer demasiado",
+      "los grupos de agujeros",
+      "hablar en público",
+      "nadar en aguas profundas"
+    ],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "La Ciudad del Vaticano, el país más pequeño del mundo, está rodeada por completo por ¿qué país?",
+    "correctAnswer": "Italia",
+    "options": ["Francia", "Alemania", "Italia", "España"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿En qué juego apareció por primera vez Waluigi?",
+    "correctAnswer": "Mario Tennis 64 (N64)",
+    "options": [
+      "Mario Party (N64)",
+      "Mario Tennis 64 (N64)",
+      "Super Smash Bros. Ultimate",
+      "Wario Land: Super Mario Land 3"
+    ],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué animal participa en el experimento mental más famoso de Schrödinger?",
+    "correctAnswer": "Gato",
+    "options": ["Murciélago", "Mariposa", "Gato", "Perro"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿De qué están hechos los sombreros panamá?",
+    "correctAnswer": "Paja",
+    "options": ["Lino", "Cáñamo", "Seda", "Paja"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué batalla fue la más larga de la Primera Guerra Mundial, con unos 303 días de duración?",
+    "correctAnswer": "Batalla de Verdún",
+    "options": [
+      "Batalla de Amiens",
+      "Batalla de Passchendaele",
+      "Batalla de Stalingrado",
+      "Batalla de Verdún"
+    ],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿De qué color es el círculo de la bandera de Japón?",
+    "correctAnswer": "Rojo",
+    "options": ["Negro", "Rojo", "Blanco", "Amarillo"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué país ha tenido primeros ministros llamados Eden, Major, Peel, Law, Brown y Heath?",
+    "correctAnswer": "Reino Unido",
+    "options": ["Australia", "Canadá", "Nueva Zelanda", "Reino Unido"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué país entró en la UE en 2013?",
+    "correctAnswer": "Croacia",
+    "options": ["Bulgaria", "Croacia", "Eslovenia", "Turquía"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué usó Gregor Mendel para estudiar los cruces genéticos?",
+    "correctAnswer": "Guisantes",
+    "options": ["Gatos", "Flores", "Loros", "Guisantes"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cómo llaman los marineros a la parte delantera de un barco?",
+    "correctAnswer": "Proa",
+    "options": ["Proa", "Babor", "Estribor", "Popa"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué significan las letras de la zona horaria GMT?",
+    "correctAnswer": "Greenwich Mean Time",
+    "options": [
+      "General Median Time",
+      "Glasgow Man Time",
+      "Global Meridian Time",
+      "Greenwich Mean Time"
+    ],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué significan las siglas ADN?",
+    "correctAnswer": "Ácido desoxirribonucleico",
+    "options": [
+      "Ácido desoxirribogenético",
+      "Átomos desoxirribogenéticos",
+      "Ácido desoxirribonucleico",
+      "Ácido desintoxicante"
+    ],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué significan las siglas LASER?",
+    "correctAnswer": "Amplificación de luz por emisión estimulada de radiación",
+    "options": [
+      "Vida antimateria por entrada permanente de alcance",
+      "Amplificación de luz por emisión estimulada de radiación",
+      "Amplificador de luz por energía de radio en espera",
+      "Análisis ligero mediante ecorrayo estéreo"
+    ],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué significan las siglas RV?",
+    "correctAnswer": "Realidad virtual",
+    "options": ["Muy real", "Realidad virtual", "Reconocimiento visual", "Reconocimiento de voz"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué elemento tiene el símbolo químico Kr?",
+    "correctAnswer": "Kriptón",
+    "options": ["Curio", "Queroseno", "Kineticio", "Kriptón"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es la provincia más pequeña de Canadá?",
+    "correctAnswer": "Isla del Príncipe Eduardo",
+    "options": ["Nuevo Brunswick", "Nueva Escocia", "Isla del Príncipe Eduardo", "Yukón"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué es Laos?",
+    "correctAnswer": "Un país",
+    "options": ["Una ciudad", "Un país", "Una región", "Un río"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la segunda ciudad más grande de Rusia?",
+    "correctAnswer": "San Petersburgo",
+    "options": ["Minsk", "Nizhni Nóvgorod", "San Petersburgo", "Vladivostok"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué es Tasmania?",
+    "correctAnswer": "Un estado de Australia",
+    "options": [
+      "Un trastorno psicológico",
+      "Un sabor de helado",
+      "Un estado de Australia",
+      "El nombre de un personaje de dibujos animados"
+    ],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué se exhibe en el museo de Madame Tussauds de Londres?",
+    "correctAnswer": "Esculturas de cera",
+    "options": [
+      "Ropa de diseño",
+      "Rollos de películas sin estrenar",
+      "Coches antiguos",
+      "Esculturas de cera"
+    ],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es la «central energética» de la célula animal eucariota?",
+    "correctAnswer": "La mitocondria",
+    "options": ["El cloroplasto", "El retículo endoplasmático", "La mitocondria", "El núcleo"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la capital de Estados Unidos?",
+    "correctAnswer": "Washington D. C.",
+    "options": ["Houston", "Los Ángeles", "Nueva York", "Washington D. C."],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cómo se dice «sombrero» en francés?",
+    "correctAnswer": "Chapeau",
+    "options": ["Écharpe", "Casque", "Bonnet", "Chapeau"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué ciudad polaca se conoce en alemán como Danzig?",
+    "correctAnswer": "Gdansk",
+    "options": ["Gdansk", "Poznan", "Varsovia", "Zakopane"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Finlandia?",
+    "correctAnswer": "Helsinki",
+    "options": ["Helsinki", "Gibraltar", "Macedonia", "Oslo"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de la India?",
+    "correctAnswer": "Nueva Delhi",
+    "options": ["Pekín", "Montreal", "Nueva Delhi", "Tithi"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Indonesia?",
+    "correctAnswer": "Yakarta",
+    "options": ["Bandung", "Yakarta", "Medan", "Palembang"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Jamaica?",
+    "correctAnswer": "Kingston",
+    "options": ["Bridgetown", "Kingston", "Puerto Príncipe", "San Juan"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Escocia?",
+    "correctAnswer": "Edimburgo",
+    "options": ["Dundee", "Edimburgo", "Glasgow", "Londres"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital del estado de Arizona, en Estados Unidos?",
+    "correctAnswer": "Phoenix",
+    "options": ["Montgomery", "Phoenix", "Raleigh", "Tallahassee"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital del estado de Nueva York?",
+    "correctAnswer": "Albany",
+    "options": ["Albany", "Buffalo", "Nueva York", "Rochester"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la composición química del agua?",
+    "correctAnswer": "H2O",
+    "options": ["C12H6O2", "CO2", "H", "H2O"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el planeta más cercano al Sol?",
+    "correctAnswer": "Mercurio",
+    "options": ["La Tierra", "Júpiter", "Marte", "Mercurio"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el orden correcto de las operaciones para resolver ecuaciones?",
+    "correctAnswer": "Paréntesis, potencias, multiplicación, división, suma, resta",
+    "options": [
+      "Suma, multiplicación, división, resta, suma, paréntesis",
+      "Paréntesis, potencias, suma, resta, multiplicación, división",
+      "Paréntesis, potencias, multiplicación, división, suma, resta",
+      "El orden en que están escritas las operaciones"
+    ],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuál es la moneda de la India y Pakistán, y también de algunos otros países asiáticos?",
+    "correctAnswer": "Rupia",
+    "options": ["Dinar", "Peso", "Riyal", "Rupia"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el animal terrestre más rápido?",
+    "correctAnswer": "Guepardo",
+    "options": ["Guepardo", "León", "Berrendo", "Gacela de Thomson"],
+    "difficulty": "easy",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Cuál es el primer libro del Antiguo Testamento?",
+    "correctAnswer": "Génesis",
+    "options": ["Éxodo", "Génesis", "Levítico", "Números"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el primer elemento de la tabla periódica?",
+    "correctAnswer": "Hidrógeno",
+    "options": ["Helio", "Hidrógeno", "Litio", "Oxígeno"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el antiguo nombre de Sri Lanka?",
+    "correctAnswer": "Ceilán",
+    "options": ["Badulla", "Ceilán", "Colombo", "Myanmar"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál es el planeta más caliente del Sistema Solar?",
+    "correctAnswer": "Venus",
+    "options": ["Júpiter", "Marte", "Mercurio", "Venus"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el animal más grande que existe hoy en la Tierra?",
+    "correctAnswer": "Ballena azul",
+    "options": ["Ballena azul", "Calamar colosal", "Jirafa", "Orca"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el país más grande del mundo?",
+    "correctAnswer": "Rusia",
+    "options": ["Brasil", "Canadá", "China", "Rusia"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el país más grande por superficie que tiene una sola zona horaria?",
+    "correctAnswer": "China",
+    "options": ["Canadá", "China", "India", "Rusia"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el desierto cálido más grande del mundo?",
+    "correctAnswer": "Sáhara",
+    "options": ["Gobi", "Kalahari", "Mojave", "Sáhara"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la especie de pingüino más grande que existe?",
+    "correctAnswer": "Emperador",
+    "options": ["Adelia", "Emperador", "Papúa", "Rey"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el menor número de lados que puede tener un polígono?",
+    "correctAnswer": "3",
+    "options": ["1", "2", "3", "7"],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cómo se llama el estadio del Manchester United?",
+    "correctAnswer": "Old Trafford",
+    "options": ["Anfield", "City of Manchester Stadium", "Old Trafford", "St James' Park"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cómo se llama el telescopio espacial más famoso de la NASA?",
+    "correctAnswer": "Telescopio espacial Hubble",
+    "options": [
+      "Gran Ojo",
+      "Estrella de la Muerte",
+      "Telescopio espacial Hubble",
+      "Halcón Milenario"
+    ],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cómo se llama un polígono de nueve lados?",
+    "correctAnswer": "Eneágono",
+    "options": ["Heptágono", "Hexágono", "Eneágono", "Octógono"],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cómo se llama la «herramienta» con la que se golpea la bola blanca en el billar?",
+    "correctAnswer": "Taco",
+    "options": ["Bate", "Taco", "Mazo", "Raqueta"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cómo se llama el océano en el que está Hawái?",
+    "correctAnswer": "Pacífico",
+    "options": ["Ártico", "Atlántico", "Índico", "Pacífico"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el idioma oficial de Liechtenstein?",
+    "correctAnswer": "Alemán",
+    "options": ["Inglés", "Francés", "Alemán", "Italiano"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el idioma oficial de Costa Rica?",
+    "correctAnswer": "Español",
+    "options": ["Criollo", "Inglés", "Portugués", "Español"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el nombre oficial de la estrella más cercana al polo norte celeste?",
+    "correctAnswer": "Polaris",
+    "options": ["Eridanus", "Gamma Cephei", "Iota Cephei", "Polaris"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué forma tiene el juguete inventado por el profesor húngaro Ernő Rubik?",
+    "correctAnswer": "Cubo",
+    "options": ["Cubo", "Cilindro", "Pirámide", "Esfera"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el mes más corto del año?",
+    "correctAnswer": "Febrero",
+    "options": ["Abril", "Diciembre", "Febrero", "Septiembre"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el país más pequeño del mundo?",
+    "correctAnswer": "Ciudad del Vaticano",
+    "options": ["Maldivas", "Malta", "Mónaco", "Ciudad del Vaticano"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la velocidad de la luz en el vacío?",
+    "correctAnswer": "299.792.458 m/s",
+    "options": ["299.792.458 m/s", "308.215.043 m/s", "50.461 m/s", "751.665.014.151 m/s"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la unidad del Sistema Internacional para la temperatura?",
+    "correctAnswer": "Kelvin",
+    "options": ["Celsius", "Fahrenheit", "Kelvin", "Rankine"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la unidad del Sistema Internacional para el tiempo?",
+    "correctAnswer": "Segundo",
+    "options": ["Día", "Hora", "Minuto", "Segundo"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la masa atómica estándar de un núcleo de plutonio?",
+    "correctAnswer": "244",
+    "options": ["128", "244", "481", "94"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cómo se llama la capa exterior, delgada, de la Tierra?",
+    "correctAnswer": "Corteza",
+    "options": ["Corteza", "Exosfera", "Manto", "Núcleo externo"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la unidad de resistencia eléctrica?",
+    "correctAnswer": "Ohmio",
+    "options": ["Julio", "Mho", "Ohmio", "Tesla"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál se considera ampliamente la civilización más antigua que conoce la humanidad?",
+    "correctAnswer": "Sumeria",
+    "options": ["Asiria", "Babilonia", "Fenicia", "Sumeria"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué pieza mecánica hay en el centro de los fidget spinners?",
+    "correctAnswer": "Rodamientos",
+    "options": ["Ejes", "Rodamientos", "Correas", "Engranajes"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué nombre tuvo históricamente la ciudad turca que hoy se llama Estambul?",
+    "correctAnswer": "Constantinopla",
+    "options": ["Adrianópolis", "Constantinopla", "Hüdavendigâr", "Söğüt"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué selección ganó la primera Liga de Naciones de la UEFA?",
+    "correctAnswer": "Portugal",
+    "options": ["Inglaterra", "Países Bajos", "Portugal", "Suiza"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué produce el color verde de la mayoría de las hojas de las plantas?",
+    "correctAnswer": "La clorofila",
+    "options": [
+      "La clorofila",
+      "La refracción de la luz",
+      "Los pigmentos naturales",
+      "La radiación UV"
+    ],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el estado más grande de Estados Unidos?",
+    "correctAnswer": "Alaska",
+    "options": ["Alaska", "California", "Texas", "Washington"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué etapa de la respiración celular forma ATP?",
+    "correctAnswer": "Fosforilación oxidativa",
+    "options": [
+      "Ciclo de Calvin",
+      "Glucólisis",
+      "Fosforilación oxidativa",
+      "Oxidación del piruvato"
+    ],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿A qué selección ganó Inglaterra la final del Mundial de 1966?",
+    "correctAnswer": "Alemania Occidental",
+    "options": ["Brasil", "Portugal", "Unión Soviética", "Alemania Occidental"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál era el apodo de Manfred von Richthofen?",
+    "correctAnswer": "El Barón Rojo",
+    "options": [
+      "La Serpiente Azul",
+      "El Artillero de Alemania",
+      "El As de las Alturas",
+      "El Barón Rojo"
+    ],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál fue el resultado final del partido Alemania - Brasil del Mundial de fútbol de 2014?",
+    "correctAnswer": "7 - 1",
+    "options": ["0 - 1", "16 - 0", "3 - 4", "7 - 1"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál fue la primera línea del metro de Londres que se construyó?",
+    "correctAnswer": "Metropolitan",
+    "options": ["Bakerloo", "Circle", "Metropolitan", "Victoria"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cómo se llamó el primer satélite artificial de la Tierra, lanzado por la Unión Soviética en 1957?",
+    "correctAnswer": "Sputnik 1",
+    "options": ["Soyuz 7K-OK", "Sputnik 1", "Voskhod 3KV", "Zenit-2"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál fue la moneda oficial de Alemania hasta 2002?",
+    "correctAnswer": "Marco",
+    "options": ["Franco", "Marco", "Libra esterlina", "Reichtoken"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué año se fundó el club de fútbol italiano Bari?",
+    "correctAnswer": "1908",
+    "options": ["1895", "1908", "1945", "2014"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué palabra representa la letra T en el alfabeto fonético de la OTAN?",
+    "correctAnswer": "Tango",
+    "options": ["Tango", "Target", "Taxi", "Turkey"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿En qué año empezó la Primera Guerra Mundial?",
+    "correctAnswer": "1914",
+    "options": ["1905", "1914", "1919", "1925"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo se hundió el Imperio bizantino?",
+    "correctAnswer": "1453",
+    "options": ["1299", "1353", "1453", "1498"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo son los idus de marzo?",
+    "correctAnswer": "15 de marzo",
+    "options": ["1 de marzo", "14 de marzo", "15 de marzo", "31 de marzo"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo se fundó Google?",
+    "correctAnswer": "4 de septiembre de 1998",
+    "options": [
+      "12 de diciembre de 1989",
+      "7 de febrero de 2000",
+      "9 de octubre de 1997",
+      "4 de septiembre de 1998"
+    ],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo se jugó el primer partido internacional oficial de fútbol?",
+    "correctAnswer": "1872",
+    "options": ["1863", "1865", "1872", "1880"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuándo se fundó el sitio web Reddit?",
+    "correctAnswer": "2005",
+    "options": ["2004", "2005", "2006", "2008"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Dónde estaba la antigua ciudad de Pompeya?",
+    "correctAnswer": "Italia",
+    "options": ["África oriental", "Italia", "Pompilania", "Sudamérica"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Dónde encontrarías la «Escalinata de la Plaza de España»?",
+    "correctAnswer": "Roma, Italia",
+    "options": ["Barcelona, España", "Berlín, Alemania", "Londres, Inglaterra", "Roma, Italia"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué misión Apolo fue la primera en llegar a la Luna?",
+    "correctAnswer": "Apolo 11",
+    "options": ["Apolo 10", "Apolo 11", "Apolo 13", "Apolo 9"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué club de fútbol inglés tiene el apodo de «los Zorros»?",
+    "correctAnswer": "Leicester City",
+    "options": ["Bradford City", "Leicester City", "Northampton Town", "West Bromwich Albion"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué mariscal de campo alemán era conocido como el «Zorro del Desierto»?",
+    "correctAnswer": "Erwin Rommel",
+    "options": ["Ernst Busch", "Erwin Rommel", "Wilhelm List", "Wolfram Freiherr von Richthofen"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué país sudamericano luchó contra Reino Unido por las islas Malvinas en 1982?",
+    "correctAnswer": "Argentina",
+    "options": ["Argentina", "Brasil", "Chile", "Venezuela"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué estado de Estados Unidos tiene más habitantes?",
+    "correctAnswer": "California",
+    "options": ["California", "Florida", "Nueva York", "Texas"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué raza de perro se asocia tradicionalmente con los bomberos?",
+    "correctAnswer": "Dálmata",
+    "options": ["Dálmata", "Pastor alemán", "Gran danés", "Mastín"],
+    "difficulty": "easy",
+    "category": "Animales"
+  },
+  {
+    "question": "¿A qué clase de animales pertenecen los tritones?",
+    "correctAnswer": "Anfibios",
+    "options": ["Anfibios", "Peces", "Mamíferos", "Reptiles"],
+    "difficulty": "easy",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Con qué empresa colaboró Valve para crear las gafas Vive?",
+    "correctAnswer": "HTC",
+    "options": ["Google", "HTC", "Oculus", "Razer"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué continente se considera el más grande y el más poblado del mundo?",
+    "correctAnswer": "Asia",
+    "options": ["África", "Asia", "Europa", "Norteamérica"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué país tiene una hoja de arce en su bandera?",
+    "correctAnswer": "Canadá",
+    "options": ["Brasil", "Canadá", "India", "México"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué país tiene la bandera británica (la Union Jack) en su bandera?",
+    "correctAnswer": "Nueva Zelanda",
+    "options": ["Canadá", "Hong Kong", "Nueva Zelanda", "Sudáfrica"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué país fue la sede del Mundial de fútbol de 2018?",
+    "correctAnswer": "Rusia",
+    "options": ["Alemania", "Rusia", "Arabia Saudí", "Estados Unidos"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué país fue la sede de los Juegos Olímpicos de verano de 2020?",
+    "correctAnswer": "Japón",
+    "options": ["Australia", "China", "Alemania", "Japón"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué país fue la sede del Mundial de fútbol de 2022?",
+    "correctAnswer": "Catar",
+    "options": ["Japón", "Catar", "Suiza", "Estados Unidos"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿De qué país eran futbolistas como Cafú, Roberto Carlos y Pelé?",
+    "correctAnswer": "Brasil",
+    "options": ["Argentina", "Brasil", "Portugal", "España"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿En qué país nació Iósif Stalin?",
+    "correctAnswer": "Georgia",
+    "options": ["Georgia", "Alemania", "Polonia", "Rusia"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué país ganó el Mundial de fútbol de 2018, celebrado en Rusia?",
+    "correctAnswer": "Francia",
+    "options": ["Bélgica", "Croacia", "Inglaterra", "Francia"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué país, sin contar Japón, tiene más personas de origen japonés?",
+    "correctAnswer": "Brasil",
+    "options": ["Brasil", "China", "Corea del Sur", "Estados Unidos"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué elemento tiene el símbolo químico «Fe»?",
+    "correctAnswer": "Hierro",
+    "options": ["Oro", "Hierro", "Plata", "Estaño"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué famoso general cruzó los Alpes con un ejército que incluía elefantes de guerra durante la Segunda Guerra Púnica?",
+    "correctAnswer": "Aníbal",
+    "options": ["Alejandro Magno", "Germánico", "Aníbal", "Tiberio"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿A quién se atribuye la frase «Que coman pasteles», aunque se rumorea que nunca la dijo?",
+    "correctAnswer": "María Antonieta",
+    "options": ["El zar Nicolás II", "Isabel I", "Enrique VIII", "María Antonieta"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué gas forma alrededor del 78 % de la atmósfera de la Tierra?",
+    "correctAnswer": "Nitrógeno",
+    "options": ["Argón", "Dióxido de carbono", "Nitrógeno", "Oxígeno"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el hueso más largo del cuerpo humano?",
+    "correctAnswer": "Fémur",
+    "options": ["Fémur", "Peroné", "Escápula", "Cúbito"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el animal nacional de la India?",
+    "correctAnswer": "Tigre",
+    "options": ["Camello", "Caballo", "León", "Tigre"],
+    "difficulty": "easy",
+    "category": "Animales"
+  },
+  {
+    "question": "Después del castellano, ¿cuál es la lengua materna más hablada en España?",
+    "correctAnswer": "Catalán",
+    "options": ["Catalán", "Francés", "Portugués", "Español"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué país actual es conocido como «el cementerio de los imperios»?",
+    "correctAnswer": "Afganistán",
+    "options": ["Afganistán", "China", "Irak", "Rusia"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿A qué país actual corresponde la región que en la Antigüedad se llamaba Frigia?",
+    "correctAnswer": "Turquía",
+    "options": ["Egipto", "Grecia", "Siria", "Turquía"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué nación es dueña de la Antártida?",
+    "correctAnswer": "Ninguna, aunque hay reclamaciones.",
+    "options": [
+      "Australia",
+      "Ninguna, aunque hay reclamaciones.",
+      "Naciones Unidas",
+      "Estados Unidos"
+    ],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué gas noble tiene el número atómico más bajo?",
+    "correctAnswer": "Helio",
+    "options": ["Argón", "Helio", "Kriptón", "Neón"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estas lenguas europeas se clasifica como «lengua aislada»?",
+    "correctAnswer": "Euskera",
+    "options": ["Euskera", "Gallego", "Húngaro", "Maltés"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos pueblos antiguos NO se clasificaba como helénico (griego)?",
+    "correctAnswer": "Ilirios",
+    "options": ["Aqueos", "Dorios", "Ilirios", "Jonios"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál de estos vasos sanguíneos transporta sangre sin oxígeno?",
+    "correctAnswer": "Arteria pulmonar",
+    "options": ["Aorta", "Arteria coronaria", "Arteria pulmonar", "Vena pulmonar"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estos huesos no está en la pierna?",
+    "correctAnswer": "Radio",
+    "options": ["Peroné", "Rótula", "Radio", "Tibia"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué país tiene en su bandera un león amarillo con una espada sobre fondo rojo oscuro?",
+    "correctAnswer": "Sri Lanka",
+    "options": ["Bután", "Kiribati", "Escocia", "Sri Lanka"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos antiguos estados yugoslavos no tiene salida al mar?",
+    "correctAnswer": "Serbia",
+    "options": ["Bosnia y Herzegovina", "Croacia", "Montenegro", "Serbia"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos accidentes geográficos es un arrecife de coral, una isla o un conjunto de islotes con forma de anillo?",
+    "correctAnswer": "Atolón",
+    "options": ["Atolón", "Delta", "Istmo", "Península"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el código IATA del aeropuerto de Mánchester?",
+    "correctAnswer": "MAN",
+    "options": ["EGCC", "EGLL", "LHR", "MAN"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál de estos idiomas NO usa el alfabeto latino?",
+    "correctAnswer": "Georgiano",
+    "options": ["Georgiano", "Suajili", "Turco", "Vietnamita"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estas naciones NO participó en la Primera Guerra Mundial?",
+    "correctAnswer": "Dinamarca",
+    "options": ["Dinamarca", "Grecia", "Portugal", "Rumanía"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál de estos deportes no forma parte del triatlón?",
+    "correctAnswer": "Equitación",
+    "options": ["Ciclismo", "Equitación", "Carrera a pie", "Natación"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál de estos países africanos tiene el español como lengua oficial?",
+    "correctAnswer": "Guinea Ecuatorial",
+    "options": ["Angola", "Camerún", "Guinea Ecuatorial", "Guinea"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos elementos es un metaloide?",
+    "correctAnswer": "Antimonio",
+    "options": ["Antimonio", "Bromo", "Rubidio", "Estaño"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estos países se mantuvo neutral durante la Segunda Guerra Mundial?",
+    "correctAnswer": "Suiza",
+    "options": ["Francia", "Italia", "Suiza", "Reino Unido"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál de estos NO es un estado o territorio de Australia?",
+    "correctAnswer": "Alberta",
+    "options": ["Alberta", "Nueva Gales del Sur", "Queensland", "Victoria"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos monumentos no estaba entre las Siete Maravillas del Mundo Antiguo originales?",
+    "correctAnswer": "Gran Muralla china",
+    "options": [
+      "Coloso de Rodas",
+      "Gran Pirámide de Guiza",
+      "Gran Muralla china",
+      "Jardines Colgantes de Babilonia"
+    ],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál de estos NO es un diseño típico de espada europea?",
+    "correctAnswer": "Cimitarra",
+    "options": ["Falchion", "Flamberge", "Cimitarra", "Ulfberht"],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál de estos tanques fue diseñado y utilizado por Reino Unido?",
+    "correctAnswer": "TOG II",
+    "options": ["M4 Sherman", "T-34", "Tiger H1", "TOG II"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál de estas NO fue una playa de desembarco en la invasión de Normandía?",
+    "correctAnswer": "Silver",
+    "options": ["Gold", "Juno", "Silver", "Sword"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué pequeño país está entre las fronteras de Francia y España?",
+    "correctAnswer": "Andorra",
+    "options": ["Andorra", "Liechtenstein", "San Marino", "Ciudad del Vaticano"],
+    "difficulty": "easy",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué selección ganó el Mundial de fútbol de 2014 en Brasil?",
+    "correctAnswer": "Alemania",
+    "options": ["Argentina", "Brasil", "Alemania", "Países Bajos"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué equipo ganó la Premier League inglesa 2015-16?",
+    "correctAnswer": "Leicester City",
+    "options": ["Chelsea", "Leicester City", "Liverpool", "Manchester United"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿A qué dos hombres se atribuye haber descubierto, por separado, el cálculo diferencial?",
+    "correctAnswer": "Newton y Leibniz",
+    "options": [
+      "Asimov y Rutherford",
+      "Dvořák y Smith",
+      "Newton y Leibniz",
+      "Platón y Aristóteles"
+    ],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Qué tipo de roca se forma por calor Y presión intensos?",
+    "correctAnswer": "Metamórfica",
+    "options": ["Diamante", "Ígnea", "Metamórfica", "Sedimentaria"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿En qué año ganó Jenson Button su primer Mundial de Pilotos de Fórmula 1?",
+    "correctAnswer": "2009",
+    "options": ["2006", "2007", "2009", "2010"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Con qué equipo ganó Steven Gerrard la Liga de Campeones?",
+    "correctAnswer": "Liverpool",
+    "options": ["Chelsea", "Liverpool", "Manchester City", "Real Madrid"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Quién descubrió la penicilina?",
+    "correctAnswer": "Alexander Fleming",
+    "options": ["Alexander Fleming", "Alfred Nobel", "Louis Pasteur", "Marie Curie"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién descubrió la ley de la gravedad?",
+    "correctAnswer": "Isaac Newton",
+    "options": ["Albert Einstein", "Charles Darwin", "Galileo Galilei", "Isaac Newton"],
+    "difficulty": "easy",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿A quién se llama a menudo «el Maestro» en el tenis masculino?",
+    "correctAnswer": "Roger Federer",
+    "options": ["Bill Tilden", "Boris Becker", "Pete Sampras", "Roger Federer"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Quién lideró la Revolución rusa comunista?",
+    "correctAnswer": "Vladímir Lenin",
+    "options": ["Iósif Stalin", "Mijaíl Gorbachov", "Vladímir Lenin", "Vladímir Putin"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién demostró el último teorema de Fermat?",
+    "correctAnswer": "Andrew Wiles",
+    "options": ["Andrew Wiles", "Carl Friedrich Gauss", "Leonhard Euler", "Srinivasa Ramanujan"],
+    "difficulty": "easy",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Quién sucedió a Iósif Stalin como líder de la Unión Soviética?",
+    "correctAnswer": "Nikita Jrushchov",
+    "options": ["Gueorgui Malenkov", "Lavrenti Beria", "Nikita Jrushchov", "Viacheslav Mólotov"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién fue el primer presidente de México?",
+    "correctAnswer": "Guadalupe Victoria",
+    "options": [
+      "Benito Juárez",
+      "Guadalupe Victoria",
+      "Miguel Hidalgo y Costilla",
+      "Vicente Guerrero"
+    ],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Quién fue el primer estadounidense en el espacio?",
+    "correctAnswer": "Alan Shepard",
+    "options": ["Alan Shepard", "Jim Lovell", "John Glenn", "Neil Armstrong"],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién fue el primer gobernante de Haití tras lograr su independencia?",
+    "correctAnswer": "Jean-Jacques Dessalines",
+    "options": [
+      "Alexandre Pétion",
+      "Henri Christophe",
+      "Jean-Jacques Dessalines",
+      "Toussaint Louverture"
+    ],
+    "difficulty": "easy",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién ganó el Mundial de Fórmula 1 de 2015?",
+    "correctAnswer": "Lewis Hamilton",
+    "options": ["Jenson Button", "Lewis Hamilton", "Nico Rosberg", "Sebastian Vettel"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Quién ganó el Mundial de Pilotos de Fórmula 1 de 2016?",
+    "correctAnswer": "Nico Rosberg",
+    "options": ["Kimi Räikkönen", "Lewis Hamilton", "Max Verstappen", "Nico Rosberg"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Quién ganó el Mundial de Pilotos de Fórmula 1 de 2017?",
+    "correctAnswer": "Lewis Hamilton",
+    "options": ["Lewis Hamilton", "Max Verstappen", "Nico Rosberg", "Sebastian Vettel"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Quién ganó la Liga de Campeones de la UEFA en 2017?",
+    "correctAnswer": "Real Madrid",
+    "options": ["AS Mónaco", "Atlético de Madrid", "Juventus", "Real Madrid"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué equipo ganó la Premier League 2015-2016 tras una carrera de cuento de hadas?",
+    "correctAnswer": "Leicester City",
+    "options": ["Leicester City", "Stoke City", "Tottenham Hotspur", "Watford"],
+    "difficulty": "easy",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Por qué es oscuro el cielo de noche?",
+    "correctAnswer": "El universo tiene una edad y un tamaño finitos",
+    "options": [
+      "Las nubes de polvo absorben la luz",
+      "La mecánica cuántica",
+      "El corrimiento al rojo no nos deja ver las estrellas lejanas",
+      "El universo tiene una edad y un tamaño finitos"
+    ],
+    "difficulty": "easy",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿De qué país son originarios los wombats?",
+    "correctAnswer": "Australia",
+    "options": ["Australia", "Nueva Zelanda", "Palaos", "Papúa Nueva Guinea"],
+    "difficulty": "easy",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Qué se hace al practicar la «nefelococigia»?",
+    "correctAnswer": "Buscar formas en las nubes",
+    "options": [
+      "Romper cristales con la voz",
+      "Buscar formas en las nubes",
+      "Dormir con los ojos abiertos",
+      "Nadar en agua helada"
+    ],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "El síndrome ACHOO consiste en tener que hacer ¿qué al ver el Sol?",
+    "correctAnswer": "Estornudar",
+    "options": ["Toser", "Hipar", "Estornudar", "Bostezar"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Quién fue Bohdán Jmelnitski?",
+    "correctAnswer": "Líder de los cosacos ucranianos",
+    "options": [
+      "Secretario general del Partido Comunista de la URSS",
+      "Gran príncipe de Nóvgorod",
+      "Líder de los cosacos ucranianos",
+      "Príncipe de Valaquia"
+    ],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "Hablando de botánica, ¿cuál de estas frutas NO es una baya?",
+    "correctAnswer": "La fresa",
+    "options": ["El plátano", "El arándano", "La uva", "La fresa"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estos metales produce una llama blanca muy brillante al quemarse?",
+    "correctAnswer": "Magnesio",
+    "options": ["Cobre", "Plomo", "Litio", "Magnesio"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "La coulrofobia es el miedo irracional a ¿qué?",
+    "correctAnswer": "Los payasos",
+    "options": ["Los cementerios", "Los payasos", "Las agujas", "Los túneles"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "Durante el Triunvirato romano del 42 a. C., ¿qué región de la República romana se le dio a Lépido?",
+    "correctAnswer": "Hispania",
+    "options": ["Asia", "Galia", "Hispania", "Italia"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuánto duró el Alzamiento de Varsovia durante la Segunda Guerra Mundial?",
+    "correctAnswer": "63 días",
+    "options": ["20 días", "224 días", "55 días", "63 días"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuánto mide un año luz?",
+    "correctAnswer": "9,461 billones de kilómetros",
+    "options": [
+      "1 UA",
+      "105,40 años terrestres",
+      "501,2 millones de millas",
+      "9,461 billones de kilómetros"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Con cuántos países tiene frontera Kirguistán?",
+    "correctAnswer": "4",
+    "options": ["1", "3", "4", "6"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué número de patas es biológicamente imposible que tenga un ciempiés?",
+    "correctAnswer": "100",
+    "options": ["100", "26", "50", "74"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántos objetos equivalen a un mol?",
+    "correctAnswer": "6,022 × 10^23",
+    "options": ["6,002 × 10^22", "6,002 × 10^23", "6,022 × 10^22", "6,022 × 10^23"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántos protones tiene un átomo de oxígeno?",
+    "correctAnswer": "Ocho",
+    "options": ["Ocho", "Cuatro", "Seis", "Dos"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántas sonatas escribió Ludwig van Beethoven?",
+    "correctAnswer": "32",
+    "options": ["21", "31", "32", "50"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuántos zeptómetros hay en un femtómetro?",
+    "correctAnswer": "1.000.000",
+    "options": ["1.000.000", "1.000.000.000", "10", "1000"],
+    "difficulty": "hard",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "Si plantaras las semillas de Quercus robur, ¿qué crecería?",
+    "correctAnswer": "Árboles",
+    "options": ["Flores", "Cereales", "Árboles", "Verduras"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "En 2012, el microestado de Liechtenstein, de habla alemana y situado en Europa central, tenía ¿cuántos habitantes?",
+    "correctAnswer": "36.600",
+    "options": ["2.400", "323.400", "36.600", "90.000"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "En física, la conservación de la energía y la conservación del momento son consecuencia de ¿cuál de estos?",
+    "correctAnswer": "Teorema de Noether",
+    "options": ["Teorema de Bell", "Teorema de Carnot", "Teorema de Noether", "Teorema de Wick"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "En física cuántica, ¿cuál de estas partículas subatómicas teóricas todavía no se ha observado?",
+    "correctAnswer": "Gravitón",
+    "options": ["Gluón", "Gravitón", "Neutrino tau", "Bosón Z"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "En la escala de Scoville, ¿cuál es la sustancia química más picante?",
+    "correctAnswer": "Resiniferatoxina",
+    "options": ["Capsaicina", "Dihidrocapsaicina", "Resiniferatoxina", "Tinyatoxina"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "De las Siete Maravillas del Mundo Antiguo, ¿cuál es la única que ha sobrevivido hasta hoy?",
+    "correctAnswer": "Gran Pirámide de Guiza",
+    "options": [
+      "Coloso de Rodas",
+      "Gran Pirámide de Guiza",
+      "Faro de Alejandría",
+      "Estatua de Zeus en Olimpia"
+    ],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué parte de Gales está el pueblo de Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch?",
+    "correctAnswer": "Anglesey",
+    "options": ["Anglesey", "Bridgend", "Pembrokeshire", "Wrexham"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿En qué año tuvo lugar la batalla de Verdún?",
+    "correctAnswer": "1916",
+    "options": ["1915", "1916", "1917", "1918"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "El Teniente, en Chile, es la mayor mina subterránea del mundo de ¿qué metal?",
+    "correctAnswer": "Cobre",
+    "options": ["Cobre", "Hierro", "Níquel", "Plata"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "La fibra muscular está formada por haces de pequeños orgánulos largos llamados…",
+    "correctAnswer": "miofibrillas",
+    "options": ["epimisio", "miocardio", "miofilamentos", "miofibrillas"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "El malva, que toma su nombre de la flor de la malva, es un tono de ¿qué color?",
+    "correctAnswer": "Morado",
+    "options": ["Marrón", "Rosa", "Morado", "Rojo"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "En la escala de Beaufort de la fuerza del viento, ¿qué nombre recibe el número 8?",
+    "correctAnswer": "Temporal",
+    "options": ["Brisa", "Temporal", "Huracán", "Tormenta"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "«Coquelicot», que originalmente era otra palabra para la amapola, es un tono de ¿qué color?",
+    "correctAnswer": "Rojo",
+    "options": ["Azul", "Verde", "Rosa", "Rojo"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Uagadugú es la capital de ¿qué país africano?",
+    "correctAnswer": "Burkina Faso",
+    "options": ["Burkina Faso", "República Centroafricana", "Senegal", "Zambia"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "El pianista Frédéric Chopin fue un compositor de ¿qué época musical?",
+    "correctAnswer": "Romanticismo",
+    "options": ["Barroco", "Clasicismo", "Renacimiento", "Romanticismo"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "Antes de 2018, ¿qué marca de coches era la única japonesa que había ganado las 24 Horas de Le Mans?",
+    "correctAnswer": "Mazda",
+    "options": ["Mazda", "Nissan", "Subaru", "Toyota"],
+    "difficulty": "hard",
+    "category": "Deportes"
+  },
+  {
+    "question": "Santorini es una isla que pertenece a ¿qué país europeo?",
+    "correctAnswer": "Grecia",
+    "options": ["Grecia", "Italia", "España", "Turquía"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "La esciofobia es el miedo a ¿qué?",
+    "correctAnswer": "Las sombras",
+    "options": ["Las luces brillantes", "Comer", "Las sombras", "Los transportes"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "España se formó en 1469 con la boda de Isabel I de Castilla y Fernando II de ¿qué otro reino ibérico?",
+    "correctAnswer": "Aragón",
+    "options": ["Aragón", "Galicia", "León", "Navarra"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "Los «islotes de Langerhans» se encuentran en ¿qué órgano humano?",
+    "correctAnswer": "Páncreas",
+    "options": ["Cerebro", "Riñón", "Hígado", "Páncreas"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "La Primavera Árabe fue una serie de protestas y rebeliones que empezó en ¿cuál de estos países árabes?",
+    "correctAnswer": "Túnez",
+    "options": ["Egipto", "Marruecos", "Siria", "Túnez"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué año se libró la batalla de Hastings?",
+    "correctAnswer": "1066",
+    "options": ["1066", "1204", "1420", "911"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué año ganó el Mazda 787B las 24 Horas de Le Mans?",
+    "correctAnswer": "1991",
+    "options": ["1987", "1990", "1991", "2000"],
+    "difficulty": "hard",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál de estas descripciones encaja mejor con el Quadrangularis Reversum?",
+    "correctAnswer": "Un instrumento de percusión",
+    "options": [
+      "Un edificio de la Universidad de Oxford",
+      "Un movimiento de ajedrez",
+      "Un teorema geométrico",
+      "Un instrumento de percusión"
+    ],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "El canal de Suez está en ¿qué país africano?",
+    "correctAnswer": "Egipto",
+    "options": ["Egipto", "Ghana", "Libia", "Nigeria"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cómo se conoce científicamente al gorila occidental de llanura?",
+    "correctAnswer": "Gorilla gorilla gorilla",
+    "options": [
+      "Gorilla beringei beringei",
+      "Gorilla beringei graueri",
+      "Gorilla gorilla diehli",
+      "Gorilla gorilla gorilla"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué temperatura puede alcanzar el núcleo del Sol?",
+    "correctAnswer": "15 millones de °C",
+    "options": ["15 millones de °C", "4.400 millones de °C", "521.093 °C", "El cero absoluto"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "El número decimal 31 en hexadecimal es…",
+    "correctAnswer": "1F",
+    "options": ["1B", "1F", "2E", "3D"],
+    "difficulty": "hard",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "El primer parque Legoland se inauguró en 1968 en ¿cuál de estas ciudades?",
+    "correctAnswer": "Billund (Dinamarca)",
+    "options": [
+      "Billund (Dinamarca)",
+      "Carlsbad (California)",
+      "Nagoya (Japón)",
+      "Winter Haven (Florida)"
+    ],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "El objetivo principal de la operación alemana «Fall Blau» (Caso Azul) en la Segunda Guerra Mundial era, en un principio, conquistar ¿qué?",
+    "correctAnswer": "El Cáucaso",
+    "options": ["El Cáucaso", "Crimea", "Stalingrado", "Vorónezh"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "La idea del «conjunto que contiene a todos los conjuntos que no se contienen a sí mismos» es una paradoja atribuida a ¿qué filósofo inglés?",
+    "correctAnswer": "Bertrand Russell",
+    "options": ["Alfred North Whitehead", "Bertrand Russell", "Francis Bacon", "John Locke"],
+    "difficulty": "hard",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿A qué dios se adoraba en el Panteón de Roma?",
+    "correctAnswer": "A cualquier dios que quisieran",
+    "options": ["A cualquier dios que quisieran", "A Atenea", "A Atenea y a Zeus", "A Zeus"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "El prefijo «sino-» (como en «sinoamericano») se usa para referirse a ¿qué país?",
+    "correctAnswer": "China",
+    "options": ["China", "India", "Japón", "Rusia"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "El término «ludita» se aplicó originalmente a trabajadores descontentos de ¿qué industria?",
+    "correctAnswer": "Textil",
+    "options": ["Cerámica", "Agricultura", "Minería", "Textil"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "La palabra «ciencia» viene del latín «scire», que significa…",
+    "correctAnswer": "saber",
+    "options": ["contar", "saber", "vivir", "medir"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "Las palabras «bungaló» y «champú» vienen de las lenguas de ¿qué país?",
+    "correctAnswer": "India",
+    "options": ["China", "Etiopía", "India", "Papúa Nueva Guinea"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿A qué familia lingüística pertenece el kazajo?",
+    "correctAnswer": "Túrquica",
+    "options": ["Indoeuropea", "Mongólica", "Túrquica", "Urálica"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Toussaint Louverture lideró una rebelión de esclavos que triunfó en ¿qué país?",
+    "correctAnswer": "Haití",
+    "options": ["Cuba", "Francia", "Haití", "Estados Unidos"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué atracción turística de Norteamérica recorre la empresa «Maid of the Mist»?",
+    "correctAnswer": "Las cataratas del Niágara",
+    "options": [
+      "Disney World",
+      "Las cataratas del Niágara",
+      "Whistler (Columbia Británica)",
+      "El Parque Nacional de Yosemite"
+    ],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué ave nace con garras en los dedos de las alas?",
+    "correctAnswer": "Hoazín",
+    "options": ["Casuario", "Cormorán", "Hoazín", "Ave secretario"],
+    "difficulty": "hard",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Qué produce el sonido del latido del corazón?",
+    "correctAnswer": "El cierre de las válvulas del corazón",
+    "options": [
+      "La sangre saliendo del corazón",
+      "El cierre de las válvulas del corazón",
+      "La contracción de las cavidades del corazón",
+      "La relajación de las cavidades del corazón"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué nombre común recibe el síndrome de estrés tibial medial?",
+    "correctAnswer": "Periostitis tibial",
+    "options": [
+      "Síndrome del túnel carpiano",
+      "Rodilla de ama de casa",
+      "Periostitis tibial",
+      "Codo de tenista"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Por qué logro ganó Albert Einstein el Premio Nobel en 1921?",
+    "correctAnswer": "El efecto fotoeléctrico",
+    "options": [
+      "El efecto fotoeléctrico",
+      "La relatividad",
+      "La dualidad onda-partícula",
+      "La energía del punto cero"
+    ],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué significa en español la frase latina «Veni, vidi, vici»?",
+    "correctAnswer": "Llegué, vi, vencí",
+    "options": [
+      "Llegué, vi, vencí",
+      "Vida, libertad y felicidad",
+      "Pasado, presente y futuro",
+      "No ver el mal, no oír el mal, no hablar el mal"
+    ],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué significa el nombre científico de Anomalocaris, una criatura marina del periodo Cámbrico?",
+    "correctAnswer": "Gamba anormal",
+    "options": ["Gamba anormal", "Almeja anómala", "Pez deforme", "Cangrejo extraño"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué elemento de la tabla periódica tiene 92 electrones?",
+    "correctAnswer": "Uranio",
+    "options": ["Hidrógeno", "Hierro", "Azufre", "Uranio"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué tiene de especial el lago Titicaca?",
+    "correctAnswer": "Es el lago navegable más alto",
+    "options": [
+      "Es el lago más profundo del mundo",
+      "Es el lago navegable más alto",
+      "Es el lago más largo del mundo",
+      "Permanece helado todo el año"
+    ],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el nombre científico del lobo gris?",
+    "correctAnswer": "Canis lupus",
+    "options": ["Canis aureus", "Canis latrans", "Canis lupus", "Canis lupus lycaon"],
+    "difficulty": "hard",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Cuál es la superficie de la Ciudad del Vaticano?",
+    "correctAnswer": "0,44 km²",
+    "options": ["0,10 km²", "0,44 km²", "0,86 km²", "12,00 km²"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuántas crías tiene de media una camada de chinchillas?",
+    "correctAnswer": "2-3",
+    "options": ["10-15", "15-18", "2-3", "5-8"],
+    "difficulty": "hard",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Cuál es la capital de las Bermudas?",
+    "correctAnswer": "Hamilton",
+    "options": ["Hamilton", "La Habana", "San Juan", "Santo Domingo"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Burkina Faso?",
+    "correctAnswer": "Uagadugú",
+    "options": ["Abiyán", "Uagadugú", "Yamusukro", "Yaundé"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Mauricio?",
+    "correctAnswer": "Port Louis",
+    "options": ["Port Louis", "Port Moresby", "Port Vila", "Puerto Príncipe"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Surinam?",
+    "correctAnswer": "Paramaribo",
+    "options": ["Antananarivo", "Paramaribo", "Sucre", "Tegucigalpa"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la cuarta cifra de π?",
+    "correctAnswer": "1",
+    "options": ["1", "2", "3", "4"],
+    "difficulty": "hard",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuál es la ciudad más grande y capital comercial de Sri Lanka?",
+    "correctAnswer": "Colombo",
+    "options": ["Colombo", "Kandy", "Moratuwa", "Negombo"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el lago de agua dulce más grande por volumen?",
+    "correctAnswer": "Lago Baikal",
+    "options": ["Lago Baikal", "Lago Hurón", "Lago Míchigan", "Lago Superior"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el puente más largo del mundo?",
+    "correctAnswer": "Gran Puente de Danyang–Kunshan (China)",
+    "options": [
+      "Gran Puente de Danyang–Kunshan (China)",
+      "Puente de la Calzada del Rey Fahd I (Arabia Saudí)",
+      "Calzada del lago Pontchartrain (Estados Unidos)",
+      "Puente Sultán Abdul Halim Muadzam Shah (Malasia)"
+    ],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es la fórmula molecular de la glucosa?",
+    "correctAnswer": "C6H12O6",
+    "options": ["C2H4O2", "C6H12O6", "CH4", "K+"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la fórmula molecular del ozono?",
+    "correctAnswer": "O3",
+    "options": ["C6H2O6", "N2O", "O3", "SO4"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál era en 2010 la nación de mayoría musulmana con más habitantes?",
+    "correctAnswer": "Indonesia",
+    "options": ["Indonesia", "Irán", "Arabia Saudí", "Sudán"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cómo se llama la ilusión auditiva de una nota que parece subir sin parar?",
+    "correctAnswer": "Tono de Shepard",
+    "options": ["Efecto Fransen", "Ilusión del glissando", "Efecto McGurk", "Tono de Shepard"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cómo se llama la región rocosa que ocupa gran parte del este de Canadá?",
+    "correctAnswer": "Escudo canadiense",
+    "options": ["Montes Apalaches", "Escudo canadiense", "Himalaya", "Montañas Rocosas"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cómo se llama la moneda de Etiopía?",
+    "correctAnswer": "Birr",
+    "options": ["Birr", "Dírham", "Rand", "Dólar estadounidense"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cómo se llaman los antiguos y ricos caladeros frente a la isla de Terranova, en Canadá?",
+    "correctAnswer": "Gran Banco de Terranova",
+    "options": [
+      "Gran Banco de Terranova",
+      "Gran Barrera de Coral",
+      "Bahía de Hudson",
+      "Fosa de las Marianas"
+    ],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cómo se llama la curva plana que propuso Descartes para desafiar las técnicas de Fermat para hallar extremos?",
+    "correctAnswer": "Folium de Descartes",
+    "options": [
+      "Coordenadas cartesianas",
+      "Helicoide de Descartes",
+      "Paraboloide elíptico de Descartes",
+      "Folium de Descartes"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuál es la palabra árabe para «luna», escrita con nuestro alfabeto?",
+    "correctAnswer": "Qamar",
+    "options": ["Kawkab", "Najma", "Qamar", "Shams"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es la palabra china para «avión», escrita con nuestro alfabeto?",
+    "correctAnswer": "Feiji",
+    "options": ["Feiji", "Huojian", "Qiche", "Zongxian"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué número es igual en grados Celsius y en Fahrenheit?",
+    "correctAnswer": "-40",
+    "options": ["-39", "-40", "-42", "32"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el nombre científico del homínido extinto conocido como «Lucy»?",
+    "correctAnswer": "Australopithecus afarensis",
+    "options": [
+      "Australopithecus afarensis",
+      "Australopithecus africanus",
+      "Australopithecus antaris",
+      "Australopithecus architeuthis"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el nombre científico del guepardo?",
+    "correctAnswer": "Acinonyx jubatus",
+    "options": ["Acinonyx jubatus", "Felis catus", "Lynx rufus", "Panthera onca"],
+    "difficulty": "hard",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Cuál es el nombre científico, en latín, de la rótula?",
+    "correctAnswer": "Patella",
+    "options": ["Fémur", "Foramen magnum", "Patella", "Escápula"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la segunda ciudad más grande de Lituania?",
+    "correctAnswer": "Kaunas",
+    "options": ["Kaunas", "Klaipėda", "Panevėžys", "Vilna"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el número más pequeño que se puede expresar como suma de dos cubos positivos de dos formas distintas?",
+    "correctAnswer": "1729",
+    "options": ["1729", "4104", "561", "91"],
+    "difficulty": "hard",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuál es la unidad del Sistema Internacional para la intensidad luminosa?",
+    "correctAnswer": "Candela",
+    "options": ["Candela", "Culombio", "Faraday", "Lumen"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la unidad de inductancia eléctrica?",
+    "correctAnswer": "Henrio",
+    "options": ["Culombio", "Henrio", "Mho", "Weber"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el país con menos habitantes del mundo?",
+    "correctAnswer": "Ciudad del Vaticano",
+    "options": ["Liechtenstein", "Islas Marshall", "Nauru", "Ciudad del Vaticano"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué microestado se considera que tiene la constitución más antigua que sigue en vigor?",
+    "correctAnswer": "San Marino",
+    "options": ["Andorra", "Mónaco", "San Cristóbal y Nieves", "San Marino"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué principio de la física relaciona el flujo eléctrico total que sale de una superficie cerrada con la carga que encierra esa superficie?",
+    "correctAnswer": "Ley de Gauss",
+    "options": ["Ley de Ampère", "Ley de Biot-Savart", "Ley de Faraday", "Ley de Gauss"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿A qué familia científica pertenece el protelo (lobo de tierra)?",
+    "correctAnswer": "Hiénidos",
+    "options": ["Cánidos", "Eupléridos", "Félidos", "Hiénidos"],
+    "difficulty": "hard",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Qué tipo de animal es un bonobo?",
+    "correctAnswer": "Un simio",
+    "options": ["Un simio", "Un león", "Un loro", "Un gato montés"],
+    "difficulty": "hard",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Qué encontraron en 1946 dos jóvenes pastores cerca de una cueva?",
+    "correctAnswer": "Los manuscritos del mar Muerto",
+    "options": [
+      "Los manuscritos del mar Muerto",
+      "Ovejas",
+      "El cofre de Barbanegra",
+      "El primer durmiente de la cueva de Oaxaca"
+    ],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál fue el objetivo de la «Revolución de los Paraguas» de Hong Kong en 2014?",
+    "correctAnswer": "Un sufragio universal auténtico",
+    "options": [
+      "Conseguir la independencia",
+      "Un sufragio universal auténtico",
+      "Volver al dominio británico",
+      "Bajar los impuestos"
+    ],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál fue el nombre en clave de la invasión aliada del sur de Francia el 15 de agosto de 1944?",
+    "correctAnswer": "Operación Dragón",
+    "options": [
+      "Operación Dragón",
+      "Operación Market Garden",
+      "Operación Overlord",
+      "Operación Torch"
+    ],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál fue la última colonia que cedió Reino Unido, marcando el final del Imperio británico?",
+    "correctAnswer": "Hong Kong",
+    "options": ["Australia", "Hong Kong", "India", "Irlanda"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cómo se llamó la ofensiva alemana de octubre de 1941 para tomar Moscú antes del invierno?",
+    "correctAnswer": "Operación Tifón",
+    "options": ["Fall Blau", "Operación Barbarroja", "Operación Girasol", "Operación Tifón"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál era el nombre original de Ciudad Ho Chi Minh?",
+    "correctAnswer": "Saigón",
+    "options": ["Angkor Wat", "Dar es Salaam", "Hanói", "Saigón"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál era el nombre original de la ciudad de Nueva York?",
+    "correctAnswer": "Nueva Ámsterdam",
+    "options": ["Nueva Ámsterdam", "Nueva Londres", "Nueva París", "Nueva Roma"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál era el verdadero nombre del líder nacional albanés Skanderbeg?",
+    "correctAnswer": "Gjergj Kastrioti",
+    "options": ["Diturak Zhulati", "Gjergj Kastrioti", "Iskander Bejko", "Mirash Krasniki"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué año nació la reina Isabel II?",
+    "correctAnswer": "1926",
+    "options": ["1923", "1926", "1929", "1930"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿En qué año se firmó la Declaración de Independencia de Estados Unidos?",
+    "correctAnswer": "1776",
+    "options": ["1774", "1775", "1776", "1777"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo empezó la Guerra de la Independencia Española?",
+    "correctAnswer": "1808",
+    "options": ["1806", "1808", "1809", "1810"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo empezó la Revolución francesa?",
+    "correctAnswer": "5 de mayo de 1789",
+    "options": [
+      "5 de abril de 1789",
+      "12 de abril de 1789",
+      "5 de mayo de 1789",
+      "6 de mayo de 1799"
+    ],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo se fundó «YouTube»?",
+    "correctAnswer": "14 de febrero de 2005",
+    "options": [
+      "14 de febrero de 2005",
+      "19 de julio de 2009",
+      "22 de mayo de 2004",
+      "12 de septiembre de 2005"
+    ],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿En qué año cumplió Finlandia 100 años de independencia?",
+    "correctAnswer": "2017",
+    "options": ["2015", "2016", "2017", "2018"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo se adoptó por primera vez el calendario gregoriano?",
+    "correctAnswer": "1582",
+    "options": ["1501", "1555", "1582", "1623"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo se fundó la ciudad de Roma, en Italia?",
+    "correctAnswer": "753 a. C.",
+    "options": ["524 a. C.", "697 a. C.", "753 a. C.", "902 a. C."],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué localidad de La Coruña está la sede de «Inditex», el mayor grupo de moda del mundo?",
+    "correctAnswer": "Arteixo",
+    "options": ["Ordes", "Arteixo", "Muxía", "Sanxenxo"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿En qué parte del cuerpo humano está la glándula pineal?",
+    "correctAnswer": "El cerebro",
+    "options": ["El cerebro", "El pecho", "La ingle", "La garganta"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Dónde está la ciudad de Haarlem?",
+    "correctAnswer": "Países Bajos",
+    "options": ["Alemania", "Suiza", "Países Bajos", "Estados Unidos"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Dónde nació Napoleón Bonaparte?",
+    "correctAnswer": "Córcega",
+    "options": ["Bretaña", "Córcega", "Normandía", "París"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué rey de Inglaterra tuvo que hacer frente a la Revuelta de los Campesinos de 1381?",
+    "correctAnswer": "Ricardo II",
+    "options": ["Eduardo II", "Eduardo III", "Enrique IV", "Ricardo II"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué constelación contiene el centro de la Vía Láctea?",
+    "correctAnswer": "Sagitario",
+    "options": ["Capricornio", "Ofiuco", "Sagitario", "Escorpio"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿En qué país tuvo lugar la rebelión de Eureka, una lucha de 1856 contra el dominio colonial?",
+    "correctAnswer": "Australia",
+    "options": ["Australia", "Brasil", "Canadá", "India"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué país está completamente rodeado por Sudáfrica?",
+    "correctAnswer": "Lesoto",
+    "options": ["Botsuana", "Lesoto", "Suazilandia", "Zimbabue"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿En qué país está el río Taedong?",
+    "correctAnswer": "Corea del Norte",
+    "options": ["China", "Japón", "Corea del Norte", "Corea del Sur"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué país NO formó parte de la antigua Yugoslavia?",
+    "correctAnswer": "Albania",
+    "options": ["Albania", "Croacia", "Macedonia", "Serbia"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué jugadora ganó la medalla de oro individual de tenis de mesa en los Juegos Olímpicos de 2016?",
+    "correctAnswer": "Ding Ning (China)",
+    "options": [
+      "Ai Fukuhara (Japón)",
+      "Ding Ning (China)",
+      "Li Xiaoxia (China)",
+      "Song Kim (Corea del Norte)"
+    ],
+    "difficulty": "hard",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál de estos NO es un país de África?",
+    "correctAnswer": "Guyana",
+    "options": ["Guyana", "Liberia", "Senegal", "Somalia"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el nombre químico de H2O?",
+    "correctAnswer": "Monóxido de dihidrógeno",
+    "options": [
+      "Cloruro de amonio",
+      "Carbonato de sodio anhidro",
+      "Monóxido de dihidrógeno",
+      "Dióxido de manganeso"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el lago de agua dulce más grande del mundo?",
+    "correctAnswer": "Lago Superior",
+    "options": ["Mar Caspio", "Lago Hurón", "Lago Míchigan", "Lago Superior"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué luna es el único satélite del Sistema Solar con una atmósfera densa?",
+    "correctAnswer": "Titán",
+    "options": ["Calisto", "Europa", "Miranda", "Titán"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuáles de estas son células del sistema inmunitario adaptativo?",
+    "correctAnswer": "Linfocitos T citotóxicos",
+    "options": [
+      "Linfocitos T citotóxicos",
+      "Células dendríticas",
+      "Células asesinas naturales",
+      "Glóbulos blancos"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estos países sin salida al mar está totalmente rodeado por otro país?",
+    "correctAnswer": "Lesoto",
+    "options": ["Burkina Faso", "Lesoto", "Luxemburgo", "Mongolia"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos idiomas NO usa el género en su gramática?",
+    "correctAnswer": "Turco",
+    "options": ["Danés", "Alemán", "Polaco", "Turco"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál de estos matemáticos hizo grandes aportaciones a la teoría de juegos?",
+    "correctAnswer": "John von Neumann",
+    "options": ["Carl Friedrich Gauss", "John von Neumann", "Leonhard Euler", "Stefan Banach"],
+    "difficulty": "hard",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuál de estas lenguas de la India no pertenece a la familia indoeuropea?",
+    "correctAnswer": "Tamil",
+    "options": ["Hindi", "Panyabí", "Tamil", "Urdu"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál de estas ciudades está a 4° de longitud este?",
+    "correctAnswer": "Ámsterdam",
+    "options": ["Ámsterdam", "Hong Kong", "Río de Janeiro", "Toronto"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estas ciudades NO está en Inglaterra?",
+    "correctAnswer": "Edimburgo",
+    "options": ["Edimburgo", "Mánchester", "Oxford", "Southampton"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos países NO forma parte del continente asiático?",
+    "correctAnswer": "Surinam",
+    "options": ["Georgia", "Rusia", "Singapur", "Surinam"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estas cosas NO desarrolló el matemático Leonhard Euler?",
+    "correctAnswer": "Una mejora de la transformada rápida de Fourier",
+    "options": [
+      "Una fórmula que relaciona vértices, aristas y caras de un grafo",
+      "Un método para resolver ecuaciones diferenciales de primer orden",
+      "Una identidad que relaciona los números e, π e i",
+      "Una mejora de la transformada rápida de Fourier"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuál de estas NO es una ciudad de la India?",
+    "correctAnswer": "Islamabad",
+    "options": ["Ahmedabad", "Ghaziabad", "Hyderabad", "Islamabad"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estas NO es una provincia de China?",
+    "correctAnswer": "Yangtsé",
+    "options": ["Fujian", "Guangdong", "Sichuan", "Yangtsé"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estas NO es una placa tectónica real?",
+    "correctAnswer": "Placa Atlántica",
+    "options": ["Placa Atlántica", "Placa Euroasiática", "Placa de Nazca", "Placa Norteamericana"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos es un dispositivo semiconductor que amplifica?",
+    "correctAnswer": "Transistor",
+    "options": ["Unión P-N", "Diodo", "Transistor", "Tubo"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estos es un codón de parada en el ADN?",
+    "correctAnswer": "TAA",
+    "options": ["ACA", "ACT", "GTA", "TAA"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estas es una moneda oficial de las Islas Cook?",
+    "correctAnswer": "Dólar neozelandés",
+    "options": [
+      "Dólar australiano",
+      "Libra esterlina",
+      "Dólar neozelandés",
+      "Dólar estadounidense"
+    ],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos sirve para demostrar que la Tierra gira sobre un eje?",
+    "correctAnswer": "Péndulo de Foucault",
+    "options": ["Péndulo de Foucault", "Polaris", "Reloj de sol", "Placas tectónicas"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué cargo NO ocupó el astrónomo y físico Isaac Newton?",
+    "correctAnswer": "Topógrafo de la ciudad de Londres",
+    "options": [
+      "Miembro del Parlamento",
+      "Profesor de Matemáticas",
+      "Topógrafo de la ciudad de Londres",
+      "Director de la Casa de la Moneda real"
+    ],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál de estos físicos teóricos predijo por primera vez la existencia de la antimateria?",
+    "correctAnswer": "Paul Dirac",
+    "options": ["Albert Einstein", "Niels Bohr", "Paul Dirac", "Werner Heisenberg"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál de estas empresas suecas se fundó en 1943?",
+    "correctAnswer": "IKEA",
+    "options": ["Clas Ohlson", "H&M", "IKEA", "Lindex"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el término científico del «dolor de cabeza por helado» (congelación cerebral)?",
+    "correctAnswer": "Ganglioneuralgia esfenopalatina",
+    "options": [
+      "Amaranthus retroflexus",
+      "Amblyomma americanum",
+      "Hyacinthoides italica",
+      "Ganglioneuralgia esfenopalatina"
+    ],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué río se represó para crear el lago Gatún y el canal de Panamá?",
+    "correctAnswer": "Río Chagres",
+    "options": ["Río Chagres", "Río Chepo", "Río Chucunaque", "Río Tuira"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué unidad científica lleva el nombre de un noble italiano?",
+    "correctAnswer": "Voltio",
+    "options": ["Hercio", "Ohmio", "Pascal", "Voltio"],
+    "difficulty": "hard",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué especie es una «gallina de montaña»?",
+    "correctAnswer": "Una rana",
+    "options": ["Una gallina", "Una mosca", "Una rana", "Un caballo"],
+    "difficulty": "hard",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Quién fundó la Khan Academy?",
+    "correctAnswer": "Sal Khan",
+    "options": ["Adel Khan", "Ben Khan", "Kitt Khan", "Sal Khan"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Quién inventó en 1738 la «lanzadera volante», uno de los grandes avances de la industrialización del tejido?",
+    "correctAnswer": "John Kay",
+    "options": ["James Hargreaves", "John Deere", "John Kay", "Richard Arkwright"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién fue el primer hombre en viajar dos veces al espacio?",
+    "correctAnswer": "Gus Grissom",
+    "options": ["Charles Conrad", "Gus Grissom", "Vladimir Komarov", "Yuri Gagarin"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién fue el primer hombre en viajar al espacio?",
+    "correctAnswer": "Yuri Gagarin",
+    "options": ["Buzz Aldrin", "Neil Armstrong", "Virgil Ivan «Gus» Grissom", "Yuri Gagarin"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿A qué filósofo griego se asocia la frase «Solo sé que no sé nada»?",
+    "correctAnswer": "Sócrates",
+    "options": ["Aristóteles", "Platón", "Pitágoras", "Sócrates"],
+    "difficulty": "hard",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Con qué país comparte Francia su frontera terrestre más larga?",
+    "correctAnswer": "Brasil",
+    "options": ["Brasil", "Canadá", "Alemania", "España"],
+    "difficulty": "hard",
+    "category": "Geografía"
+  },
+  {
+    "question": "La xantofobia es el miedo a ¿qué color?",
+    "correctAnswer": "Amarillo",
+    "options": ["Azul", "Verde", "Rojo", "Amarillo"],
+    "difficulty": "hard",
+    "category": "Cultura general"
+  },
+  {
+    "question": "La «goma arábiga» es una goma natural formada por la savia endurecida de ¿qué especie de árbol?",
+    "correctAnswer": "Acacia",
+    "options": ["Acacia", "Eucalipto", "Ficus", "Palmera"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Un animal carnívoro come carne. ¿Qué come un animal nucívoro?",
+    "correctAnswer": "Frutos secos",
+    "options": ["Fruta", "Nada", "Frutos secos", "Algas"],
+    "difficulty": "medium",
+    "category": "Animales"
+  },
+  {
+    "question": "Un doctor con un PhD es doctor en ¿qué?",
+    "correctAnswer": "Filosofía",
+    "options": ["Filosofía", "Frenología", "Fisioterapia", "Psicología"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "En la bandera nacional de ¿qué país aparece un león con una espada?",
+    "correctAnswer": "Sri Lanka",
+    "options": ["Albania", "Moldavia", "Sri Lanka", "Zambia"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "Una constante matemática, conocida como «el número áureo», se representa más a menudo con ¿qué letra griega?",
+    "correctAnswer": "Φ (fi)",
+    "options": ["Φ (fi)", "Ψ (psi)", "Τ (tau)", "π (pi)"],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "El positrón es la antipartícula del…",
+    "correctAnswer": "electrón",
+    "options": ["electrón", "neutrón", "fotón", "protón"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "Tras su derrota en la batalla de Waterloo, Napoleón Bonaparte fue desterrado a ¿qué isla?",
+    "correctAnswer": "Santa Elena",
+    "options": ["Canarias", "Córcega", "Elba", "Santa Elena"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "Todos estos países tienen reclamaciones oficiales de territorio en la Antártida EXCEPTO:",
+    "correctAnswer": "Estados Unidos",
+    "options": ["Australia", "Chile", "Noruega", "Estados Unidos"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "Un organismo «heliotrópico» tiende a moverse hacia ¿cuál de estas cosas?",
+    "correctAnswer": "La luz",
+    "options": ["La luz", "El polen", "Los árboles", "El agua"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿A qué profundidad se debe hacer una parada de descompresión, o de seguridad, en una inmersión típica de buceo?",
+    "correctAnswer": "5 metros",
+    "options": ["5 metros", "7,5 metros", "15 metros", "23 metros"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿A qué elemento de la tabla periódica corresponde el símbolo Au?",
+    "correctAnswer": "Oro",
+    "options": ["Oro", "Níquel", "Oxígeno", "Plata"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "La fabricante de ordenadores Compaq fue adquirida en 2002 por 25.000 millones de dólares. ¿Por qué empresa?",
+    "correctAnswer": "Hewlett-Packard",
+    "options": ["Asus", "Dell", "Hewlett-Packard", "Toshiba"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "El síndrome de Down suele estar causado por una copia extra de ¿qué cromosoma?",
+    "correctAnswer": "21",
+    "options": ["15", "21", "23", "24"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "Durante las invasiones mongolas de Japón, ¿qué detuvo sobre todo a los barcos mongoles?",
+    "correctAnswer": "Los tifones",
+    "options": ["Una crisis económica", "Los samuráis", "Los tornados", "Los tifones"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "Edson Arantes do Nascimento es el nombre completo de ¿qué legendario futbolista?",
+    "correctAnswer": "Pelé",
+    "options": ["Pelé", "Romário", "Ronaldinho", "Zico"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Por qué «se ríe» una hiena manchada?",
+    "correctAnswer": "Por nerviosismo",
+    "options": ["Por agresividad", "Por emoción", "Por agotamiento", "Por nerviosismo"],
+    "difficulty": "medium",
+    "category": "Animales"
+  },
+  {
+    "question": "Gibraltar, situado justo al sur de la península ibérica, es un territorio de ¿qué país de Europa occidental?",
+    "correctAnswer": "Reino Unido",
+    "options": ["Francia", "Portugal", "España", "Reino Unido"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuántos torneos de Roland Garros ganó Björn Borg?",
+    "correctAnswer": "6",
+    "options": ["2", "4", "6", "9"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuántos dientes de leche tiene en total un niño o una niña?",
+    "correctAnswer": "20",
+    "options": ["10", "15", "20", "25"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántos libros tienen los Elementos de geometría de Euclides?",
+    "correctAnswer": "13",
+    "options": ["10", "13", "17", "8"],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Con cuántos países tiene España frontera terrestre?",
+    "correctAnswer": "5",
+    "options": ["2", "3", "4", "5"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuántos grados Fahrenheit son 100 grados Celsius?",
+    "correctAnswer": "212",
+    "options": ["100", "212", "326", "451"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántos corazones tiene un pulpo?",
+    "correctAnswer": "Tres",
+    "options": ["Cuatro", "Uno", "Tres", "Dos"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuántos estados tiene Australia?",
+    "correctAnswer": "6",
+    "options": ["5", "6", "7", "8"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuántos husos horarios tiene Rusia?",
+    "correctAnswer": "11",
+    "options": ["11", "2", "5", "8"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuántos años duró la guerra de los Cien Años?",
+    "correctAnswer": "116",
+    "options": ["100", "101", "116", "90"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuántos ceros tiene un gúgol?",
+    "correctAnswer": "100",
+    "options": ["1.000", "1.000.000", "10", "100"],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Qué edad tiene el universo?",
+    "correctAnswer": "13.800 millones de años",
+    "options": [
+      "13.800 millones de años",
+      "16.200 millones de años",
+      "4.500 millones de años",
+      "7.900 millones de años"
+    ],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "En 2016, ¿quién ganó el Mundial de Constructores de Fórmula 1 por tercera vez consecutiva?",
+    "correctAnswer": "Mercedes-AMG Petronas",
+    "options": [
+      "McLaren Honda",
+      "Mercedes-AMG Petronas",
+      "Red Bull Racing Renault",
+      "Scuderia Ferrari"
+    ],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "En química, ¿cuántos isómeros tiene el butanol (C4H9OH)?",
+    "correctAnswer": "4",
+    "options": ["3", "4", "5", "6"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "En psicología, ¿qué necesidad aparece más arriba en la pirámide de necesidades de Maslow?",
+    "correctAnswer": "Estima",
+    "options": ["Estima", "Amor", "Fisiológicas", "Seguridad"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "En aeronáutica, los flaps y los slats sirven para controlar ¿qué en un avión?",
+    "correctAnswer": "La sustentación",
+    "options": ["La resistencia", "La sustentación", "El empuje", "El peso"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "Si en la antigua Grecia tu oficio fuera «hippeus», ¿cuál de estas cosas tendrías?",
+    "correctAnswer": "Un caballo",
+    "options": ["Un barco", "Una guitarra", "Un caballo", "Un telar"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "En biología humana, un ritmo circadiano dura aproximadamente ¿cuántas horas?",
+    "correctAnswer": "24",
+    "options": ["16", "24", "32", "8"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "En el plano complejo, multiplicar por i gira un número, en sentido contrario a las agujas del reloj, ¿cuántos grados?",
+    "correctAnswer": "90",
+    "options": ["0", "180", "270", "90"],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "En el sistema hexadecimal, ¿qué viene después del 9?",
+    "correctAnswer": "La letra A",
+    "options": ["10", "16", "La letra A", "El número 0"],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿En qué diálogo se defendió Sócrates ante el tribunal de Atenas?",
+    "correctAnswer": "La apología",
+    "options": ["La apología", "Eutifrón", "Las leyes", "La república"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué año ganó el Steaua de Bucarest la Copa de Europa (hoy Liga de Campeones) contra el FC Barcelona?",
+    "correctAnswer": "1986",
+    "options": ["1982", "1986", "1989", "1990"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿En qué año se fundó McDonald's?",
+    "correctAnswer": "1955",
+    "options": ["1947", "1951", "1955", "1964"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿En qué año se levantó por primera vez el famoso cartel de Hollywood, de unos 14 metros de alto?",
+    "correctAnswer": "1923",
+    "options": ["1903", "1913", "1923", "1933"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué condado inglés está Stonehenge?",
+    "correctAnswer": "Wiltshire",
+    "options": ["Cumbria", "Herefordshire", "Somerset", "Wiltshire"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "El lago Titicaca está situado entre ¿qué dos países?",
+    "correctAnswer": "Perú y Bolivia",
+    "options": ["India y Bangladés", "Kenia y Uganda", "México y Estados Unidos", "Perú y Bolivia"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "En la tabla periódica, ¿cuál es el símbolo del estaño?",
+    "correctAnswer": "Sn",
+    "options": ["Na", "Ni", "Sn", "Ti"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿En qué continente o continentes está todo el territorio de España, contando todas sus tierras?",
+    "correctAnswer": "Europa y África",
+    "options": ["Europa", "Europa y África", "Europa y Asia", "Europa, África y Asia"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué día empezó el intento de golpe de Estado de 1991 en la Unión Soviética?",
+    "correctAnswer": "19 de agosto",
+    "options": ["19 de agosto", "21 de agosto", "24 de diciembre", "26 de diciembre"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "Rolex es una empresa especializada en ¿qué tipo de producto?",
+    "correctAnswer": "Relojes",
+    "options": ["Coches", "Ordenadores", "Material deportivo", "Relojes"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Tetsuya Fujita fue un científico que desarrolló la escala de ¿qué fenómeno natural?",
+    "correctAnswer": "Tornados",
+    "options": ["Terremotos", "Huracanes", "Tornados", "Volcanes"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "La «tibia» se encuentra en ¿qué parte del cuerpo?",
+    "correctAnswer": "Pierna",
+    "options": ["Brazo", "Mano", "Cabeza", "Pierna"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "La batalla del Somme, en la Primera Guerra Mundial, tuvo lugar en ¿qué país?",
+    "correctAnswer": "Francia",
+    "options": ["Austria", "Francia", "Alemania", "Italia"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué arquitecto diseñó la Casa de la Cascada (Fallingwater), en Pensilvania?",
+    "correctAnswer": "Frank Lloyd Wright",
+    "options": ["Antoni Gaudí", "Frank Gehry", "Frank Lloyd Wright", "Le Corbusier"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "La Medalla Fields, uno de los premios más codiciados de las matemáticas, se concede cada ¿cuántos años?",
+    "correctAnswer": "4",
+    "options": ["3", "4", "5", "6"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Gambia es un país que se encuentra en ¿qué continente?",
+    "correctAnswer": "África",
+    "options": ["África", "Asia", "Europa", "Sudamérica"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿En qué año empezó la guerra de Corea?",
+    "correctAnswer": "1950",
+    "options": ["1912", "1945", "1950", "1960"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "El Principado de Sealand es una micronación no reconocida frente a las costas de ¿qué país?",
+    "correctAnswer": "Reino Unido",
+    "options": ["Argentina", "Australia", "Japón", "Reino Unido"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "Los Pirineos están en la frontera de ¿qué dos países?",
+    "correctAnswer": "Francia y España",
+    "options": ["Francia y España", "Italia y Suiza", "Noruega y Suecia", "Rusia y Ucrania"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "El Sol está formado sobre todo por ¿qué dos elementos?",
+    "correctAnswer": "Hidrógeno y helio",
+    "options": [
+      "Carbono y helio",
+      "Carbono y nitrógeno",
+      "Hidrógeno y helio",
+      "Hidrógeno y nitrógeno"
+    ],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "La guerra de los Treinta Años terminó con ¿qué tratado?",
+    "correctAnswer": "Paz de Westfalia",
+    "options": ["Paz de Praga", "Paz de Westfalia", "Tratado de París", "Tratado de Versalles"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "La sede de la Organización Mundial de la Salud está en ¿qué país europeo?",
+    "correctAnswer": "Suiza",
+    "options": ["Bélgica", "Francia", "Suiza", "Reino Unido"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿De qué nacionalidad era el creador de la máquina y el cifrado Enigma?",
+    "correctAnswer": "Alemana",
+    "options": ["Estadounidense", "Británica", "Alemana", "Polaca"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "El plato llamado fugu se prepara con ¿qué familia de peces?",
+    "correctAnswer": "Pez globo",
+    "options": ["Lubina", "Caballa", "Pez globo", "Salmón"],
+    "difficulty": "medium",
+    "category": "Animales"
+  },
+  {
+    "question": "Todas estas provincias españolas están en el norte de España, excepto:",
+    "correctAnswer": "Murcia",
+    "options": ["Asturias", "León", "Murcia", "Navarra"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "La antigua ciudad prusiana oriental de Königsberg es hoy ¿qué ciudad rusa?",
+    "correctAnswer": "Kaliningrado",
+    "options": ["Kaliningrado", "Kazán", "Krasnodar", "Kursk"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuántos lóbulos tiene el pulmón derecho humano?",
+    "correctAnswer": "3",
+    "options": ["1", "2", "3", "4"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "El húmero, el radio y el cúbito se unen para formar ¿qué articulación?",
+    "correctAnswer": "El codo",
+    "options": ["El tobillo", "El codo", "La rodilla", "El hombro"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "La sembradora fue inventada por ¿qué inventor británico?",
+    "correctAnswer": "Jethro Tull",
+    "options": ["Charles Babbage", "Isaac Newton", "J. J. Thomson", "Jethro Tull"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "El término inglés «scientist» («científico») se acuñó en ¿qué año?",
+    "correctAnswer": "1833",
+    "options": ["1796", "1833", "1933", "1942"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "Las localidades de Brugelette, Arlon y Ath están en ¿qué país?",
+    "correctAnswer": "Bélgica",
+    "options": ["Andorra", "Bélgica", "Francia", "Luxemburgo"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "Redondeando al minuto, ¿cuánto tarda la luz en viajar del Sol a la Tierra?",
+    "correctAnswer": "8 minutos",
+    "options": ["12 minutos", "2 minutos", "6 minutos", "8 minutos"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Con qué nombre fue elegido papa Rodrigo Borgia?",
+    "correctAnswer": "Alejandro VI",
+    "options": ["Alejandro VI", "Juan Pablo II", "Pío VII", "Rodrigo I"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué frase latina significa más o menos «aprovecha el día»?",
+    "correctAnswer": "Carpe diem",
+    "options": ["Carpe diem", "Memento mori", "Plus ultra", "Sic semper tyrannis"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿De qué están hechas las escamas de todas las serpientes y de la mayoría de los lagartos?",
+    "correctAnswer": "Queratina",
+    "options": ["Anquiloglosia", "Ecdisis", "Epidermis", "Queratina"],
+    "difficulty": "medium",
+    "category": "Animales"
+  },
+  {
+    "question": "¿En qué ciudad está el Ejército de Terracota?",
+    "correctAnswer": "Xi'an",
+    "options": ["Pekín", "Hong Kong", "Shanghái", "Xi'an"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué país fue la sede de los Juegos Olímpicos de Invierno de 2014?",
+    "correctAnswer": "Rusia",
+    "options": ["Canadá", "Alemania", "Rusia", "Estados Unidos"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Hacia qué dirección mira la Estatua de la Libertad?",
+    "correctAnswer": "Sureste",
+    "options": ["Noreste", "Noroeste", "Sureste", "Suroeste"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cómo llaman los neerlandeses a su idioma?",
+    "correctAnswer": "Nederlands",
+    "options": ["Dansk", "Deutsch", "Hollander", "Nederlands"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué raza de perro es una de las más antiguas y existe desde antes del año 400 a. C.?",
+    "correctAnswer": "Carlino",
+    "options": ["Bóxer", "Bulldog", "Chihuahua", "Carlino"],
+    "difficulty": "medium",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Qué cadena de comida rápida tiene más locales en todo el mundo?",
+    "correctAnswer": "Subway",
+    "options": ["KFC", "McDonald's", "Starbucks", "Subway"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué es la hipernatremia?",
+    "correctAnswer": "Un aumento del sodio en la sangre",
+    "options": [
+      "Una disminución del hierro en la sangre",
+      "Una disminución del potasio en la sangre",
+      "Un aumento de la glucosa en la sangre",
+      "Un aumento del sodio en la sangre"
+    ],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el nombre científico del manzano doméstico?",
+    "correctAnswer": "Malus pumila",
+    "options": ["Appelus delectica", "Malus americana", "Malus pumila", "Pomus domestica"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el número romano que representa el 500?",
+    "correctAnswer": "D",
+    "options": ["C", "D", "L", "X"],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Con qué letra se representa la unidad imaginaria?",
+    "correctAnswer": "i",
+    "options": ["e", "i", "n", "x"],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuál es la capital de Nueva Zelanda?",
+    "correctAnswer": "Wellington",
+    "options": ["Auckland", "Christchurch", "Melbourne", "Wellington"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Chile?",
+    "correctAnswer": "Santiago",
+    "options": ["Antofagasta", "Copiapó", "Santiago", "Valparaíso"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Chipre?",
+    "correctAnswer": "Nicosia",
+    "options": ["Lárnaca", "Limasol", "Nicosia", "Pafos"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Estonia?",
+    "correctAnswer": "Tallin",
+    "options": ["Helsinki", "Riga", "Tallin", "Tartu"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Perú?",
+    "correctAnswer": "Lima",
+    "options": ["Buenos Aires", "Lima", "Montevideo", "Santiago"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la capital de Vietnam?",
+    "correctAnswer": "Hanói",
+    "options": ["Da Nang", "Hai Phong", "Hanói", "Ciudad Ho Chi Minh"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el símbolo químico del plomo?",
+    "correctAnswer": "Pb",
+    "options": ["Ld", "Le", "Pb", "Pm"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la moneda de Polonia?",
+    "correctAnswer": "Esloti (złoty)",
+    "options": ["Euro", "Corona", "Rublo", "Esloti (złoty)"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el animal más rápido?",
+    "correctAnswer": "Halcón peregrino",
+    "options": ["Guepardo", "Águila real", "Tábano", "Halcón peregrino"],
+    "difficulty": "medium",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Cuál es el cinturón más alto que se puede conseguir en taekwondo?",
+    "correctAnswer": "Negro",
+    "options": ["Negro", "Verde", "Rojo", "Blanco"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál es la montaña más alta del mundo?",
+    "correctAnswer": "Monte Everest",
+    "options": ["Annapurna", "Kangchenjunga", "Monte Godwin Austen", "Monte Everest"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el ser vivo más grande que se conoce actualmente?",
+    "correctAnswer": "Hongo de la miel",
+    "options": ["Ballena azul", "Hongo de la miel", "Secuoya", "El arrecife de coral"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la isla más grande del mundo que no es un continente?",
+    "correctAnswer": "Groenlandia",
+    "options": ["Borneo", "Groenlandia", "Madagascar", "Nueva Guinea"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la última letra del alfabeto griego?",
+    "correctAnswer": "Omega",
+    "options": ["Épsilon", "Kappa", "Mi", "Omega"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el río más largo de Europa?",
+    "correctAnswer": "Volga",
+    "options": ["Danubio", "Rin", "Támesis", "Volga"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la fórmula matemática de la ley de Ohm?",
+    "correctAnswer": "V = I·R",
+    "options": ["I = V·R", "R = V·I", "V = I / R", "V = I·R"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es el término médico para el azúcar bajo en la sangre?",
+    "correctAnswer": "Hipoglucemia",
+    "options": ["Hipoglucemia", "Hipotermia", "Hipotiroidismo", "Hipoxia"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la fórmula molecular del componente activo de los chiles picantes (la capsaicina)?",
+    "correctAnswer": "C18H27NO3",
+    "options": ["C13H25NO4", "C18H27NO3", "C21H23NO3", "C6H4Cl2"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "De estas opciones, ¿cuál es el sitio web más visitado?",
+    "correctAnswer": "Google",
+    "options": ["Facebook", "Google", "Wikipedia", "YouTube"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cómo se llama el macho de la abeja que nace de un huevo sin fecundar?",
+    "correctAnswer": "Zángano",
+    "options": ["Zángano", "Macho", "Soldado", "Obrera"],
+    "difficulty": "medium",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Cómo se llama el sesgo cognitivo por el que una persona con poca habilidad en algo cree ser superior?",
+    "correctAnswer": "Efecto Dunning-Kruger",
+    "options": [
+      "Efecto Dunning-Kruger",
+      "Efecto Freud-Hall",
+      "Efecto Müller-Lyer",
+      "Efecto Meyers-Briggs"
+    ],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cómo se llama el único gran ducado que queda en el mundo?",
+    "correctAnswer": "Luxemburgo",
+    "options": ["Andorra", "Liechtenstein", "Luxemburgo", "Montenegro"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es la lengua cooficial en Barcelona, además del castellano?",
+    "correctAnswer": "Catalán",
+    "options": ["Gallego", "Euskera", "Catalán", "Francés"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál es el idioma oficial de Bután?",
+    "correctAnswer": "Dzongkha",
+    "options": ["Dzongkha", "Groma", "Karen", "Ladaquí"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál es el nombre científico del chimpancé común?",
+    "correctAnswer": "Pan troglodytes",
+    "options": ["Gorilla gorilla", "Pan paniscus", "Pan troglodytes", "Panthera leo"],
+    "difficulty": "medium",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Cuál es el término científico para el «gusto»?",
+    "correctAnswer": "Percepción gustativa",
+    "options": ["Percepción auditiva", "Percepción gustativa", "Olfato", "Somatosensación"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál es la unidad de capacitancia eléctrica?",
+    "correctAnswer": "Faradio",
+    "options": ["Faradio", "Gauss", "Henrio", "Vatio"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué cordillera marca la frontera entre España y Francia?",
+    "correctAnswer": "Los Pirineos",
+    "options": ["Los Alpes", "Los Cárpatos", "Los Pirineos", "Los Urales"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué país produce aproximadamente el 40 % de la vainilla del mundo?",
+    "correctAnswer": "Madagascar",
+    "options": ["China", "Indonesia", "Madagascar", "México"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué números hay en la quinta fila del triángulo de Pascal?",
+    "correctAnswer": "1 4 6 4 1",
+    "options": ["1 3 3 1", "1 4 6 4 1", "1 5 10 10 5 1", "1 6 15 20 15 6 1"],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Qué parte del cuerpo produce insulina?",
+    "correctAnswer": "El páncreas",
+    "options": ["Los riñones", "El hígado", "El páncreas", "El estómago"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué parte del cerebro toma su nombre de la palabra griega para «caballito de mar»?",
+    "correctAnswer": "Hipocampo",
+    "options": ["Amígdala", "Cerebelo", "Hipocampo", "Tálamo"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿En qué etapa del ciclo celular pasa la mayoría de las células eucariotas casi toda su vida?",
+    "correctAnswer": "Interfase",
+    "options": ["Interfase", "Profase", "Estasis", "Telofase"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué pequeño principado está entre España y Francia?",
+    "correctAnswer": "Andorra",
+    "options": ["Andorra", "Liechtenstein", "Mónaco", "San Marino"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué tipo de función es x²+2x+1?",
+    "correctAnswer": "Cuadrática",
+    "options": ["Exponencial", "Lineal", "Cuadrática", "Racional"],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cómo se llamaba antes el país africano de Zimbabue?",
+    "correctAnswer": "Rodesia",
+    "options": ["Bulawayo", "Mozambique", "Rodesia", "Zambia"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál era la capital de Vietnam del Sur antes de la guerra de Vietnam?",
+    "correctAnswer": "Saigón",
+    "options": ["Hanói", "Ciudad Ho Chi Minh", "Hue", "Saigón"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál fue el nombre en clave de la invasión alemana de la Unión Soviética en la Segunda Guerra Mundial?",
+    "correctAnswer": "Operación Barbarroja",
+    "options": [
+      "Operación Barbarroja",
+      "Operación Kaiserschlacht",
+      "Operación Mólotov",
+      "Operación Unthinkable"
+    ],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cómo se llamaba el héroe nacional de Filipinas que inspiró y lideró la revolución filipina contra la colonia española?",
+    "correctAnswer": "José Rizal",
+    "options": ["Benito Juárez", "José Rizal", "José de San Martín", "Simón Bolívar"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál fue el nombre original del buscador Google?",
+    "correctAnswer": "BackRub",
+    "options": ["BackRub", "CatMassage", "Netscape Navigator", "SearchPro"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿En qué año tuvo lugar la batalla de Azincourt?",
+    "correctAnswer": "1415",
+    "options": ["1401", "1415", "1422", "1463"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿En qué año se fundó Apple?",
+    "correctAnswer": "1976",
+    "options": ["1974", "1976", "1978", "1980"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿En qué año se presentó el primer iPod de Apple?",
+    "correctAnswer": "2001",
+    "options": ["1998", "1999", "2000", "2001"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿En qué año se pusieron en marcha las reformas de Mario en la República romana?",
+    "correctAnswer": "107 a. C.",
+    "options": ["102 d. C.", "107 a. C.", "264 a. C.", "42 a. C."],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál fue el primer parque nacional de Estados Unidos?",
+    "correctAnswer": "Yellowstone",
+    "options": ["Montañas Rocosas", "Sequoia", "Yellowstone", "Yosemite"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuándo tuvo Noruega su constitución?",
+    "correctAnswer": "1814",
+    "options": ["1814", "1854", "1905", "1932"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo terminó la construcción del canal de Suez?",
+    "correctAnswer": "1869",
+    "options": ["1850", "1859", "1860", "1869"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo terminó la batalla de las Ardenas?",
+    "correctAnswer": "25 de enero de 1945",
+    "options": [
+      "6 de agosto de 1945",
+      "16 de diciembre de 1944",
+      "7 de diciembre de 1941",
+      "25 de enero de 1945"
+    ],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo empezó la crisis del siglo III?",
+    "correctAnswer": "235 d. C.",
+    "options": ["210 d. C.", "235 d. C.", "235 a. C.", "242 d. C."],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuándo se fundó WhatsApp?",
+    "correctAnswer": "2009",
+    "options": ["2007", "2009", "2010", "2012"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿En qué año se clonó con éxito el primer mamífero?",
+    "correctAnswer": "1996",
+    "options": ["1985", "1996", "1999", "2009"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿De dónde es originaria la raza de perro «chihuahua»?",
+    "correctAnswer": "México",
+    "options": ["Francia", "México", "Rusia", "España"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿De dónde es originaria la planta de la piña?",
+    "correctAnswer": "Sudamérica",
+    "options": ["Asia", "Europa", "Hawái", "Sudamérica"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Dónde está el río Volga?",
+    "correctAnswer": "Rusia",
+    "options": ["Bulgaria", "India", "Rusia", "Suecia"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Dónde está la antigua ciudad de Petra?",
+    "correctAnswer": "Jordania",
+    "options": ["Egipto", "Israel", "Italia", "Jordania"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Dónde está la zona conocida como el Triángulo de las Bermudas?",
+    "correctAnswer": "En el norte del océano Atlántico, entre Florida y Puerto Rico",
+    "options": [
+      "En el mar Caribe",
+      "En el norte del océano Atlántico, entre Florida y Puerto Rico",
+      "En el norte del océano Pacífico, entre Japón y Estados Unidos",
+      "En el sur del océano Pacífico, lejos de la costa de Chile"
+    ],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Dónde está la base de lanzamiento espacial más antigua que sigue en funcionamiento?",
+    "correctAnswer": "Kazajistán",
+    "options": ["Irán", "Kazajistán", "Rusia", "Estados Unidos"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué misión Apolo fue la última del programa Apolo de la NASA?",
+    "correctAnswer": "Apolo 17",
+    "options": ["Apolo 11", "Apolo 13", "Apolo 15", "Apolo 17"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué monarca británico era también conocido como «Guillermo de Orange»?",
+    "correctAnswer": "Guillermo III",
+    "options": ["Guillermo I", "Guillermo II", "Guillermo III", "Guillermo IV"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué ciudad europea tiene más kilómetros de canales del mundo?",
+    "correctAnswer": "Birmingham",
+    "options": ["Ámsterdam", "Berlín", "Birmingham", "Venecia"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué piloto de Fórmula 1 cambió de equipo a mitad de la temporada 2017?",
+    "correctAnswer": "Carlos Sainz Jr.",
+    "options": ["Carlos Sainz Jr.", "Daniil Kvyat", "Jolyon Palmer", "Rio Haryanto"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué piloto de Fórmula 1 tenía el apodo de «el Profesor»?",
+    "correctAnswer": "Alain Prost",
+    "options": ["Alain Prost", "Ayrton Senna", "Emerson Fittipaldi", "Niki Lauda"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué empresa alemana de ropa deportiva tiene como logotipo la «Formstripe»?",
+    "correctAnswer": "Puma",
+    "options": ["Adidas", "Nike", "Puma", "Reebok"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué Luis era conocido como «el Rey Sol» de Francia?",
+    "correctAnswer": "Luis XIV",
+    "options": ["Luis XIII", "Luis XIV", "Luis XV", "Luis XVI"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué nación NO tuvo una colonia en la actual Norteamérica?",
+    "correctAnswer": "Portugal",
+    "options": ["Países Bajos", "Portugal", "España", "Suecia"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué emperador romano llevó al Imperio romano a su máxima extensión territorial?",
+    "correctAnswer": "Trajano",
+    "options": ["Claudio", "Constantino el Grande", "Julio César", "Trajano"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué marca de coches ganó las 24 Horas de Le Mans de 2016?",
+    "correctAnswer": "Porsche",
+    "options": ["Audi", "Ferrari", "Porsche", "Toyota"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué elemento químico tiene el punto de ebullición más bajo?",
+    "correctAnswer": "Helio",
+    "options": ["Helio", "Hidrógeno", "Neón", "Nitrógeno"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿De qué país es originario el kabaddi, un deporte de contacto en el que se hacen placajes?",
+    "correctAnswer": "India",
+    "options": ["Australia", "Camboya", "India", "Turquía"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué país conduce por el lado izquierdo de la carretera?",
+    "correctAnswer": "Japón",
+    "options": ["China", "Alemania", "Japón", "Rusia"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué país vivió una «Revolución Naranja» entre 2004 y 2005?",
+    "correctAnswer": "Ucrania",
+    "options": ["Bielorrusia", "Letonia", "Lituania", "Ucrania"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Qué país tiene la abreviatura «CH»?",
+    "correctAnswer": "Suiza",
+    "options": ["Canadá", "China", "Ningún país", "Suiza"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué país ocupa el primer puesto en número de volcanes históricamente activos?",
+    "correctAnswer": "Indonesia",
+    "options": ["India", "Indonesia", "Japón", "Estados Unidos"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué condimento esencial se conoce también como «rábano picante japonés»?",
+    "correctAnswer": "Wasabi",
+    "options": ["Karashi", "Mentsuyu", "Ponzu", "Wasabi"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué entrenador de fútbol ganó más trofeos que ningún otro durante su etapa en el Manchester United?",
+    "correctAnswer": "Sir Alex Ferguson",
+    "options": ["David Moyes", "José Mourinho", "Louis van Gaal", "Sir Alex Ferguson"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué falacia lógica consiste en atacar a la persona en lugar de sus argumentos?",
+    "correctAnswer": "Ad hominem",
+    "options": ["Ad hominem", "Argumentum ad populum", "Post hoc ergo propter hoc", "Tu quoque"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué montaña tiene la cima más alta de Norteamérica?",
+    "correctAnswer": "Denali (Estados Unidos)",
+    "options": [
+      "Denali (Estados Unidos)",
+      "Monte Logan (Canadá)",
+      "Monte San Elías (frontera entre Estados Unidos y Canadá)",
+      "Pico de Orizaba (México)"
+    ],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué montaña tiene la cima más alta de Sudamérica?",
+    "correctAnswer": "Aconcagua (Argentina)",
+    "options": [
+      "Aconcagua (Argentina)",
+      "Huascarán (Perú)",
+      "Monte Pissis (Argentina)",
+      "Ojos del Salado (frontera entre Argentina y Chile)"
+    ],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Qué país fue la sede del Mundial de fútbol de 2006?",
+    "correctAnswer": "Alemania",
+    "options": ["Brasil", "Alemania", "Sudáfrica", "Reino Unido"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál de estos torneos de tenis del Grand Slam se juega el ÚLTIMO?",
+    "correctAnswer": "Abierto de Estados Unidos",
+    "options": ["Abierto de Australia", "Roland Garros", "Abierto de Estados Unidos", "Wimbledon"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál de estos antiguos pueblos de Oriente Próximo sigue existiendo hoy como grupo étnico?",
+    "correctAnswer": "Los asirios",
+    "options": ["Los asirios", "Los babilonios", "Los elamitas", "Los hititas"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál de estas opciones describe correctamente el orden de las palabras en japonés?",
+    "correctAnswer": "Sujeto, objeto, verbo",
+    "options": [
+      "Sujeto, objeto, verbo",
+      "Sujeto, verbo, objeto",
+      "Verbo, objeto, sujeto",
+      "Verbo, sujeto, objeto"
+    ],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál de estos países es una isla?",
+    "correctAnswer": "Chipre",
+    "options": ["Azerbaiyán", "Chipre", "Yibuti", "El Salvador"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos dados no es un sólido platónico?",
+    "correctAnswer": "El dado de 10 caras",
+    "options": [
+      "El dado de 10 caras",
+      "El dado de 12 caras",
+      "El dado de 20 caras",
+      "El dado de 8 caras"
+    ],
+    "difficulty": "medium",
+    "category": "Ciencia: matemáticas"
+  },
+  {
+    "question": "¿Cuál de estos NO es un componente eléctrico pasivo?",
+    "correctAnswer": "Transistor",
+    "options": ["Condensador", "Inductor", "Resistencia", "Transistor"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estas NO es una serpiente venenosa?",
+    "correctAnswer": "Pitón reticulada",
+    "options": [
+      "Mamba negra",
+      "Krait malayo",
+      "Pitón reticulada",
+      "Serpiente marina de vientre amarillo"
+    ],
+    "difficulty": "medium",
+    "category": "Animales"
+  },
+  {
+    "question": "¿Cuál de estos hombres NO tiene un elemento químico con su nombre?",
+    "correctAnswer": "Isaac Newton",
+    "options": ["Albert Einstein", "Enrico Fermi", "Niels Bohr", "Isaac Newton"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estos tanques del siglo XX se diseñó y construyó ANTES que los demás?",
+    "correctAnswer": "Renault FT",
+    "options": ["Panzer IV", "Cromwell", "M4 Sherman", "Renault FT"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál de estos clubes de fútbol ingleses tiene su sede en Liverpool?",
+    "correctAnswer": "Everton",
+    "options": ["Arsenal", "Crystal Palace", "Everton", "West Ham United"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál de estas islas mediterráneas está bajo la soberanía de Francia?",
+    "correctAnswer": "Córcega",
+    "options": ["Córcega", "Mallorca", "Malta", "Cerdeña"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estas NO es una de las fases de la mitosis?",
+    "correctAnswer": "Diplofase",
+    "options": ["Anafase", "Diplofase", "Metafase", "Telofase"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estas empresas NO fabrica automóviles?",
+    "correctAnswer": "Ducati",
+    "options": ["Ducati", "Fiat", "GMC", "Nissan"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿La capital de cuál de estos países empieza por la letra B?",
+    "correctAnswer": "Líbano",
+    "options": ["Jordania", "Kuwait", "Líbano", "Catar"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Cuál de estos elementos de la tabla periódica es un gas noble?",
+    "correctAnswer": "Neón",
+    "options": ["Cobalto", "Yodo", "Neón", "Potasio"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estos NO es un hueso del brazo humano?",
+    "correctAnswer": "Tibia",
+    "options": ["Húmero", "Radio", "Tibia", "Cúbito"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estas NO forma parte de la estructura de una neurona típica?",
+    "correctAnswer": "Los islotes de Langerhans",
+    "options": [
+      "Los islotes de Langerhans",
+      "La vaina de mielina",
+      "El nodo de Ranvier",
+      "La célula de Schwann"
+    ],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cuál de estos es un tipo de reflejo miotático (tendinoso profundo)?",
+    "correctAnswer": "Reflejo aquíleo (del tobillo)",
+    "options": [
+      "Reflejo aquíleo (del tobillo)",
+      "Reflejo nauseoso",
+      "Reflejo pupilar a la luz",
+      "Reflejo de rascado"
+    ],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Cómo se llama un sistema japonés de medicina alternativa que significa literalmente «presión con los dedos»?",
+    "correctAnswer": "Shiatsu",
+    "options": ["Ikigai", "Majime", "Shiatsu", "Ukiyo"],
+    "difficulty": "medium",
+    "category": "Cultura general"
+  },
+  {
+    "question": "¿Cuál de estas pruebas de atletismo NO forma parte del decatlón olímpico masculino?",
+    "correctAnswer": "Lanzamiento de martillo",
+    "options": [
+      "Lanzamiento de martillo",
+      "Salto de longitud",
+      "Salto con pértiga",
+      "Lanzamiento de peso"
+    ],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Cuál de estos científicos realizó el experimento de la lámina de oro, que concluyó que los átomos son sobre todo espacio vacío?",
+    "correctAnswer": "Ernest Rutherford",
+    "options": ["Arquímedes", "Ernest Rutherford", "Joseph John Thomson", "Niels Bohr"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿De qué planeta envió imágenes de la superficie, a partir de 1976, la nave «Viking 1»?",
+    "correctAnswer": "Marte",
+    "options": ["Júpiter", "Marte", "Saturno", "Venus"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Qué jugador ha marcado más goles en la Premier League inglesa?",
+    "correctAnswer": "Alan Shearer",
+    "options": ["Alan Shearer", "Didier Drogba", "Lionel Messi", "Wayne Rooney"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿De qué isla portuguesa es el futbolista Cristiano Ronaldo?",
+    "correctAnswer": "Madeira",
+    "options": ["Madeira", "Porto Santo", "Santa María", "Terceira"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué selección ganó la Copa América de 2015?",
+    "correctAnswer": "Chile",
+    "options": ["Argentina", "Brasil", "Chile", "Paraguay"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué deporte NO se practica tradicionalmente en el festival mongol del Naadam?",
+    "correctAnswer": "Fútbol americano",
+    "options": ["Fútbol americano", "Tiro con arco", "Carreras de caballos", "Lucha"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Qué brazo de agua une el océano Atlántico con el mar Mediterráneo?",
+    "correctAnswer": "Estrecho de Gibraltar",
+    "options": [
+      "Canal de Tánger",
+      "Camino de Gibraltar",
+      "Estrechos de España",
+      "Estrecho de Gibraltar"
+    ],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿Qué dos países actuales formaban la región conocida como Rodesia entre la década de 1890 y 1980?",
+    "correctAnswer": "Zambia y Zimbabue",
+    "options": ["Lesoto y Suazilandia", "Ruanda y Burundi", "Togo y Benín", "Zambia y Zimbabue"],
+    "difficulty": "medium",
+    "category": "Geografía"
+  },
+  {
+    "question": "¿A quién se considera el mejor futbolista rumano de todos los tiempos?",
+    "correctAnswer": "Gheorghe Hagi",
+    "options": ["Cristian Chivu", "Gheorghe Hagi", "Gheorghe Popescu", "Nicolae Dobrin"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  },
+  {
+    "question": "¿Quién descubrió los rayos X?",
+    "correctAnswer": "Wilhelm Conrad Röntgen",
+    "options": ["Albert Einstein", "James Watt", "Thomas Alva Edison", "Wilhelm Conrad Röntgen"],
+    "difficulty": "medium",
+    "category": "Ciencia y naturaleza"
+  },
+  {
+    "question": "¿Quién fue primer ministro del Reino Unido durante la mayor parte de la Segunda Guerra Mundial?",
+    "correctAnswer": "Winston Churchill",
+    "options": ["Edward Heath", "Harold Macmillan", "Neville Chamberlain", "Winston Churchill"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Cuál fue el primer mamífero lanzado con éxito a la órbita de la Tierra?",
+    "correctAnswer": "Laika, la perra",
+    "options": ["Baker, la mona", "Belka, la perra", "Ham, el chimpancé", "Laika, la perra"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién fue la primera esposa del rey Enrique VIII?",
+    "correctAnswer": "Catalina de Aragón",
+    "options": ["Ana Bolena", "Ana de Cléveris", "Catalina de Aragón", "Juana Seymour"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién fue el líder del Partido Comunista de Yugoslavia?",
+    "correctAnswer": "Josip Broz Tito",
+    "options": ["Aleksandar Petrović", "Josip Broz Tito", "Karađorđe Petrović", "Miloš Obilić"],
+    "difficulty": "medium",
+    "category": "Historia"
+  },
+  {
+    "question": "¿Quién ganó la «Champions League» en 1999?",
+    "correctAnswer": "Manchester United",
+    "options": ["Barcelona", "Bayern de Múnich", "Liverpool", "Manchester United"],
+    "difficulty": "medium",
+    "category": "Deportes"
+  }
+]

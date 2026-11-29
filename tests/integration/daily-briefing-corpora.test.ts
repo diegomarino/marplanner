@@ -33,23 +33,39 @@ describe("daily-briefing corpora", () => {
     });
 
     it("trivia: 758 entries", () => {
-      expect(triviaCorpus).toHaveLength(758);
+      expect(triviaCorpus.en).toHaveLength(758);
       for (const difficulty of ["easy", "medium", "hard"]) {
         expect(
-          triviaCorpus.filter((entry) => entry.difficulty === difficulty).length
+          triviaCorpus.en.filter((entry) => entry.difficulty === difficulty).length
         ).toBeGreaterThan(100);
       }
       // Answer options need the same review as questions (the original cocktail bug).
-      expect(JSON.stringify(triviaCorpus)).not.toMatch(
+      expect(JSON.stringify(triviaCorpus.en)).not.toMatch(
         /Sex on the Beach|Pablo Escobar|Dead Space|Resident Evil 3|Herero genocide/i
       );
-      expect(triviaCorpus[0]).toMatchObject({
+      expect(triviaCorpus.en[0]).toMatchObject({
         question: expect.any(String),
         correctAnswer: expect.any(String),
         options: expect.any(Array),
         difficulty: expect.stringMatching(/^(easy|medium|hard)$/),
         category: expect.any(String),
       });
+    });
+
+    it("trivia (es): every answer is one of its options and each difficulty is populated", () => {
+      expect(triviaCorpus.es.length).toBeGreaterThan(500);
+      for (const difficulty of ["easy", "medium", "hard"]) {
+        expect(
+          triviaCorpus.es.filter((entry) => entry.difficulty === difficulty).length
+        ).toBeGreaterThan(100);
+      }
+      for (const entry of triviaCorpus.es) {
+        expect(entry.options).toContain(entry.correctAnswer);
+        expect(new Set(entry.options).size).toBe(entry.options.length);
+      }
+      expect(new Set(triviaCorpus.es.map((entry) => entry.question)).size).toBe(
+        triviaCorpus.es.length
+      );
     });
 
     it("vocabulary: 359 entries (en), 398 entries (es)", () => {
@@ -233,8 +249,8 @@ describe("daily-briefing corpora", () => {
       expect(isCorpusLanguageAvailable("riddle", "es")).toBe(false);
     });
 
-    it("trivia is EN-only", () => {
-      expect(isCorpusLanguageAvailable("trivia", "es")).toBe(false);
+    it("trivia accepts both en and es", () => {
+      expect(corpusLanguagesFor("trivia")).toEqual(["en", "es"]);
     });
 
     it("the 5 Spanish-capable corpora accept both en and es", () => {
@@ -264,7 +280,7 @@ describe("daily-briefing corpora", () => {
       wordOfDay: { en: true, es: true },
       animalFact: { en: true, es: true },
       numberFact: { en: true, es: true },
-      trivia: { en: true, es: false },
+      trivia: { en: true, es: true },
       riddle: { en: true, es: false },
       phonics: { en: true, es: false },
       wouldYouRather: { en: true, es: true },

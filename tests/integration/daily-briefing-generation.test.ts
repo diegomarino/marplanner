@@ -62,6 +62,7 @@ import { generateAnimalFact } from "../../src/server/modules/daily-briefing/bloc
 import { generateNumberFact } from "../../src/server/modules/daily-briefing/blocks/number-fact";
 import { generateWouldYouRather } from "../../src/server/modules/daily-briefing/blocks/would-you-rather";
 import { generateWordSearch } from "../../src/server/modules/daily-briefing/blocks/word-search";
+import { generateTrivia } from "../../src/server/modules/daily-briefing/blocks/trivia";
 import { generateDrawingPrompt } from "../../src/server/modules/daily-briefing/blocks/drawing-prompt";
 import { generateWordOfDay } from "../../src/server/modules/daily-briefing/blocks/word-of-day";
 import { ALL_BLOCK_TYPES } from "../../src/server/modules/daily-briefing/corpora/index";
@@ -523,6 +524,7 @@ describe("daily-briefing full generation", () => {
         drawingPrompt: generateDrawingPrompt,
         wordOfDay: generateWordOfDay,
         wordSearch: generateWordSearch,
+        trivia: generateTrivia,
       };
       for (const [type, generate] of Object.entries(generators)) {
         const block = briefing.payload.blocks.find((b) => b.type === type);
@@ -533,7 +535,7 @@ describe("daily-briefing full generation", () => {
           data: generate({ date: DATE_FRI, memberId: "m1", params: { language } }),
         });
       }
-      for (const type of ["dadJoke", "trivia", "riddle"]) {
+      for (const type of ["dadJoke", "riddle"]) {
         expect(briefing.payload.blocks.find((b) => b.type === type)).toMatchObject({
           status: "ok",
           language: "en",

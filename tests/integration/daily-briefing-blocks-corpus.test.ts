@@ -5,6 +5,7 @@ import {
   drawingPromptsCorpus,
   numberFactsCorpus,
   riddlesCorpus,
+  triviaCorpus,
   vocabularyCorpus,
   wouldYouRathersCorpus,
 } from "../../src/server/modules/daily-briefing/corpora/index";
@@ -255,6 +256,22 @@ describe("daily-briefing corpus block generators", () => {
       expect(es.prompt).toBe(drawingPromptsCorpus.es[idx].text);
     });
 
+    it("trivia: language es picks the Spanish corpus, per difficulty, never the English one", () => {
+      for (const difficulty of ["easy", "medium", "hard"] as const) {
+        const es = generateTrivia({
+          date: DATE,
+          memberId: "m1",
+          params: { language: "es", difficulty },
+        });
+        const spanish = triviaCorpus.es.filter((entry) => entry.difficulty === difficulty);
+        const english = triviaCorpus.en.filter((entry) => entry.difficulty === difficulty);
+        expect(spanish.some((entry) => entry.question === es.question)).toBe(true);
+        expect(english.some((entry) => entry.question === es.question)).toBe(false);
+        expect(es.difficulty).toBe(difficulty);
+        expect(es).not.toHaveProperty("correctAnswer");
+      }
+    });
+
     it("wordOfDay: language es picks the Spanish corpus, per level, never the English one", () => {
       const spanish = new Set(vocabularyCorpus.es.map((entry) => entry.word));
       for (const level of ["L1", "L2", "L3", "L4"]) {
@@ -330,7 +347,6 @@ describe("daily-briefing corpus block generators", () => {
         "dadJoke",
         () => generateDadJoke({ date: DATE, memberId: "m1", params: { language: "es" } }),
       ],
-      ["trivia", () => generateTrivia({ date: DATE, memberId: "m1", params: { language: "es" } })],
       ["riddle", () => generateRiddle({ date: DATE, memberId: "m1", params: { language: "es" } })],
     ] as const)(
       "%s: an illegal es request throws CorpusBlockParamError, never falls back",

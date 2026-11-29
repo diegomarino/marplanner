@@ -210,8 +210,8 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
       screen.queryByTestId("daily-briefing-admin-block-language-message")
     ).not.toBeInTheDocument();
 
-    // "trivia" is corpus-backed but ships English-only — only "en" is offered, never "es".
-    const wordSearchLanguage = screen.getByTestId("daily-briefing-admin-block-language-trivia");
+    // "riddle" is corpus-backed but ships English-only — only "en" is offered, never "es".
+    const wordSearchLanguage = screen.getByTestId("daily-briefing-admin-block-language-riddle");
     const wordSearchOptions = Array.from(wordSearchLanguage.querySelectorAll("option")).map(
       (option) => option.value
     );

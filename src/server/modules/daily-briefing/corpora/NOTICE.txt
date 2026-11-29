@@ -9,6 +9,12 @@ trivia-questions.json
   reshaped to {question, correctAnswer, options, difficulty, category}; entries
   unsuitable for children removed.
 
+trivia-questions.es.json
+  Spanish translation of trivia-questions.json made for Marplanner; the same source and
+  license (Creative Commons Attribution-ShareAlike 4.0 International).
+  Changes: questions, answers and categories translated into Spanish from Spain; entries
+  that only work in English or in the US removed; difficulty unchanged.
+
 vocabulary-entries.json
   Definitions, examples and pronunciations from Wiktionary (https://en.wiktionary.org/),
   retrieved 2026-06-12 through the Free Dictionary API (https://dictionaryapi.dev/) for a
