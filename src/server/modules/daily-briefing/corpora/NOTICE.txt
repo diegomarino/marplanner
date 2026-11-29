@@ -41,7 +41,8 @@ word-search-corpus.json
   Words and frequency data from the Datamuse API (https://www.datamuse.com/api/),
   retrieved 2026-06-10; Datamuse documents Google Books Ngrams as the source of its
   frequency data.
-  Changes: words unsuitable for children removed from pools and frequency data.
+  Changes: adult words excluded from pools and frequency data using the English
+  safety set in tools/word-search-blocklist.mjs.
 
 word-search-corpus.es.json
   Spanish words and frequency data from the Datamuse API (https://www.datamuse.com/api/,
@@ -50,7 +51,7 @@ word-search-corpus.es.json
   Changes: accents and diaeresis folded to A-Z, words with n-tilde, function words,
   proper nouns, English loanwords and adult, violent, drug and alcohol words removed;
   only the most frequent words kept. Rebuilt by tools/build-word-search-corpus.mjs.
-  Additional words unsuitable for children removed from pools and frequency data.
+  Neutral politics, religion, family, illness, death and history words are retained.
 
 All other corpora in this directory are part of Marplanner and covered by its license.
 

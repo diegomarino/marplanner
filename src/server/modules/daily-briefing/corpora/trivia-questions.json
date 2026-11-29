@@ -42,6 +42,20 @@
     "category": "Geography"
   },
   {
+    "question": "According to legend, the ancient Greeks constructed a huge wooden model of which animal to gain entrance to Troy?",
+    "correctAnswer": "Horse",
+    "options": ["Elephant", "Goat", "Horse", "Wolf"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "According to the Book of Genesis in the Old Testament, how many days did it take God to create the world?",
+    "correctAnswer": "Six",
+    "options": ["One", "Seven", "Six", "Twelve"],
+    "difficulty": "easy",
+    "category": "General Knowledge"
+  },
+  {
     "question": "All of the following are classified as Finno-Ugric languages EXCEPT:",
     "correctAnswer": "Samoyedic",
     "options": ["Estonian", "Finnish", "Hungarian", "Samoyedic"],
@@ -94,6 +108,13 @@
     "options": ["Denmark", "Norway", "Sweden", "United Kingdom"],
     "difficulty": "easy",
     "category": "Geography"
+  },
+  {
+    "question": "How many Sister Ships were related to the TItanic?",
+    "correctAnswer": "2",
+    "options": ["1", "2", "3", "4"],
+    "difficulty": "easy",
+    "category": "History"
   },
   {
     "question": "How many bones are in the human body?",
@@ -243,6 +264,27 @@
     "category": "General Knowledge"
   },
   {
+    "question": "In 1453, which important city fell?",
+    "correctAnswer": "Constantinople",
+    "options": ["Athens", "Constantinople", "Hamburg", "Rome"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "In 1720, England was in massive debt and became involved in the South Sea Bubble. Who was the main mastermind behind it?",
+    "correctAnswer": "John Blunt",
+    "options": ["Daniel Defoe", "John Blunt", "John Churchill", "Robert Harley"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "In 1939, Britain and France declared war on Germany after it invaded which country?",
+    "correctAnswer": "Poland",
+    "options": ["Austria", "Czechoslovakia", "Hungary", "Poland"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "In Baseball, how many times does the ball have to be pitched outside of the strike zone before the batter is walked?",
     "correctAnswer": "4",
     "options": ["1", "2", "3", "4"],
@@ -320,6 +362,20 @@
     "category": "General Knowledge"
   },
   {
+    "question": "In which year did the Invasion of Kuwait by Iraq occur?",
+    "correctAnswer": "1990",
+    "options": ["1986", "1988", "1990", "1992"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "In which year was Nelson Mandela released from prison",
+    "correctAnswer": "1990",
+    "options": ["1980", "1990", "1992", "1994"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "Naturally occuring uranium primarily consists of which isotope?",
     "correctAnswer": "238",
     "options": ["233", "235", "238", "239"],
@@ -327,11 +383,25 @@
     "category": "Science & Nature"
   },
   {
+    "question": "On what street did the 1666 Great Fire of London start?",
+    "correctAnswer": "Pudding Lane",
+    "options": ["Baker Street", "Houses of Parliament", "Pudding Lane", "St Paul's Cathedral"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "Red Vines is a brand of what type of candy?",
     "correctAnswer": "Licorice",
     "options": ["Bubblegum", "Chocolate", "Licorice", "Lollipop"],
     "difficulty": "easy",
     "category": "General Knowledge"
+  },
+  {
+    "question": "Rhinoplasty is a surgical procedure on what part of the human body?",
+    "correctAnswer": "Nose",
+    "options": ["Chin", "Ears", "Neck", "Nose"],
+    "difficulty": "easy",
+    "category": "Science & Nature"
   },
   {
     "question": "Stars consist mainly of hydrogen and which other gas?",
@@ -360,6 +430,13 @@
     "options": ["Boston", "Brooklyn", "Las Vegas", "Seattle"],
     "difficulty": "easy",
     "category": "Sports"
+  },
+  {
+    "question": "The Quran is the holy book of which Abrahamic religion?",
+    "correctAnswer": "Islam",
+    "options": ["Christianity", "Islam", "Judaism", "Rastafarianism"],
+    "difficulty": "easy",
+    "category": "General Knowledge"
   },
   {
     "question": "The Rio 2016 Summer Olympics held it's closing ceremony on what date?",
@@ -400,6 +477,13 @@
     "options": ["Bull", "Dog", "Horse", "Lion"],
     "difficulty": "easy",
     "category": "Geography"
+  },
+  {
+    "question": "The collapse of the Soviet Union took place in which year?",
+    "correctAnswer": "1991",
+    "options": ["1891", "1990", "1991", "1992"],
+    "difficulty": "easy",
+    "category": "History"
   },
   {
     "question": "The country of Belize borders which country?",
@@ -470,6 +554,20 @@
     "category": "Science & Nature"
   },
   {
+    "question": "To what political party did Abraham Lincoln belong when elected POTUS?",
+    "correctAnswer": "Republican",
+    "options": ["Democrat", "Independent", "Republican", "Whig"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "Trypophobia is the fear of",
+    "correctAnswer": "groups of holes",
+    "options": ["eating too much", "groups of holes", "public speaking", "swimming in deep water"],
+    "difficulty": "easy",
+    "category": "General Knowledge"
+  },
+  {
     "question": "Vatican City, the smallest country in the world, is fully enclosed by which country?",
     "correctAnswer": "Italy",
     "options": ["France", "Germany", "Italy", "Spain"],
@@ -489,6 +587,13 @@
     "category": "General Knowledge"
   },
   {
+    "question": "What animal takes part in Schr\u00f6dinger's most famous thought experiment?",
+    "correctAnswer": "Cat",
+    "options": ["Bat", "Butterfly", "Cat", "Dog"],
+    "difficulty": "easy",
+    "category": "Science & Nature"
+  },
+  {
     "question": "What are Panama hats made out of?",
     "correctAnswer": "Straw",
     "options": ["Flax", "Hemp", "Silk", "Straw"],
@@ -496,11 +601,37 @@
     "category": "General Knowledge"
   },
   {
+    "question": "What battle was the longest in World War I, lasting approximately 303 days?",
+    "correctAnswer": "Battle of Verdun",
+    "options": [
+      "Battle of Amiens",
+      "Battle of Passchendaele",
+      "Battle of Stalingrad",
+      "Battle of Verdun"
+    ],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "What colour is the circle on the Japanese flag?",
     "correctAnswer": "Red",
     "options": ["Black", "Red", "White", "Yellow"],
     "difficulty": "easy",
     "category": "Geography"
+  },
+  {
+    "question": "What country has had prime ministers named Eden, Major, Peel, Law, Brown and Heath?",
+    "correctAnswer": "United Kingdom",
+    "options": ["Australia", "Canada", "New Zealand", "United Kingdom"],
+    "difficulty": "easy",
+    "category": "General Knowledge"
+  },
+  {
+    "question": "What country joined the EU in 2013?",
+    "correctAnswer": "Croatia",
+    "options": ["Bulgaria", "Croatia", "Slovenia", "Turkey"],
+    "difficulty": "easy",
+    "category": "History"
   },
   {
     "question": "What did Gregory Mendel use to test genetic crossovers?",
@@ -574,6 +705,18 @@
     "category": "General Knowledge"
   },
   {
+    "question": "What does the United States of America celebrate during the 4th of July?",
+    "correctAnswer": "The signing of the Declaration of Independence",
+    "options": [
+      "The anniversary of the Battle of Gettysburg",
+      "The crossing of the Delaware River",
+      "The ratification of the Constitution",
+      "The signing of the Declaration of Independence"
+    ],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "What does the letter 'S' stand for in 'NASA'?",
     "correctAnswer": "Space",
     "options": ["Science", "Society", "Space", "Star"],
@@ -614,6 +757,18 @@
     "options": ["Minsk", "Nizhny Novgorod", "Saint Petersburg", "Vladivostok"],
     "difficulty": "easy",
     "category": "Geography"
+  },
+  {
+    "question": "What is Tasmania?",
+    "correctAnswer": "An Australian State",
+    "options": [
+      "A Psychological Disorder",
+      "A flavor of Ben and Jerry's ice-cream",
+      "An Australian State",
+      "The Name of a Warner Brothers Cartoon Character"
+    ],
+    "difficulty": "easy",
+    "category": "General Knowledge"
   },
   {
     "question": "What is on display in the Madame Tussaud's museum in London?",
@@ -745,6 +900,13 @@
     "options": ["Cheetah", "Lion", "Pronghorn Antelope", "Thomson's Gazelle"],
     "difficulty": "easy",
     "category": "Animals"
+  },
+  {
+    "question": "What is the first book of the Old Testament?",
+    "correctAnswer": "Genesis",
+    "options": ["Exodus", "Genesis", "Leviticus", "Numbers"],
+    "difficulty": "easy",
+    "category": "General Knowledge"
   },
   {
     "question": "What is the first element on the periodic table?",
@@ -1041,6 +1203,20 @@
     "category": "Sports"
   },
   {
+    "question": "What was Manfred von Richthofen's nickname?",
+    "correctAnswer": "The Red Baron",
+    "options": ["The Blue Serpent", "The Germany Gunner", "The High Flying Ace", "The Red Baron"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "What was William Frederick Cody better known as?",
+    "correctAnswer": "Buffalo Bill",
+    "options": ["Billy the Kid", "Buffalo Bill", "Pawnee Bill", "Wild Bill Hickok"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "What was the final score of the Germany vs. Brazil 2014 FIFA World Cup match?",
     "correctAnswer": "7 - 1",
     "options": ["0 - 1", "16 - 0", "3 - 4", "7 - 1"],
@@ -1090,11 +1266,25 @@
     "category": "General Knowledge"
   },
   {
+    "question": "What year did World War I begin?",
+    "correctAnswer": "1914",
+    "options": ["1905", "1914", "1919", "1925"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "What year did the New Orleans Saints win the Super Bowl?",
     "correctAnswer": "2010",
     "options": ["2008", "2009", "2010", "2011"],
     "difficulty": "easy",
     "category": "Sports"
+  },
+  {
+    "question": "When did the Byzantine Empire collapse?",
+    "correctAnswer": "1453",
+    "options": ["1299", "1353", "1453", "1498"],
+    "difficulty": "easy",
+    "category": "History"
   },
   {
     "question": "When is the Ides of March?",
@@ -1116,6 +1306,27 @@
     "options": ["1863", "1865", "1872", "1880"],
     "difficulty": "easy",
     "category": "Sports"
+  },
+  {
+    "question": "When was the website reddit founded ?",
+    "correctAnswer": "2005",
+    "options": ["2004", "2005", "2006", "2008"],
+    "difficulty": "easy",
+    "category": "General Knowledge"
+  },
+  {
+    "question": "Where did first known lesbian rights organization in the United States, Daughters of Bilitis, start?",
+    "correctAnswer": "San Francisco",
+    "options": ["Chicago", "Los Angeles", "New York", "San Francisco"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "Where was the ancient city of Pompeii?",
+    "correctAnswer": "Italy",
+    "options": ["East Africa", "Italy", "Pompilanus", "South America"],
+    "difficulty": "easy",
+    "category": "Geography"
   },
   {
     "question": "Where would you find the \"Spanish Steps\"?",
@@ -1146,11 +1357,25 @@
     "category": "Sports"
   },
   {
+    "question": "Which German field marshal was known as the `Desert Fox`?",
+    "correctAnswer": "Erwin Rommel",
+    "options": ["Ernst Busch", "Erwin Rommel", "Wilhelm List", "Wolfram Freiherr von Richthofen"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "Which NFL team plays for New England?",
     "correctAnswer": "Patriots",
     "options": ["49ers", "Chiefs", "Dolphins", "Patriots"],
     "difficulty": "easy",
     "category": "Sports"
+  },
+  {
+    "question": "Which South American country fought Great Britain over the Falkland Islands in 1982?",
+    "correctAnswer": "Argentina",
+    "options": ["Argentina", "Brazil", "Chile", "Venezuela"],
+    "difficulty": "easy",
+    "category": "History"
   },
   {
     "question": "Which US state has the highest population?",
@@ -1251,6 +1476,13 @@
     "category": "Sports"
   },
   {
+    "question": "Which country was Josef Stalin born in?",
+    "correctAnswer": "Georgia",
+    "options": ["Georgia", "Germany", "Poland", "Russia"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "Which country won the 2018 FIFA World Cup hosted in Russia?",
     "correctAnswer": "France",
     "options": ["Belgium", "Croatia", "England", "France"],
@@ -1286,6 +1518,20 @@
     "category": "Science & Nature"
   },
   {
+    "question": "Which famous military commander marched an army, which included war elephants, over the Alps during the Second Punic War?",
+    "correctAnswer": "Hannibal",
+    "options": ["Alexander the Great", "Garmanicus", "Hannibal", "Tiberius"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "Which famous world leader is famed for the saying, \"Let them eat cake\", yet is rumored that he/she never said it at all?",
+    "correctAnswer": "Marie Antoinette",
+    "options": ["Czar Nicholas II", "Elizabeth I", "Henry VIII", "Marie Antoinette"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "Which gas forms about 78% of the Earth's atmosphere?",
     "correctAnswer": "Nitrogen",
     "options": ["Argon", "Carbon Dioxide", "Nitrogen", "Oxygen"],
@@ -1314,11 +1560,30 @@
     "category": "General Knowledge"
   },
   {
+    "question": "Which modern country is known as \"The Graveyard of Empires\"?",
+    "correctAnswer": "Afghanistan",
+    "options": ["Afghanistan", "China", "Iraq", "Russia"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "Which modern day country is the region that was known as Phrygia in ancient times?",
     "correctAnswer": "Turkey",
     "options": ["Egypt", "Greece", "Syria", "Turkey"],
     "difficulty": "easy",
     "category": "History"
+  },
+  {
+    "question": "Which nation claims ownership of Antarctica?",
+    "correctAnswer": "No one, but there are claims.",
+    "options": [
+      "Australia",
+      "No one, but there are claims.",
+      "United Nations",
+      "United States of America"
+    ],
+    "difficulty": "easy",
+    "category": "Geography"
   },
   {
     "question": "Which noble gas has the lowest atomic number?",
@@ -1363,6 +1628,13 @@
     "category": "General Knowledge"
   },
   {
+    "question": "Which of the following countries has a flag featuring a yellow lion wielding a sword on a dark red background?",
+    "correctAnswer": "Sri Lanka",
+    "options": ["Bhutan", "Kiribati", "Scotland", "Sri Lanka"],
+    "difficulty": "easy",
+    "category": "Geography"
+  },
+  {
     "question": "Which of the following former Yugoslavian states is landlocked?",
     "correctAnswer": "Serbia",
     "options": ["Bosnia and Herzegovina", "Croatia", "Montenegro", "Serbia"],
@@ -1389,6 +1661,13 @@
     "options": ["Georgian", "Swahili", "Turkish", "Vietnamese"],
     "difficulty": "easy",
     "category": "Geography"
+  },
+  {
+    "question": "Which of the following nations was NOT a belligerent in World War I?",
+    "correctAnswer": "Denmark",
+    "options": ["Denmark", "Greece", "Portugal", "Romania"],
+    "difficulty": "easy",
+    "category": "General Knowledge"
   },
   {
     "question": "Which of the following sports is not part of the triathlon?",
@@ -1419,6 +1698,20 @@
     "category": "Sports"
   },
   {
+    "question": "Which of these bones is hardest to break?",
+    "correctAnswer": "Femur",
+    "options": ["Cranium", "Femur", "Humerus", "Tibia"],
+    "difficulty": "easy",
+    "category": "Science & Nature"
+  },
+  {
+    "question": "Which of these countries remained neutral during World War II?",
+    "correctAnswer": "Switzerland",
+    "options": ["France", "Italy", "Switzerland", "United Kingdom"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "Which of these is NOT an Australian state or territory?",
     "correctAnswer": "Alberta",
     "options": ["Alberta", "New South Wales", "Queensland", "Victoria"],
@@ -1443,6 +1736,27 @@
     "options": ["Calgary Flames", "Dallas Stars", "New Jersey Devils", "New York Islanders"],
     "difficulty": "easy",
     "category": "Sports"
+  },
+  {
+    "question": "Which one of these is not a typical European sword design?",
+    "correctAnswer": "Scimitar",
+    "options": ["Falchion", "Flamberge", "Scimitar", "Ulfberht"],
+    "difficulty": "easy",
+    "category": "General Knowledge"
+  },
+  {
+    "question": "Which one of these tanks was designed and operated by the United Kingdom?",
+    "correctAnswer": "Tog II",
+    "options": ["M4 Sherman", "T-34", "Tiger H1", "Tog II"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "Which one of these was not a beach landing site in the Invasion of Normandy?",
+    "correctAnswer": "Silver",
+    "options": ["Gold", "Juno", "Silver", "Sword"],
+    "difficulty": "easy",
+    "category": "History"
   },
   {
     "question": "Which player holds the NHL record of 2,857 points?",
@@ -1546,6 +1860,13 @@
     "category": "Sports"
   },
   {
+    "question": "Who led the Communist Revolution of Russia?",
+    "correctAnswer": "Vladimir Lenin",
+    "options": ["Joseph Stalin", "Mikhail Gorbachev", "Vladimir Lenin", "Vladimir Putin"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
     "question": "Who proved Fermat's Last Theorem?",
     "correctAnswer": "Andrew Wiles",
     "options": ["Andrew Wiles", "Carl Friedrich Gauss", "Leonhard Euler", "Srinivasa Ramanujan"],
@@ -1553,9 +1874,47 @@
     "category": "Science: Mathematics"
   },
   {
+    "question": "Who succeded Josef Stalin as the leader of the Soviet Union?",
+    "correctAnswer": "Nikita Krushchev",
+    "options": ["Georgy Malenkov", "Lavrentiy Beria", "Nikita Krushchev", "Vyacheslav Molotov"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "Who was the 1st President of Mexico?",
+    "correctAnswer": "Guadalupe Victoria",
+    "options": [
+      "Benito Ju\u00e1rez",
+      "Guadalupe Victoria",
+      "Miguel Hidalgo Y Costilla",
+      "Vicente Guerrero"
+    ],
+    "difficulty": "easy",
+    "category": "General Knowledge"
+  },
+  {
     "question": "Who was the first American in space?",
     "correctAnswer": "Alan Shephard",
     "options": ["Alan Shephard", "Jim Lovell", "John Glenn", "Neil Armstrong"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "Who was the first prime minister of Canada?",
+    "correctAnswer": "John Macdonald",
+    "options": ["Alexander Mackenzie", "John Abbott", "John Macdonald", "Robert Borden"],
+    "difficulty": "easy",
+    "category": "History"
+  },
+  {
+    "question": "Who was the first ruler of Haiti after the country had gained its independence?",
+    "correctAnswer": "Jean-Jacques Dessalines",
+    "options": [
+      "Alexandre Petion",
+      "Henri Christophe",
+      "Jean-Jacques Dessalines",
+      "Toussaint Louverture"
+    ],
     "difficulty": "easy",
     "category": "History"
   },
@@ -1626,6 +1985,13 @@
     "category": "General Knowledge"
   },
   {
+    "question": "\"The Big Bang Theory\" was first theorized by a priest of what religious ideology?",
+    "correctAnswer": "Catholic",
+    "options": ["Catholic", "Christian", "Islamic", "Jewish"],
+    "difficulty": "hard",
+    "category": "Science & Nature"
+  },
+  {
     "question": "According to Fair Works Australia, how long do you have to work to get Long Service Leave?",
     "correctAnswer": "7 years",
     "options": ["2 years", "6 months", "7 years", "8 years"],
@@ -1647,6 +2013,18 @@
     "category": "Science & Nature"
   },
   {
+    "question": "Bohdan Khmelnytsky was which of the following?",
+    "correctAnswer": "Leader of the Ukrainian Cossacks",
+    "options": [
+      "General Secretary of the Communist Party of the USSR",
+      "Grand Prince of Novgorod",
+      "Leader of the Ukrainian Cossacks",
+      "Prince of Wallachia"
+    ],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "Botanically speaking, which of these fruits is NOT a berry?",
     "correctAnswer": "Strawberry",
     "options": ["Banana", "Blueberry", "Concord Grape", "Strawberry"],
@@ -1661,11 +2039,32 @@
     "category": "Science & Nature"
   },
   {
+    "question": "Coulrophobia is the irrational fear of what?",
+    "correctAnswer": "Clowns",
+    "options": ["Cemeteries", "Clowns", "Needles", "Tunnels"],
+    "difficulty": "hard",
+    "category": "Science & Nature"
+  },
+  {
     "question": "De Eemhof, Port Zelande and Het Heijderbos are holiday villas owned by what company?",
     "correctAnswer": "Center Parcs",
     "options": ["Center Parcs", "Keycamp", "Villa Plus", "Yelloh Village"],
     "difficulty": "hard",
     "category": "General Knowledge"
+  },
+  {
+    "question": "During the Roman Triumvirate of 42 BCE, what region of the Roman Republic was given to Lepidus?",
+    "correctAnswer": "Hispania",
+    "options": ["Asia", "Gallia", "Hispania", "Italia"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "During the Spanish Civil War (1936), Francisco Franco fought for which political faction?",
+    "correctAnswer": "Nationalist Spain",
+    "options": ["Nationalist Spain", "Papal State", "Popular Front", "Republican Spain"],
+    "difficulty": "hard",
+    "category": "History"
   },
   {
     "question": "Going by the International Code of Signals, which single flag is interpreted as \"I require assistance (not distress)\"?",
@@ -1680,6 +2079,13 @@
     "options": ["1 Month", "1 Week", "2 Months", "3 Weeks"],
     "difficulty": "hard",
     "category": "General Knowledge"
+  },
+  {
+    "question": "How long did the Warsaw Uprising during World War II last?",
+    "correctAnswer": "63 Days",
+    "options": ["20 Days", "224 Days", "55 Days", "63 Days"],
+    "difficulty": "hard",
+    "category": "History"
   },
   {
     "question": "How long is a light-year?",
@@ -1851,6 +2257,13 @@
     "category": "Geography"
   },
   {
+    "question": "In what year did the Battle of Verdun take place?",
+    "correctAnswer": "1916",
+    "options": ["1915", "1916", "1917", "1918"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "In which city is the Big Nickel located in Canada?",
     "correctAnswer": "Sudbury, Ontario",
     "options": [
@@ -1938,6 +2351,20 @@
     "category": "Geography"
   },
   {
+    "question": "Sciophobia is the fear of what?",
+    "correctAnswer": "Shadows",
+    "options": ["Bright lights", "Eating", "Shadows", "Transportation"],
+    "difficulty": "hard",
+    "category": "General Knowledge"
+  },
+  {
+    "question": "Spain was formed in 1469 with the marriage of Isabella I of Castile and Ferdinand II of what other Iberian kingdom?",
+    "correctAnswer": "Aragon",
+    "options": ["Aragon", "Galicia", "Le\u00f3n", "Navarre"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "The 'Islets of Langerhans' is found in which human organ?",
     "correctAnswer": "Pancreas",
     "options": ["Brain", "Kidney", "Liver", "Pancreas"],
@@ -1952,11 +2379,32 @@
     "category": "Sports"
   },
   {
+    "question": "The Arab Spring was a series of protests and rebellions that began in which of these Arab nations?",
+    "correctAnswer": "Tunisia",
+    "options": ["Egypt", "Morocco", "Syria", "Tunisia"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "The Battle of Hastings was fought in which year?",
+    "correctAnswer": "1066",
+    "options": ["1066", "1204", "1420", "911"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "The Mazda 787B won the 24 Hours of Le Mans in what year?",
     "correctAnswer": "1991",
     "options": ["1987", "1990", "1991", "2000"],
     "difficulty": "hard",
     "category": "Sports"
+  },
+  {
+    "question": "The Panama Canal was officially opened by which US president?",
+    "correctAnswer": "Woodrow Wilson",
+    "options": ["Calvin Coolidge", "Herbert Hoover", "Theodore Roosevelt", "Woodrow Wilson"],
+    "difficulty": "hard",
+    "category": "General Knowledge"
   },
   {
     "question": "The Quadrangularis Reversum is best described as which of the following?",
@@ -2028,11 +2476,25 @@
     "category": "History"
   },
   {
+    "question": "The main objective of the German operation \"Case Blue\" during World War II was originally to capture what?",
+    "correctAnswer": "Caucasus",
+    "options": ["Caucasus", "Crimea", "Stalingrad", "Voronezh"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "The notion of a \"set that contains all sets which do not contain themselves\" is a paradoxical idea attributed to which English philosopher?",
     "correctAnswer": "Bertrand Russel",
     "options": ["Alfred North Whitehead", "Bertrand Russel", "Francis Bacon", "John Locke"],
     "difficulty": "hard",
     "category": "Science: Mathematics"
+  },
+  {
+    "question": "The pantheon in Rome was used to worship what god?",
+    "correctAnswer": "Any god they wanted",
+    "options": ["Any god they wanted", "Athena", "Both Athena and Zeus", "Zeus"],
+    "difficulty": "hard",
+    "category": "History"
   },
   {
     "question": "The prefix Sino- (As in Sino-American) is used to refer to what nationality?",
@@ -2077,6 +2539,13 @@
     "category": "General Knowledge"
   },
   {
+    "question": "Toussaint Louverture led a successful slave revolt in which country?",
+    "correctAnswer": "Haiti",
+    "options": ["Cuba", "France", "Haiti", "United States"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "What North American tourist attraction is served by the \"Maid of the Mist\" tour company?",
     "correctAnswer": "Niagara Falls",
     "options": [
@@ -2115,11 +2584,42 @@
     "category": "Geography"
   },
   {
+    "question": "What common name is given to the medial condition, tibial stress syndrome (MTSS)?",
+    "correctAnswer": "Shin Splints",
+    "options": ["Carpal Tunnel", "Housemaid's Knee", "Shin Splints", "Tennis Elbow"],
+    "difficulty": "hard",
+    "category": "Science & Nature"
+  },
+  {
     "question": "What did Albert Einstein win the Nobel Prize for in 1921?",
     "correctAnswer": "Photoelectric Effect",
     "options": ["Photoelectric Effect", "Relativity", "Wave-Particle Duality", "Zero-Point Energy"],
     "difficulty": "hard",
     "category": "History"
+  },
+  {
+    "question": "What did the abbreviation \"RMS\" stand for in the RMS Titanic in 1912?",
+    "correctAnswer": "Royal Mail Ship",
+    "options": [
+      "Regular Maritime Schedule",
+      "Regulated Maelstrom Sensor",
+      "Royal Mail Ship",
+      "Royal Majesty Service"
+    ],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "What does the Latin phrase \"Veni, vidi, vici\" translate into English?",
+    "correctAnswer": "I came, I saw, I conquered",
+    "options": [
+      "I came, I saw, I conquered",
+      "Life, liberty, and happiness",
+      "Past, present, and future",
+      "See no evil, hear no evil, speak no evil"
+    ],
+    "difficulty": "hard",
+    "category": "General Knowledge"
   },
   {
     "question": "What does the scientific name of the Cambrian-Period sea creature Anomalocaris mean?",
@@ -2293,11 +2793,25 @@
     "category": "General Knowledge"
   },
   {
+    "question": "What is the most populous Muslim-majority nation in 2010?",
+    "correctAnswer": "Indonesia",
+    "options": ["Indonesia", "Iran", "Saudi Arabia", "Sudan"],
+    "difficulty": "hard",
+    "category": "Geography"
+  },
+  {
     "question": "What is the name for the auditory illusion of a note that seems to be rising infinitely?",
     "correctAnswer": "Shepard Tone",
     "options": ["Fransen Effect", "Glissandro Illusion", "McGurck Effect", "Shepard Tone"],
     "difficulty": "hard",
     "category": "Science & Nature"
+  },
+  {
+    "question": "What is the name of one of the Neo-Aramaic languages spoken by the Jewish population from Northwestern Iraq?",
+    "correctAnswer": "Lishana Deni",
+    "options": ["Chaldean Neo-Aramaic", "Hulaul\u00e1", "Lishan Didan", "Lishana Deni"],
+    "difficulty": "hard",
+    "category": "Geography"
   },
   {
     "question": "What is the name of rocky region that spans most of eastern Canada?",
@@ -2441,6 +2955,13 @@
     "category": "Geography"
   },
   {
+    "question": "What micro-state is considered to have the oldest constitution still in effect?",
+    "correctAnswer": "San Marino",
+    "options": ["Andorra", "Monaco", "Saint Kitts and Nevis", "San Marino"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "What physics principle relates the net electric flux out of a closed surface to the charge enclosed by that surface?",
     "correctAnswer": "Gauss's Law",
     "options": ["Ampere's Law", "Biot-Savart Law", "Faraday's Law", "Gauss's Law"],
@@ -2495,6 +3016,18 @@
     "category": "General Knowledge"
   },
   {
+    "question": "What was found in 1946 by two young shepards near a cave?",
+    "correctAnswer": "Dead Sea Scrolls",
+    "options": [
+      "Dead Sea Scrolls",
+      "Sheep",
+      "The Blackbeard Chest",
+      "The First Oaxaca Cave Sleeper"
+    ],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "What was the Canada's first capital?",
     "correctAnswer": "Kingston",
     "options": ["Kingston", "Montreal", "Ottawa", "Toronto"],
@@ -2502,9 +3035,47 @@
     "category": "History"
   },
   {
+    "question": "What was the aim of the \"Umbrella Revolution\" in Hong Kong in 2014?",
+    "correctAnswer": "Genuine universal suffrage",
+    "options": [
+      "Gaining Independence",
+      "Genuine universal suffrage",
+      "Go back under British Rule",
+      "Lower taxes"
+    ],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "What was the code name for the Allied invasion of Southern France on August 15th, 1944?",
+    "correctAnswer": "Operation Dragoon",
+    "options": [
+      "Operation Dragoon",
+      "Operation Market Garden",
+      "Operation Overlord",
+      "Operation Torch"
+    ],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "What was the first recorded object to ever reach space?",
     "correctAnswer": "Bumper-WAC",
     "options": ["American Manhole Cover", "Bumper-WAC", "Sputnik I", "Sputnik II"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "What was the last colony the UK ceded marking the end of the British Empire?",
+    "correctAnswer": "Hong Kong",
+    "options": ["Australia", "Hong Kong", "India", "Ireland"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "What was the name of the German offensive operation in October 1941 to take Moscow before winter?",
+    "correctAnswer": "Operation Typhoon",
+    "options": ["Case Blue", "Operation Barbarossa", "Operation Sunflower", "Operation Typhoon"],
     "difficulty": "hard",
     "category": "History"
   },
@@ -2523,6 +3094,13 @@
     "category": "History"
   },
   {
+    "question": "What was the real name of the Albanian national leader Skanderbeg?",
+    "correctAnswer": "Gjergj Kastrioti",
+    "options": ["Diturak Zhulati", "Gjergj Kastrioti", "Iskander Bejko", "Mirash Krasniki"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "What year was Queen Elizabeth II born?",
     "correctAnswer": "1926",
     "options": ["1923", "1926", "1929", "1930"],
@@ -2535,6 +3113,34 @@
     "options": ["2000", "2001", "2004", "2006"],
     "difficulty": "hard",
     "category": "General Knowledge"
+  },
+  {
+    "question": "What year was the United States Declaration of Independence signed?",
+    "correctAnswer": "1776",
+    "options": ["1774", "1775", "1776", "1777"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "When did Canada leave the confederation to become their own nation?",
+    "correctAnswer": "July 1st, 1867",
+    "options": ["July 1st, 1763", "July 1st, 1832", "July 1st, 1867", "July 1st, 1902"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "When did Spanish Peninsular War start?",
+    "correctAnswer": "1808",
+    "options": ["1806", "1808", "1809", "1810"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "When did the French Revolution begin?",
+    "correctAnswer": "May 05 1789",
+    "options": ["April 05 1789", "April 12 1789", "May 05 1789", "May 06 1799"],
+    "difficulty": "hard",
+    "category": "History"
   },
   {
     "question": "When was \"YouTube\" founded?",
@@ -2572,6 +3178,20 @@
     "category": "General Knowledge"
   },
   {
+    "question": "Where in the human body is the Pineal Gland located?",
+    "correctAnswer": "Brain",
+    "options": ["Brain", "Chest", "Groin", "Throat"],
+    "difficulty": "hard",
+    "category": "Science & Nature"
+  },
+  {
+    "question": "Where is Fort Marlborough located?",
+    "correctAnswer": "Bengkulu",
+    "options": ["Bengkulu", "Dover", "London", "Singapore"],
+    "difficulty": "hard",
+    "category": "Geography"
+  },
+  {
     "question": "Where is the city of Haarlem located?",
     "correctAnswer": "The Netherlands",
     "options": ["Germany", "Switzerland", "The Netherlands", "United States"],
@@ -2589,6 +3209,20 @@
     ],
     "difficulty": "hard",
     "category": "Geography"
+  },
+  {
+    "question": "Where was Napoleon Bonaparte born?",
+    "correctAnswer": "Corsica",
+    "options": ["Brittany", "Corsica", "Normandy", "Paris"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
+    "question": "Which King of England was faced with the Peasants' Revolt in 1381?",
+    "correctAnswer": "Richard II",
+    "options": ["Edward II", "Edward III", "Henry IV", "Richard II"],
+    "difficulty": "hard",
+    "category": "History"
   },
   {
     "question": "Which Landsat Satellite failed to reach orbit?",
@@ -2610,6 +3244,13 @@
     "options": ["Capricornus", "Ophiuchus", "Sagittarius", "Scorpius"],
     "difficulty": "hard",
     "category": "Science & Nature"
+  },
+  {
+    "question": "Which country did the Eureka Rebellion, an 1856 battle against colonial rule, take place in?",
+    "correctAnswer": "Australia",
+    "options": ["Australia", "Brazil", "Canada", "India"],
+    "difficulty": "hard",
+    "category": "History"
   },
   {
     "question": "Which country is completely landlocked by South Africa?",
@@ -2678,6 +3319,13 @@
     "category": "Science & Nature"
   },
   {
+    "question": "Which is the hull NO. of the Fletcher class destroyer Fletcher?",
+    "correctAnswer": "DD-445",
+    "options": ["DD-444", "DD-445", "DD-446", "DD-992"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "Which is the largest freshwater lake in the world?",
     "correctAnswer": "Lake Superior",
     "options": ["Caspian Sea", "Lake Huron", "Lake Michigan", "Lake Superior"],
@@ -2732,6 +3380,13 @@
     "category": "Science & Nature"
   },
   {
+    "question": "Which of the following is a castle?",
+    "correctAnswer": "Elizabeth Castle",
+    "options": ["Elizabeth Castle", "Frank Castle", "Olivia Castle", "Richard Castle"],
+    "difficulty": "hard",
+    "category": "Geography"
+  },
+  {
     "question": "Which of the following is a major muscle of the back?",
     "correctAnswer": "Trapezius",
     "options": ["Trapezium", "Trapezius", "Trapezoid", "Triquetrum"],
@@ -2765,6 +3420,13 @@
     "options": ["Carl Friedrich Gauss", "John Von Neumann", "Leonhard Euler", "Stefan Banach"],
     "difficulty": "hard",
     "category": "Science: Mathematics"
+  },
+  {
+    "question": "Which of these African countries displays a gun on their flag?",
+    "correctAnswer": "Mozambique",
+    "options": ["Ethiopia", "Mozambique", "Nigeria", "Uganda"],
+    "difficulty": "hard",
+    "category": "Geography"
   },
   {
     "question": "Which of these Indian languages is not part of the Indo-European language family?",
@@ -2870,6 +3532,18 @@
     "category": "Science & Nature"
   },
   {
+    "question": "Which of these positions did the astronomer and physicist Isaac Newton not hold?",
+    "correctAnswer": "Surveyor to the City of London",
+    "options": [
+      "Member of Parliament",
+      "Professor of Mathematics",
+      "Surveyor to the City of London",
+      "Warden of the Royal Mint"
+    ],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "Which of these theoretical phycisists first predicted the existence of antimatter?",
     "correctAnswer": "Paul Dirac",
     "options": ["Albert Einstein", "Niels Bohr", "Paul Dirac", "Werner Heisenberg"],
@@ -2945,6 +3619,13 @@
     "category": "History"
   },
   {
+    "question": "Who was the President of the United States during the signing of the Gadsden Purchase?",
+    "correctAnswer": "Franklin Pierce",
+    "options": ["Abraham Lincoln", "Andrew Johnson", "Franklin Pierce", "James Polk"],
+    "difficulty": "hard",
+    "category": "History"
+  },
+  {
     "question": "Who was the first man to travel into outer space twice?",
     "correctAnswer": "Gus Grissom",
     "options": ["Charles Conrad", "Gus Grissom", "Vladimir Komarov", "Yuri Gagarin"],
@@ -2973,6 +3654,13 @@
     "category": "Geography"
   },
   {
+    "question": "Xanthophobia is the fear of what color?",
+    "correctAnswer": "Yellow",
+    "options": ["Blue", "Green", "Red", "Yellow"],
+    "difficulty": "hard",
+    "category": "General Knowledge"
+  },
+  {
     "question": "\"Gum arabic\" is a natural gum consisting of the hardened sap of which tree species?",
     "correctAnswer": "Acacia",
     "options": ["Acacia", "Eucalyptus", "Ficus", "Palm"],
@@ -2985,6 +3673,20 @@
     "options": ["Fruit", "Nothing", "Nuts", "Seaweed"],
     "difficulty": "medium",
     "category": "Animals"
+  },
+  {
+    "question": "A doctor with a PhD is a doctor of what?",
+    "correctAnswer": "Philosophy",
+    "options": ["Philosophy", "Phrenology", "Physical Therapy", "Psychology"],
+    "difficulty": "medium",
+    "category": "General Knowledge"
+  },
+  {
+    "question": "A lion brandishing a sword is depicted on the national flag of which country?",
+    "correctAnswer": "Sri Lanka",
+    "options": ["Albania", "Moldova", "Sri Lanka", "Zambia"],
+    "difficulty": "medium",
+    "category": "Geography"
   },
   {
     "question": "A mathematical constant, known as \"The Golden Ratio\", is most commonly represented by which greek letter?",
@@ -3008,6 +3710,13 @@
     "category": "Sports"
   },
   {
+    "question": "After his loss at the Battle of Waterloo, Napoleon Bonaparte was exiled to which island?",
+    "correctAnswer": "St. Helena",
+    "options": ["Canary", "Corsica", "Elba", "St. Helena"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "All of the following are towns/villages in the Pacific Island nation of Kiribati EXCEPT:",
     "correctAnswer": "Urutora",
     "options": ["London", "Rungata", "Urutora", "Washington"],
@@ -3015,9 +3724,28 @@
     "category": "Geography"
   },
   {
+    "question": "All of the following countries have official claims to territory in Antartica EXCEPT:",
+    "correctAnswer": "United States",
+    "options": ["Australia", "Chile", "Norway", "United States"],
+    "difficulty": "medium",
+    "category": "Geography"
+  },
+  {
     "question": "An organism described as \"heliotropic\" has a tendancy to move towards which of these things?",
     "correctAnswer": "Light",
     "options": ["Light", "Pollen", "Trees", "Water"],
+    "difficulty": "medium",
+    "category": "Science & Nature"
+  },
+  {
+    "question": "At what depth should you make a decompression stop, or safety stop, on a typical scuba dive?",
+    "correctAnswer": "15 Feet / 5 Meters",
+    "options": [
+      "15 Feet / 5 Meters",
+      "25 Feet / 7.5 Meters",
+      "50 Feet / 15 Meters",
+      "75 Feet / 23 Meters"
+    ],
     "difficulty": "medium",
     "category": "Science & Nature"
   },
@@ -3048,6 +3776,20 @@
     "options": ["1,640 feet", "12,092 feet", "282 feet", "79 feet"],
     "difficulty": "medium",
     "category": "General Knowledge"
+  },
+  {
+    "question": "Down Syndrome is usually caused by an extra copy of which chromosome?",
+    "correctAnswer": "21",
+    "options": ["15", "21", "23", "24"],
+    "difficulty": "medium",
+    "category": "Science & Nature"
+  },
+  {
+    "question": "During the Mongolian invasions of Japan, what were the Mongol boats mostly stopped by?",
+    "correctAnswer": "Typhoons",
+    "options": ["Economic depression", "Samurai", "Tornados", "Typhoons"],
+    "difficulty": "medium",
+    "category": "History"
   },
   {
     "question": "Edson Arantes do Nascimento is the full name of which legendary football player?",
@@ -3155,6 +3897,13 @@
     "category": "Geography"
   },
   {
+    "question": "How many years did the Hundred Years' War last?",
+    "correctAnswer": "116",
+    "options": ["100", "101", "116", "90"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "How many zeros are there in a googol?",
     "correctAnswer": "100",
     "options": ["1,000", "1,000,000", "10", "100"],
@@ -3186,6 +3935,13 @@
     "category": "Sports"
   },
   {
+    "question": "In Chemistry, how many isomers does Butanol (C4H9OH) have?",
+    "correctAnswer": "4",
+    "options": ["3", "4", "5", "6"],
+    "difficulty": "medium",
+    "category": "Science & Nature"
+  },
+  {
     "question": "In Psychology, which need appears highest in the \"Maslow's hierarchy of needs\" pyramid?",
     "correctAnswer": "Esteem",
     "options": ["Esteem", "Love", "Physiological", "Safety"],
@@ -3200,6 +3956,13 @@
     "category": "Sports"
   },
   {
+    "question": "In a standard set of playing cards, which is the only king without a moustache?",
+    "correctAnswer": "Hearts",
+    "options": ["Clubs", "Diamonds", "Hearts", "Spades"],
+    "difficulty": "medium",
+    "category": "General Knowledge"
+  },
+  {
     "question": "In aeronautics, flaps and slats are used to control what on an aircraft?",
     "correctAnswer": "Lift",
     "options": ["Drag", "Lift", "Thrust", "Weight"],
@@ -3207,11 +3970,30 @@
     "category": "Science & Nature"
   },
   {
+    "question": "In ancient Greece, if your job were a \"hippeus\" which of these would you own?",
+    "correctAnswer": "Horse",
+    "options": ["Boat", "Guitar", "Horse", "Weave"],
+    "difficulty": "medium",
+    "category": "General Knowledge"
+  },
+  {
     "question": "In human biology, a circadium rhythm relates to a period of roughly how many hours?",
     "correctAnswer": "24",
     "options": ["16", "24", "32", "8"],
     "difficulty": "medium",
     "category": "Science & Nature"
+  },
+  {
+    "question": "In relation to the British Occupation in Ireland, what does the IRA stand for.",
+    "correctAnswer": "Irish Republican Army",
+    "options": [
+      "Irish Rebel Alliance",
+      "Irish Reformation Army",
+      "Irish Republican Army",
+      "Irish-Royal Alliance"
+    ],
+    "difficulty": "medium",
+    "category": "History"
   },
   {
     "question": "In the complex plane, multiplying a given function by i rotates it anti-clockwise by how many degrees?",
@@ -3228,11 +4010,25 @@
     "category": "Science: Mathematics"
   },
   {
+    "question": "In what dialogue did Socrates defend himself to the court of Athens?",
+    "correctAnswer": "The Apology",
+    "options": ["The Apology", "The Euthyphro", "The Laws", "The Republic"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "In what year did Steaua Bucure\u0219ti win the European Cup, actual UEFA Champions League, against FC Barcelona?",
     "correctAnswer": "1986",
     "options": ["1982", "1986", "1989", "1990"],
     "difficulty": "medium",
     "category": "Sports"
+  },
+  {
+    "question": "In what year did Texas secede from Mexico?",
+    "correctAnswer": "1836",
+    "options": ["1836", "1838", "1844", "1845"],
+    "difficulty": "medium",
+    "category": "History"
   },
   {
     "question": "In what year did the North American Video Game Crash occur?",
@@ -3296,6 +4092,13 @@
     "category": "Geography"
   },
   {
+    "question": "On which day did the attempted coup d'etat of 1991 in the Soviet Union begin?",
+    "correctAnswer": "August 19",
+    "options": ["August 19", "August 21", "December 24", "December 26"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "Only 9% of US Households owned a television in",
     "correctAnswer": "1950",
     "options": ["1913", "1950", "1965", "1969"],
@@ -3324,6 +4127,13 @@
     "category": "Science & Nature"
   },
   {
+    "question": "The Battle of the Somme in World War I took place in which country?",
+    "correctAnswer": "France",
+    "options": ["Austria", "France", "Germany", "Italy"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "The Fallingwater House, located in Pennsylvania, was designed by which architect?",
     "correctAnswer": "Frank Lloyd Wright",
     "options": ["Antoni Gaudi", "Frank Gehry", "Frank Lloyd Wright", "Le Corbusier"],
@@ -3345,6 +4155,13 @@
     "category": "Geography"
   },
   {
+    "question": "The Korean War started in what year?",
+    "correctAnswer": "1950",
+    "options": ["1912", "1945", "1950", "1960"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "The Principality of Sealand is an unrecognized micronation off the coast of what country?",
     "correctAnswer": "The United Kingdom",
     "options": ["Argentina", "Austrailia", "Japan", "The United Kingdom"],
@@ -3364,6 +4181,13 @@
     "category": "Geography"
   },
   {
+    "question": "The Spitfire L.F. Mk IX had what engine?",
+    "correctAnswer": "Merlin 66",
+    "options": ["Griffon 65", "Merlin 50", "Merlin 66", "Merlin X"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "The Sun consists of mostly which two elements?",
     "correctAnswer": "Hydrogen & Helium",
     "options": ["Carbon & Helium", "Carbon & Nitrogen", "Hydrogen & Helium", "Hydrogen & Nitrogen"],
@@ -3371,11 +4195,37 @@
     "category": "Science & Nature"
   },
   {
+    "question": "The Thirty Years War ended with which treaty?",
+    "correctAnswer": "Peace of Westphalia",
+    "options": [
+      "Peace of Prague",
+      "Peace of Westphalia",
+      "Treaty of Paris",
+      "Treaty of Versailles"
+    ],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "The World Health Organization headquarters is located in which European country?",
     "correctAnswer": "Switzerland",
     "options": ["Belgium", "France", "Switzerland", "United Kingdom"],
     "difficulty": "medium",
     "category": "Geography"
+  },
+  {
+    "question": "The creator of the Enigma Cypher and Machine was of what nationality?",
+    "correctAnswer": "German",
+    "options": ["American", "British", "German", "Polish"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "The dish Fugu, is made from what family of fish?",
+    "correctAnswer": "Pufferfish",
+    "options": ["Bass", "Mackerel", "Pufferfish", "Salmon"],
+    "difficulty": "medium",
+    "category": "Animals"
   },
   {
     "question": "The following Spanish provinces are located in the northern area of Spain except:",
@@ -3441,9 +4291,23 @@
     "category": "Science & Nature"
   },
   {
+    "question": "Under which name was Rodrigo Borgia made Pope?",
+    "correctAnswer": "Alexander VI",
+    "options": ["Alexander VI", "John Paul II", "Pius VII", "Rodrigo I"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "What English word means to \"think deeply\"?",
     "correctAnswer": "Contemplate",
     "options": ["Condensate", "Confiscate", "Constipate", "Contemplate"],
+    "difficulty": "medium",
+    "category": "General Knowledge"
+  },
+  {
+    "question": "What Latin phrase roughly translates to \"seize the day\"?",
+    "correctAnswer": "Carpe diem",
+    "options": ["Carpe diem", "Memento mori", "Plus ultra", "Sic semper tyrannis"],
     "difficulty": "medium",
     "category": "General Knowledge"
   },
@@ -3462,6 +4326,13 @@
     "category": "Science & Nature"
   },
   {
+    "question": "What city is the Terracotta Army located in?",
+    "correctAnswer": "Xi'an",
+    "options": ["Beijing", "Hong Kong", "Shanghai", "Xi'an"],
+    "difficulty": "medium",
+    "category": "Geography"
+  },
+  {
     "question": "What country hosted the 2014 Winter Olympics?",
     "correctAnswer": "Russia",
     "options": ["Canada", "Germany", "Russia", "United States"],
@@ -3474,6 +4345,20 @@
     "options": ["Beamer", "Bye", "Carry", "Duck"],
     "difficulty": "medium",
     "category": "Sports"
+  },
+  {
+    "question": "What date was the first flight of the P-40 Warhawk?",
+    "correctAnswer": "October 14 1938",
+    "options": ["August 21 1939", "January 12 1940", "June 1 1939", "October 14 1938"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "What day did the Battle of Gettysburg begin?",
+    "correctAnswer": "July 1, 1863",
+    "options": ["Apr 30, 1863", "July 1, 1863", "July 21, 1861", "September 17, 1862"],
+    "difficulty": "medium",
+    "category": "History"
   },
   {
     "question": "What direction does the Statue of Liberty face?",
@@ -3528,6 +4413,18 @@
     "options": ["KFC", "McDonalds", "Starbucks", "Subway"],
     "difficulty": "medium",
     "category": "General Knowledge"
+  },
+  {
+    "question": "What is Hypernatremia?",
+    "correctAnswer": "Increase in blood sodium",
+    "options": [
+      "Decrease in blood iron",
+      "Decrease in blood potassium",
+      "Increase in blood glucose",
+      "Increase in blood sodium"
+    ],
+    "difficulty": "medium",
+    "category": "Science & Nature"
   },
   {
     "question": "What is Tiger Woods' all-time best career golf-score?",
@@ -3663,6 +4560,18 @@
     "category": "Animals"
   },
   {
+    "question": "What is the full title of the Prime Minister of the UK?",
+    "correctAnswer": "First Lord of the Treasury",
+    "options": [
+      "Duke of Cambridge",
+      "First Lord of the Treasury",
+      "Her Majesty's Loyal Opposition",
+      "Manager of the Crown Estate"
+    ],
+    "difficulty": "medium",
+    "category": "General Knowledge"
+  },
+  {
     "question": "What is the highest belt you can get in Taekwondo?",
     "correctAnswer": "Black",
     "options": ["Black", "Green", "Red", "White"],
@@ -3712,6 +4621,13 @@
     "category": "Science & Nature"
   },
   {
+    "question": "What is the medical term for low blood sugar?",
+    "correctAnswer": "Hypoglycemia",
+    "options": ["Hypoglycemia", "Hypothermia", "Hypothyroidism", "Hypoxia"],
+    "difficulty": "medium",
+    "category": "Science & Nature"
+  },
+  {
     "question": "What is the molecular formula of the active component of chili peppers(Capsaicin)?",
     "correctAnswer": "C18H27NO3",
     "options": ["C13H25NO4", "C18H27NO3", "C21H23NO3", "C6H4Cl2"],
@@ -3738,6 +4654,18 @@
     "options": ["Toronto Argonauts", "Toronto Marlies", "Toronto Rock", "Toronto Wolfpack"],
     "difficulty": "medium",
     "category": "Sports"
+  },
+  {
+    "question": "What is the name of the cognitive bias wherein a person with low ability in a particular skill mistake themselves as being superior?",
+    "correctAnswer": "Dunning-Kruger effect",
+    "options": [
+      "Dunning-Kruger effect",
+      "Freud-Hall effect",
+      "M\u00fcller-Lyer effect",
+      "Meyers-Briggs effect"
+    ],
+    "difficulty": "medium",
+    "category": "Science & Nature"
   },
   {
     "question": "What is the name of the only remaining Grand Duchy in the world ?",
@@ -3887,6 +4815,25 @@
     "category": "Geography"
   },
   {
+    "question": "What was the capital of South Vietnam before the Vietnam War?",
+    "correctAnswer": "Saigon",
+    "options": ["Hanoi", "Ho Chi Minh City", "Hue", "Saigon"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "What was the code name for the German invasion of the Soviet Union in WW2?",
+    "correctAnswer": "Operation Barbarossa",
+    "options": [
+      "Operation Barbarossa",
+      "Operation Kaiserschlact",
+      "Operation Molotov",
+      "Operation Unthinkable"
+    ],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "What was the height of Kingda Ka, the tallest roller coaster in the world from 2005 to 2024?",
     "correctAnswer": "456 ft",
     "options": ["396 ft", "429 ft", "456 ft", "500 ft"],
@@ -3894,11 +4841,42 @@
     "category": "General Knowledge"
   },
   {
+    "question": "What was the name of the national hero of the Philippines who inspired and lead the Philippine Revolution against colonial Spain?",
+    "correctAnswer": "Jos\u00e9 Rizal",
+    "options": [
+      "Benito Ju\u00e1rez",
+      "Jos\u00e9 Rizal",
+      "Jos\u00e9 de San Mart\u00edn",
+      "Sim\u00f3n Bol\u00edvar"
+    ],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "What was the name of the planned invasion of Japan towards the end of World War II?",
+    "correctAnswer": "Operation Downfall",
+    "options": [
+      "Operation Aflame",
+      "Operation Boarding Party",
+      "Operation Downfall",
+      "Operation Ironclad"
+    ],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "What was the original name of the search engine \"Google\"?",
     "correctAnswer": "BackRub",
     "options": ["BackRub", "CatMassage", "Netscape Navigator", "SearchPro"],
     "difficulty": "medium",
     "category": "General Knowledge"
+  },
+  {
+    "question": "What year did the Battle of Agincourt take place?",
+    "correctAnswer": "1415",
+    "options": ["1401", "1415", "1422", "1463"],
+    "difficulty": "medium",
+    "category": "History"
   },
   {
     "question": "What year was Apple Inc. founded?",
@@ -3922,11 +4900,25 @@
     "category": "General Knowledge"
   },
   {
+    "question": "What year were the Marian Reforms instituted in the Roman Republic?",
+    "correctAnswer": "107 BCE",
+    "options": ["102 CE", "107 BCE", "264 BCE", "42 BCE"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "What's the first National Park designated in the United States?",
     "correctAnswer": "Yellowstone",
     "options": ["Rocky Mountain", "Sequoia", "Yellowstone", "Yosemite"],
     "difficulty": "medium",
     "category": "Geography"
+  },
+  {
+    "question": "When did Norway get its constitution?",
+    "correctAnswer": "1814",
+    "options": ["1814", "1854", "1905", "1932"],
+    "difficulty": "medium",
+    "category": "History"
   },
   {
     "question": "When did O, Canada officially become the national anthem?",
@@ -3939,6 +4931,20 @@
     "question": "When did construction of the Suez Canal finish?",
     "correctAnswer": "1869",
     "options": ["1850", "1859", "1860", "1869"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "When did the Battle of the Bulge end?",
+    "correctAnswer": "January 25, 1945",
+    "options": ["August 6, 1945", "December 16, 1944", "December 7, 1941", "January 25, 1945"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "When did the Crisis of the Third Century begin?",
+    "correctAnswer": "235 AD",
+    "options": ["210 AD", "235 AD", "235 BC", "242 AD"],
     "difficulty": "medium",
     "category": "History"
   },
@@ -3978,6 +4984,13 @@
     "category": "General Knowledge"
   },
   {
+    "question": "Where is Hadrian's Wall located?",
+    "correctAnswer": "Carlisle, England",
+    "options": ["Alexandria, Egypt", "Carlisle, England", "Dublin, Ireland", "Rome, Italy"],
+    "difficulty": "medium",
+    "category": "Geography"
+  },
+  {
     "question": "Where is the Volga River?",
     "correctAnswer": "Russia",
     "options": ["Bulgaria", "India", "Russia", "Sweden"],
@@ -3992,6 +5005,18 @@
     "category": "Geography"
   },
   {
+    "question": "Where is the area commonly known as the Bermuda Triangle?",
+    "correctAnswer": "North Atlantic Ocean, between Florida and Puerto Rico",
+    "options": [
+      "In the Caribbean Sea",
+      "North Atlantic Ocean, between Florida and Puerto Rico",
+      "North Pacific Ocean, between Japan and the USA",
+      "South Pacific Ocean, far off Chile"
+    ],
+    "difficulty": "medium",
+    "category": "Geography"
+  },
+  {
     "question": "Where is the world's oldest still operational space launch facility located?",
     "correctAnswer": "Kazakhstan",
     "options": ["Iran", "Kazakhstan", "Russia", "United States"],
@@ -4002,6 +5027,13 @@
     "question": "Which Apollo mission was the last one in NASA's Apollo program?",
     "correctAnswer": "Apollo 17",
     "options": ["Apollo 11", "Apollo 13", "Apollo 15", "Apollo 17"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "Which British monarch was also known as \"William of Orange\"?",
+    "correctAnswer": "William III",
+    "options": ["William I", "William II", "William III", "William IV"],
     "difficulty": "medium",
     "category": "History"
   },
@@ -4041,11 +5073,39 @@
     "category": "Sports"
   },
   {
+    "question": "Which Louis was known as 'The Sun King of France'?",
+    "correctAnswer": "Louis XIV",
+    "options": ["Louis XIII", "Louis XIV", "Louis XV", "Louis XVI"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "Which NBA player won Most Valuable Player for the 1999-2000 season?",
     "correctAnswer": "Shaquille O'Neal",
     "options": ["Allen Iverson", "Kobe Bryant", "Paul Pierce", "Shaquille O'Neal"],
     "difficulty": "medium",
     "category": "Sports"
+  },
+  {
+    "question": "Which Nation did NOT have a Colony in modern-day North America?",
+    "correctAnswer": "Portugal",
+    "options": ["Netherlands", "Portugal", "Spain", "Sweden"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "Which Roman Emperor led the Roman Empire to reach its maximum territorial extent?",
+    "correctAnswer": "Trajan",
+    "options": ["Claudius", "Constantine the Great", "Julius Caesar", "Trajan"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "Which U.S. President was famously 'attacked' by a swimming rabbit?",
+    "correctAnswer": "Jimmy Carter",
+    "options": ["Gerald Ford", "Jimmy Carter", "Lydon B. Johnson", "Ronald Reagan"],
+    "difficulty": "medium",
+    "category": "History"
   },
   {
     "question": "Which car manufacturer won the 2016 24 Hours of Le Mans?",
@@ -4086,6 +5146,13 @@
     "question": "Which country gifted the Statue of Liberty to the United States of America?",
     "correctAnswer": "France",
     "options": ["England", "France", "Germany", "Spain"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "Which country had an \"Orange Revolution\" between 2004 and 2005?",
+    "correctAnswer": "Ukraine",
+    "options": ["Belarus", "Latvia", "Lithuania", "Ukraine"],
     "difficulty": "medium",
     "category": "History"
   },
@@ -4184,6 +5251,13 @@
     "category": "Sports"
   },
   {
+    "question": "Which of the following ancient Near Eastern peoples still exists as a modern ethnic group?",
+    "correctAnswer": "Assyrians",
+    "options": ["Assyrians", "Babylonians", "Elamites", "Hittites"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "Which of the following buildings is example of a structure primarily built in the Art Deco architectural style?",
     "correctAnswer": "Niagara Mohawk Building",
     "options": ["Niagara Mohawk Building", "One Detroit Center", "Taipei 101", "Westendstrasse 1"],
@@ -4201,6 +5275,13 @@
     ],
     "difficulty": "medium",
     "category": "General Knowledge"
+  },
+  {
+    "question": "Which of the following countries does NOT recognize Armenia as an independent country?",
+    "correctAnswer": "Pakistan",
+    "options": ["Azerbaijan", "Iran", "Pakistan", "Turkey"],
+    "difficulty": "medium",
+    "category": "Geography"
   },
   {
     "question": "Which of the following countries is an island?",
@@ -4259,6 +5340,13 @@
     "category": "Sports"
   },
   {
+    "question": "Which of these 1900s tanks were designed and built BEFORE the others?",
+    "correctAnswer": "Renault FT",
+    "options": ["Panzer IV", "Cromwell", "M4 Sherman", "Renault FT"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "Which of these English football clubs is based in Liverpool?",
     "correctAnswer": "Everton",
     "options": ["Arsenal", "Crystal Palace", "Everton", "West Ham United"],
@@ -4306,6 +5394,13 @@
     "options": ["Colbalt", "Iodine", "Neon", "Potassium"],
     "difficulty": "medium",
     "category": "Science & Nature"
+  },
+  {
+    "question": "Which of these facilities was not present on the Titanic?",
+    "correctAnswer": "Fainting room",
+    "options": ["Fainting room", "Kennel", "Squash court", "Turkish bath"],
+    "difficulty": "medium",
+    "category": "History"
   },
   {
     "question": "Which of these is NOT a bone found in the human arm?",
@@ -4489,11 +5584,46 @@
     "category": "Science & Nature"
   },
   {
+    "question": "Who was the British professional wrestler Shirley Crabtree better known as?",
+    "correctAnswer": "Big Daddy",
+    "options": ["Big Daddy", "Giant Haystacks", "Kendo Nagasaki", "Masambula"],
+    "difficulty": "medium",
+    "category": "Sports"
+  },
+  {
+    "question": "Who was the Prime Minister of the United Kingdom for most of World War II?",
+    "correctAnswer": "Winston Churchill",
+    "options": ["Edward Heath", "Harold Macmillan", "Neville Chamberlain", "Winston Churchill"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
     "question": "Who was the first footballer to score 200 goals in the English Premier League?",
     "correctAnswer": "Alan Shearer",
     "options": ["Alan Shearer", "Robbie Fowler", "Thierry Henry", "Wayne Rooney"],
     "difficulty": "medium",
     "category": "Sports"
+  },
+  {
+    "question": "Who was the first mammal successfully launched into Earth's orbit?",
+    "correctAnswer": "Laika, the dog",
+    "options": ["Baker, the monkey", "Belka, the dog", "Ham, the chimpanzee", "Laika, the dog"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "Who was the first wife of King Henry VIII?",
+    "correctAnswer": "Catherine of Aragon",
+    "options": ["Anne Boleyn", "Anne of Cleves", "Catherine of Aragon", "Jane Seymour"],
+    "difficulty": "medium",
+    "category": "History"
+  },
+  {
+    "question": "Who was the leader of the Communist Party of Yugoslavia ?",
+    "correctAnswer": "Josip Broz Tito",
+    "options": ["Aleskandar Petrovic", "Josip Broz Tito", "Karadjordje Petrovic", "Milos Obilic"],
+    "difficulty": "medium",
+    "category": "History"
   },
   {
     "question": "Who was the topscorer for England national football team?",

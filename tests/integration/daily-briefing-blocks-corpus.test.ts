@@ -446,20 +446,20 @@ describe("daily-briefing corpus block generators", () => {
    */
   describe("wordOfDay pronunciation vs the render adapter (P1, D2 review)", () => {
     it("an entry WITH a pronunciation adapts cleanly and carries the key", () => {
-      // 2026-09-08 / L2 -> "dull" in the child-safe corpus (frozen below too).
+      // 2026-09-08 / L2 -> "active" in the child-safe corpus (frozen below too).
       const result = generateWordOfDay({ date: DATE, memberId: "m1", params: { level: "L2" } });
-      expect(result.pronunciation).toBe("/dəl/");
+      expect(result.pronunciation).toBe("/ˈæk.tɪv/");
       expect(() => adaptBlockData("wordOfDay", result)).not.toThrow();
       const adapted = adaptBlockData("wordOfDay", result) as Record<string, unknown>;
-      expect(adapted.pronunciation).toBe("/dəl/");
+      expect(adapted.pronunciation).toBe("/ˈæk.tɪv/");
     });
 
     it("an entry WITHOUT a pronunciation adapts cleanly with the key ABSENT (the P1 repro case)", () => {
-      // 2026-01-30 / L3 -> "persevere", pronunciation AND example both null in the raw corpus
+      // 2026-05-07 / L3 -> "persevere", pronunciation AND example both null in the raw corpus
       // entry (reproduced live, D2) — the null `example` was already adapter-safe; the
       // null `pronunciation` was NOT, before this fix.
       const result = generateWordOfDay({
-        date: "2026-01-30",
+        date: "2026-05-07",
         memberId: "m1",
         params: { level: "L3" },
       });
@@ -481,7 +481,7 @@ describe("daily-briefing corpus block generators", () => {
   describe("frozen seed-recipe pins (v1-parity, D2 review P2-1/P2-2)", () => {
     it("dadJoke: `${date}|joke` selects a pinned entry for 2026-09-08", () => {
       expect(generateDadJoke({ date: DATE, memberId: "m1" })).toEqual({
-        text: "I lost a game of Scrabble to my friend. He had a way with words.",
+        text: "What do you call a laughing motorcycle? A Yamaha-ha-ha.",
       });
     });
 
@@ -494,14 +494,14 @@ describe("daily-briefing corpus block generators", () => {
 
     it("animalFact: `${date}|animalFact` selects a pinned entry for 2026-09-08", () => {
       expect(generateAnimalFact({ date: DATE, memberId: "m1" })).toEqual({
-        text: "Red pandas mark territory with scent glands near the base of their tail and use scent posts throughout their range.",
-        animal: "redpanda",
+        text: "Dolphins use echolocation, emitting clicks that bounce off objects and return to help them navigate and find food.",
+        animal: "dolphin",
       });
     });
 
     it("drawingPrompt: `${date}|drawingPrompt` selects a pinned entry for 2026-09-08", () => {
       expect(generateDrawingPrompt({ date: DATE, memberId: "m1" })).toEqual({
-        prompt: "Draw a baby dragon hatching from an egg",
+        prompt: "Draw a cat driving a racing car",
         requiresDrawingSpace: true,
       });
     });
@@ -509,11 +509,12 @@ describe("daily-briefing corpus block generators", () => {
     it('wordOfDay: `${date}|wordOfDay|${level}` (the literal "wordOfDay" segment included) selects a pinned entry', () => {
       const result = generateWordOfDay({ date: DATE, memberId: "m1", params: { level: "L2" } });
       expect(result).toEqual({
-        word: "dull",
-        type: "verb",
-        definition: "To render dull; to remove or blunt an edge or something that was sharp.",
-        example: "Years of misuse have dulled the tools.",
-        pronunciation: "/dəl/",
+        word: "active",
+        type: "adjective",
+        definition:
+          "Having the power or quality of acting; causing change; communicating action or motion; acting;—opposed to passive, that receives.",
+        example: "certain active principles",
+        pronunciation: "/ˈæk.tɪv/",
       });
     });
 
@@ -521,28 +522,28 @@ describe("daily-briefing corpus block generators", () => {
       const memberA = generateWordSearch({ date: DATE, memberId: "member-A" });
       const memberB = generateWordSearch({ date: DATE, memberId: "member-B" });
       expect(memberA.words).toEqual([
-        "BLAST",
-        "QUIA",
-        "WAT",
-        "VIRUS",
-        "ZULU",
-        "FOND",
-        "ANS",
-        "KERN",
-        "WINDS",
-        "DIM",
+        "RESIN",
+        "ANGLO",
+        "KEY",
+        "BLOOD",
+        "QUE",
+        "HAZY",
+        "TOTEM",
+        "KENT",
+        "VEGA",
+        "TOBY",
       ]);
       expect(memberB.words).toEqual([
-        "GRANT",
-        "WAN",
-        "GLIDE",
-        "FOX",
-        "VEST",
-        "HAIL",
-        "PLAN",
-        "JUNK",
-        "MER",
-        "INCH",
+        "MENU",
+        "YARN",
+        "COMES",
+        "FEE",
+        "MEME",
+        "FOLEY",
+        "SAW",
+        "GLORY",
+        "WITH",
+        "JOIN",
       ]);
       // The pinned lists themselves are the proof: not merely different grids, but different
       // WORD LISTS — the selection seed (not just the placement seed) carries memberId.

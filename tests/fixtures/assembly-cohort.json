@@ -850,6 +850,10 @@
             "--check exits non-zero when the vendored directory drifts from the catalog",
             "generation preserves the custom blonde ponytail override"
           ],
+          "tools/word-search-corpus.test.mjs": [
+            "word-search builder excludes adult en words and retains neutral vocabulary offline",
+            "word-search builder excludes adult es words and retains neutral vocabulary offline"
+          ],
           "tools/storage-runtime.test.mjs": [
             "storage ownership rejects aliases, and releases after clean exit and crash",
             "ownership remains held while the product connection is reset and its inode replaced",
@@ -5412,13 +5416,13 @@
             "daily-briefing catch-up — built-bundle process boot DAILY-BRIEFING-AC-10 / BACKGROUND-JOBS-SCHEDULER-AC-03 / -AC-04 / -INV-04 / -INV-03: a scheduler-enabled boot catches up today's briefing for an opted-in member"
           ],
           "tests/integration/daily-briefing-corpora.test.ts": [
-            "daily-briefing corpora loader shapes and counts (v1 study parity) jokes: 472 entries, each a TextEntry",
-            "daily-briefing corpora loader shapes and counts (v1 study parity) trivia: 613 entries",
+            "daily-briefing corpora loader shapes and counts (v1 study parity) jokes: 549 entries, each a TextEntry",
+            "daily-briefing corpora loader shapes and counts (v1 study parity) trivia: 758 entries",
             "daily-briefing corpora loader shapes and counts (v1 study parity) vocabulary (es): ample unique words per level, Spanish types, stressed-syllable pronunciation",
-            "daily-briefing corpora loader shapes and counts (v1 study parity) vocabulary: 334 entries (en), 397 entries (es)",
-            "daily-briefing corpora loader shapes and counts (v1 study parity) animal facts: 419 entries (en), 419 entries (es)",
+            "daily-briefing corpora loader shapes and counts (v1 study parity) vocabulary: 359 entries (en), 398 entries (es)",
+            "daily-briefing corpora loader shapes and counts (v1 study parity) animal facts: 460 entries (en), 460 entries (es)",
             "daily-briefing corpora loader shapes and counts (v1 study parity) number facts: 363 entries (en), 363 entries (es)",
-            "daily-briefing corpora loader shapes and counts (v1 study parity) drawing prompts: 358 entries (en), 358 entries (es)",
+            "daily-briefing corpora loader shapes and counts (v1 study parity) drawing prompts: 363 entries (en), 363 entries (es)",
             "daily-briefing corpora loader shapes and counts (v1 study parity) would-you-rathers: 188 entries (en), 188 entries (es)",
             "daily-briefing corpora loader shapes and counts (v1 study parity) riddles: EN-only corpus, non-empty",
             "daily-briefing corpora loader shapes and counts (v1 study parity) word-search pools: non-empty for every difficulty",

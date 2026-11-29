@@ -26,14 +26,14 @@ import {
  */
 describe("daily-briefing corpora", () => {
   describe("loader shapes and counts (v1 study parity)", () => {
-    it("jokes: 472 entries, each a TextEntry", () => {
-      expect(dadJokesCorpus).toHaveLength(472);
+    it("jokes: 549 entries, each a TextEntry", () => {
+      expect(dadJokesCorpus).toHaveLength(549);
       expect(dadJokesCorpus[0]).toHaveProperty("text");
       expect(typeof dadJokesCorpus[0].text).toBe("string");
     });
 
-    it("trivia: 613 entries", () => {
-      expect(triviaCorpus).toHaveLength(613);
+    it("trivia: 758 entries", () => {
+      expect(triviaCorpus).toHaveLength(758);
       for (const difficulty of ["easy", "medium", "hard"]) {
         expect(
           triviaCorpus.filter((entry) => entry.difficulty === difficulty).length
@@ -52,9 +52,9 @@ describe("daily-briefing corpora", () => {
       });
     });
 
-    it("vocabulary: 334 entries (en), 397 entries (es)", () => {
-      expect(vocabularyCorpus.en).toHaveLength(334);
-      expect(vocabularyCorpus.es).toHaveLength(397);
+    it("vocabulary: 359 entries (en), 398 entries (es)", () => {
+      expect(vocabularyCorpus.en).toHaveLength(359);
+      expect(vocabularyCorpus.es).toHaveLength(398);
       for (const language of ["en", "es"] as const) {
         for (const level of ["L1", "L2", "L3", "L4"]) {
           expect(
@@ -88,9 +88,9 @@ describe("daily-briefing corpora", () => {
       }
     });
 
-    it("animal facts: 419 entries (en), 419 entries (es)", () => {
-      expect(animalFactsCorpus.en).toHaveLength(419);
-      expect(animalFactsCorpus.es).toHaveLength(419);
+    it("animal facts: 460 entries (en), 460 entries (es)", () => {
+      expect(animalFactsCorpus.en).toHaveLength(460);
+      expect(animalFactsCorpus.es).toHaveLength(460);
     });
 
     it("number facts: 363 entries (en), 363 entries (es)", () => {
@@ -98,9 +98,9 @@ describe("daily-briefing corpora", () => {
       expect(numberFactsCorpus.es).toHaveLength(363);
     });
 
-    it("drawing prompts: 358 entries (en), 358 entries (es)", () => {
-      expect(drawingPromptsCorpus.en).toHaveLength(358);
-      expect(drawingPromptsCorpus.es).toHaveLength(358);
+    it("drawing prompts: 363 entries (en), 363 entries (es)", () => {
+      expect(drawingPromptsCorpus.en).toHaveLength(363);
+      expect(drawingPromptsCorpus.es).toHaveLength(363);
     });
 
     it("would-you-rathers: 188 entries (en), 188 entries (es)", () => {
@@ -174,7 +174,7 @@ describe("daily-briefing corpora", () => {
       const idxDay1 = hashSeed("2026-09-08|joke") % dadJokesCorpus.length;
       const idxDay2 = hashSeed("2026-09-09|joke") % dadJokesCorpus.length;
       // Not a mathematical guarantee (a hash collision on the modulus is possible), but a
-      // 472-entry pool makes an accidental collision on ANY two adjacent-day probes vanishingly
+      // 549-entry pool makes an accidental collision on ANY two adjacent-day probes vanishingly
       // unlikely — if this ever flakes, the recipe (not the test) is the first suspect.
       expect(idxDay1).not.toBe(idxDay2);
     });

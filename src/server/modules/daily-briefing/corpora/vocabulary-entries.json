@@ -256,6 +256,14 @@
     "pronunciation": "/ˈhæpiː/"
   },
   {
+    "word": "hard",
+    "level": "L1",
+    "type": "noun",
+    "definition": "Hard labor.",
+    "example": "The prisoners were sentenced to three years' hard.",
+    "pronunciation": "/hɑːd/"
+  },
+  {
     "word": "high",
     "level": "L1",
     "type": "noun",
@@ -672,6 +680,14 @@
     "pronunciation": "/ɹɒŋ/"
   },
   {
+    "word": "yellow",
+    "level": "L1",
+    "type": "adjective",
+    "definition": "Related to the Liberal Democrats.",
+    "example": "2012 March 2, Andrew Grice, \"Yellow rebels take on Clegg over NHS 'betrayal'\", The Independent",
+    "pronunciation": "/jɛlə/"
+  },
+  {
     "word": "young",
     "level": "L1",
     "type": "noun",
@@ -904,6 +920,14 @@
     "pronunciation": "/ɪkˈsplɔː/"
   },
   {
+    "word": "familiar",
+    "level": "L2",
+    "type": "noun",
+    "definition": "An attendant spirit, often in animal or demon form.",
+    "example": "The witch’s familiar was a black cat.",
+    "pronunciation": "/fəˈmɪl.i.ə/"
+  },
+  {
     "word": "famous",
     "level": "L2",
     "type": "adjective",
@@ -1016,6 +1040,14 @@
     "pronunciation": "/ˈɒnɪst/"
   },
   {
+    "word": "hopeful",
+    "level": "L2",
+    "type": "noun",
+    "definition": "Someone who is hoping for success or victory, especially as a candidate in a political election.",
+    "example": "Several presidential hopefuls are campaigning in New Hampshire this week.",
+    "pronunciation": "/ˈhəʊpfəl/"
+  },
+  {
     "word": "hoping",
     "level": "L2",
     "type": "verb",
@@ -1080,6 +1112,14 @@
     "pronunciation": "/ˈmɪsɪŋ/"
   },
   {
+    "word": "modern",
+    "level": "L2",
+    "type": "adjective",
+    "definition": "Pertaining to a current or recent time and style; not ancient.",
+    "example": "Our online interactive game is a modern approach to teaching about gum disease.  Although it was built in the 1600s, the building still has a very modern look.",
+    "pronunciation": "/ˈmɒd(ə)n/"
+  },
+  {
     "word": "moving",
     "level": "L2",
     "type": "verb",
@@ -1136,6 +1176,14 @@
     "pronunciation": "/ˈpeɪʃənt/"
   },
   {
+    "word": "peaceful",
+    "level": "L2",
+    "type": "adjective",
+    "definition": "Not at war or disturbed by strife or turmoil.",
+    "example": "peaceful protest",
+    "pronunciation": "/ˈpiːsfəl/"
+  },
+  {
     "word": "polite",
     "level": "L2",
     "type": "adjective",
@@ -1182,6 +1230,14 @@
     "definition": "Feeling honoured (by something); feeling happy or satisfied about an event or fact; gratified.",
     "example": "I am proud of Sivu’s schoolwork.",
     "pronunciation": "/pɹaʊd/"
+  },
+  {
+    "word": "restless",
+    "level": "L2",
+    "type": "adjective",
+    "definition": "Not allowing or affording rest.",
+    "example": "The night before his wedding was a restless one.",
+    "pronunciation": "/ˈɹɛstləs/"
   },
   {
     "word": "serious",
@@ -1392,6 +1448,22 @@
     "pronunciation": "/ədˈmaɪə/"
   },
   {
+    "word": "ambiguous",
+    "level": "L3",
+    "type": "adjective",
+    "definition": "Open to multiple interpretations.",
+    "example": "The politician was criticized for his ambiguous statements and lack of precision.",
+    "pronunciation": "/æmˈbɪɡjuəs/"
+  },
+  {
+    "word": "ambition",
+    "level": "L3",
+    "type": "noun",
+    "definition": "Eager or inordinate desire for some object that confers distinction, as preferment, honor, superiority, political power, or literary fame; desire to distinguish one's self from other people.",
+    "example": "My son, John, wants to be a firefighter very much. He has a lot of ambition.",
+    "pronunciation": "/æmˈbɪ.ʃən/"
+  },
+  {
     "word": "analyze",
     "level": "L3",
     "type": "verb",
@@ -1488,6 +1560,14 @@
     "pronunciation": "/ˈkɒnsɪkwɛns/"
   },
   {
+    "word": "consistent",
+    "level": "L3",
+    "type": "adjective",
+    "definition": "Of a regularly occurring, dependable nature.",
+    "example": "He is very consistent in his political choices: economy good or bad, he always votes Labour!",
+    "pronunciation": "/kənˈsɪstənt/"
+  },
+  {
     "word": "contradict",
     "level": "L3",
     "type": "verb",
@@ -1558,6 +1638,14 @@
     "definition": "To extinguish the courage of; to dishearten; to depress the spirits of; to deprive of confidence; to deject.",
     "example": "Don't be discouraged by the amount of work left to do: you'll finish it in good time.",
     "pronunciation": "/dɪsˈkʌɹɪd͡ʒ/"
+  },
+  {
+    "word": "distinguish",
+    "level": "L3",
+    "type": "verb",
+    "definition": "To make oneself noticeably different or better from others through accomplishments.",
+    "example": "The soldier distinguished himself in combat and received a medal.",
+    "pronunciation": "/dɪsˈtɪŋɡwɪʃ/"
   },
   {
     "word": "dramatic",
@@ -1920,6 +2008,14 @@
     "pronunciation": null
   },
   {
+    "word": "resolve",
+    "level": "L3",
+    "type": "noun",
+    "definition": "Determination; will power.",
+    "example": "It took all my resolve to go through with the surgery.",
+    "pronunciation": "/ɹiːˈzɒlv/"
+  },
+  {
     "word": "scrutinize",
     "level": "L3",
     "type": "verb",
@@ -1950,6 +2046,14 @@
     "definition": "To encourage into action.",
     "example": null,
     "pronunciation": "/ˈstɪmjʊleɪt/"
+  },
+  {
+    "word": "strategy",
+    "level": "L3",
+    "type": "noun",
+    "definition": "The science and art of military command as applied to the overall planning and conduct of warfare.",
+    "example": null,
+    "pronunciation": "/ˈstɹætədʒi/"
   },
   {
     "word": "subtle",
@@ -2070,6 +2174,22 @@
     "definition": "A chronological mistake; the erroneous dating of an event, circumstance, or object.",
     "example": null,
     "pronunciation": "/əˈnæ.kɹə.nɪ.z(ə)m/"
+  },
+  {
+    "word": "axiom",
+    "level": "L4",
+    "type": "noun",
+    "definition": "An established principle in some artistic practice or science that is universally received.",
+    "example": "The axioms of political economy cannot be considered absolute truths.",
+    "pronunciation": "/ˈaks.ɪ.əm/"
+  },
+  {
+    "word": "belligerent",
+    "level": "L4",
+    "type": "noun",
+    "definition": "A state or other armed participant in warfare",
+    "example": "The UN sent a treaty proposal to the belligerents.",
+    "pronunciation": "/bəˈlɪdʒ.(ə).ɹənt/"
   },
   {
     "word": "bombastic",
@@ -2240,6 +2360,14 @@
     "pronunciation": "/ɡɹænˈdɪl.ə.kwənt/"
   },
   {
+    "word": "hegemony",
+    "level": "L4",
+    "type": "noun",
+    "definition": "Domination, influence, or authority over another, especially by one political group over a society or by one nation over others.",
+    "example": null,
+    "pronunciation": "/hɪˈdʒɛm.ə.ni/"
+  },
+  {
     "word": "ignominious",
     "level": "L4",
     "type": "adjective",
@@ -2286,6 +2414,14 @@
     "definition": "Unwilling to compromise or moderate a position; unreasonable",
     "example": "Don't waste your time trying to change his mind: he's completely intransigent.",
     "pronunciation": "/ɪnˈtɹæn.sə.d͡ʒənt/"
+  },
+  {
+    "word": "inveterate",
+    "level": "L4",
+    "type": "adjective",
+    "definition": "Firmly established from having been around for a long time; of long standing",
+    "example": "an inveterate disease",
+    "pronunciation": "/ɪnˈvɛtəɹɪt/"
   },
   {
     "word": "jocular",
@@ -2368,6 +2504,14 @@
     "pronunciation": "/ˌmɛɹəˈtɹɪʃəs/"
   },
   {
+    "word": "mnemonic",
+    "level": "L4",
+    "type": "noun",
+    "definition": "Anything (especially something in verbal form) used to help remember something.",
+    "example": "To remember the colours of the rainbow, use the mnemonic \"Richard of York gave battle in vain\" (red, orange, yellow, green, blue, indigo, violet).",
+    "pronunciation": "/nəˈmɒnɪk/"
+  },
+  {
     "word": "morose",
     "level": "L4",
     "type": "adjective",
@@ -2376,12 +2520,36 @@
     "pronunciation": "/məˈɹəʊs/"
   },
   {
+    "word": "narcissistic",
+    "level": "L4",
+    "type": "noun",
+    "definition": "A narcissist.",
+    "example": null,
+    "pronunciation": "/ˌnɑː.sɪˈsɪs.tɪk/"
+  },
+  {
+    "word": "nefarious",
+    "level": "L4",
+    "type": "adjective",
+    "definition": "Sinful, villainous, criminal, or wicked, especially when noteworthy or notorious for such characteristics.",
+    "example": "Aliens have a nefarious connotation in many science fiction books.",
+    "pronunciation": "/nɛˈfɛəɹi.əs/"
+  },
+  {
     "word": "nonchalant",
     "level": "L4",
     "type": "adjective",
     "definition": "Casually calm and relaxed.",
     "example": "We handled the whole frenetic situation with a nonchalant attitude.",
     "pronunciation": "/ˈnɒn.ʃəl.ənt/"
+  },
+  {
+    "word": "numinous",
+    "level": "L4",
+    "type": "adjective",
+    "definition": "Of or relating to a numen (divinity); indicating the presence of a divinity.",
+    "example": "His interest in numinous objects led him on a quest for the Holy Grail.",
+    "pronunciation": "/ˈnjuːmɪnəs/"
   },
   {
     "word": "obdurate",
@@ -2544,6 +2712,22 @@
     "pronunciation": "/ˈɹɛtɪsənt/"
   },
   {
+    "word": "sanctimonious",
+    "level": "L4",
+    "type": "adjective",
+    "definition": "Making a show of being morally better than others, especially hypocritically pious.",
+    "example": null,
+    "pronunciation": "/ˌsæŋk.təˈməʊ.ni.əs/"
+  },
+  {
+    "word": "sanguine",
+    "level": "L4",
+    "type": "adjective",
+    "definition": "Characterized by abundance and active circulation of blood.",
+    "example": "a sanguine bodily temperament",
+    "pronunciation": "/ˈsæŋ.ɡwɪn/"
+  },
+  {
     "word": "sardonic",
     "level": "L4",
     "type": "adjective",
@@ -2558,6 +2742,14 @@
     "definition": "Pertaining to or given to the use of overly long words.",
     "example": "Our dinner guest was so sesquipedalian that no one could understand what he said.",
     "pronunciation": "/ˌsɛskwɪpɪˈdeɪlɪən/"
+  },
+  {
+    "word": "soliloquy",
+    "level": "L4",
+    "type": "noun",
+    "definition": "The act of a character speaking to themselves so as to reveal their thoughts to the audience.",
+    "example": "At the end of the second act the main villain gave a soliloquy detailing his plans to attack the protagonist.",
+    "pronunciation": "/səˈlɪləkwi/"
   },
   {
     "word": "sophistry",
@@ -2614,6 +2806,14 @@
     "definition": "A fearful state; a state of concern or hesitation.",
     "example": "I decided, with considerable trepidation, to let him drive my car without me.",
     "pronunciation": "/ˌtɹɛp.ɪˈdeɪ.ʃən/"
+  },
+  {
+    "word": "ubiquitous",
+    "level": "L4",
+    "type": "adjective",
+    "definition": "Being everywhere at once: omnipresent.",
+    "example": "To Hindus, Jews, Christians, and Muslims, God is ubiquitous.",
+    "pronunciation": "/juːˈbɪk.wə.təs/"
   },
   {
     "word": "unctuous",

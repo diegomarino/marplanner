@@ -13,11 +13,12 @@
  * traditionally do. Words with ñ are excluded: folding would change the word (año→ano), and
  * the grid's random filler has no ñ. Then the kid-safe filters in `word-search-blocklist.mjs`
  * apply: a Spanish word is kept only if it is not blocked and not a known English loanword,
- * proper noun or junk token.
+ * proper noun or junk token. English uses the same narrow safety policy via BLOCKED_EN.
  */
 import { mkdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  BLOCKED_EN,
   BLOCKED_ES,
   FUNCTION_WORDS_ES,
   NOT_SPANISH_ES,
@@ -71,13 +72,9 @@ for (const prefix of prefixes) {
     if (raw.includes("ñ")) continue; // see header: never folded
     const word = fold(raw);
     if (!pattern.test(word) || word.length < MIN || word.length > MAX) continue;
+    if ((language === "en" ? BLOCKED_EN : BLOCKED_ES).has(word)) continue;
     if (language === "es") {
-      if (
-        BLOCKED_ES.has(word) ||
-        NOT_SPANISH_ES.has(word) ||
-        PROPER_NOUNS_ES.has(word) ||
-        FUNCTION_WORDS_ES.has(word)
-      )
+      if (NOT_SPANISH_ES.has(word) || PROPER_NOUNS_ES.has(word) || FUNCTION_WORDS_ES.has(word))
         continue;
       if (!/[aeiou]/.test(word)) continue; // junk token / abbreviation
       if (/(.)\1\1/.test(word)) continue;
@@ -116,7 +113,7 @@ const corpus = {
           letters:
             "accents and diaeresis folded to A-Z (á→a, ü→u); words with ñ excluded (never folded: año→ano)",
           kidSafe:
-            "blocklist of profanity, sexual, drug/alcohol, violent and other adult words, plus proper nouns, English loanwords and junk tokens (tools/word-search-blocklist.mjs); function words (articles, prepositions, pronouns) skipped; only the most frequent maxWords candidates kept",
+            "blocklist of profanity/insults, slurs, sexual terms, drugs/alcohol and graphic violence, plus proper nouns, English loanwords and junk tokens (tools/word-search-blocklist.mjs); function words (articles, prepositions, pronouns) skipped; only the most frequent maxWords candidates kept",
         }
       : {}),
   },
