@@ -441,6 +441,12 @@ export function QuoteOfDayBlock({ data }: { data: QuoteOfDayData }): React.JSX.E
 /** No `answer` field in this local type — the correct choice is never read out of the
  * envelope's data into this component (v1/adapter parity). */
 export function TriviaBlock({ data }: { data: TriviaData }): React.JSX.Element {
+  const { t } = useTranslation();
+  const difficultyLabel = {
+    easy: t("dailyBriefing.admin.difficulty.easy"),
+    medium: t("dailyBriefing.admin.difficulty.medium"),
+    hard: t("dailyBriefing.admin.difficulty.hard"),
+  }[data.difficulty];
   return (
     <div>
       <p className="text-base">{data.question}</p>
@@ -450,7 +456,7 @@ export function TriviaBlock({ data }: { data: TriviaData }): React.JSX.Element {
         ))}
       </ul>
       <p className="mt-2 text-sm text-muted-foreground">
-        {data.category} · {data.difficulty}
+        {data.category} · {difficultyLabel}
       </p>
     </div>
   );
