@@ -31,7 +31,10 @@ export function dayOfYear(dateIso: string): number {
 export function generateNumberFact(ctx: CorpusGenerationContext): NumberFactData {
   const language = resolveCorpusLanguage(TYPE, ctx.params);
   const n = dayOfYear(ctx.date);
-  const entry = numberFactsCorpus[language].find((row) => row.number === n);
+  const pool = numberFactsCorpus[language];
+  // Corpora are ordered by number. If filtering removed today's fact, use the next
+  // remaining number, wrapping to the first fact at year end, in the chosen language.
+  const entry = Number.isFinite(n) ? (pool.find((row) => row.number >= n) ?? pool[0]) : undefined;
   if (!entry) {
     throw new CorpusBlockParamError(
       `daily-briefing numberFact: no entry for day-of-year ${n} (date "${ctx.date}")`

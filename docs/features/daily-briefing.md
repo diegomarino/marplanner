@@ -70,7 +70,10 @@ The bundled corpora are curated for children around ages 6–12. Unsuitable entr
 removed in full, including entries whose answer options, definitions or examples contain
 adult content. Word-search pools and their frequency list share the same exclusions.
 English and Spanish siblings retain matching positions (or matching numbers for number
-facts); filtering adds no replacement content. Previously generated snapshots retain their
+facts); filtering adds no replacement content. When a number fact is missing for the current
+day of the year, the block reuses the next remaining fact by number in the selected language,
+wrapping to the first fact if needed. It displays that fact’s actual number.
+Previously generated snapshots retain their
 stored content until explicitly regenerated.
 
 ## Requirements

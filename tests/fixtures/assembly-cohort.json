@@ -5322,6 +5322,7 @@
             "daily-briefing corpus block generators assert-throw on a language without a corpus (no English-fallback degradation) an unrecognized language also throws for a bilingual block (never silently defaults)",
             "daily-briefing corpus block generators numberFact dayOfYear keying (v1 exact recipe: keyed by dayOfYear, NOT a hash) dayOfYear matches the standard 1-based ordinal for known dates",
             "daily-briefing corpus block generators numberFact dayOfYear keying (v1 exact recipe: keyed by dayOfYear, NOT a hash) two DIFFERENT dates sharing the same day-of-year select the SAME corpus entry",
+            "daily-briefing corpus block generators numberFact dayOfYear keying (v1 exact recipe: keyed by dayOfYear, NOT a hash) missing day-of-year facts reuse the next safe fact in both languages",
             "daily-briefing corpus block generators numberFact dayOfYear keying (v1 exact recipe: keyed by dayOfYear, NOT a hash) a date NOT sharing the day-of-year selects a different entry",
             "daily-briefing corpus block generators params validation defense-in-depth (settings.ts validates upstream; this is the fence) wordOfDay: an invalid level throws rather than silently defaulting",
             "daily-briefing corpus block generators params validation defense-in-depth (settings.ts validates upstream; this is the fence) trivia: an invalid difficulty throws rather than silently defaulting",

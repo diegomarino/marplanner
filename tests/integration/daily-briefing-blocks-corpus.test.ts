@@ -363,6 +363,28 @@ describe("daily-briefing corpus block generators", () => {
       expect(first.number).toBe(166);
     });
 
+    it("missing day-of-year facts reuse the next safe fact in both languages", () => {
+      for (const [ordinal, expectedNumber] of [
+        [223, 224],
+        [229, 230],
+        [328, 329],
+      ]) {
+        const date = new Date(Date.UTC(2026, 0, ordinal)).toISOString().slice(0, 10);
+        expect(dayOfYear(date)).toBe(ordinal);
+        for (const language of ["en", "es"] as const) {
+          expect(numberFactsCorpus[language].some((entry) => entry.number === ordinal)).toBe(false);
+          const result = generateNumberFact({ date, memberId: "m1", params: { language } });
+          expect(result.number).toBe(expectedNumber);
+          expect(result).toEqual(
+            numberFactsCorpus[language].find((entry) => entry.number === expectedNumber)
+          );
+          expect(generateNumberFact({ date, memberId: "m2", params: { language } })).toEqual(
+            result
+          );
+        }
+      }
+    });
+
     it("a date NOT sharing the day-of-year selects a different entry", () => {
       const day1 = generateNumberFact({ date: "2026-01-01", memberId: "m1" });
       const day2 = generateNumberFact({ date: "2026-01-02", memberId: "m1" });
