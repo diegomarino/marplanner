@@ -28,9 +28,8 @@ const AS_OF_DATE = new Date().toISOString().slice(0, 10);
 const CALENDAR_TO = new Date(Date.parse(AS_OF_DATE) + 3 * 86_400_000).toISOString().slice(0, 10);
 const SERVER_ENTRY = resolve(process.cwd(), "dist", "server", "index.js");
 const HEALTH_TIMEOUT_MS = 30_000;
-// TEMPORARY restore-hang diagnostics: the spawned servers' output, printed only on failure.
-const DIAG_PRELOAD = resolve(process.cwd(), "tests", "e2e", "diag-server-preload.mjs");
-const serverLog: string[] = [];
+// Refuses connections at once: any external call fails fast instead of reaching the internet.
+const LOCAL_EGRESS_SINK = "http://127.0.0.1:9/unavailable";
 
 type Backup = { filename: string; type: "scheduled" | "snapshot" | "pre-restore" | "upload" };
 
@@ -47,8 +46,6 @@ test("database recovery journey uses the existing Backups UI without a product r
   const base = `http://localhost:${port}`;
   let migrationRuntimeDirectory: string | undefined;
   let server: ChildProcess | undefined;
-  let completed = false;
-  serverLog.length = 0;
   try {
     const seed = await execFileAsync("npm", ["run", "seed", "--", "--as-of", AS_OF_DATE], {
       cwd: process.cwd(),
@@ -148,14 +145,8 @@ test("database recovery journey uses the existing Backups UI without a product r
       displayName: "Migrated recovery probe",
     });
     await expect(page.getByTestId("admin-pin-keypad")).toBeVisible();
-    completed = true;
   } finally {
-    if (!completed && server && server.exitCode === null && server.signalCode === null) {
-      server.kill("SIGUSR2");
-      await new Promise((resolveWait) => setTimeout(resolveWait, 250));
-    }
     if (server) await stopServer(server);
-    if (!completed) console.log(`----- recovery-journey server log -----\n${serverLog.join("")}`);
     if (migrationRuntimeDirectory) {
       rmSync(migrationRuntimeDirectory, { recursive: true, force: true });
     }
@@ -254,31 +245,32 @@ async function startServer(
   dataDirectory: string,
   runtimeDirectory: string = process.cwd()
 ): Promise<ChildProcess> {
-  const child = (await import("node:child_process")).spawn(
-    "node",
-    ["--import", DIAG_PRELOAD, SERVER_ENTRY],
-    {
-      cwd: runtimeDirectory,
-      env: {
-        ...process.env,
-        PORT: String(port),
-        HOST: "localhost",
-        DATA_DIR: dataDirectory,
-        DATABASE_PATH: "marplanner.db",
-        MP_ACCESS_TOKEN: ACCESS_TOKEN,
-        MP_BOOTSTRAP_KEY: BOOTSTRAP_KEY,
-        MP_ADMIN_PIN,
-      },
-      stdio: ["ignore", "pipe", "pipe"],
-    }
-  );
-  serverLog.push(`=== server pid=${child.pid} port=${port}\n`);
-  child.stdout?.on("data", (chunk: Buffer) => serverLog.push(String(chunk)));
-  child.on("exit", (code, signal) => serverLog.push(`=== exit code=${code} signal=${signal}\n`));
+  const child = (await import("node:child_process")).spawn("node", [SERVER_ENTRY], {
+    cwd: runtimeDirectory,
+    env: {
+      ...process.env,
+      PORT: String(port),
+      HOST: "localhost",
+      DATA_DIR: dataDirectory,
+      DATABASE_PATH: "marplanner.db",
+      MP_ACCESS_TOKEN: ACCESS_TOKEN,
+      MP_BOOTSTRAP_KEY: BOOTSTRAP_KEY,
+      MP_ADMIN_PIN,
+      // Hermetic like the shared webServer: no boot-time catch-up jobs, no real egress. The demo
+      // seed's daily briefing and calendar feeds otherwise reach real hosts at startup; a
+      // rate-limited quote provider (429 once per member) kept `daily-briefing.generate-all`
+      // running past the restore's wait, because restore drains running jobs before swapping.
+      // Manual jobs (Snapshot now) still run with the scheduler disabled.
+      SCHEDULER_DISABLED: "1",
+      WEATHER_ENDPOINT: LOCAL_EGRESS_SINK,
+      QUOTE_ENDPOINT: LOCAL_EGRESS_SINK,
+      ONTHISDAY_ENDPOINT: LOCAL_EGRESS_SINK,
+    },
+    stdio: ["ignore", "ignore", "pipe"],
+  });
   let stderr = "";
   child.stderr?.on("data", (chunk: Buffer) => {
     stderr += String(chunk);
-    serverLog.push(String(chunk));
   });
   const deadline = Date.now() + HEALTH_TIMEOUT_MS;
   while (Date.now() < deadline) {
