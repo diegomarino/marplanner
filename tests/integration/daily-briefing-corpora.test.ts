@@ -124,13 +124,20 @@ describe("daily-briefing corpora", () => {
       expect(wouldYouRathersCorpus.es).toHaveLength(188);
     });
 
-    it("riddles: EN-only corpus, non-empty", () => {
-      expect(riddlesCorpus.length).toBeGreaterThan(0);
-      expect(riddlesCorpus[0]).toMatchObject({
-        question: expect.any(String),
-        answer: expect.any(String),
-        difficulty: expect.stringMatching(/^(easy|medium|hard)$/),
-      });
+    it("riddles: non-empty EN and ES corpora with the same entry shape", () => {
+      for (const language of ["en", "es"] as const) {
+        expect(riddlesCorpus[language].length).toBeGreaterThan(0);
+        expect(riddlesCorpus[language][0]).toMatchObject({
+          question: expect.any(String),
+          answer: expect.any(String),
+          difficulty: expect.stringMatching(/^(easy|medium|hard)$/),
+        });
+        expect(Object.keys(riddlesCorpus[language][0])).toEqual([
+          "question",
+          "answer",
+          "difficulty",
+        ]);
+      }
     });
 
     it("word-search pools: non-empty for every difficulty", () => {
@@ -243,10 +250,10 @@ describe("daily-briefing corpora", () => {
   });
 
   describe("corpus-availability map (FR-008/FR-009)", () => {
-    it("riddles are EN-only: es is not an available language", () => {
-      expect(corpusLanguagesFor("riddle")).toEqual(["en"]);
+    it("riddles ship in en and es", () => {
+      expect(corpusLanguagesFor("riddle")).toEqual(["en", "es"]);
       expect(isCorpusLanguageAvailable("riddle", "en")).toBe(true);
-      expect(isCorpusLanguageAvailable("riddle", "es")).toBe(false);
+      expect(isCorpusLanguageAvailable("riddle", "es")).toBe(true);
     });
 
     it("trivia accepts both en and es", () => {
@@ -281,7 +288,7 @@ describe("daily-briefing corpora", () => {
       animalFact: { en: true, es: true },
       numberFact: { en: true, es: true },
       trivia: { en: true, es: true },
-      riddle: { en: true, es: false },
+      riddle: { en: true, es: true },
       phonics: { en: true, es: false },
       wouldYouRather: { en: true, es: true },
       wordSearch: { en: true, es: true },

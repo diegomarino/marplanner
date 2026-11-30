@@ -65,6 +65,7 @@ import { generateWordSearch } from "../../src/server/modules/daily-briefing/bloc
 import { generateTrivia } from "../../src/server/modules/daily-briefing/blocks/trivia";
 import { generateDrawingPrompt } from "../../src/server/modules/daily-briefing/blocks/drawing-prompt";
 import { generateWordOfDay } from "../../src/server/modules/daily-briefing/blocks/word-of-day";
+import { generateRiddle } from "../../src/server/modules/daily-briefing/blocks/riddle";
 import { ALL_BLOCK_TYPES } from "../../src/server/modules/daily-briefing/corpora/index";
 import { getLabels } from "../../src/server/modules/daily-briefing/render/labels";
 import { useIsolatedDb } from "../helpers/db";
@@ -525,6 +526,7 @@ describe("daily-briefing full generation", () => {
         wordOfDay: generateWordOfDay,
         wordSearch: generateWordSearch,
         trivia: generateTrivia,
+        riddle: generateRiddle,
       };
       for (const [type, generate] of Object.entries(generators)) {
         const block = briefing.payload.blocks.find((b) => b.type === type);
@@ -535,7 +537,7 @@ describe("daily-briefing full generation", () => {
           data: generate({ date: DATE_FRI, memberId: "m1", params: { language } }),
         });
       }
-      for (const type of ["dadJoke", "riddle"]) {
+      for (const type of ["dadJoke"]) {
         expect(briefing.payload.blocks.find((b) => b.type === type)).toMatchObject({
           status: "ok",
           language: "en",
