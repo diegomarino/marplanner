@@ -151,8 +151,8 @@ it("scales the localized built-in dialog close in both densities and closes the 
       close.querySelector("svg")?.getAttribute("class") ?? "",
       "the close glyph must carry an explicit size- class or Button shrinks it to 16px"
     ).toMatch(/\bsize-6\b/);
-    expect(getComputedStyle(close).fontSize).toBe("var(--control-font-size)");
-    expect(getComputedStyle(close).height).toBe("var(--control-height)");
+    expect(getComputedStyle(close).fontSize).toBe("14px");
+    expect(getComputedStyle(close).height).toBe("36px");
     expect(getComputedStyle(close).getPropertyValue("--control-height").trim()).toBe("36px");
     document.documentElement.setAttribute("data-density", "kiosk");
     assertKioskDensityCompliant(document.body);

@@ -182,9 +182,13 @@ describe("MembersManagement — v1-like member workspace", () => {
     const cards = within(grid).getAllByTestId(/^member-card-/);
     expect(cards).toHaveLength(3);
     // The full name is the identity, drawn on the member's own colour.
-    expect(within(within(grid).getByTestId("member-card-m1")).getByText("Ari")).toHaveStyle({
-      "--member-color": "var(--color-member-blue-500)",
-    });
+    // Read the declared (inline) value: jsdom 31 resolves var() in computed styles, and this
+    // test defines no --color-member-* token.
+    expect(
+      within(within(grid).getByTestId("member-card-m1"))
+        .getByText("Ari")
+        .style.getPropertyValue("--member-color")
+    ).toBe("var(--color-member-blue-500)");
 
     fireEvent.click(screen.getByTestId("members-add-member"));
     const createDialog = await screen.findByRole("dialog", { name: "Create Member" });
