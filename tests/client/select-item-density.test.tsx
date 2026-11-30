@@ -99,10 +99,9 @@ describe("SelectItem — kiosk density on the rendered popover options (#790)", 
     // `assertKioskDensityCompliant` refuses to run at all unless kiosk density is active
     // (obligation 1), so a hardcoded-vs-tracked distinction can't be made by calling the frozen
     // helper under comfortable — this test reads the computed style directly instead, the same
-    // way the frozen helper's own resolver does (see density.ts's header comment: jsdom does not
-    // substitute var(...) inside getComputedStyle, so a token-driven property reads back as the
-    // literal, unresolved `var(--token)` reference string; only a HARDCODED literal reads back
-    // as a plain px number).
+    // way the frozen helper's own resolver does (jsdom 31 substitutes var(...) inside
+    // getComputedStyle, so a token-driven property reads back as the resolved px value of the
+    // CURRENT density; re-measuring after the attribute flips proves it is tracked, not hardcoded).
     const uninject = await injectDensityStyles();
     document.documentElement.setAttribute("data-density", "comfortable");
     try {
@@ -110,12 +109,10 @@ describe("SelectItem — kiosk density on the rendered popover options (#790)", 
       const option = options[0];
       const style = getComputedStyle(option);
 
-      // The option's OWN declared min-height/font-size are the var reference itself, not a
-      // literal pixel value picked per density — this is what a "hardcoded to 48px/18px, works
-      // to look right under kiosk, silently wrong under comfortable" mutation would fail: it
-      // would report a literal "48px"/"18px" here, in EITHER density.
-      expect(style.minHeight).toBe("var(--control-height)");
-      expect(style.fontSize).toBe("var(--control-font-size)");
+      // Under comfortable the option measures the comfortable tokens; a "hardcoded to 48px/18px"
+      // mutation would report 48px/18px here, and fails both this and the kiosk re-measure.
+      expect(style.minHeight).toBe("36px");
+      expect(style.fontSize).toBe("14px");
 
       // The referenced custom property itself resolves to the COMFORTABLE value here...
       expect(style.getPropertyValue("--control-height").trim()).toBe("36px");
@@ -128,6 +125,8 @@ describe("SelectItem — kiosk density on the rendered popover options (#790)", 
       const kioskStyle = getComputedStyle(option);
       expect(kioskStyle.getPropertyValue("--control-height").trim()).toBe("48px");
       expect(kioskStyle.getPropertyValue("--control-font-size").trim()).toBe("18px");
+      expect(kioskStyle.minHeight).toBe("48px");
+      expect(kioskStyle.fontSize).toBe("18px");
     } finally {
       uninject();
     }

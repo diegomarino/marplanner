@@ -184,7 +184,10 @@ describe("Plugin Management", () => {
     const weather = screen.getByTestId("plugin-row-weather");
     expect(weather).toHaveTextContent("Active");
     expect(weather).toHaveTextContent("Stopping safely…");
-    expect(button).toHaveFocus();
+    // jsdom 31 applies the HTML focus fixup: a control that becomes disabled loses focus, so
+    // focus is restored by the row only once the operation ends (next test), not while busy.
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute("aria-busy", "true");
     expect(document.body).not.toHaveTextContent("mpk-never-render");
     expect(document.body).not.toHaveTextContent("/Users/operator/private.db");
   });

@@ -239,11 +239,10 @@ describe("assertKioskDensityCompliant — an unresolvable measurement fails clos
     setDensity(KIOSK_DENSITY_VALUE);
     const container = mountContainer();
     const control = document.createElement("button");
-    control.style.height = `${KIOSK_MIN_CONTROL_HEIGHT_PX + 8}px`;
-    // No stylesheet defines --never-defined-token anywhere: getPropertyValue
-    // resolves to "" and parseFloat("") is NaN — still unresolvable even
-    // after the one-level var resolution attempt.
-    control.style.fontSize = "var(--never-defined-token)";
+    control.style.fontSize = `${KIOSK_MIN_FONT_SIZE_PX + 2}px`;
+    // No stylesheet defines --never-defined-token anywhere: jsdom 31 treats the invalid
+    // var() as unset, so the height computes to "auto" — unresolvable, never skipped.
+    control.style.height = "var(--never-defined-token)";
     container.appendChild(control);
 
     expect(() => assertKioskDensityCompliant(container)).toThrow(DensityUnresolvableStyleError);
@@ -569,11 +568,10 @@ describe("assertKioskDensityCompliant — the unresolvable path checks EVERY con
     }
     const mistyped = document.createElement("button");
     mistyped.setAttribute("aria-label", "The one mistyped-token control");
-    mistyped.style.height = `${KIOSK_MIN_CONTROL_HEIGHT_PX + 8}px`;
-    // A typo'd/undefined custom property: unresolvable even after one level
-    // of var resolution, while the other five controls above are fully
-    // resolvable and compliant.
-    mistyped.style.fontSize = "var(--typo)";
+    mistyped.style.fontSize = `${KIOSK_MIN_FONT_SIZE_PX + 2}px`;
+    // A typo'd/undefined custom property: the height computes to "auto" (unresolvable),
+    // while the other five controls above are fully resolvable and compliant.
+    mistyped.style.height = "var(--typo)";
     container.appendChild(mistyped);
 
     let thrown: unknown;
@@ -602,14 +600,14 @@ describe("assertKioskDensityCompliant — the unresolvable path checks EVERY con
     }
     const firstMistyped = document.createElement("button");
     firstMistyped.setAttribute("aria-label", "First mistyped control");
-    firstMistyped.style.height = `${KIOSK_MIN_CONTROL_HEIGHT_PX + 8}px`;
-    firstMistyped.style.fontSize = "var(--typo-one)";
+    firstMistyped.style.fontSize = `${KIOSK_MIN_FONT_SIZE_PX + 2}px`;
+    firstMistyped.style.height = "var(--typo-one)";
     container.appendChild(firstMistyped);
 
     const secondMistyped = document.createElement("button");
     secondMistyped.setAttribute("aria-label", "Second mistyped control");
-    secondMistyped.style.height = `${KIOSK_MIN_CONTROL_HEIGHT_PX + 8}px`;
-    secondMistyped.style.fontSize = "var(--typo-two)";
+    secondMistyped.style.fontSize = `${KIOSK_MIN_FONT_SIZE_PX + 2}px`;
+    secondMistyped.style.height = "var(--typo-two)";
     container.appendChild(secondMistyped);
 
     let thrown: unknown;
@@ -703,13 +701,12 @@ describe("assertKioskDensityCompliant — rem resolves against the real root fon
   });
 });
 
-/** `em` inside a token is a DELIBERATE fail-closed gap, not an oversight: resolving it needs
- * the control's own font-size cascade, and a wrong implementation would resolve it against
- * the root — i.e. silently treat `em` as `rem`. Pinned so nobody widens the rem pattern into
- * `/r?em$/` and turns a documented gap into a silent miscalculation.
+/** jsdom 31 resolves `var()` and `em` itself, so the helper receives plain pixels: an `em`-valued
+ * token is measured against the CONTROL's own font-size (not the root, i.e. not silently as
+ * `rem`). Pinned with a size that only passes when resolved against the control's 20px.
  */
-describe("assertKioskDensityCompliant — em inside a token stays unresolvable", () => {
-  it("throws rather than resolving an em-valued custom property against the root", () => {
+describe("assertKioskDensityCompliant — em inside a token resolves against the control", () => {
+  it("measures an em-valued custom property against the control's own font-size, not the root", () => {
     setDensity(KIOSK_DENSITY_VALUE);
     const container = mountContainer();
     container.style.setProperty("--probe-control-h", "3em");
@@ -718,6 +715,10 @@ describe("assertKioskDensityCompliant — em inside a token stays unresolvable",
     control.style.fontSize = `${KIOSK_MIN_FONT_SIZE_PX + 2}px`;
     container.appendChild(control);
 
-    expect(() => assertKioskDensityCompliant(container)).toThrow(DensityUnresolvableStyleError);
+    // 3em x 20px = 60px passes. 2em x 20px = 40px fails and reports 40px (against the 16px
+    // root it would report 32px), which is what separates control-relative from root-relative.
+    expect(() => assertKioskDensityCompliant(container)).not.toThrow();
+    container.style.setProperty("--probe-control-h", "2em");
+    expect(() => assertKioskDensityCompliant(container)).toThrow(/40px/);
   });
 });
