@@ -3369,6 +3369,8 @@
             "AdminGate touch PIN keypad auto-submits at 4, 5 and 6 digits and unlocks on a match without the button",
             "AdminGate touch PIN keypad keeps 4- and 5-digit rejections silent and leaves the digits in place",
             "AdminGate touch PIN keypad shows the error and clears the digits when the 6-digit attempt is rejected",
+            "AdminGate touch PIN keypad takes a digit typed right after a rejection, before the keyboard listener is re-attached",
+            "AdminGate touch PIN keypad reports a failed silent probe and keeps the digits for Unlock to retry",
             "AdminGate touch PIN keypad never runs two verifications at once and sends only the latest waiting digits",
             "AdminGate touch PIN keypad does not submit after Backspace and drops a waiting attempt for deleted digits",
             "AdminGate touch PIN keypad caps keyboard entry and freezes it while the visible verification is pending",
