@@ -13,8 +13,8 @@ import { LanguageProvider } from "@/i18n";
 import { interpolate } from "@/i18n/interpolate";
 import { messages, resolveLang, type Language, type MessageKey } from "@/i18n/messages";
 import { PrinterSessionProvider } from "@/printing/PrinterSession";
-import { PluginCatalogProvider } from "@/plugins/PluginCatalogProvider";
-import { PluginContribution } from "@/plugins/contributions";
+import { PluginCatalogProvider, useOptionalPluginCatalog } from "@/plugins/PluginCatalogProvider";
+import { PluginContribution, PluginRenderBoundary } from "@/plugins/contributions";
 import { HouseholdChrome, UnknownFamilyRoute } from "./HouseholdChrome";
 import { resolveHouseholdRoute } from "./routes";
 import { ScreenAwake } from "./ScreenAwake";
@@ -262,24 +262,36 @@ function ProvisionedShell({ currentPath }: { currentPath: string }) {
     </HouseholdChrome>
   );
 
-  const printingScopedChrome = (
-    <PluginContribution
-      pluginId="printing"
-      group="services"
-      contributionId="printing-executor"
-      withdrawnFallback={chrome}
-      errorFallback={chrome}
-    >
-      <PrinterSessionProvider>{chrome}</PrinterSessionProvider>
-    </PluginContribution>
-  );
-
   return (
     <AdminUnlockProvider>
       <AdminUnlockRouteReset active={route.kind === "admin"} />
-      <ShellServices>{printingScopedChrome}</ShellServices>
+      <ShellServices>
+        <PrintingScope>{chrome}</PrintingScope>
+      </ShellServices>
       <ScreenAwake />
     </AdminUnlockProvider>
+  );
+}
+
+/** Printing's session scope around the whole chrome. Its element path is the same whether the
+ * plugin catalog is loading, Printing is inactive or active: switching between a bare chrome and
+ * a wrapped one would remount the entire chrome, dropping the PIN gate's entered digits (and its
+ * in-flight check) when the catalog arrives, or any open admin form when Printing is toggled.
+ * `PrintExecutor` hides and idles itself while Printing is not active. Only a render fault swaps
+ * in the bare chrome, reported as a Printing fault, and a later Printing change clears it. */
+function PrintingScope({ children }: { children: ReactNode }) {
+  const catalog = useOptionalPluginCatalog();
+  const printing = catalog?.plugins.find((plugin) => plugin.id === "printing");
+  if (catalog === null) return <PrinterSessionProvider>{children}</PrinterSessionProvider>;
+  return (
+    <PluginRenderBoundary
+      pluginId="printing"
+      reportFault={catalog.reportFault}
+      fallback={children}
+      resetKey={`${printing?.state ?? "missing"}:${printing?.updatedAt ?? "missing"}`}
+    >
+      <PrinterSessionProvider>{children}</PrinterSessionProvider>
+    </PluginRenderBoundary>
   );
 }
 

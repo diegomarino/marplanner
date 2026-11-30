@@ -154,6 +154,30 @@ describe("AdminGate touch PIN keypad", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("takes a digit typed right after a rejection, before the keyboard listener is re-attached", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.resolve(Response.json({ match: false })))
+    );
+    renderGate();
+
+    for (const digit of "123456") fireEvent.keyDown(window, { key: digit });
+    // Resume on the commit itself (a microtask), before React flushes passive effects: the
+    // window listener still holds the handlers of the render where the attempt was pending.
+    await new Promise<void>((resolve) => {
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector('[role="alert"]')) return;
+        observer.disconnect();
+        resolve();
+      });
+      observer.observe(document.body, { subtree: true, childList: true, characterData: true });
+    });
+    fireEvent.keyDown(window, { key: "9" });
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●");
+  });
+
   it("never runs two verifications at once and sends only the latest waiting digits", async () => {
     const pending: Array<(response: Response) => void> = [];
     const fetchMock = vi.fn(() => new Promise<Response>((resolve) => pending.push(resolve)));

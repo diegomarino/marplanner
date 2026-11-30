@@ -136,6 +136,16 @@ export function AdminGate() {
     setPin(next);
   }, []);
 
+  // Handlers read `submitting` from this ref, not from render state. The window keydown listener
+  // is re-attached by a passive effect after each commit, so between a commit and that effect it
+  // still holds the previous render's handlers: a digit typed right after a rejected attempt
+  // would see the stale `submitting === true` and be dropped.
+  const submittingRef = useRef(false);
+  const updateSubmitting = useCallback((next: boolean) => {
+    submittingRef.current = next;
+    setSubmitting(next);
+  }, []);
+
   const runVerification = useCallback(() => {
     const attempt = queuedRef.current;
     if (!attempt || inFlightRef.current) return;
@@ -150,14 +160,14 @@ export function AdminGate() {
       inFlightRef.current = null;
       if (outcome === "match") {
         queuedRef.current = null;
-        setSubmitting(false);
+        updateSubmitting(false);
         updatePin("");
         setUnlocked(true);
         return;
       }
       if (visible) {
         queuedRef.current = null;
-        setSubmitting(false);
+        updateSubmitting(false);
         updatePin("");
         setError(outcome === "mismatch" ? "Incorrect PIN." : "Request failed.");
         return;
@@ -179,12 +189,12 @@ export function AdminGate() {
         (data) => settle(data.match ? "match" : "mismatch"),
         () => settle("failed")
       );
-  }, [setUnlocked, updatePin]);
+  }, [setUnlocked, updatePin, updateSubmitting]);
 
   const requestVerification = useCallback(
     (candidate: string, visible: boolean) => {
       if (visible) {
-        setSubmitting(true);
+        updateSubmitting(true);
         setError(null);
       }
       const inFlight = inFlightRef.current;
@@ -197,34 +207,34 @@ export function AdminGate() {
       queuedRef.current = { pin: candidate, visible };
       runVerification();
     },
-    [runVerification]
+    [runVerification, updateSubmitting]
   );
 
   const handleSubmit = useCallback(() => {
     const current = pinRef.current;
-    if (current.length < 4 || current.length > 6 || submitting) return;
+    if (current.length < 4 || current.length > 6 || submittingRef.current) return;
     requestVerification(current, true);
-  }, [submitting, requestVerification]);
+  }, [requestVerification]);
 
   const addDigit = useCallback(
     (digit: string) => {
       const current = pinRef.current;
-      if (submitting || current.length >= 6) return;
+      if (submittingRef.current || current.length >= 6) return;
       const next = `${current}${digit}`;
       updatePin(next);
       setError(null);
       if (next.length >= 4) requestVerification(next, next.length === 6);
     },
-    [submitting, updatePin, requestVerification]
+    [updatePin, requestVerification]
   );
 
   const deleteDigit = useCallback(() => {
-    if (submitting) return;
+    if (submittingRef.current) return;
     // A probe already sent still settles; one not yet sent is for digits that no longer exist.
     queuedRef.current = null;
     updatePin(pinRef.current.slice(0, -1));
     setError(null);
-  }, [submitting, updatePin]);
+  }, [updatePin]);
 
   /* -- hardware keyboard while the PIN gate is showing ------------ */
 
@@ -281,7 +291,7 @@ export function AdminGate() {
     generationRef.current += 1;
     inFlightRef.current = null;
     queuedRef.current = null;
-    setSubmitting(false);
+    updateSubmitting(false);
     updatePin("");
     setError(null);
     const returnPath = window.history.state?.marplannerAdminReturnPath;

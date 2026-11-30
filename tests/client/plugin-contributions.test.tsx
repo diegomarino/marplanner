@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AdminRoutes } from "@/admin/AdminRoutes";
 import { HomeSurface } from "@/home/HomeSurface";
 import { PluginCatalogProvider, usePluginCatalog } from "@/plugins/PluginCatalogProvider";
-import { PluginContribution } from "@/plugins/contributions";
+import { PluginContribution, PluginRenderBoundary } from "@/plugins/contributions";
 import { resolveHouseholdRoute } from "@/shell/routes";
 import type { PluginCatalogEntry, PluginId, PluginState } from "../../src/shared/plugins";
 
@@ -283,6 +283,30 @@ describe("active plugin contribution projection", () => {
       );
     });
     expect(JSON.stringify(fetchMock.mock.calls)).not.toContain("/Users/operator/catalog.db");
+  });
+
+  it("keeps a caught fault until its reset key changes, then renders the children again", () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const reportFault = vi.fn(() => Promise.resolve());
+    const boundary = (resetKey: string, child: React.JSX.Element) => (
+      <PluginRenderBoundary
+        pluginId="printing"
+        reportFault={reportFault}
+        fallback={<div>Bare chrome</div>}
+        resetKey={resetKey}
+      >
+        {child}
+      </PluginRenderBoundary>
+    );
+    const { rerender } = render(boundary("active:1", <ThrowingContribution />));
+    expect(screen.getByText("Bare chrome")).toBeInTheDocument();
+    expect(reportFault).toHaveBeenCalledWith("printing", "contribution_render_failed");
+
+    rerender(boundary("active:1", <div>Printing scope</div>));
+    expect(screen.getByText("Bare chrome")).toBeInTheDocument();
+
+    rerender(boundary("inactive:2", <div>Printing scope</div>));
+    expect(screen.getByText("Printing scope")).toBeInTheDocument();
   });
 
   it("rejects a catalog error whose allow-listed code carries a non-canonical raw message", async () => {
