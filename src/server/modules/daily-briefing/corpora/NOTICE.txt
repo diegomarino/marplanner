@@ -59,6 +59,12 @@ word-search-corpus.es.json
   only the most frequent words kept. Rebuilt by tools/build-word-search-corpus.mjs.
   Neutral politics, religion, family, illness, death and history words are retained.
 
+riddles.es.json
+  Written for Marplanner in Spanish from Spain. About half are translations or adaptations
+  of the traditional riddles in riddles.json (English puns that do not carry over were
+  dropped or rewritten); the rest are traditional Spanish adivinanzas and new riddles in
+  the same style. Covered by Marplanner's license.
+
 All other corpora in this directory are part of Marplanner and covered by its license.
 
 phonics-words.json is one of them: its words and grapheme segmentation were written for

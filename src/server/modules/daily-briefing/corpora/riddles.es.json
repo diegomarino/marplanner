@@ -1,0 +1,592 @@
+[
+  {
+    "question": "¿Qué tiene teclas pero no abre ninguna puerta, tiene espacio pero no tiene habitaciones y se puede escribir en él?",
+    "answer": "Un teclado.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué tiene manecillas pero no puede aplaudir?",
+    "answer": "Un reloj.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué se moja más cuanto más seca?",
+    "answer": "Una toalla.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué tiene un ojo pero no puede ver?",
+    "answer": "Una aguja.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué tiene dientes pero no muerde?",
+    "answer": "Un peine.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué tiene cuello pero no tiene cabeza?",
+    "answer": "Una botella.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué tiene patas pero no puede andar?",
+    "answer": "Una mesa.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Corro sin tener pies, tengo boca pero no hablo, tengo cabecera pero no duermo y tengo lecho pero nunca descanso. ¿Qué soy?",
+    "answer": "Un río.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué sube siempre y nunca baja?",
+    "answer": "La edad.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué está lleno de agujeros y aun así guarda agua?",
+    "answer": "Una esponja.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tiene cuatro ruedas y siempre lo siguen las moscas. ¿Qué es?",
+    "answer": "Un camión de la basura.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué edificio tiene más historias que pisos?",
+    "answer": "Una biblioteca.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué tiene un pulgar y cuatro dedos pero no está vivo?",
+    "answer": "Un guante.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Hablo sin boca y oigo sin oídos. No tengo cuerpo, pero cobro vida con el viento. ¿Qué soy?",
+    "answer": "El eco.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué tiene cara y cruz pero no tiene cuerpo?",
+    "answer": "Una moneda.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué está siempre delante de ti pero no se puede ver?",
+    "answer": "El futuro.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué invento te deja mirar a través de una pared?",
+    "answer": "Una ventana.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tengo ciudades pero no casas, bosques pero no árboles y agua pero no peces. ¿Qué soy?",
+    "answer": "Un mapa.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Cuanto más caminas, más dejas atrás. ¿Qué es?",
+    "answer": "Las huellas.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué puede dar la vuelta al mundo quedándose en una esquina?",
+    "answer": "Un sello.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué letra aparece una vez en un minuto, dos veces en un momento y ninguna en mil años?",
+    "answer": "La letra M.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Me sacan de una mina y me encierran en madera, de donde nunca salgo, y aun así casi todo el mundo me usa. ¿Qué soy?",
+    "answer": "Un lápiz.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué se puede coger pero no se puede lanzar?",
+    "answer": "Un resfriado.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué es tan frágil que se rompe solo con decir su nombre?",
+    "answer": "El silencio.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué puede llenar una habitación sin ocupar espacio?",
+    "answer": "La luz.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Tiene hojas pero no es un árbol y tiene lomo pero no es un animal. ¿Qué es?",
+    "answer": "Un libro.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Tiene cabecera, pie y cuatro patas, pero nunca da un paso. ¿Qué es?",
+    "answer": "Una cama.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué animal se escribe igual al derecho que al revés?",
+    "answer": "El oso.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué se puede mantener sin tocarlo?",
+    "answer": "Una conversación.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué se hace más corto cuanto más se usa?",
+    "answer": "Una vela.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué se abre cuando llueve para que no te mojes?",
+    "answer": "Un paraguas.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué se puede romper sin tocarlo?",
+    "answer": "Una promesa.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "No estoy vivo, pero crezco. No tengo pulmones, pero necesito aire. No tengo boca, pero el agua me mata. ¿Qué soy?",
+    "answer": "El fuego.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué vuela sin tener alas?",
+    "answer": "El tiempo.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Cada vez que me usas me hago más pequeño. ¿Qué soy?",
+    "answer": "Una pastilla de jabón.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué tiene un ojo en el centro pero no puede ver?",
+    "answer": "Un huracán.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Tengo mil púas pero no sé coser. ¿Qué soy?",
+    "answer": "Un puercoespín.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "¿Qué anda a cuatro patas por la mañana, a dos al mediodía y a tres por la tarde?",
+    "answer": "El ser humano.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Nazco del agua, pero si me da el calor, vuelvo a ser agua. ¿Qué soy?",
+    "answer": "El hielo.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Un hombre mira un retrato y dice: «No tengo hermanos ni hermanas, pero el padre de ese hombre es el hijo de mi padre». ¿Quién sale en el retrato?",
+    "answer": "Su hijo.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Siempre estoy ahí, a unos kilómetros por delante de ti, pero nunca me alcanzas. ¿Qué soy?",
+    "answer": "El horizonte.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "¿Qué se hace más grande cuanto más le quitas?",
+    "answer": "Un agujero.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "No tengo cuerpo pero llevo abrigo blanco. No tengo patas pero dejo huellas. No tengo voz pero hago crujir el suelo. ¿Qué soy?",
+    "answer": "La nieve.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Dos padres y dos hijos fueron a pescar. Pescaron tres peces y a cada uno le tocó exactamente uno. ¿Cómo es posible?",
+    "answer": "Eran solo tres personas: un abuelo, su hijo y su nieto.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Cuanto más hay de mí, menos ves. ¿Qué soy?",
+    "answer": "La oscuridad.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "¿Qué tiene un ala pero no puede volar?",
+    "answer": "Un edificio.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué tiene lengüeta pero no puede hablar ni saborear?",
+    "answer": "Un zapato.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué va siempre contigo pero nunca te estorba?",
+    "answer": "Tu sombra.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué tiene dos piernas pero no puede andar sin ayuda?",
+    "answer": "Unos pantalones.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué se echa cuando hace falta y se recoge cuando no?",
+    "answer": "Un ancla.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Soy una fruta y también un color. ¿Qué soy?",
+    "answer": "Una naranja.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Te doy calor pero no estoy vivo. Te me pones encima pero no soy ropa. ¿Qué soy?",
+    "answer": "Una manta.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Es rojo con puntitos negros, tiene alas y se dice que trae buena suerte. ¿Qué es?",
+    "answer": "Una mariquita.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "¿Qué da la vuelta a la casa pero nunca entra en ella?",
+    "answer": "Una valla.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Nado con cola, no soy un pez y, cuando sea mayor, seré una rana. ¿Qué soy?",
+    "answer": "Un renacuajo.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "No tengo puertas ni ventanas, pero dentro llevo un cuartito. ¿Qué soy?",
+    "answer": "Un huevo.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Tengo teclas blancas y negras, pero no abro ninguna puerta. ¿Qué soy?",
+    "answer": "Un piano.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Me muevo sin patas y dejo un rastro sin tener pies. ¿Qué soy?",
+    "answer": "Un caracol.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Corre pero no tiene piernas y ruge pero no tiene voz. ¿Qué es?",
+    "answer": "Una cascada.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "No soy un espejo, pero muestro tu cara. No soy el mar, pero tengo ondas. ¿Qué soy?",
+    "answer": "Un estanque.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué tiene corazón pero no late?",
+    "answer": "Una alcachofa.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué puedes sujetar con la mano izquierda pero no con la derecha?",
+    "answer": "Tu codo derecho.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué capa solo se puede poner estando mojada?",
+    "answer": "Una capa de pintura.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "¿Qué pierde la cabeza cada mañana y la recupera cada noche?",
+    "answer": "Una almohada.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Es negro cuando lo compras, rojo cuando lo usas y gris cuando lo tiras. ¿Qué es?",
+    "answer": "El carbón.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "¿Qué baja pero nunca sube?",
+    "answer": "La lluvia.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "No tengo alas pero vuelo. No tengo ojos pero lloro. ¿Qué soy?",
+    "answer": "Una nube.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Es tuyo, pero los demás lo usan más que tú. ¿Qué es?",
+    "answer": "Tu nombre.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "No tengo vida pero puedo morir. ¿Qué soy?",
+    "answer": "Una pila.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Un vaquero llega al pueblo el viernes, se queda tres días y se va el viernes. ¿Cómo es posible?",
+    "answer": "Su caballo se llama Viernes.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "No tengo boca pero cuento historias. No tengo memoria pero lo recuerdo todo. ¿Qué soy?",
+    "answer": "Una fotografía.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "¿Qué va siempre detrás de ti pero nunca se puede atrapar?",
+    "answer": "Tu pasado.",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Oro parece, plata no es. ¿Qué es?",
+    "answer": "El plátano.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tiene dientes pero no come, tiene cabeza pero no es persona. ¿Qué es?",
+    "answer": "El ajo.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Redondo, redondo, barril sin fondo. ¿Qué es?",
+    "answer": "El anillo.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Agua pasa por mi casa, cate de mi corazón; el que no me lo adivine es un burro cabezón. ¿Qué es?",
+    "answer": "El aguacate.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Vuelo de noche, duermo de día y nunca verás plumas en ala mía. ¿Qué soy?",
+    "answer": "El murciélago.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Salgo de noche sin que nadie me llame; unas veces me ves entera y otras cortada. ¿Qué soy?",
+    "answer": "La luna.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Peludo por fuera, con agua dentro y con tres agujeritos. ¿Qué es?",
+    "answer": "El coco.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "En el campo me crie, atadita con un lazo; y aquel que llora por mí me está partiendo en pedazos. ¿Qué soy?",
+    "answer": "La cebolla.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Chiquita como un ratón y guarda la casa como un león. ¿Qué es?",
+    "answer": "La llave.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tengo dos ventanas que se abren por la mañana y se cierran por la noche, y por ellas veo el mundo. ¿Qué son?",
+    "answer": "Los ojos.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Vivo dentro de tu boca, siempre estoy mojada y sirvo para saborear y para hablar. ¿Qué soy?",
+    "answer": "La lengua.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Todos pasan por mí y yo no paso por nadie; todos preguntan por mí y yo no pregunto por nadie. ¿Qué soy?",
+    "answer": "La calle.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Verde por fuera, roja por dentro y con muchos negritos como pimienta. ¿Qué es?",
+    "answer": "La sandía.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tiene alas pero no es un pájaro y vuela por encima de las nubes llevando gente. ¿Qué es?",
+    "answer": "El avión.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Soy amarillo y redondo, doy luz y calor de día y me escondo cuando llega la noche. ¿Qué soy?",
+    "answer": "El sol.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Vuelo y zumbo, fabrico miel y pico si me molestan. ¿Qué soy?",
+    "answer": "La abeja.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Llevo la casa a cuestas, tengo cuatro patas y me muevo muy despacio. ¿Qué soy?",
+    "answer": "La tortuga.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tiene trompa pero no es músico, tiene orejas enormes y es el animal terrestre más grande. ¿Qué es?",
+    "answer": "El elefante.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tiene el cuello larguísimo, manchas por todo el cuerpo y come las hojas de lo alto de los árboles. ¿Qué es?",
+    "answer": "La jirafa.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tiene melena pero no es una niña, ruge muy fuerte y es el rey de la selva. ¿Qué es?",
+    "answer": "El león.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Soy blanco y negro, ando como si llevara frac, vivo en el hielo y no vuelo aunque soy un ave. ¿Qué soy?",
+    "answer": "El pingüino.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Tiene corona sin ser rey y tiene escamas sin ser pez. ¿Qué es?",
+    "answer": "La piña.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Tiene barbas pero no se afeita y guarda muchos granos amarillos. ¿Qué es?",
+    "answer": "La mazorca de maíz.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Blanca por dentro, verde por fuera; si quieres que te lo diga, espera. ¿Qué es?",
+    "answer": "La pera.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Tengo dos ruedas, un manillar y pedales, y no me muevo si tú no pedaleas. ¿Qué soy?",
+    "answer": "La bicicleta.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Soy muy pequeño, me encanta el queso y le tengo miedo al gato. ¿Qué soy?",
+    "answer": "El ratón.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tengo ojos enormes, vuelo de noche y digo «uuuh». ¿Qué soy?",
+    "answer": "El búho.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tengo siete colores, salgo cuando llueve y brilla el sol, y nadie puede tocarme. ¿Qué soy?",
+    "answer": "El arcoíris.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Me pones en los pies antes que los zapatos y acabo en la lavadora. ¿Qué soy?",
+    "answer": "Los calcetines.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Somos dos hermanos que salimos siempre juntos a la calle y, si uno se pierde, el otro se queda solo. ¿Qué somos?",
+    "answer": "Los zapatos.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Soy redondo, me llenas de aire y, si te descuidas, me escapo volando hacia el techo. ¿Qué soy?",
+    "answer": "El globo.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Soy invisible, sacudo los árboles, silbo sin boca y empujo las nubes. ¿Qué soy?",
+    "answer": "El viento.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Soy grande, azul y salado, y llevo barcos y peces sobre mi espalda. ¿Qué soy?",
+    "answer": "El mar.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Soy blanca, escribo en la pizarra y cada vez que me usas me hago más pequeña. ¿Qué soy?",
+    "answer": "La tiza.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Estoy en medio de tu cara, huelo y respiro, y a veces me suenas con un pañuelo. ¿Qué soy?",
+    "answer": "La nariz.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Treinta y dos caballitos blancos en una cueva roja, que van y vienen sin parar. ¿Qué son?",
+    "answer": "Los dientes.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "En alto vive, en alto mora, en alto teje la tejedora. ¿Qué es?",
+    "answer": "La araña.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Tengo plumas, pongo huevos y cacareo en el corral. ¿Qué soy?",
+    "answer": "La gallina.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tiene bigotes, ronronea, caza ratones y dicen que tiene siete vidas. ¿Qué es?",
+    "answer": "El gato.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Salto por las charcas, soy verde y canto «cruá, cruá» cuando llueve. ¿Qué soy?",
+    "answer": "La rana.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tengo seis cuerdas y un agujero en el centro, y sueno si me tocas. ¿Qué soy?",
+    "answer": "Una guitarra.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Vivo en la cocina, siempre estoy fría y guardo la leche y los helados. ¿Qué soy?",
+    "answer": "La nevera.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Tengo dos cristales y dos patillas, y me pones en la nariz para ver mejor. ¿Qué soy?",
+    "answer": "Las gafas.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Suena pero no es un instrumento; lo coges, lo contestas y no es un examen. ¿Qué es?",
+    "answer": "El teléfono.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Tengo dos hojas pero no soy un libro, y corto sin ser un cuchillo. ¿Qué soy?",
+    "answer": "Unas tijeras.",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Copio todo lo que haces sin decir una palabra, y no soy tu hermano. ¿Qué soy?",
+    "answer": "Un espejo.",
+    "difficulty": "medium"
+  }
+]

@@ -51,9 +51,12 @@ the member is paused instead of generating.
 - A regenerated raster must never be printed by an in-flight job claimed before regeneration.
 - A corpus-absent block offers no language selector and never degrades to English.
 - Spanish corpora (`.es.json`) exist for `animalFact`, `numberFact`, `drawingPrompt`,
-  `wouldYouRather`, `wordOfDay`, `wordSearch` and `trivia`; `dadJoke`, `riddle` and `phonics`
+  `wouldYouRather`, `riddle`, `wordOfDay`, `wordSearch` and `trivia`; `dadJoke` and `phonics`
   are English-only. The Spanish `trivia` corpus is a translation of the English one with the
-  entries that only work in English or in the US left out (576 of 758). The `wordOfDay` Spanish list is not a translation of the
+  entries that only work in English or in the US left out (576 of 758). The Spanish riddles
+  (`riddles.es.json`) are not index-aligned with the English ones: English puns do not
+  translate, so the set mixes translated riddles, adaptations and traditional Spanish
+  adivinanzas, and the two lists differ in order. The `wordOfDay` Spanish list is not a translation of the
   English one: it holds 100 Spanish words per level (L1-L4) chosen for children in Spain, with
   Spanish part-of-speech labels (`sustantivo`, `adjetivo`, `verbo`, `adverbio`) and a
   syllable-split pronunciation with the stressed syllable in capitals (`ma-ri-PO-sa`).
