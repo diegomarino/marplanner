@@ -21,9 +21,7 @@ those screens again unless its key is revoked.
 ### User Story 2 — Enter admin via tap + PIN
 
 The admin link is visible and a plain tap opens the PIN gate (`ADR-034`); the keypad submits the PIN
-by itself once it is complete, and on the correct PIN ephemeral admin-unlock UI state is set. A wrong
-4- or 5-digit attempt stays silent, but a failed request is always reported, keeping the digits for
-Unlock to retry, so a complete PIN never sits on the gate unanswered. It re-locks on leaving the admin
+by itself once it is complete, and on the correct PIN ephemeral admin-unlock UI state is set. It re-locks on leaving the admin
 subtree, on inactivity, and on refresh — while the backend authorizes purely by API key, never by PIN.
 
 ### User Story 3 — Degrade gracefully when a domain is down

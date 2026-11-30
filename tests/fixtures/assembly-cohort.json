@@ -3370,7 +3370,6 @@
             "AdminGate touch PIN keypad keeps 4- and 5-digit rejections silent and leaves the digits in place",
             "AdminGate touch PIN keypad shows the error and clears the digits when the 6-digit attempt is rejected",
             "AdminGate touch PIN keypad takes a digit typed right after a rejection, before the keyboard listener is re-attached",
-            "AdminGate touch PIN keypad reports a failed silent probe and keeps the digits for Unlock to retry",
             "AdminGate touch PIN keypad never runs two verifications at once and sends only the latest waiting digits",
             "AdminGate touch PIN keypad does not submit after Backspace and drops a waiting attempt for deleted digits",
             "AdminGate touch PIN keypad caps keyboard entry and freezes it while the visible verification is pending",
@@ -4285,6 +4284,7 @@
             "active plugin contribution projection keeps inactive plugins catalog-only and fails direct admin loads closed",
             "active plugin contribution projection keeps canonical-active contributions visible during a busy deactivation",
             "active plugin contribution projection contains a rendering fault, reports only its safe code, and preserves siblings",
+            "active plugin contribution projection keeps a caught fault until its reset key changes, then renders the children again",
             "active plugin contribution projection rejects a catalog error whose allow-listed code carries a non-canonical raw message",
             "active plugin contribution projection refuses a browser fault code outside the closed allowlist",
             "active plugin contribution projection refreshes the catalog after a contained browser fault and withdraws only that plugin"
@@ -4767,6 +4767,7 @@
             "Shell — unprovisioned gate marks the current family destination and makes Options the Admin affordance while Admin is its only entry",
             "Shell — unprovisioned gate organizes the household chrome into compact navigation, contextual center, and secondary actions",
             "Shell — unprovisioned gate keeps the unlocked admin subtree mounted when Printing is deactivated",
+            "Shell — unprovisioned gate keeps the PIN gate and its pending check when the plugin catalog arrives with Printing active",
             "Shell — unprovisioned gate opens the PIN gate on a plain tap with no hold or progress indicator",
             "Shell — unprovisioned gate a second Admin activation on the open PIN gate adds no history entry and Cancel returns to the origin",
             "Shell — unprovisioned gate opens admin immediately when the local PIN bypass flag is enabled",

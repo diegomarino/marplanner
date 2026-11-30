@@ -178,23 +178,6 @@ describe("AdminGate touch PIN keypad", () => {
     expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●");
   });
 
-  it("reports a failed silent probe and keeps the digits for Unlock to retry", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
-      .mockResolvedValueOnce(Response.json({ match: true }));
-    vi.stubGlobal("fetch", fetchMock);
-    renderGate();
-
-    for (const digit of "1234") fireEvent.keyDown(window, { key: digit });
-
-    expect(await screen.findByRole("alert")).toHaveTextContent("Request failed.");
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●●");
-    fireEvent.click(screen.getByTestId("admin-pin-unlock"));
-    await waitFor(() => expect(screen.queryByTestId("admin-pin-keypad")).not.toBeInTheDocument());
-    expect(sentPins(fetchMock)).toEqual(["1234", "1234"]);
-  });
-
   it("never runs two verifications at once and sends only the latest waiting digits", async () => {
     const pending: Array<(response: Response) => void> = [];
     const fetchMock = vi.fn(() => new Promise<Response>((resolve) => pending.push(resolve)));

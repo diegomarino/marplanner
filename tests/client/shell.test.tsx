@@ -311,6 +311,48 @@ describe("Shell — unprovisioned gate", () => {
     expect(screen.getByTestId("plugin-catalog")).toBeInTheDocument();
   });
 
+  it("keeps the PIN gate and its pending check when the plugin catalog arrives with Printing active", async () => {
+    document.cookie = "mp_provisioned=1; path=/";
+    window.history.pushState({}, "", "/admin/backups");
+    let releaseCatalog: () => void = () => {};
+    let answerPin: () => void = () => {};
+    mockFetch.mockImplementation((input) => {
+      const url = String(input);
+      if (url === "/api/plugins") {
+        return new Promise<Response>((resolve) => {
+          releaseCatalog = () => resolve(pluginCatalogResponse());
+        });
+      }
+      if (url === "/api/auth/verify-pin") {
+        return new Promise<Response>((resolve) => {
+          answerPin = () => resolve(Response.json({ match: true }));
+        });
+      }
+      if (url === "/api/settings") {
+        return Promise.resolve(
+          Response.json({ locale: { timezone: "UTC", language: "en", weekStartDay: 1 } })
+        );
+      }
+      return Promise.resolve(Response.json([]));
+    });
+
+    render(<Shell />);
+    const keypad = await screen.findByTestId("admin-pin-keypad");
+    for (const digit of "1234") fireEvent.click(screen.getByTestId(`admin-pin-digit-${digit}`));
+    await waitFor(() =>
+      expect(mockFetch.mock.calls.some(([url]) => url === "/api/auth/verify-pin")).toBe(true)
+    );
+
+    // The catalog lands while the check is on the wire: the gate is the same node, digits intact.
+    releaseCatalog();
+    await screen.findByTestId("plugin-health-indicator");
+    expect(screen.getByTestId("admin-pin-keypad")).toBe(keypad);
+    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●●");
+
+    answerPin();
+    await waitFor(() => expect(screen.queryByTestId("admin-pin-keypad")).not.toBeInTheDocument());
+  });
+
   it("opens the PIN gate on a plain tap with no hold or progress indicator", async () => {
     document.cookie = "mp_provisioned=1; path=/";
     mockFetch.mockImplementation((url) => {

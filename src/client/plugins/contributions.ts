@@ -43,10 +43,13 @@ interface BoundaryProps {
   pluginId: PluginId;
   reportFault: (pluginId: PluginId, code: "contribution_render_failed") => Promise<void>;
   fallback: ReactNode;
+  /** Clears a caught fault when it changes, without remounting the children (unlike a `key`). */
+  resetKey?: string;
   children: ReactNode;
 }
 
-class PluginRenderBoundary extends Component<BoundaryProps, { failed: boolean }> {
+/** Shows `fallback` instead of `children` once they throw, and reports the fault for `pluginId`. */
+export class PluginRenderBoundary extends Component<BoundaryProps, { failed: boolean }> {
   state = { failed: false };
 
   static getDerivedStateFromError(): { failed: boolean } {
@@ -55,6 +58,12 @@ class PluginRenderBoundary extends Component<BoundaryProps, { failed: boolean }>
 
   componentDidCatch(_error: unknown, _info: ErrorInfo): void {
     void this.props.reportFault(this.props.pluginId, "contribution_render_failed");
+  }
+
+  componentDidUpdate(previous: BoundaryProps): void {
+    if (this.state.failed && previous.resetKey !== this.props.resetKey) {
+      this.setState({ failed: false });
+    }
   }
 
   render(): ReactNode {

@@ -111,7 +111,7 @@ export function AdminGate() {
   /*
    * The PIN is 4–6 digits and its length is not shown, so every length from 4 is tried as it is
    * reached. Attempts at 4 and 5 digits are silent probes: a rejection shows nothing and keeps
-   * the digits so the parent keeps typing; a failed request is reported, digits kept. A rejection at 6 digits, or of a manual submit (the
+   * the digits so the parent keeps typing. A rejection at 6 digits, or of a manual submit (the
    * Unlock button or Enter), is the visible outcome: error plus cleared digits. Requests are
    * strictly sequential; a newer entry waits for the one in flight and only the latest waits.
    * `verify-pin` has no attempt counter (ADR-013: the PIN is advisory and the device key is the
@@ -170,13 +170,6 @@ export function AdminGate() {
         updateSubmitting(false);
         updatePin("");
         setError(outcome === "mismatch" ? "Incorrect PIN." : "Request failed.");
-        return;
-      }
-      if (outcome === "failed" && !queuedRef.current) {
-        // A probe is silent only about a wrong PIN. A failed request says nothing about the PIN,
-        // and with nothing newer waiting, a complete PIN would otherwise sit on the gate with no
-        // answer at all. Report it and keep the digits so Unlock retries them.
-        setError("Request failed.");
         return;
       }
       runVerification();
