@@ -32,7 +32,8 @@ import type { CorpusLanguage } from "./block-types";
 
 import jokesJson from "./jokes.json";
 import riddlesJson from "./riddles.json";
-import triviaQuestionsJson from "./trivia-questions.json";
+import triviaQuestionsEnJson from "./trivia-questions.json";
+import triviaQuestionsEsJson from "./trivia-questions.es.json";
 import vocabularyEntriesEnJson from "./vocabulary-entries.json";
 import vocabularyEntriesEsJson from "./vocabulary-entries.es.json";
 import animalFactsEnJson from "./animal-facts.json";
@@ -50,10 +51,13 @@ import phonicsWordsJson from "./phonics-words.json";
 // ── EN-only corpora ──────────────────────────────────────────────────────────
 export const dadJokesCorpus = jokesJson as TextEntry[];
 export const riddlesCorpus = riddlesJson as RiddleEntry[];
-export const triviaCorpus = triviaQuestionsJson as TriviaEntry[];
 export const phonicsCorpus = phonicsWordsJson as PhonicsWordEntry[];
 
 // ── EN + ES corpora (INV-06: language variant = the `.es.json` sibling) ─────────────
+export const triviaCorpus: Record<CorpusLanguage, TriviaEntry[]> = {
+  en: triviaQuestionsEnJson as TriviaEntry[],
+  es: triviaQuestionsEsJson as TriviaEntry[],
+};
 export const vocabularyCorpus: Record<CorpusLanguage, VocabularyEntry[]> = {
   en: vocabularyEntriesEnJson as VocabularyEntry[],
   es: vocabularyEntriesEsJson as VocabularyEntry[],

@@ -66,6 +66,12 @@ reshaped to `{question, correctAnswer, options, difficulty, category}`. This fil
 distributed under the same license; the notice travels with the build as
 `dist/server/CORPORA-NOTICE.txt`.
 
+**`trivia-questions.es.json` (576 questions).** A Spanish translation of
+`trivia-questions.json` made for Marplanner and bundled for Spanish deployments; the same
+source and the same license (Creative Commons Attribution-ShareAlike 4.0 International)
+apply. Changes: questions, answers and categories translated into Spanish from Spain;
+entries that only work in English or in the US left out; difficulty unchanged.
+
 **`vocabulary-entries.json` (398 entries).** A project word list enriched on
 2026-06-12 (commit fe71295) through the [Free Dictionary API](https://dictionaryapi.dev/),
 which serves definitions from [Wiktionary](https://en.wiktionary.org/) and labels them
