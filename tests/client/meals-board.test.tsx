@@ -182,7 +182,7 @@ describe("MealsBoard weekly planner", () => {
     expect(screen.getByRole("button", { name: "Next week" })).toHaveTextContent("");
     expect(screen.getByText("Slot")).toBeVisible();
     expect(screen.getByTestId("meal-day-heading-2026-09-25")).toHaveTextContent("FRI25");
-    expect(screen.getByTestId("meal-day-heading-2026-09-25")).toHaveClass("bg-accent/20");
+    expect(screen.getByTestId("meal-day-heading-2026-09-25")).toHaveClass("bg-selected/20");
   });
 
   it("renders the week range as an h3 below a page heading when asked", () => {
@@ -252,7 +252,7 @@ describe("MealsBoard weekly planner", () => {
     const cell = screen.getByTestId("meal-cell-2026-09-25-breakfast");
     expect(cell.tagName).toBe("BUTTON");
     expect(cell).toHaveAccessibleName("Add breakfast on Friday, September 25");
-    expect(cell).toHaveClass("bg-accent/10");
+    expect(cell).toHaveClass("bg-selected/10");
     expect(within(cell).getByTestId("meal-cell-add-icon")).toHaveClass(
       "opacity-0",
       "group-hover:opacity-100",
@@ -289,7 +289,7 @@ describe("MealsBoard weekly planner", () => {
     expect(cards[0]).toHaveClass("meal-origin-chip", "meal-origin-unknown");
     expect(cards[0]).toHaveAttribute("data-emphasis", "normal");
     expect(cards[1]).toHaveClass("meal-origin-chip", "meal-origin-oneoff");
-    expect(cards[0]).not.toHaveClass("bg-accent/20");
+    expect(cards[0]).not.toHaveClass("bg-selected/20");
   });
 
   it("tints chips by origin, italicises free text and highlights selected origins without hiding others", () => {

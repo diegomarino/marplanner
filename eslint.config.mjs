@@ -68,6 +68,33 @@ const uiPolicy = {
         };
       },
     },
+    accent: {
+      meta: { type: "problem", schema: [] },
+      create(context) {
+        // --accent is shadcn's hover / highlighted-item surface; selection and "today" use
+        // --selected, attention uses --warning (docs/ui/pattern-contract.md, C-2 and C-6).
+        const utility =
+          /^(?:bg|text|border|ring|fill|stroke|outline|from|via|to)-accent(?:-foreground)?(?:\/\d+)?$/;
+        const interaction = /(?:^|:)(?:hover|focus|focus-visible|focus-within|active)(?::|$)/;
+        function check(node, text) {
+          if (typeof text !== "string" || !text.includes("accent")) return;
+          for (const token of text.split(/\s+/)) {
+            const cut = token.lastIndexOf(":");
+            const base = cut === -1 ? token : token.slice(cut + 1);
+            const variants = cut === -1 ? "" : token.slice(0, cut + 1);
+            if (utility.test(base) && !interaction.test(variants))
+              context.report({
+                node,
+                message: `C-2: "${token}" — --accent is only a hover/focus surface; use selected or warning.`,
+              });
+          }
+        }
+        return {
+          Literal: (node) => check(node, node.value),
+          TemplateElement: (node) => check(node, node.value.cooked),
+        };
+      },
+    },
     typeface: {
       meta: { type: "problem", schema: [] },
       create(context) {
@@ -466,6 +493,7 @@ export default [
       "ui-policy/raw-controls": "error",
       "ui-policy/layers": "error",
       "ui-policy/typeface": "error",
+      "ui-policy/accent": "error",
     },
   },
   // Stale suppressions are errors, including when ESLint is invoked directly.

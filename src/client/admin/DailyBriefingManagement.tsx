@@ -544,7 +544,7 @@ export function DailyBriefingManagement() {
                 </p>
               )}
               {settingsChanged && (
-                <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-accent px-4 py-3 text-control text-accent-foreground">
+                <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-warning px-4 py-3 text-control text-warning-foreground">
                   <p role="status" aria-live="polite" data-testid="daily-briefing-settings-changed">
                     {t("dailyBriefing.admin.settingsChanged")}
                   </p>

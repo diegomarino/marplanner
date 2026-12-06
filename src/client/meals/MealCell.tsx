@@ -60,7 +60,7 @@ export function MealCell({
       <button
         type="button"
         data-testid={`meal-cell-${date}-${slot}`}
-        className={`group min-h-[var(--control-height)] border-t text-control transition-colors hover:bg-accent/10 focus-visible:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${isToday ? "bg-accent/10" : ""}`}
+        className={`group min-h-[var(--control-height)] border-t text-control transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${isToday ? "bg-selected/10" : ""}`}
         onClick={() => onAdd(date, slot)}
         aria-label={addLabel}
       >
@@ -76,7 +76,7 @@ export function MealCell({
   return (
     <div
       data-testid={`meal-cell-${date}-${slot}`}
-      className={`group relative min-h-32 border-t p-2 ${isToday ? "bg-accent/10" : ""}`}
+      className={`group relative min-h-32 border-t p-2 ${isToday ? "bg-selected/10" : ""}`}
     >
       <div className="flex min-w-0 flex-col gap-2 pb-8">
         {items.map((item) => {
@@ -112,7 +112,7 @@ export function MealCell({
           variant="ghost"
           size="icon"
           type="button"
-          className="absolute right-2 bottom-2 flex h-[var(--control-height)] w-[var(--control-height)] items-center justify-center rounded-full text-control text-muted-foreground opacity-0 transition-opacity hover:bg-accent/20 hover:text-accent-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-hover:opacity-100 group-focus-within:opacity-100"
+          className="absolute right-2 bottom-2 flex h-[var(--control-height)] w-[var(--control-height)] items-center justify-center rounded-full text-control text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-accent-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-hover:opacity-100 group-focus-within:opacity-100"
           onClick={() => onAdd(date, slot)}
           aria-label={addLabel}
         >

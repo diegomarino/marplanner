@@ -45,7 +45,7 @@ export const STATUS_BANNER_CLASSES =
  * `BackupType`. Semantic tokens only (`check:ui-debt` forbids scale colours); the pill always
  * carries the localized label, so colour is never the only signal. See the style guide. */
 export const TYPE_PILL_CLASSES: Record<BackupType, string> = {
-  scheduled: "bg-accent text-accent-foreground",
+  scheduled: "border border-border bg-card text-foreground",
   snapshot: "bg-primary/10 text-primary",
   upload: "bg-secondary text-secondary-foreground",
   "pre-restore": "bg-destructive/10 text-destructive",

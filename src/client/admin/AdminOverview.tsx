@@ -246,7 +246,7 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
                           "rounded-full px-2 py-0.5 font-semibold uppercase",
                           row.level === "error"
                             ? "bg-destructive text-primary-foreground"
-                            : "bg-accent/25 text-accent-foreground"
+                            : "bg-warning/25 text-warning-foreground"
                         )}
                       >
                         {row.level}

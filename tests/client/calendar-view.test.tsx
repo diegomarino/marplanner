@@ -177,7 +177,7 @@ describe("CalendarView — provisioned Calendar authoring", () => {
     expect(screen.queryByRole("checkbox", { name: "Bob" })).not.toBeInTheDocument();
   });
 
-  it("draws member filters as member pills while All-day keeps the accent pill", async () => {
+  it("draws member filters as member pills while All-day keeps the selected pill", async () => {
     mockBackend();
     renderSurface();
 
@@ -189,8 +189,8 @@ describe("CalendarView — provisioned Calendar authoring", () => {
     const pill = alice.closest("label");
     expect(pill?.getAttribute("style")).toContain("--color-member-");
     expect(pill).toHaveClass("has-[:checked]:bg-[var(--member-color)]");
-    expect(pill).not.toHaveClass("has-[:checked]:bg-accent");
-    expect(allDay.closest("label")).toHaveClass("has-[:checked]:bg-accent");
+    expect(pill).not.toHaveClass("has-[:checked]:bg-selected");
+    expect(allDay.closest("label")).toHaveClass("has-[:checked]:bg-selected");
   });
 
   it("restores ephemeral filter defaults after the component remounts", async () => {

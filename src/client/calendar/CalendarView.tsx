@@ -659,7 +659,7 @@ export function CalendarView() {
                 className={cn(
                   "rounded-none px-4 font-medium",
                   mode === "month"
-                    ? "bg-accent text-accent-foreground"
+                    ? "bg-selected text-selected-foreground"
                     : "bg-background text-muted-foreground hover:bg-primary/10 hover:text-foreground"
                 )}
               >
@@ -673,7 +673,7 @@ export function CalendarView() {
                 className={cn(
                   "rounded-none px-4 font-medium",
                   mode === "week"
-                    ? "bg-accent text-accent-foreground"
+                    ? "bg-selected text-selected-foreground"
                     : "bg-background text-muted-foreground hover:bg-primary/10 hover:text-foreground"
                 )}
               >
