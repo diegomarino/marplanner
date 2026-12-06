@@ -6,6 +6,7 @@ import {
   type OccurrenceRange,
 } from "../../shared";
 import { localDateParts, nextOccurrenceInTz } from "../../shared/householdTime";
+import { addCalendarDays } from "@/calendar/calendar-presentation";
 
 export interface AgendaPresentationItem {
   event: FeedItem;
@@ -84,11 +85,9 @@ export function presentAgenda(
   locale?: string
 ): AgendaPresentationItem[] {
   const day = householdDayRange(timezone, now);
-  const nextDate = new Date(`${day.date}T00:00:00Z`);
-  nextDate.setUTCDate(nextDate.getUTCDate() + 1);
   const today: OccurrenceRange = {
     startDay: day.date,
-    endDay: nextDate.toISOString().slice(0, 10),
+    endDay: addCalendarDays(day.date, 1),
     startMs: Date.parse(day.from),
     endMs: Date.parse(day.to),
   };

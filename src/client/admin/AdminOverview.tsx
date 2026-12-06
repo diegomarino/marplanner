@@ -8,22 +8,14 @@ import { clientBuildInfo } from "@/lib/build-info";
 import { authFetch } from "@/lib/credential";
 import { cn } from "@/lib/utils";
 import type { ClientLogPage, ClientLogRow, SystemStatus } from "../../shared";
+import { formatInstant, formatRelative } from "@/lib/dates";
+import { householdZoneOrBrowser } from "@/lib/household-date";
+import { useHouseholdSettings } from "@/lib/householdSettings";
 
 const RECENT_LOG_ROWS = 20;
 
-const RELATIVE_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
-  ["day", 86_400_000],
-  ["hour", 3_600_000],
-  ["minute", 60_000],
-];
-
-function relativeTime(iso: string, locale: string, now: number): string {
-  const elapsed = Date.parse(iso) - now;
-  const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-  for (const [unit, ms] of RELATIVE_STEPS) {
-    if (Math.abs(elapsed) >= ms) return format.format(Math.round(elapsed / ms), unit);
-  }
-  return format.format(0, "minute");
+function relativeTime(iso: string, language: string, now: number): string {
+  return formatRelative(Date.parse(iso), now, language);
 }
 
 function StatusCard({
@@ -95,6 +87,7 @@ async function readLevel(level: "warn" | "error"): Promise<ClientLogRow[]> {
  */
 export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void }) {
   const { t, language } = useTranslation();
+  const timezone = householdZoneOrBrowser(useHouseholdSettings().timezone);
   const locale = language === "es" ? "es-ES" : "en-GB";
   const device = clientBuildInfo();
   const [status, setStatus] = useState<SystemStatus | null>(null);
@@ -140,7 +133,7 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
   const now = Date.now();
   const unknown = t("admin.overview.unknown");
   const built = (iso: string | null | undefined): string =>
-    iso ? relativeTime(iso, locale, now) : t("admin.overview.notBuilt");
+    iso ? relativeTime(iso, language, now) : t("admin.overview.notBuilt");
   const serverSha = status?.build.sha ?? null;
   const sameBuild = device?.sha && serverSha ? device.sha === serverSha : null;
 
@@ -155,12 +148,7 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
               {status ? status.status : statusError ? t("admin.overview.unreachable") : "…"}
             </StatusRow>
             <StatusRow label={t("admin.overview.lastCheck")}>
-              {status
-                ? new Intl.DateTimeFormat(locale, {
-                    dateStyle: "medium",
-                    timeStyle: "medium",
-                  }).format(new Date(status.checkedAt))
-                : "—"}
+              {status ? formatInstant(status.checkedAt, language, timezone, "dateTime") : "—"}
             </StatusRow>
             <StatusRow label={t("admin.overview.uptime")}>
               <span data-testid="admin-overview-uptime">
@@ -253,10 +241,7 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
                       </span>
                       <span className="font-mono">{row.component}</span>
                       <time dateTime={new Date(row.receivedAt).toISOString()}>
-                        {new Intl.DateTimeFormat(locale, {
-                          dateStyle: "short",
-                          timeStyle: "short",
-                        }).format(new Date(row.receivedAt))}
+                        {formatInstant(row.receivedAt, language, timezone, "dateTime")}
                       </time>
                     </div>
                     <p className="text-control break-words">{row.message}</p>

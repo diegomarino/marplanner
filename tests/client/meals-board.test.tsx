@@ -153,7 +153,7 @@ describe("MealsBoard weekly planner", () => {
     ).toHaveLength(2);
     expect(screen.getAllByTestId(/meal-day-heading-/)).toHaveLength(7);
     expect(
-      within(grid).getByRole("button", { name: "Add dinner on Friday, September 25" })
+      within(grid).getByRole("button", { name: "Add dinner on Friday 25 September" })
     ).toBeVisible();
     expect(
       [...grid.querySelectorAll("[data-slot-row]")].map((row) => row.getAttribute("data-slot-row"))
@@ -177,7 +177,7 @@ describe("MealsBoard weekly planner", () => {
       </LanguageProvider>
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: "Sep 21 – Sep 27" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "21 Sept – 27 Sept" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Previous week" })).toHaveTextContent("");
     expect(screen.getByRole("button", { name: "Next week" })).toHaveTextContent("");
     expect(screen.getByText("Slot")).toBeVisible();
@@ -203,7 +203,7 @@ describe("MealsBoard weekly planner", () => {
       </LanguageProvider>
     );
 
-    expect(screen.getByRole("heading", { level: 3, name: "Sep 21 – Sep 27" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 3, name: "21 Sept – 27 Sept" })).toBeVisible();
     expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
   });
 
@@ -251,7 +251,7 @@ describe("MealsBoard weekly planner", () => {
 
     const cell = screen.getByTestId("meal-cell-2026-09-25-breakfast");
     expect(cell.tagName).toBe("BUTTON");
-    expect(cell).toHaveAccessibleName("Add breakfast on Friday, September 25");
+    expect(cell).toHaveAccessibleName("Add breakfast on Friday 25 September");
     expect(cell).toHaveClass("bg-selected/10");
     expect(within(cell).getByTestId("meal-cell-add-icon")).toHaveClass(
       "opacity-0",

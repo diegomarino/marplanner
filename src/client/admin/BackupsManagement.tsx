@@ -24,6 +24,8 @@ import type {
   SnapshotResult,
   UploadResult,
 } from "../../shared";
+import { formatInstant, formatRelative } from "@/lib/dates";
+import { browserTimezone } from "@/lib/household-date";
 
 /* ------------------------------------------------------------------ */
 /* BackupsManagement — the admin panel: list */
@@ -76,17 +78,8 @@ export const TYPE_KEYS: Record<BackupType, MessageKey> = {
 
 /** Relative label for ages up to 30 days; `null` means "show the absolute date instead". */
 export function formatRelativeAge(createdAt: number, now: number, language: string): string | null {
-  const seconds = Math.max(0, Math.trunc((now - createdAt) / 1000));
-  const rtf = new Intl.RelativeTimeFormat(language === "es" ? "es-ES" : "en-GB", {
-    numeric: "auto",
-  });
-  if (seconds < 60) return rtf.format(0, "second");
-  const minutes = Math.trunc(seconds / 60);
-  if (minutes < 60) return rtf.format(-minutes, "minute");
-  const hours = Math.trunc(minutes / 60);
-  if (hours < 24) return rtf.format(-hours, "hour");
-  const days = Math.trunc(hours / 24);
-  return days <= 30 ? rtf.format(-days, "day") : null;
+  const age = Math.max(0, now - createdAt);
+  return age <= 30 * 86_400_000 + 86_399_999 ? formatRelative(now - age, now, language) : null;
 }
 
 export function isDbFile(name: string): boolean {
@@ -126,7 +119,7 @@ export function BackupsManagement() {
   // retries), `formatCreatedAt` keeps using the browser's own timezone as the fallback,
   // exactly as this panel's own failed-fetch catch used to (silent, no error surfaced).
   const { timezone: householdTimezone } = useHouseholdSettings();
-  const [timezone, setTimezone] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
+  const [timezone, setTimezone] = useState(browserTimezone);
   const [backups, setBackups] = useState<BackupListItem[]>([]);
   const [lastBackupError, setLastBackupError] = useState<string | null>(null);
   const [lastPruneError, setLastPruneError] = useState<string | null>(null);
@@ -390,11 +383,7 @@ export function BackupsManagement() {
   }
 
   function formatCreatedAt(createdAt: number): string {
-    return new Intl.DateTimeFormat(language === "es" ? "es-ES" : "en-GB", {
-      timeZone: timezone,
-      dateStyle: "medium",
-      timeStyle: "medium",
-    }).format(new Date(createdAt));
+    return formatInstant(createdAt, language, timezone, "dateTime");
   }
 
   if (loading) {

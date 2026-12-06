@@ -1,4 +1,6 @@
 import type { ForecastHour } from "../../shared";
+import { formatCalendarDate } from "@/lib/dates";
+import { householdHourKey } from "@/lib/household-date";
 
 /** Slice the hourly forecast down to the CURRENT household hour onward. Open-Meteo's
  * `hourly` block always starts at midnight of the requested day, so rendering the raw array
@@ -13,38 +15,20 @@ export function sliceUpcomingHours(
   nowMs: number,
   timezone?: string | null
 ): ForecastHour[] {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat("en-CA", {
-      timeZone: timezone ?? undefined,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      hourCycle: "h23",
-    })
-      .formatToParts(new Date(nowMs))
-      .map((part) => [part.type, part.value])
-  );
-  const currentHour = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}`;
+  const currentHour = householdHourKey(nowMs, timezone);
   const index = hourly.findIndex((hour) => hour.time.slice(0, 13) >= currentHour);
   return index === -1 ? [] : hourly.slice(index);
 }
 
-/** `HH:mm` (24h) in the household language's locale conventions. */
-export function formatHourLabel(iso: string, language: string): string {
-  return new Intl.DateTimeFormat(language, {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(new Date(iso));
+/** `HH:mm` of an offset-free household-local wall time (`YYYY-MM-DDTHH:mm`). The text already is
+ * household time, so it is read as text, never parsed in the browser's zone. Both household
+ * languages write times as 24-hour `HH:mm`. */
+export function formatHourLabel(iso: string, _language?: string): string {
+  return iso.slice(11, 16);
 }
 
-/** Short weekday + day-of-month (e.g. "Fri 5" / "vie 5") in the household language . `dateOnly` ("YYYY-MM-DD") is parsed as LOCAL midnight (appending "T00:00:00") rather
- * than the bare date-only form, which the JS `Date` constructor parses as UTC midnight — a
- * household west of UTC would otherwise see the PREVIOUS day's label.
- */
+/** Short weekday + day-of-month (e.g. "Fri 5" / "vie 5") of a calendar date in the household
+ * language. */
 export function formatDayLabel(dateOnly: string, language: string): string {
-  return new Intl.DateTimeFormat(language, { weekday: "short", day: "numeric" }).format(
-    new Date(`${dateOnly}T00:00:00`)
-  );
+  return formatCalendarDate(dateOnly, language, "weekdayDay");
 }

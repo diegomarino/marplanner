@@ -81,7 +81,22 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   outside does not dismiss it), and its confirm button is the only red element. Revoking an
   access key and deleting a network device follow the same rule.
 
-## 6. Type
+## 6. Dates and times
+
+- **F-1** Dates and times become text only through `src/client/lib/dates.ts`, and calculations on
+  household time (today's business date, the time of day, a usable time zone) live in
+  `src/client/lib/household-date.ts`. A calendar date (`YYYY-MM-DD`: a business date, an all-day
+  event, a meal day) is written as the day it names and is never converted. An instant is shown in
+  the household time zone, never the browser's; the device clock beside the weather is the one
+  deliberate exception. Spanish is written as `es-ES` and every other language as `en-GB`: long
+  ("sábado, 5 de diciembre"), short ("sáb, 5 dic"), range ("30 nov – 6 dic"), time ("14:35"),
+  date and time ("5 dic 2026, 14:35") and relative ("hace 3 minutos"). A date that opens a heading
+  takes a capital only on its first letter. **[enforced: `ui-policy/dates` rejects
+  `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat`, `toLocaleDateString`, `toLocaleTimeString`,
+  `new Date(…).toLocaleString` and `toISOString().slice` outside those two files]**
+- **F-2** Times use the sans family with tabular figures. Monospace is not used for dates.
+
+## 7. Type
 
 - **Y-1** Every screen uses one sans family, Inter, self-hosted from `@fontsource/inter` so each
   device renders the same face without a network request. Serif and display faces are not used.
@@ -90,7 +105,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   server renderer bundles. **[enforced: `ui-policy/typeface` rejects `font-serif` and
   `font-display` in `src/client`]**
 
-## 7. Changing this contract
+## 8. Changing this contract
 
 - A new interaction pattern, or an exception to a rule, is added here first, with its reason, in
   the same pull request that introduces it.

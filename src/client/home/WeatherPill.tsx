@@ -20,6 +20,7 @@ import { formatDayLabel, formatHourLabel, sliceUpcomingHours } from "./weatherFo
 import { usePresentationMode } from "@/shell/usePresentationMode";
 import { WeatherConditionIcon, WeatherGlyph } from "./WeatherIcon";
 import type { WeatherIconName } from "../../shared/weather-icons/paths";
+import { formatDeviceTime } from "@/lib/dates";
 
 /** Typed condition-key -> label-key map (mirrors ChoresBoard.tsx's `DAY_PERIOD_LABEL_KEYS` /
  * MealsBoard.tsx's `SLOT_LABEL_KEYS`) — removes the three `as MessageKey` casts this file needed
@@ -56,12 +57,7 @@ export const WEATHER_CONDITION_LABEL_KEYS: Record<WeatherConditionKey, MessageKe
 const RECHECK_INTERVAL_MS = 60_000;
 
 function useDeviceClock(active: boolean, language: string): string | null {
-  const format = () =>
-    new Intl.DateTimeFormat(language === "es" ? "es-ES" : "en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }).format(new Date());
+  const format = () => formatDeviceTime(new Date(), language);
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {

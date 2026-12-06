@@ -26,6 +26,7 @@ import type {
   Slot,
 } from "../../shared";
 import { weekdayOf } from "../../shared/householdTime";
+import { formatCalendarDate } from "@/lib/dates";
 
 export interface MealEntryTarget {
   date: string;
@@ -74,10 +75,7 @@ export function MealEntryDialog({
   const [planId, setPlanId] = useState("");
   // The weekday of a calendar date does not depend on the timezone (FR-017).
   const weekday = weekdayOf(target.date, "UTC");
-  const weekdayName = new Intl.DateTimeFormat(language, {
-    weekday: "long",
-    timeZone: "UTC",
-  }).format(new Date(`${target.date}T12:00:00Z`));
+  const weekdayName = formatCalendarDate(target.date, language, "weekday");
   const [mode, setMode] = useState<"recipe" | "note">(
     item ? (item.note !== null ? "note" : "recipe") : "recipe"
   );

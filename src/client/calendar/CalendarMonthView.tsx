@@ -12,6 +12,7 @@ import {
   type WeekStartDay,
 } from "@/calendar/calendar-presentation";
 import type { FeedItem, Member } from "../../shared";
+import { formatInstant } from "@/lib/dates";
 
 interface CalendarMonthViewProps {
   currentDate: string;
@@ -20,7 +21,8 @@ interface CalendarMonthViewProps {
   timezone: string;
   weekStartDay: WeekStartDay;
   weekdayLabels: readonly string[];
-  locale: string;
+  /** Household language; dates and times follow its conventions. */
+  language: string;
   onEventClick: (event: FeedItem) => void;
 }
 
@@ -35,13 +37,9 @@ function eventStyle(event: FeedItem, members: readonly Member[]): CSSProperties 
   );
 }
 
-function formatTime(event: FeedItem, locale: string, timezone: string): string | null {
+function formatTime(event: FeedItem, language: string, timezone: string): string | null {
   if (event.allDay) return null;
-  return new Intl.DateTimeFormat(locale, {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: timezone,
-  }).format(new Date(event.occurrenceStart));
+  return formatInstant(event.occurrenceStart, language, timezone, "time");
 }
 
 export function CalendarMonthView({
@@ -51,7 +49,7 @@ export function CalendarMonthView({
   timezone,
   weekStartDay,
   weekdayLabels,
-  locale,
+  language,
   onEventClick,
 }: CalendarMonthViewProps) {
   const selectedDate = Temporal.PlainDate.from(currentDate);
@@ -107,7 +105,7 @@ export function CalendarMonthView({
               </span>
               <div className="flex flex-col gap-1">
                 {dayEvents.map((event) => {
-                  const time = formatTime(event, locale, timezone);
+                  const time = formatTime(event, language, timezone);
                   return (
                     // eslint-disable-next-line ui-policy/raw-controls -- Native multiline event chip keeps inline time/title flow; token-sized and member-calendar density tested.
                     <button

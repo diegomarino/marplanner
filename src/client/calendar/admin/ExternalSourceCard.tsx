@@ -9,6 +9,8 @@ import type { MessageKey } from "@/i18n/messages";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorNotice } from "@/components/ErrorNotice";
+import { formatInstant } from "@/lib/dates";
+import { householdZoneOrBrowser } from "@/lib/household-date";
 
 const providerKeys = {
   ics_generic: "calendar.admin.providerGeneric",
@@ -74,11 +76,12 @@ export function ExternalSourceCard({
           {source.lastSuccessAt !== null && (
             <span className="shrink-0 whitespace-nowrap">
               {t("calendar.admin.lastSuccess")}{" "}
-              {new Intl.DateTimeFormat(language === "es" ? "es-ES" : "en-GB", {
-                dateStyle: "medium",
-                timeStyle: "short",
-                timeZone: timezone ?? "UTC",
-              }).format(source.lastSuccessAt)}
+              {formatInstant(
+                source.lastSuccessAt,
+                language,
+                householdZoneOrBrowser(timezone),
+                "dateTime"
+              )}
             </span>
           )}
         </p>

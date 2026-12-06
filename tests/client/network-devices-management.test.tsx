@@ -47,7 +47,7 @@ function jsonResponse(body: unknown, status = 200) {
 }
 
 function renderManagement() {
-  render(
+  return render(
     <LanguageProvider>
       <NetworkDevicesManagement />
     </LanguageProvider>
@@ -177,8 +177,8 @@ describe("NetworkDevicesManagement", () => {
     );
     renderManagement();
     const status = await screen.findByTestId("network-devices-status-dev-1");
-    expect(status).toHaveTextContent(new Date(lastSeenAt).toLocaleString("es-ES"));
-    expect(status).not.toHaveTextContent(new Date(lastSeenAt).toLocaleString("en-GB"));
+    // 20:00 UTC is 21:00 in the household's Europe/Madrid, written the Spanish way.
+    expect(status).toHaveTextContent("15 ene 2026, 21:00");
   });
 
   it("renders aliases and NEVER a MAC-shaped string anywhere in the registry list", async () => {
@@ -256,25 +256,28 @@ describe("NetworkDevicesManagement", () => {
 
   it("PR-E review P3-10: an 'unknown' liveStatus shows the underlying cacheState as secondary text", async () => {
     const mockFetch = vi.mocked(globalThis.fetch);
-    mockFetch.mockImplementation(async (...args: FetchCall) => {
-      const [input] = args;
-      const url = String(input);
-      if (url === "/api/network-devices") {
-        return jsonResponse({
-          devices: [device({ id: "dev-unknown-cache", liveStatus: "unknown" })],
-          cacheState: "stale",
-        });
-      }
-      if (url === "/api/members") return jsonResponse([]);
-      throw new Error(`unexpected fetch: ${url}`);
-    });
+    for (const cacheState of ["stale", "cold", "unconfigured", "freshEmpty"] as const) {
+      mockFetch.mockImplementation(async (...args: FetchCall) => {
+        const [input] = args;
+        const url = String(input);
+        if (url === "/api/network-devices") {
+          return jsonResponse({
+            devices: [device({ id: "dev-unknown-cache", liveStatus: "unknown" })],
+            cacheState,
+          });
+        }
+        if (url === "/api/members") return jsonResponse([]);
+        throw new Error(`unexpected fetch: ${url}`);
+      });
 
-    renderManagement();
-    await screen.findByTestId("network-devices-list");
+      const { unmount } = renderManagement();
+      await screen.findByTestId("network-devices-list");
 
-    const status = screen.getByTestId("network-devices-status-dev-unknown-cache");
-    expect(status).toHaveTextContent(messages.en["networkDevices.row.cacheStateLabel"]);
-    expect(status).toHaveTextContent(messages.en["networkDevices.cacheState.stale"]);
+      const status = screen.getByTestId("network-devices-status-dev-unknown-cache");
+      expect(status).toHaveTextContent(messages.en["networkDevices.row.cacheStateLabel"]);
+      expect(status).toHaveTextContent(messages.en[`networkDevices.cacheState.${cacheState}`]);
+      unmount();
+    }
   });
 
   it("PR-E review P3-10: an 'online' liveStatus never shows the cacheState secondary text", async () => {

@@ -11,6 +11,7 @@ import {
   toneOf,
   type MealOriginTone,
 } from "./meal-origins";
+import { formatCalendarDate } from "@/lib/dates";
 
 /** What a cell needs to tint its chips: plan tones, the selected pills, and each origin's name. */
 export interface MealCellOrigin {
@@ -33,12 +34,7 @@ export interface MealCellProps {
 }
 
 function formatDate(date: string, language: string): string {
-  return new Intl.DateTimeFormat(language, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${date}T12:00:00Z`));
+  return formatCalendarDate(date, language, "long");
 }
 
 export function MealCell({

@@ -48,6 +48,8 @@ import {
   type WeekStartDay,
 } from "@/calendar/calendar-presentation";
 import type { AssignmentReplace, EventInput, FeedItem, Member } from "../../shared";
+import { formatCalendarDate, formatInstant, sentenceCase } from "@/lib/dates";
+import { householdZoneOrBrowser } from "@/lib/household-date";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -57,8 +59,7 @@ class AssignmentAfterCreateError extends Error {}
 export function CalendarView() {
   const { t, language } = useTranslation();
   const householdSettings = useHouseholdSettings();
-  const timezone =
-    householdSettings.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone ?? "UTC";
+  const timezone = householdZoneOrBrowser(householdSettings.timezone);
   const [events, setEvents] = useState<FeedItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -114,38 +115,14 @@ export function CalendarView() {
     return () => controller.abort();
   }, [range, reloadKey, t]);
 
-  const locale = language === "es" ? "es-ES" : "en-GB";
-
-  const formatAllDay = (dateStr: string): string => {
-    // YYYY-MM-DD → the literal calendar day, tz-neutral (parse + format as UTC so
-    // a browser behind UTC never shifts it to the previous day).
-    const d = new Date(`${dateStr}T00:00:00Z`);
-    return new Intl.DateTimeFormat(locale, {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      timeZone: "UTC",
-    }).format(d);
-  };
+  const formatAllDay = (dateStr: string): string => formatCalendarDate(dateStr, language, "short");
 
   // A true UTC instant (ADR-062), placed in the household Calendar timezone. The zone itself is
   // not shown: every time on this screen is household time.
-  const timedParts = (instant: string): { day: string; time: string } => {
-    const d = new Date(instant);
-    return {
-      day: new Intl.DateTimeFormat(locale, {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-        timeZone: timezone,
-      }).format(d),
-      time: new Intl.DateTimeFormat(locale, {
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: timezone,
-      }).format(d),
-    };
-  };
+  const timedParts = (instant: string): { day: string; time: string } => ({
+    day: formatInstant(instant, language, timezone, "weekdayDate"),
+    time: formatInstant(instant, language, timezone, "time"),
+  });
 
   const renderWhen = (event: FeedItem): string => {
     if (event.allDay) {
@@ -155,7 +132,7 @@ export function CalendarView() {
         // omit it entirely for a single-day event so it doesn't look like two days.
         const inclusiveEnd = addCalendarDays(event.occurrenceEnd, -1);
         if (inclusiveEnd !== event.occurrenceStart) {
-          return `${start} — ${formatAllDay(inclusiveEnd)}`;
+          return `${start} – ${formatAllDay(inclusiveEnd)}`;
         }
       }
       return start;
@@ -166,8 +143,8 @@ export function CalendarView() {
     }
     const end = timedParts(event.occurrenceEnd);
     return end.day === start.day
-      ? `${start.day} ${start.time} — ${end.time}`
-      : `${start.day} ${start.time} — ${end.day} ${end.time}`;
+      ? `${start.day} ${start.time} – ${end.time}`
+      : `${start.day} ${start.time} – ${end.day} ${end.time}`;
   };
 
   const [members, setMembers] = useState<Member[]>([]);
@@ -564,21 +541,14 @@ export function CalendarView() {
     mode === "month"
       ? buildCalendarDays(selectedPlainDate.year, selectedPlainDate.month - 1, weekStartDay)
       : buildWeekDays(currentDate, weekStartDay);
-  const formatCalendarDate = (date: string, options: Intl.DateTimeFormatOptions): string =>
-    new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(
-      new Date(`${date}T12:00:00.000Z`)
-    );
   const periodTitle =
     mode === "month"
-      ? formatCalendarDate(currentDate, { month: "long", year: "numeric" })
-      : `${formatCalendarDate(visibleDates[0], {
-          month: "short",
-          day: "numeric",
-        })} – ${formatCalendarDate(visibleDates[visibleDates.length - 1], {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-        })}`;
+      ? sentenceCase(formatCalendarDate(currentDate, language, "monthYear"), language)
+      : `${formatCalendarDate(visibleDates[0], language, "dayMonth")} – ${formatCalendarDate(
+          visibleDates[visibleDates.length - 1],
+          language,
+          "dayMonthYear"
+        )}`;
   const weekdayKeys =
     weekStartDay === 1
       ? (["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const)
@@ -627,10 +597,7 @@ export function CalendarView() {
       className="min-h-0"
     >
       <div className="flex flex-col gap-3">
-        <h2
-          className="text-2xl font-bold tracking-tight capitalize"
-          data-testid="calendar-period-title"
-        >
+        <h2 className="text-2xl font-bold tracking-tight" data-testid="calendar-period-title">
           {periodTitle}
         </h2>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -861,7 +828,7 @@ export function CalendarView() {
               timezone={timezone}
               weekStartDay={weekStartDay}
               weekdayLabels={weekdayLabels}
-              locale={locale}
+              language={language}
               onEventClick={setSelectedEvent}
             />
           ) : (

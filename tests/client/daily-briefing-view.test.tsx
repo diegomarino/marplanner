@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LanguageProvider } from "@/i18n";
@@ -1013,5 +1013,21 @@ describe("DailyBriefingView / blockRenderers — label maps are transcribed corr
         expect(messages.es[key], `${key} missing in es`).toBeTruthy();
       }
     }
+  });
+});
+
+describe("DailyBriefingView — member picker", () => {
+  beforeEach(() => {
+    currentSettings.timezone = "UTC";
+    currentSettings.language = "en";
+  });
+
+  it("keeps showing the briefing of the member picked in the picker", async () => {
+    vi.stubGlobal("fetch", mockFetchFor(baseBriefing([SINGLE_HEALTHY_BLOCK])));
+    renderView();
+    const picker = await screen.findByTestId("daily-briefing-member-picker");
+    fireEvent.change(picker, { target: { value: "m1" } });
+    expect(picker).toHaveValue("m1");
+    expect(screen.getByRole("option", { name: "Ada" })).toBeInTheDocument();
   });
 });
