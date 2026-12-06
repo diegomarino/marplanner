@@ -7,31 +7,16 @@ import type { MenuItem, Slot } from "../../shared";
 import { MealCell, type MealCellOrigin } from "./MealCell";
 import { MealOriginPills } from "./MealOriginPills";
 import type { MealOriginPill, MealOriginTone } from "./meal-origins";
+import { formatCalendarDate, formatCalendarRange } from "@/lib/dates";
 
 const SLOTS: Slot[] = ["breakfast", "lunch", "snack", "dinner"];
 
-function formatRangeDate(date: string, language: string): string {
-  return new Intl.DateTimeFormat(language, {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${date}T12:00:00Z`));
-}
-
 function formatWeekday(date: string, language: string): string {
-  return new Intl.DateTimeFormat(language, {
-    weekday: "short",
-    timeZone: "UTC",
-  })
-    .format(new Date(`${date}T12:00:00Z`))
-    .replace(/\.$/, "")
-    .toUpperCase();
+  return formatCalendarDate(date, language, "weekdayShort").replace(/\.$/, "").toUpperCase();
 }
 
 function dayNumber(date: string): string {
-  return new Intl.DateTimeFormat("en", { day: "numeric", timeZone: "UTC" }).format(
-    new Date(`${date}T12:00:00Z`)
-  );
+  return formatCalendarDate(date, "en", "day");
 }
 
 export interface MealPlanGridProps {
@@ -80,7 +65,7 @@ export function MealPlanGrid({
     [origin]
   );
   const range = weekDates.length
-    ? `${formatRangeDate(weekDates[0], language)} – ${formatRangeDate(weekDates[weekDates.length - 1], language)}`
+    ? formatCalendarRange(weekDates[0], weekDates[weekDates.length - 1], language)
     : null;
   return (
     <section className="flex h-full min-w-0 flex-col" aria-label={t("meals.week.title")}>

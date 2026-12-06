@@ -28,6 +28,7 @@ import {
   celebrationEmojis,
 } from "../../shared";
 import { resolveActivePeriod } from "../../shared/dayPeriods";
+import { householdMinutesOfDay } from "@/lib/household-date";
 
 const DAY_PERIOD_LABEL_KEYS: Record<PeriodId, MessageKey> = {
   morning: "dayPeriod.morning",
@@ -155,15 +156,7 @@ function memberScale(profile: MemberColorProfile | undefined): ResolvedMemberSca
 }
 
 function householdNowMinutes(timezone: string): number {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(new Date());
-  const hour = Number(parts.find((part) => part.type === "hour")?.value ?? 0);
-  const minute = Number(parts.find((part) => part.type === "minute")?.value ?? 0);
-  return hour * 60 + minute;
+  return householdMinutesOfDay(timezone);
 }
 
 interface ChoreColumnsProps {

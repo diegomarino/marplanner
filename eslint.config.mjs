@@ -68,6 +68,52 @@ const uiPolicy = {
         };
       },
     },
+    dates: {
+      meta: { type: "problem", schema: [] },
+      create(context) {
+        // Dates become text only through lib/dates.ts, and household-time calculations live in
+        // lib/household-date.ts (pattern contract F-1).
+        if (/\/lib\/(?:dates|household-date)\.ts$/.test(context.filename)) return {};
+        const report = (node, what) =>
+          context.report({
+            node,
+            message: `F-1: ${what} — format dates with lib/dates.ts and household time with lib/household-date.ts.`,
+          });
+        return {
+          MemberExpression(node) {
+            if (
+              node.object.type === "Identifier" &&
+              node.object.name === "Intl" &&
+              node.property.type === "Identifier" &&
+              (node.property.name === "DateTimeFormat" ||
+                node.property.name === "RelativeTimeFormat")
+            )
+              report(node, `Intl.${node.property.name}`);
+          },
+          CallExpression(node) {
+            const callee = node.callee;
+            if (callee.type !== "MemberExpression" || callee.property.type !== "Identifier") return;
+            const name = callee.property.name;
+            if (name === "toLocaleDateString" || name === "toLocaleTimeString") report(node, name);
+            else if (
+              name === "toLocaleString" &&
+              callee.object.type === "NewExpression" &&
+              callee.object.callee.type === "Identifier" &&
+              callee.object.callee.name === "Date"
+            )
+              report(node, "Date#toLocaleString");
+            else if (
+              name === "slice" &&
+              callee.object.type === "CallExpression" &&
+              callee.object.callee.type === "MemberExpression" &&
+              callee.object.callee.property.type === "Identifier" &&
+              callee.object.callee.property.name === "toISOString"
+            )
+              report(node, "toISOString().slice");
+          },
+        };
+      },
+    },
     tabs: {
       meta: { type: "problem", schema: [] },
       create(context) {
@@ -518,6 +564,7 @@ export default [
       "ui-policy/typeface": "error",
       "ui-policy/accent": "error",
       "ui-policy/tabs": "error",
+      "ui-policy/dates": "error",
     },
   },
   // Stale suppressions are errors, including when ESLint is invoked directly.

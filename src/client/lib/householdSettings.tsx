@@ -9,6 +9,7 @@ import {
 } from "react";
 import { authFetch } from "@/lib/credential";
 import type { EffectiveSettings } from "../../shared";
+import { isUsableTimezone } from "@/lib/household-date";
 
 /** HouseholdSettingsProvider — the shell
  * hoist's single settings read. Mounted immediately after the shell's
@@ -62,15 +63,7 @@ const EMPTY_SETTINGS: HouseholdSettingsState = {
 
 const HouseholdSettingsContext = createContext<HouseholdSettingsState | undefined>(undefined);
 
-function usableTimezone(value: unknown): value is string {
-  if (typeof value !== "string" || value.length === 0) return false;
-  try {
-    new Intl.DateTimeFormat("en", { timeZone: value }).format();
-    return true;
-  } catch {
-    return false;
-  }
-}
+const usableTimezone = isUsableTimezone;
 
 export function HouseholdSettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<HouseholdSettingsState>(EMPTY_SETTINGS);

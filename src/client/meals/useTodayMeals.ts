@@ -4,10 +4,7 @@ import { useHouseholdSettings } from "@/lib/householdSettings";
 import { useTranslation } from "@/i18n";
 import type { MenuItem } from "../../shared";
 import { MEALS_CHANGED_EVENT } from "./useMealsWorkspace";
-
-function todayInTimezone(timezone: string): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(new Date());
-}
+import { todayInHouseholdTimezone } from "@/lib/household-date";
 
 export interface TodayMealsState {
   items: MenuItem[] | null;
@@ -55,7 +52,7 @@ export function useTodayMeals(): TodayMealsState {
     if (householdTimezone === null) return;
     const controller = new AbortController();
     setTimezone(householdTimezone);
-    const today = todayInTimezone(householdTimezone);
+    const today = todayInHouseholdTimezone(householdTimezone);
     void fetchMenu(today, controller.signal).then((result) => {
       if (result.status === "applied") setDate(today);
       if (result.status === "failed" && (result.error as Error).name !== "AbortError") {
@@ -68,7 +65,7 @@ export function useTodayMeals(): TodayMealsState {
   useEffect(() => {
     if (timezone === null) return;
     const interval = setInterval(() => {
-      const today = todayInTimezone(timezone);
+      const today = todayInHouseholdTimezone(timezone);
       if (today !== date) {
         void fetchMenu(today).then((result) => {
           if (result.status === "applied") setDate(today);

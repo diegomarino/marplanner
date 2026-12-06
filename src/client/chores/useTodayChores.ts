@@ -5,6 +5,7 @@ import { useHouseholdSettings } from "@/lib/householdSettings";
 import { primeCelebrationSound } from "./celebration-sound";
 import { useTranslation } from "@/i18n";
 import type { BoardChore, BoardColumn, CompletionInput, PeriodId } from "../../shared";
+import { todayInHouseholdTimezone } from "@/lib/household-date";
 
 /** A member just finished every chore of one day period with their own tap. */
 export interface PeriodCelebration {
@@ -43,10 +44,6 @@ function isPeriodComplete(
     periodId: period.id,
     complete: period.chores.length > 0 && period.chores.every((chore) => chore.completed),
   };
-}
-
-function todayInTimezone(timezone: string): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(new Date());
 }
 
 export interface TodayChoresState {
@@ -106,7 +103,7 @@ export function useTodayChores(forDate?: string): TodayChoresState {
     if (householdTimezone === null) return;
     const controller = new AbortController();
     setTimezone(householdTimezone);
-    const requestedDate = forDate ?? todayInTimezone(householdTimezone);
+    const requestedDate = forDate ?? todayInHouseholdTimezone(householdTimezone);
     setDate(requestedDate);
     fetchBoard(requestedDate, controller.signal).catch((err: unknown) => {
       if ((err as Error).name !== "AbortError") setError(t("chores.board.error"));
@@ -117,7 +114,7 @@ export function useTodayChores(forDate?: string): TodayChoresState {
   useEffect(() => {
     if (timezone === null || forDate !== undefined) return;
     const interval = setInterval(() => {
-      const today = todayInTimezone(timezone);
+      const today = todayInHouseholdTimezone(timezone);
       if (today !== date) {
         setDate(today);
         void fetchBoard(today).catch(() => {});
@@ -128,7 +125,7 @@ export function useTodayChores(forDate?: string): TodayChoresState {
 
   const toggleChore = useCallback(
     async (chore: BoardChore, memberId: string): Promise<void> => {
-      const targetDate = forDate ?? (timezone !== null ? todayInTimezone(timezone) : date);
+      const targetDate = forDate ?? (timezone !== null ? todayInHouseholdTimezone(timezone) : date);
       if (targetDate === null || pending.has(chore.id)) return;
       if (targetDate !== date) setDate(targetDate);
       setToggleError(null);

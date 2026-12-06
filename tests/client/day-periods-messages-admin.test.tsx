@@ -46,7 +46,8 @@ vi.mock("@/lib/adminUnlock", () => ({
   useAdminUnlock: () => ({ unlocked: true, setUnlocked: vi.fn() }),
 }));
 
-vi.mock("@/lib/household-date", () => ({
+vi.mock("@/lib/household-date", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/household-date")>()),
   todayInHouseholdTimezone: () => "2026-01-15",
 }));
 

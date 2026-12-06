@@ -4,14 +4,16 @@ Use shared tokens, primitives and recipes when building a client surface. The [c
 
 ## Canonical locations
 
-| Path                            | Responsibility                                                        |
-| ------------------------------- | --------------------------------------------------------------------- |
-| `components.json`               | Shared UI configuration                                               |
-| `src/client/styles/tokens.css`  | Semantic token **values** (`:root`); also inlined by access-gate HTML |
-| `src/client/styles/globals.css` | Tailwind entry, `@theme` mapping, density overrides, base layers      |
-| `src/client/components/ui/`     | Shared primitive components                                           |
-| `src/client/lib/utils.ts`       | `cn()` class merge helper                                             |
-| `src/client/lib/recipes.ts`     | Reusable class-string recipes without component state or behavior     |
+| Path                               | Responsibility                                                        |
+| ---------------------------------- | --------------------------------------------------------------------- |
+| `components.json`                  | Shared UI configuration                                               |
+| `src/client/styles/tokens.css`     | Semantic token **values** (`:root`); also inlined by access-gate HTML |
+| `src/client/styles/globals.css`    | Tailwind entry, `@theme` mapping, density overrides, base layers      |
+| `src/client/components/ui/`        | Shared primitive components                                           |
+| `src/client/lib/utils.ts`          | `cn()` class merge helper                                             |
+| `src/client/lib/recipes.ts`        | Reusable class-string recipes without component state or behavior     |
+| `src/client/lib/dates.ts`          | Dates and times as text: calendar dates, household-time instants      |
+| `src/client/lib/household-date.ts` | Household-time calculations: business date, time of day, time zone    |
 
 ## The UI stack
 

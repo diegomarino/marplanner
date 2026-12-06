@@ -14,6 +14,7 @@ import {
   screenAwakeSupport,
   type ScreenAwakePreferences,
 } from "./screenAwakePreferences";
+import { householdMinutesOfDay } from "@/lib/household-date";
 
 /** How long a tap lifts the night dimming before it settles again. */
 export const NIGHT_PEEK_MS = 5 * 60_000;
@@ -23,14 +24,7 @@ export const DAY_PERIODS_REFRESH_MS = 15 * 60_000;
 
 /** Wall-clock minutes since midnight in the household `timezone`. */
 export function wallClockMinutes(now: Date, timezone: string): number {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(now);
-  const fields = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return Number(fields.hour) * 60 + Number(fields.minute);
+  return householdMinutesOfDay(timezone, now);
 }
 
 function useScreenAwakePreferences(): ScreenAwakePreferences {

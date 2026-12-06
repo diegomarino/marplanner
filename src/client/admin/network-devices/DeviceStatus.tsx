@@ -2,9 +2,12 @@ import { useTranslation } from "@/i18n";
 import type { MessageKey } from "@/i18n/messages";
 import { cn } from "@/lib/utils";
 import type { LiveCacheState, RegisteredDevice } from "../../../shared";
+import { formatInstant } from "@/lib/dates";
+import { householdZoneOrBrowser } from "@/lib/household-date";
+import { useHouseholdSettings } from "@/lib/householdSettings";
 
-function formatLastSeen(lastSeenAt: number, language: string): string {
-  return new Date(lastSeenAt).toLocaleString(language === "es" ? "es-ES" : "en-GB");
+function formatLastSeen(lastSeenAt: number, language: string, timezone: string | null): string {
+  return formatInstant(lastSeenAt, language, householdZoneOrBrowser(timezone), "dateTime");
 }
 
 function cacheStateMessageKey(state: LiveCacheState): MessageKey {
@@ -32,6 +35,7 @@ export function DeviceStatus({
   attemptedBlockTarget?: boolean;
 }) {
   const { t, language } = useTranslation();
+  const { timezone } = useHouseholdSettings();
   const liveStatusKey: MessageKey =
     device.liveStatus === "online"
       ? "networkDevices.liveStatus.online"
@@ -88,7 +92,8 @@ export function DeviceStatus({
           <span className="text-muted-foreground">{t("networkDevices.row.neverSeen")}</span>
         ) : (
           <span className="text-muted-foreground">
-            {t("networkDevices.row.lastSeenLabel")} {formatLastSeen(device.lastSeenAt, language)}
+            {t("networkDevices.row.lastSeenLabel")}{" "}
+            {formatLastSeen(device.lastSeenAt, language, timezone)}
           </span>
         ))}
       {/* "unknown" is derived from a NON-fresh cache — naming WHY it's unknown (cache

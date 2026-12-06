@@ -409,7 +409,7 @@ describe("ChoresBoard — chore presentation", () => {
       await Promise.resolve();
     });
 
-    expect(screen.getByRole("heading", { name: "Friday, September 25" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Friday 25 September" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Previous day" }));
     await act(async () => {
       await Promise.resolve();
@@ -421,7 +421,14 @@ describe("ChoresBoard — chore presentation", () => {
         String(input).includes("/api/chores/board?date=2026-09-24")
       )
     ).toBe(true);
-    expect(screen.getByRole("heading", { name: "Thursday, September 24" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Thursday 24 September" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Next day" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next day" }));
+    expect(screen.getByRole("heading", { name: "Saturday 26 September" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Today" }));
+    expect(screen.getByRole("heading", { name: "Friday 25 September" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Previous day" }));
+    expect(screen.getByRole("heading", { name: "Thursday 24 September" })).toBeVisible();
 
     fireEvent.click(screen.getByTestId("chore-toggle-c1"));
     await act(async () => {

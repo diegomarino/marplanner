@@ -40,6 +40,7 @@ import {
 import { PRINT_INTENT_ENQUEUED_EVENT } from "./queueWakeup";
 import { usePrintingPluginActive } from "./pluginStatus";
 import { loadRememberedPrinter, saveRememberedPrinter } from "./rememberedPrinter";
+import { todayInHouseholdTimezone } from "@/lib/household-date";
 
 export const DEFAULT_POLL_INTERVAL_MS = 15_000;
 
@@ -130,9 +131,7 @@ function describeError(err: unknown): string {
 /** Household-local YYYY-MM-DD (en-CA formats that way); the browser's own zone until the
  * household timezone is known. */
 function householdToday(timezone: string | null | undefined): string {
-  return new Intl.DateTimeFormat("en-CA", timezone ? { timeZone: timezone } : {}).format(
-    new Date()
-  );
+  return todayInHouseholdTimezone(timezone);
 }
 
 /** Whether the queue holds work a connected printer could drain right now: claimable today

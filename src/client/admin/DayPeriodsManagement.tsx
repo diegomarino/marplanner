@@ -21,6 +21,7 @@ import {
   resolveActivePeriod,
   validateStartOrdering,
 } from "../../shared/dayPeriods";
+import { householdMinutesOfDay } from "@/lib/household-date";
 
 /* ------------------------------------------------------------------ */
 /* DayPeriodsManagement — admin day-period edit UI (FR-012, FR-003) */
@@ -56,7 +57,7 @@ export const DAY_PERIOD_LABEL_KEYS: Record<PeriodId, MessageKey> = {
 };
 
 function DayPeriodsManagementContent() {
-  const { t, language } = useTranslation();
+  const { t } = useTranslation();
   // US0 hoist: household timezone from the shared `useHouseholdSettings` context
   // (one `/api/settings` fetch per boot) instead of an ad-hoc GET here. Until the context
   // resolves (or if it never does), keep the same "Europe/Madrid" fallback this panel's own
@@ -70,11 +71,6 @@ function DayPeriodsManagementContent() {
   const [savingId, setSavingId] = useState<PeriodId | null>(null);
   const [activePeriodId, setActivePeriodId] = useState<PeriodId | null>(null);
   const [timezone, setTimezone] = useState<string>("Europe/Madrid");
-
-  const languageToLocale: Record<string, string> = {
-    es: "es-ES",
-    en: "en-GB",
-  };
 
   // A refresh after the first load is silent, so the cards never flash "Loading…" or move.
   const refreshPeriods = () => {
@@ -112,17 +108,7 @@ function DayPeriodsManagementContent() {
         return;
       }
 
-      const nowFormatter = new Intl.DateTimeFormat(languageToLocale[language] || "en-GB", {
-        timeZone: timezone,
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      });
-
-      const parts = nowFormatter.formatToParts(new Date());
-      const hour = parseInt(parts.find((p) => p.type === "hour")?.value ?? "0", 10);
-      const minute = parseInt(parts.find((p) => p.type === "minute")?.value ?? "0", 10);
-      const nowMinutes = hour * 60 + minute;
+      const nowMinutes = householdMinutesOfDay(timezone);
 
       try {
         const active = resolveActivePeriod(periods, nowMinutes);

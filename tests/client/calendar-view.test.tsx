@@ -771,8 +771,8 @@ describe("CalendarView — editing a local event", () => {
     renderSurface();
 
     await activateFirstEvent();
-    const when = within(screen.getByTestId("calendar-event-detail")).getByText(/—/);
-    expect(when.textContent).toMatch(/^\S+ \d{1,2} \S+ \d{2}:\d{2} — \d{2}:\d{2}$/);
+    const when = within(screen.getByTestId("calendar-event-detail")).getByText(/–/);
+    expect(when.textContent).toMatch(/^\S+ \d{1,2} \S+ \d{2}:\d{2} – \d{2}:\d{2}$/);
   });
 });
 

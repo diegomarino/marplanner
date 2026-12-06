@@ -6,16 +6,14 @@ import { ChoreColumns } from "@/chores/ChoreColumns";
 import { useTranslation } from "@/i18n";
 import { useHouseholdSettings } from "@/lib/householdSettings";
 import { Button } from "@/components/ui/button";
-
-function todayInTimezone(timezone: string): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(new Date());
-}
+import { formatCalendarDate, sentenceCase } from "@/lib/dates";
+import { todayInHouseholdTimezone } from "@/lib/household-date";
 
 /** Full-page chores surface; date navigation belongs here, outside the shared columns. */
 export function ChoresBoard(): React.JSX.Element {
   const { language, t } = useTranslation();
   const { timezone } = useHouseholdSettings();
-  const today = timezone === null ? null : todayInTimezone(timezone);
+  const today = timezone === null ? null : todayInHouseholdTimezone(timezone);
   const [dayOffset, setDayOffset] = useState(0);
   const selectedDate = useMemo(
     () =>
@@ -26,12 +24,7 @@ export function ChoresBoard(): React.JSX.Element {
   );
   const dateLabel = useMemo(() => {
     if (!selectedDate) return null;
-    return new Intl.DateTimeFormat(language === "es" ? "es-ES" : "en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      timeZone: "UTC",
-    }).format(new Date(`${selectedDate}T12:00:00.000Z`));
+    return sentenceCase(formatCalendarDate(selectedDate, language, "long"), language);
   }, [language, selectedDate]);
 
   return (
@@ -39,7 +32,7 @@ export function ChoresBoard(): React.JSX.Element {
       <div className="flex shrink-0 items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">{t("chores.board.title")}</h1>
-          {dateLabel && <h2 className="text-xl font-semibold capitalize">{dateLabel}</h2>}
+          {dateLabel && <h2 className="text-xl font-semibold">{dateLabel}</h2>}
         </div>
         <div className="flex items-center gap-2">
           <Button

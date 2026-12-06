@@ -17,6 +17,7 @@ import {
 import type { FeedItem, Member } from "../../shared";
 import "@schedule-x/theme-default/dist/index.css";
 import "./schedule-x-overrides.css";
+import { formatInstant } from "@/lib/dates";
 
 interface ScheduleXWeekViewProps {
   selectedDate: string;
@@ -44,12 +45,7 @@ function eventStyle(event: FeedItem | undefined, members: readonly Member[]) {
 
 export function formatWeekEventTime(event: FeedItem | undefined, timezone: string): string | null {
   if (!event || event.allDay) return null;
-
-  return new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: timezone,
-  }).format(new Date(event.occurrenceStart));
+  return formatInstant(event.occurrenceStart, "en", timezone, "time");
 }
 
 function EventContent({

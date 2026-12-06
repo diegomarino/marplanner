@@ -96,15 +96,23 @@ describe("BackupsManagement", () => {
     const createdAt = Date.parse("2026-01-15T20:00:00.000Z");
     const expected = new Intl.DateTimeFormat("en-GB", {
       timeZone: HOUSEHOLD_TIMEZONE,
-      dateStyle: "medium",
-      timeStyle: "medium",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
     }).format(new Date(createdAt));
     // Sanity: the household-timezone formatting must actually differ from a UTC rendering,
     // or this test would pass vacuously even with the context wire-up removed.
     const utcRendering = new Intl.DateTimeFormat("en-GB", {
       timeZone: "UTC",
-      dateStyle: "medium",
-      timeStyle: "medium",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
     }).format(new Date(createdAt));
     expect(expected).not.toBe(utcRendering);
 
@@ -697,8 +705,12 @@ it("formats backup dates with Spanish household locale and timezone", async () =
     const row = await screen.findByTestId(`backups-row-${ONE_BACKUP_LIST.backups[0].filename}`);
     const expected = new Intl.DateTimeFormat("es-ES", {
       timeZone: "Pacific/Kiritimati",
-      dateStyle: "medium",
-      timeStyle: "medium",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
     }).format(new Date(createdAt));
     await waitFor(() => expect(row.querySelector("time")).toHaveAttribute("title", expected));
   } finally {

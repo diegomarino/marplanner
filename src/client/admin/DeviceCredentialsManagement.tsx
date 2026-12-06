@@ -25,6 +25,8 @@ import type {
   DeviceCredentialList,
   DeviceCredentialRevokeResult,
 } from "../../shared";
+import { formatInstant } from "@/lib/dates";
+import { householdZoneOrBrowser } from "@/lib/household-date";
 
 const KIND_KEYS: Record<DeviceCredential["kind"], MessageKey> = {
   device: "accessKeys.kind.device",
@@ -55,9 +57,8 @@ async function readErrorCode(response: Response): Promise<string | null> {
  * shell is told the credential is gone instead of waiting for the next request to fail. */
 export function DeviceCredentialsManagement() {
   const { t, language } = useTranslation();
-  const locale = language === "es" ? "es-ES" : "en-GB";
-  // Household timezone when known; the browser's own otherwise (`undefined`).
-  const timeZone = useHouseholdSettings().timezone ?? undefined;
+  // Household timezone when known; the browser's own otherwise.
+  const zone = householdZoneOrBrowser(useHouseholdSettings().timezone);
   const [credentials, setCredentials] = useState<DeviceCredential[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [showRevoked, setShowRevoked] = useState(false);
@@ -102,23 +103,9 @@ export function DeviceCredentialsManagement() {
   }
 
   const nameOf = (credential: DeviceCredential) => credential.label ?? t("accessKeys.row.unnamed");
-  const formatDate = (ms: number) =>
-    new Date(ms).toLocaleDateString(locale, {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      timeZone,
-    });
+  const formatDate = (ms: number) => formatInstant(ms, language, zone, "date");
   /** Down to the minute, so keys provisioned on the same day can be told apart. */
-  const formatDateTime = (ms: number) =>
-    new Date(ms).toLocaleString(locale, {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone,
-    });
+  const formatDateTime = (ms: number) => formatInstant(ms, language, zone, "dateTime");
 
   function startRename(credential: DeviceCredential) {
     setRenaming(credential);

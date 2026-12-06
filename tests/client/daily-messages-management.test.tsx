@@ -8,7 +8,8 @@ import { Role, type DailyMessage, type Member } from "../../src/shared";
 
 const TODAY = "2026-01-15";
 
-vi.mock("@/lib/household-date", () => ({
+vi.mock("@/lib/household-date", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/household-date")>()),
   todayInHouseholdTimezone: () => TODAY,
 }));
 
@@ -108,14 +109,11 @@ describe("DailyMessagesManagement 14-day editor", () => {
     expect(await screen.findAllByTestId(/^daily-messages-day-/)).toHaveLength(14);
     expect(screen.getByTestId("daily-messages-text-2026-01-15")).toHaveValue("Have a great day!");
     expect(screen.getByTestId("daily-messages-text-2026-01-28")).toHaveValue("");
-    expect(screen.getByText("2026-01-15 Thu")).toHaveAttribute(
-      "for",
-      "daily-messages-text-2026-01-15"
-    );
+    expect(screen.getByText("Thu 15 Jan")).toHaveAttribute("for", "daily-messages-text-2026-01-15");
   });
 
   it("upserts a changed non-empty row when its textarea loses focus", async () => {
-    const mockFetch = renderManagement();
+    const mockFetch = renderManagement([message()]);
     const textarea = await screen.findByTestId("daily-messages-text-2026-01-16");
 
     fireEvent.change(textarea, { target: { value: "Tomorrow's note" } });
@@ -134,6 +132,10 @@ describe("DailyMessagesManagement 14-day editor", () => {
         })
       );
     });
+    // The row is editable again once the saved message lands, and keeps the saved text.
+    await waitFor(() => expect(textarea).toBeEnabled());
+    expect(textarea).toHaveValue("Tomorrow's note");
+    expect(screen.getByTestId("daily-messages-text-2026-01-15")).toHaveValue("Have a great day!");
   });
 
   it("preserves an existing note when its native textarea is cleared or blurred unchanged", async () => {
@@ -182,9 +184,7 @@ describe("DailyMessagesManagement 14-day editor", () => {
 
     const previousButton = screen.getByTestId("daily-messages-previous-window");
     expect(previousButton).toBeDisabled();
-    expect(screen.getByTestId("daily-messages-window-range")).toHaveTextContent(
-      "2026-01-15 – 2026-01-28"
-    );
+    expect(screen.getByTestId("daily-messages-window-range")).toHaveTextContent("15 Jan – 28 Jan");
 
     fireEvent.click(screen.getByTestId("daily-messages-next-window"));
 

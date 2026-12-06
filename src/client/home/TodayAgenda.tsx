@@ -16,6 +16,7 @@ import {
   presentAgenda,
   type AgendaPresentationItem,
 } from "./agenda-presentation";
+import { formatCalendarDate, formatInstant, sentenceCase } from "@/lib/dates";
 
 // Literal generated-token utilities keep every identity colour visible to Tailwind.
 const accentTokens: Record<MemberColorKey, string> = {
@@ -143,21 +144,13 @@ export function TodayAgenda(): React.JSX.Element {
       : [];
   const time =
     state.status === "ready"
-      ? new Intl.DateTimeFormat(language === "es" ? "es-ES" : "en-GB", {
-          timeZone: state.timezone,
-          hour: "2-digit",
-          minute: "2-digit",
-          hourCycle: "h23",
-        })
+      ? {
+          format: (instant: Date) => formatInstant(instant, language, state.timezone, "time"),
+        }
       : null;
   const date =
     state.status === "ready"
-      ? new Intl.DateTimeFormat(language === "es" ? "es-ES" : "en-US", {
-          timeZone: "UTC",
-          weekday: "long",
-          month: "short",
-          day: "numeric",
-        }).format(new Date(`${state.date}T12:00:00Z`))
+      ? sentenceCase(formatCalendarDate(state.date, language, "short"), language)
       : null;
 
   const allDayItems = items.filter((item) => item.kind === "all-day");
@@ -229,7 +222,7 @@ export function TodayAgenda(): React.JSX.Element {
       className="bg-card flex h-full min-h-0 flex-col rounded-3xl border p-5 text-control shadow-sm"
     >
       <header className="flex shrink-0 items-center justify-between gap-4 border-b pb-4">
-        {date && <h2 className="min-w-0 text-xl leading-tight font-bold capitalize">{date}</h2>}
+        {date && <h2 className="min-w-0 text-xl leading-tight font-bold">{date}</h2>}
         <a
           className="ml-auto inline-flex shrink-0 items-center text-sm font-semibold underline-offset-4 hover:underline"
           href={appUrl("/calendar")}

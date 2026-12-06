@@ -19,6 +19,8 @@ import type {
   ResetTodayPrintsResponse,
   TestPrintResponse,
 } from "../../../shared";
+import { formatInstant } from "@/lib/dates";
+import { householdZoneOrBrowser } from "@/lib/household-date";
 
 export const RECENT_PRINTS_LIMIT = 50;
 
@@ -163,11 +165,10 @@ export function PrinterDiagnosticsTab(): React.JSX.Element {
     }
   }
 
-  const formatter = new Intl.DateTimeFormat(language === "es" ? "es-ES" : "en-GB", {
-    dateStyle: "short",
-    timeStyle: "short",
-    ...(household?.timezone ? { timeZone: household.timezone } : {}),
-  });
+  const formatter = {
+    format: (instant: number | Date) =>
+      formatInstant(instant, language, householdZoneOrBrowser(household?.timezone), "dateTime"),
+  };
   const visibleJobs = jobs.slice(0, RECENT_PRINTS_LIMIT);
   const columns: MessageKey[] = [
     "admin.printer.col.when",

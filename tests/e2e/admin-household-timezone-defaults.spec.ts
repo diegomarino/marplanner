@@ -73,7 +73,14 @@ test("admin date defaults use the household timezone, not the browser timezone (
     "data-testid",
     `daily-messages-day-${HOUSEHOLD_TODAY}`
   );
-  await expect(page.getByTestId("daily-messages-window-range")).toContainText(HOUSEHOLD_TODAY);
+  // The range opens on the household's today, written in the household language.
+  const householdTodayLabel = new Intl.DateTimeFormat(
+    resolveLang(settings.locale.language) === "es" ? "es-ES" : "en-GB",
+    { day: "numeric", month: "short", timeZone: "UTC" }
+  ).format(new Date(`${HOUSEHOLD_TODAY}T12:00:00Z`));
+  await expect(page.getByTestId("daily-messages-window-range")).toHaveText(
+    new RegExp(`^${householdTodayLabel} – `)
+  );
   await expect(page.getByTestId("daily-messages-previous-window")).toBeDisabled();
 
   await openAdminSection(page, "admin-nav-meals-management");

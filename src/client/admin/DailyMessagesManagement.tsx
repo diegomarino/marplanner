@@ -15,15 +15,13 @@ import { cn } from "@/lib/utils";
 import { MemberPills } from "@/ui";
 import type { DailyMessage, DailyMessageUpsert, Member } from "../../shared";
 import { weekBands } from "./daily-messages-weeks";
+import { addCalendarDays } from "@/calendar/calendar-presentation";
+import { formatCalendarDate, formatCalendarRange, sentenceCase } from "@/lib/dates";
 
 const WINDOW_DAYS = 14;
 const MAX_TEXT_LEN = 500;
 
-function addDays(date: string, days: number): string {
-  const value = new Date(`${date}T00:00:00Z`);
-  value.setUTCDate(value.getUTCDate() + days);
-  return value.toISOString().slice(0, 10);
-}
+const addDays = addCalendarDays;
 
 function buildDateWindow(from: string): string[] {
   if (!from) return [];
@@ -31,13 +29,7 @@ function buildDateWindow(from: string): string[] {
 }
 
 function formatDateLabel(date: string, language: Language): string {
-  const weekday = new Intl.DateTimeFormat(language === "es" ? "es-ES" : "en-US", {
-    weekday: "long",
-    timeZone: "UTC",
-  })
-    .format(new Date(`${date}T00:00:00Z`))
-    .slice(0, 3);
-  return `${date} ${weekday}`;
+  return sentenceCase(formatCalendarDate(date, language, "short"), language);
 }
 
 export function DailyMessagesManagement() {
@@ -286,11 +278,13 @@ export function DailyMessagesManagement() {
                 {t("dailyMessages.management.previousWindow")}
               </Button>
               <p
-                className="text-muted-foreground font-mono text-sm"
+                className="text-muted-foreground text-sm"
                 data-testid="daily-messages-window-range"
                 aria-live="polite"
               >
-                {dates.length > 0 ? `${dates[0]} – ${dates[dates.length - 1]}` : ""}
+                {dates.length > 0
+                  ? formatCalendarRange(dates[0], dates[dates.length - 1], language)
+                  : ""}
               </p>
               <Button
                 type="button"
@@ -326,7 +320,7 @@ export function DailyMessagesManagement() {
                     >
                       <label
                         htmlFor={inputId}
-                        className="text-muted-foreground w-32 shrink-0 pt-2 font-mono text-xs"
+                        className="text-muted-foreground w-32 shrink-0 pt-2 text-sm"
                       >
                         {formatDateLabel(date, language)}
                       </label>

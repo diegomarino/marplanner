@@ -68,11 +68,9 @@ import {
   type WordSearchData,
   type WouldYouRatherData,
 } from "./blockRenderers";
+import { todayInHouseholdTimezone } from "@/lib/household-date";
 
 /** Household-today as YYYY-MM-DD in the configured IANA timezone. */
-function todayInTimezone(timezone: string): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(new Date());
-}
 
 // ─── Label maps (SC-007) ───────────────────────────────────────────────────────────────────
 // Every `as MessageKey` cast this file used to carry is replaced by a typed `Record<K,
@@ -396,7 +394,7 @@ export function DailyBriefingView(): React.JSX.Element {
   useEffect(() => {
     if (householdTimezone === null) return;
     setTimezone(householdTimezone);
-    setDate(todayInTimezone(householdTimezone));
+    setDate(todayInHouseholdTimezone(householdTimezone));
   }, [householdTimezone]);
 
   useEffect(() => {
@@ -431,7 +429,7 @@ export function DailyBriefingView(): React.JSX.Element {
   useEffect(() => {
     if (timezone === null) return;
     const interval = setInterval(() => {
-      const today = todayInTimezone(timezone);
+      const today = todayInHouseholdTimezone(timezone);
       if (today !== date) setDate(today);
     }, 60_000);
     return () => clearInterval(interval);

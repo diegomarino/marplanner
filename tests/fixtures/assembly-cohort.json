@@ -3745,7 +3745,8 @@
             "DailyBriefingView / blockRenderers — label maps are transcribed correctly (SC-007) STATUS_LABEL_KEYS maps each of the five briefing statuses to its own key",
             "DailyBriefingView / blockRenderers — label maps are transcribed correctly (SC-007) DAY_PERIOD_LABEL_KEYS maps each of the four fixed day periods to its own key",
             "DailyBriefingView / blockRenderers — label maps are transcribed correctly (SC-007) NUMBER_FACT_KIND_LABEL_KEYS maps each of the two number-fact kinds to its own key",
-            "DailyBriefingView / blockRenderers — label maps are transcribed correctly (SC-007) every mapped key resolves to a non-empty string in BOTH locales"
+            "DailyBriefingView / blockRenderers — label maps are transcribed correctly (SC-007) every mapped key resolves to a non-empty string in BOTH locales",
+            "DailyBriefingView — member picker keeps showing the briefing of the member picked in the picker"
           ],
           "tests/client/daily-briefing-weather-block.test.tsx": [
             "DailyBriefingView weather block renders the weather block localized in Spanish, via the shared condition-key map",
@@ -6095,6 +6096,17 @@
             "layoutPhonics puts a dot under single letters and a dash under digraphs, spanning their cells",
             "layoutPhonics prints tricky words without marks",
             "phonics through the real render bridge renders without failed or unrendered blocks"
+          ],
+          "tests/client/dates.test.ts": [
+            "lib/dates writes Spanish as es-ES and every other language as en-GB",
+            "lib/dates formats a calendar date as the day it names in every style",
+            "lib/dates writes a range of calendar dates with an en dash",
+            "lib/dates shows an instant in the household time zone, not UTC or the browser's",
+            "lib/dates formats the device clock without a time zone of its own",
+            "lib/dates says how long ago or how far ahead an instant is",
+            "lib/dates upper-cases only the first letter of a sentence",
+            "lib/household-date reads the household business date, time of day and hour",
+            "lib/household-date accepts only time zones this browser can use"
           ]
         }
       },
@@ -6285,10 +6297,10 @@
       "src/client/admin/DailyMessagesManagement.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 147,
-          "statements": 183,
-          "functions": 43,
-          "branches": 95
+          "lines": 144,
+          "statements": 180,
+          "functions": 42,
+          "branches": 93
         },
         "minimumRates": {
           "lines": 100,
@@ -6300,10 +6312,10 @@
       "src/client/admin/DayPeriodsManagement.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 93,
-          "statements": 102,
-          "functions": 28,
-          "branches": 56
+          "lines": 89,
+          "statements": 96,
+          "functions": 26,
+          "branches": 50
         },
         "minimumRates": {
           "lines": 87.87,
@@ -6318,7 +6330,7 @@
           "lines": 87,
           "statements": 102,
           "functions": 26,
-          "branches": 89
+          "branches": 87
         },
         "minimumRates": {
           "lines": 94.25,
@@ -6558,7 +6570,7 @@
           "lines": 18,
           "statements": 22,
           "functions": 4,
-          "branches": 41
+          "branches": 39
         },
         "minimumRates": {
           "lines": 100,
@@ -6618,7 +6630,7 @@
           "lines": 72,
           "statements": 79,
           "functions": 17,
-          "branches": 52
+          "branches": 48
         },
         "minimumRates": {
           "lines": 98.61,
@@ -6723,7 +6735,7 @@
           "lines": 13,
           "statements": 13,
           "functions": 5,
-          "branches": 19
+          "branches": 15
         },
         "minimumRates": {
           "lines": 100,
@@ -6810,10 +6822,10 @@
       "src/client/chores/ChoresBoard.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 14,
-          "statements": 17,
-          "functions": 9,
-          "branches": 10
+          "lines": 13,
+          "statements": 16,
+          "functions": 8,
+          "branches": 8
         },
         "minimumRates": {
           "lines": 85.71,
@@ -7217,7 +7229,7 @@
         "minimumTotals": {
           "lines": 117,
           "statements": 138,
-          "functions": 34,
+          "functions": 33,
           "branches": 86
         },
         "minimumRates": {
@@ -7470,8 +7482,8 @@
       "src/client/home/weatherFormat.ts": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 6,
-          "statements": 7,
+          "lines": 5,
+          "statements": 6,
           "functions": 4,
           "branches": 2
         },
@@ -7602,6 +7614,21 @@
           "branches": 90
         }
       },
+      "src/client/lib/dates.ts": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 14,
+          "statements": 15,
+          "functions": 7,
+          "branches": 6
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
+        }
+      },
       "src/client/lib/day-period-labels.ts": {
         "layer": "client",
         "minimumTotals": {
@@ -7650,10 +7677,10 @@
       "src/client/lib/householdSettings.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 39,
-          "statements": 46,
-          "functions": 14,
-          "branches": 38
+          "lines": 35,
+          "statements": 41,
+          "functions": 13,
+          "branches": 36
         },
         "minimumRates": {
           "lines": 100,
@@ -7860,9 +7887,9 @@
       "src/client/meals/useTodayMeals.ts": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 47,
-          "statements": 58,
-          "functions": 14,
+          "lines": 46,
+          "statements": 57,
+          "functions": 13,
           "branches": 28
         },
         "minimumRates": {
@@ -8235,9 +8262,9 @@
       "src/client/shell/ScreenAwake.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 81,
-          "statements": 99,
-          "functions": 29,
+          "lines": 79,
+          "statements": 96,
+          "functions": 28,
           "branches": 46
         },
         "minimumRates": {
