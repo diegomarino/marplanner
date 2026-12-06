@@ -233,9 +233,9 @@ async function expectCatalogOrderAndActions(
       copy[`plugins.state.${expectedState}`]
     );
     await expect(
-      page.getByRole("button", {
+      page.getByRole("switch", {
         name: label,
-        pressed: expectedState === "active",
+        checked: expectedState === "active",
         exact: true,
       })
     ).toBeVisible();
@@ -277,9 +277,9 @@ test("prepares every visual-review fixture at narrow and wide viewports", async 
         await expectKeyboardActionOrder(page);
         await maybePauseForHumanReview(page);
 
-        const weatherAction = page.getByRole("button", {
+        const weatherAction = page.getByRole("switch", {
           name: copy[LABEL_KEYS.weather],
-          pressed: false,
+          checked: false,
           exact: true,
         });
         await tabTo(page, weatherAction);
@@ -295,9 +295,9 @@ test("prepares every visual-review fixture at narrow and wide viewports", async 
         );
         await expect
           .soft(
-            page.getByRole("button", {
+            page.getByRole("switch", {
               name: copy[LABEL_KEYS.weather],
-              pressed: true,
+              checked: true,
               exact: true,
             })
           )
@@ -344,9 +344,9 @@ test("prepares every visual-review fixture at narrow and wide viewports", async 
         );
         const stopping = busyRow.getByText(copy["plugins.operation.deactivating"], { exact: true });
         await expect(stopping).toHaveAttribute("aria-live", "polite");
-        const busyAction = busyRow.getByRole("button", {
+        const busyAction = busyRow.getByRole("switch", {
           name: copy[LABEL_KEYS["daily-briefing"]],
-          pressed: true,
+          checked: true,
           exact: true,
         });
         await expect(busyAction).toBeDisabled();
@@ -358,9 +358,9 @@ test("prepares every visual-review fixture at narrow and wide viewports", async 
           copy["plugins.health.activity"]
         );
 
-        const printingAction = page.getByRole("button", {
+        const printingAction = page.getByRole("switch", {
           name: copy[LABEL_KEYS.printing],
-          pressed: true,
+          checked: true,
           exact: true,
         });
         await expect(printingAction).toBeEnabled();
@@ -382,9 +382,9 @@ test("prepares every visual-review fixture at narrow and wide viewports", async 
         );
         await expect
           .soft(
-            page.getByRole("button", {
+            page.getByRole("switch", {
               name: copy[LABEL_KEYS.printing],
-              pressed: false,
+              checked: false,
               exact: true,
             })
           )

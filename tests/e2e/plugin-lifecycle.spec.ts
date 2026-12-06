@@ -72,9 +72,9 @@ test("fresh lifecycle catalog keeps API and UI aligned across a repeat activatio
         response.request().method() === "POST"
     );
     await weather
-      .getByRole("button", {
+      .getByRole("switch", {
         name: copy["plugins.weather.label"],
-        pressed: false,
+        checked: false,
       })
       .click();
     expect((await activateResponse).status()).toBe(200);
@@ -83,9 +83,9 @@ test("fresh lifecycle catalog keeps API and UI aligned across a repeat activatio
     await expect(page.getByTestId(/^plugin-row-/)).toHaveCount(9);
     await expect(page.getByTestId("plugin-row-weather")).toHaveCount(1);
     await expect(
-      weather.getByRole("button", {
+      weather.getByRole("switch", {
         name: copy["plugins.weather.label"],
-        pressed: true,
+        checked: true,
       })
     ).toHaveCount(1);
     expect((await readCatalog(page, server.origin)).find(({ id }) => id === "weather")?.state).toBe(
@@ -98,9 +98,9 @@ test("fresh lifecycle catalog keeps API and UI aligned across a repeat activatio
         response.request().method() === "POST"
     );
     await weather
-      .getByRole("button", {
+      .getByRole("switch", {
         name: copy["plugins.weather.label"],
-        pressed: true,
+        checked: true,
       })
       .click();
     expect((await deactivateResponse).status()).toBe(200);
@@ -111,9 +111,9 @@ test("fresh lifecycle catalog keeps API and UI aligned across a repeat activatio
     await expect(page.getByTestId(/^plugin-row-/)).toHaveCount(9);
     await expect(page.getByTestId("plugin-row-weather")).toHaveCount(1);
     await expect(
-      weather.getByRole("button", {
+      weather.getByRole("switch", {
         name: copy["plugins.weather.label"],
-        pressed: false,
+        checked: false,
       })
     ).toHaveCount(1);
     expect((await readCatalog(page, server.origin)).find(({ id }) => id === "weather")?.state).toBe(

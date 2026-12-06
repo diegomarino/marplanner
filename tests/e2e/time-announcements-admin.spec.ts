@@ -56,7 +56,10 @@ test("admin page: create in the dialog, edit, deactivate, delete through Confirm
     );
 
     await card.getByTestId(`time-announcements-toggle-${ruleId}`).click();
-    await expect(card).toContainText(/inactive|inactiva/i);
+    await expect(card.getByTestId(`time-announcements-toggle-${ruleId}`)).toHaveAttribute(
+      "aria-checked",
+      "false"
+    );
 
     await card.getByTestId(`time-announcements-delete-${ruleId}`).click();
     await page.getByTestId("time-announcements-delete-confirm").click();
