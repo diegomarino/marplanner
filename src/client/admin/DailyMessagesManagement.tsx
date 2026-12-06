@@ -2,7 +2,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Button } from "@/components/ui/button";
@@ -217,7 +217,7 @@ export function DailyMessagesManagement() {
   }
 
   return (
-    <AdminPanel
+    <AdminPage
       title={t("admin.page.dailyMessages")}
       description={t("dailyMessages.management.description")}
       data-testid="daily-messages-management"
@@ -380,6 +380,6 @@ export function DailyMessagesManagement() {
         confirmTestId="daily-messages-delete-confirm"
         cancelTestId="daily-messages-delete-cancel"
       />
-    </AdminPanel>
+    </AdminPage>
   );
 }

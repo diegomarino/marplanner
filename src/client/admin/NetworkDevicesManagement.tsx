@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "@/i18n";
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useNetworkDevicesData } from "./network-devices/data";
@@ -23,11 +23,11 @@ export function NetworkDevicesManagement() {
   // load settles (failure included), so the "Add device" control stays reachable after a 403.
   if (data.loading && tab === "registered") {
     return (
-      <AdminPanel title={t("admin.page.networkDevices")}>
+      <AdminPage title={t("admin.page.networkDevices")}>
         <p className="text-muted-foreground text-control">
           {t("networkDevices.management.loading")}
         </p>
-      </AdminPanel>
+      </AdminPage>
     );
   }
 
@@ -37,7 +37,7 @@ export function NetworkDevicesManagement() {
   ] as const;
 
   return (
-    <AdminPanel
+    <AdminPage
       title={t("admin.page.networkDevices")}
       description={t("networkDevices.management.description")}
       data-testid="network-devices-management"
@@ -72,6 +72,6 @@ export function NetworkDevicesManagement() {
           <DiscoverDevices data={data} onRegistered={() => setTab("registered")} />
         </TabsContent>
       </Tabs>
-    </AdminPanel>
+    </AdminPage>
   );
 }

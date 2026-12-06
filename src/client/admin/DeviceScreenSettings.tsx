@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ChoicePills } from "@/components/ChoicePills";
 import { useT } from "@/i18n";
 import type { MessageKey } from "@/i18n/messages";
@@ -34,7 +34,7 @@ export function DeviceScreenSettings(): React.JSX.Element {
   const nightLabel = t("admin.device.screenAwake.night");
 
   return (
-    <AdminPanel
+    <AdminPage
       title={t("admin.page.screen")}
       description={t("admin.device.description")}
       data-testid="device-screen-settings"
@@ -95,6 +95,6 @@ export function DeviceScreenSettings(): React.JSX.Element {
           />
         </div>
       </div>
-    </AdminPanel>
+    </AdminPage>
   );
 }

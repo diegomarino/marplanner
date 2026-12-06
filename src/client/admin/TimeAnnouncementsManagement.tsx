@@ -9,7 +9,7 @@ import { testVoice, voiceNameFor } from "@/time-announcements/speech";
 import { RULES_CHANGED_EVENT } from "@/time-announcements/events";
 import { cn } from "@/lib/utils";
 import { OnOffSwitch } from "@/components/OnOffSwitch";
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { CheckboxField } from "@/components/CheckboxField";
@@ -237,7 +237,7 @@ export function TimeAnnouncementsManagement() {
 
   if (loading) {
     return (
-      <AdminPanel title={title} data-testid="time-announcements-management">
+      <AdminPage title={title} data-testid="time-announcements-management">
         <div
           role="status"
           className="text-muted-foreground text-control flex items-center justify-center gap-2 py-10"
@@ -245,12 +245,12 @@ export function TimeAnnouncementsManagement() {
           <Loader2 className="size-5 animate-spin" aria-hidden="true" />
           {t("timeAnnouncements.management.loading")}
         </div>
-      </AdminPanel>
+      </AdminPage>
     );
   }
 
   return (
-    <AdminPanel
+    <AdminPage
       title={title}
       description={t("timeAnnouncements.management.description")}
       data-testid="time-announcements-management"
@@ -475,6 +475,6 @@ export function TimeAnnouncementsManagement() {
           if (id) void deleteRule(id);
         }}
       />
-    </AdminPanel>
+    </AdminPage>
   );
 }

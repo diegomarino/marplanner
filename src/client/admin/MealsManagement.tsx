@@ -21,7 +21,7 @@ import {
 import type { MessageKey } from "@/i18n/messages";
 import { useTranslation } from "@/i18n";
 import { cn } from "@/lib/utils";
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { CheckboxField } from "@/components/CheckboxField";
@@ -439,7 +439,7 @@ export function MealsManagement() {
       : buildWeekDays(weekAnchorDate, weekStartDay === 0 ? 0 : 1);
 
   return (
-    <AdminPanel title={t("admin.page.meals")} description={t("meals.management.description")}>
+    <AdminPage title={t("admin.page.meals")} description={t("meals.management.description")}>
       <ErrorNotice message={error} />
       {recipesLoadFailed && (
         <Button
@@ -581,7 +581,7 @@ export function MealsManagement() {
           )}
         </TabsContent>
       </Tabs>
-    </AdminPanel>
+    </AdminPage>
   );
 }
 

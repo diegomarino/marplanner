@@ -244,7 +244,7 @@ describe("RoutinesManagement — list and selection", () => {
     );
     expect(screen.getByRole("region", { name: "Routines and chores" })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "Routines and chores" })
+      screen.getByRole("heading", { level: 1, name: "Routines and chores" })
     ).toBeInTheDocument();
   });
 

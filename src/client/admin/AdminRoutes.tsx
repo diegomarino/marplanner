@@ -25,6 +25,7 @@ import {
 
 import { useState } from "react";
 
+import { AdminPage } from "@/components/AdminPage";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useT } from "@/i18n";
@@ -419,11 +420,11 @@ export function AdminRoutes({ pathname, onLock }: { pathname: string; onLock: ()
         {pathname === OVERVIEW_PATH ? (
           <AdminOverview onOpenTelemetry={() => navigateAdmin("/admin/telemetry")} />
         ) : !route || !Panel ? (
-          <div className="flex w-full flex-col gap-4" data-testid="admin-route-not-found">
-            <div>
-              <h2 className="text-lg font-semibold">{t("admin.notFound.title")}</h2>
-              <p className="text-muted-foreground">{t("admin.notFound.description")}</p>
-            </div>
+          <AdminPage
+            title={t("admin.notFound.title")}
+            description={t("admin.notFound.description")}
+            data-testid="admin-route-not-found"
+          >
             <Button asChild variant="outline" className="self-start">
               <a
                 href={appUrl(OVERVIEW_PATH)}
@@ -435,7 +436,7 @@ export function AdminRoutes({ pathname, onLock }: { pathname: string; onLock: ()
                 {t("admin.page.overview")}
               </a>
             </Button>
-          </div>
+          </AdminPage>
         ) : route.pluginId && route.contributionId ? (
           <PluginContribution
             pluginId={route.pluginId}

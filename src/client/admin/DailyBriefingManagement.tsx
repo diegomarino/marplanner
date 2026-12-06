@@ -5,7 +5,7 @@ import { useT } from "@/i18n";
 import { interpolate } from "@/i18n/interpolate";
 import { useHouseholdSettings } from "@/lib/householdSettings";
 import { todayInHouseholdTimezone } from "@/lib/household-date";
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -424,16 +424,16 @@ export function DailyBriefingManagement() {
 
   if (loading && members.length === 0 && !membersLoadFailed) {
     return (
-      <AdminPanel title={t("admin.page.dailyBriefing")} data-testid="daily-briefing-management">
+      <AdminPage title={t("admin.page.dailyBriefing")} data-testid="daily-briefing-management">
         <p className="text-control text-muted-foreground">
           {t("dailyBriefing.management.loading")}
         </p>
-      </AdminPanel>
+      </AdminPage>
     );
   }
 
   return (
-    <AdminPanel
+    <AdminPage
       title={t("admin.page.dailyBriefing")}
       description={t("dailyBriefing.admin.pageDescription")}
       data-testid="daily-briefing-management"
@@ -654,6 +654,6 @@ export function DailyBriefingManagement() {
           )}
         </div>
       </Tabs>
-    </AdminPanel>
+    </AdminPage>
   );
 }

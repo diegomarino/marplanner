@@ -35,7 +35,7 @@ describe("admin page names", () => {
     }
   });
 
-  it("uses the page's own key for its sidebar entry, breadcrumb step and title", () => {
+  it("uses the page's own key for its sidebar entry, breadcrumb step and AdminPage title", () => {
     for (const route of adminRoutes) {
       expect(adminPageLabel(route.path)).toBe(route.label);
       expect(adminBreadcrumb(route.path).at(-1)?.label).toBe(route.label);
@@ -45,6 +45,8 @@ describe("admin page names", () => {
       );
       expect(definition, route.Component.name).toBeDefined();
       expect(definition?.text, route.path).toContain(`t("${route.label}")`);
+      // Pattern contract T-1: the title is the page's AdminPage header.
+      expect(definition?.text, route.path).toMatch(/<AdminPage\b/);
     }
     expect(adminPageLabel("/admin")).toBe("admin.page.overview");
     expect(adminPageLabel("/admin/not-a-page")).toBeUndefined();

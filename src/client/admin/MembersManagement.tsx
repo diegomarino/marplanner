@@ -3,7 +3,7 @@ import { Archive, ArchiveRestore, Plus } from "lucide-react";
 import { useAdminUnlock } from "@/lib/adminUnlock";
 import { cn } from "@/lib/utils";
 import { authFetch } from "@/lib/credential";
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Button } from "@/components/ui/button";
@@ -37,7 +37,7 @@ import { useTranslation } from "@/i18n";
 
 /* ------------------------------------------------------------------ */
 /* MembersManagement — two-tab admin UI with active/archived tabs */
-/* Uses AdminPanel and shared density-token controls. Member identity */
+/* Uses AdminPage and shared density-token controls. Member identity */
 /* is controlled, and colour selection uses generated member-colour */
 /* tokens. */
 /* ------------------------------------------------------------------ */
@@ -362,9 +362,8 @@ function MembersManagementContent() {
 
   return (
     <>
-      <AdminPanel
+      <AdminPage
         title={t("admin.page.members")}
-        className="w-full p-0"
         actions={
           <>
             <div
@@ -450,7 +449,7 @@ function MembersManagementContent() {
             ))}
           </ul>
         )}
-      </AdminPanel>
+      </AdminPage>
 
       <Dialog
         open={form !== null}

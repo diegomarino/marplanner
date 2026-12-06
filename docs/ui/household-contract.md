@@ -63,6 +63,8 @@ breadcrumb of the registered admin pages on the way to the current one. The hous
 and the Options menu are not shown there. A sidebar lists every admin page in four groups, with
 "Lock admin" pinned at its foot; below the `lg` breakpoint it is a "Sections" button that opens the
 same list as a sheet. Each page has one name, used in the sidebar, the breadcrumb and its title.
+Every page opens with the same header: that title, an optional one-line fact and its primary
+action on the right.
 
 `/admin` is the overview: the deployed commit and server status and how long the server has been
 running, the commit this device runs and whether it matches, and the most recent warnings and errors from the client log.

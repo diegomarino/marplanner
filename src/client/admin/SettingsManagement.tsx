@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { ChoicePills } from "@/components/ChoicePills";
 import { Field } from "@/components/Field";
@@ -235,7 +235,7 @@ export function SettingsManagement() {
   return (
     <div className="@container flex flex-col gap-8" data-testid="settings-management">
       <div className="grid items-start gap-6 @2xl:grid-cols-2" data-testid="settings-columns">
-        <AdminPanel title={t("admin.page.settings")} description={t("admin.settings.description")}>
+        <AdminPage title={t("admin.page.settings")} description={t("admin.settings.description")}>
           <ErrorNotice
             message={loadFailed ? t("admin.settings.loadError") : error}
             data-testid="settings-error"
@@ -342,7 +342,7 @@ export function SettingsManagement() {
           ) : (
             !loadFailed && <p className="text-muted-foreground text-control">…</p>
           )}
-        </AdminPanel>
+        </AdminPage>
 
         {form && (
           <PluginContribution pluginId="weather" group="admin" contributionId="weather">

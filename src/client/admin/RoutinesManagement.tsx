@@ -13,7 +13,7 @@ import {
 } from "../../shared";
 import { useT } from "@/i18n";
 import { DAY_PERIOD_LABEL_KEYS } from "@/lib/day-period-labels";
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Button } from "@/components/ui/button";
 import { AssignmentDialog } from "@/routines/admin/AssignmentDialog";
@@ -269,7 +269,7 @@ export function RoutinesManagement() {
   }
 
   return (
-    <AdminPanel
+    <AdminPage
       title={t("admin.page.routines")}
       description={t("routines.management.description")}
       className="w-full"
@@ -389,6 +389,6 @@ export function RoutinesManagement() {
         onSave={saveAssignment}
         onDeactivate={deactivateAssignment}
       />
-    </AdminPanel>
+    </AdminPage>
   );
 }

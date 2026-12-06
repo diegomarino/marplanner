@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Check, RefreshCw } from "lucide-react";
 
+import { AdminPage } from "@/components/AdminPage";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/i18n";
@@ -138,9 +139,7 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
   const sameBuild = device?.sha && serverSha ? device.sha === serverSha : null;
 
   return (
-    <div className="flex flex-col gap-6" data-testid="admin-overview">
-      <h1 className="text-2xl font-bold">{t("admin.page.overview")}</h1>
-
+    <AdminPage title={t("admin.page.overview")} className="gap-6" data-testid="admin-overview">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <div className="flex flex-col gap-6">
           <StatusCard title={t("admin.overview.system")}>
@@ -252,6 +251,6 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
           </div>
         </section>
       </div>
-    </div>
+    </AdminPage>
   );
 }

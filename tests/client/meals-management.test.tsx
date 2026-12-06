@@ -653,13 +653,13 @@ describe("MealsManagement — adopts the AdminPanel L2 frame (M20, independent r
 
     // A bare `<div>` in place of `AdminPanel` passes every functional test in this file — this
     // is the only assertion that would catch it: the region role, its accessible name, AND the
-    // heading itself all come from `AdminPanel`'s `role="region"` + generated `aria-labelledby`
-    // pointing at its own `<h2>`, not from anything this surface writes itself. Region alone was
+    // heading itself all come from `AdminPage`'s `role="region"` + generated `aria-labelledby`
+    // pointing at its own `<h1>`, not from anything this surface writes itself. Region alone was
     // asserted since; this file's own heading assertions were all recipe-card titles
     // (measured 2026-09-10) — never the panel's own heading — until this retrofit.
     // The heading equals the sidebar label ("Meals").
     expect(screen.getByRole("region", { name: "Meals" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Meals" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Meals" })).toBeInTheDocument();
   });
 });
 
@@ -939,7 +939,7 @@ describe("MealsManagement — tabs and origins", () => {
     renderSurface();
     const preview = await screen.findByRole("tab", { name: "Preview" });
     expect(preview).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("heading", { level: 2, name: "Meals" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Meals" })).toBeInTheDocument();
     expect(screen.getByTestId("meal-plan-grid")).toBeVisible();
     expect(await screen.findByTestId("meals-plan-card")).not.toBeVisible();
 
