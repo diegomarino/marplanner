@@ -26,7 +26,7 @@ import {
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { AdminOverview } from "./AdminOverview";
@@ -365,16 +365,14 @@ export function AdminSectionsSheet({ pathname, onLock }: { pathname: string; onL
   const [open, setOpen] = useState(false);
   return (
     <div className="px-4 pt-4 lg:hidden">
-      <Button
-        variant="outline"
-        data-testid="admin-sections-button"
-        aria-expanded={open}
-        onClick={() => setOpen(true)}
-      >
-        <Menu aria-hidden="true" />
-        {t("admin.sidebar.sections")}
-      </Button>
       <Sheet open={open} onOpenChange={setOpen}>
+        {/* A trigger, so closing the sheet returns the focus to it. */}
+        <SheetTrigger asChild>
+          <Button variant="outline" data-testid="admin-sections-button">
+            <Menu aria-hidden="true" />
+            {t("admin.sidebar.sections")}
+          </Button>
+        </SheetTrigger>
         <SheetContent
           side="left"
           closeLabel={t("admin.sidebar.close")}

@@ -163,6 +163,8 @@ describe("Admin shell navigation", () => {
     expect(within(sheet).queryByRole("link", { current: "page" })).toBeNull();
     fireEvent.keyDown(sheet, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    // Closing returns the focus to the Sections button.
+    expect(screen.getByTestId("admin-sections-button")).toHaveFocus();
 
     fireEvent.click(
       within(screen.getByTestId("admin-route-not-found")).getByRole("link", { name: "Overview" })
