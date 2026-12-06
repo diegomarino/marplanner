@@ -23,6 +23,13 @@ import { test, expect } from "@playwright/test";
 const ACCESS_TOKEN = process.env.MP_ACCESS_TOKEN ?? "mpg-e2e-access-token";
 const BOOTSTRAP_KEY = process.env.MP_BOOTSTRAP_KEY ?? "mpk-e2e-bootstrap-key";
 
+/** The household's calendar date (Europe/Madrid, the unseeded default), not the runner's: the
+ * calendar opens the household's week, and a UTC runner is a day behind it between 22:00 and
+ * 24:00 UTC, which on a Sunday night puts "today" in the previous week. */
+function householdToday(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+}
+
 function ymd(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
     d.getDate()
@@ -109,7 +116,7 @@ test("calendar critical flow: create/read (recurrence-expanded) → assign+membe
   });
   // Wait for the initial range to load before clock installation temporarily changes Date.now.
   // Keep the 10:00 event in the viewport while timers continue normally.
-  await page.clock.setFixedTime(new Date(`${ymd(new Date())}T08:00:00.000Z`));
+  await page.clock.setFixedTime(new Date(`${householdToday()}T08:00:00.000Z`));
   expect(feedItems.filter((item) => item.title === recurringTitle).length).toBeGreaterThanOrEqual(
     2
   );
@@ -118,7 +125,7 @@ test("calendar critical flow: create/read (recurrence-expanded) → assign+membe
   // 4) Create a TIMED event via the UI. Scope every interaction to the create form
   // (identified by its testid'd title input) so it never collides with other
   // forms on the page (edit/assign panels, etc.).
-  const today = ymd(new Date());
+  const today = householdToday();
   const timedTitle = `Team Meeting (timed) ${rid}`;
   const createForm = () =>
     page.locator("form").filter({ has: page.getByTestId("calendar-create-title-input") });
