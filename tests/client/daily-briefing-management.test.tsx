@@ -138,14 +138,14 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
     expect(await screen.findByTestId("daily-briefing-member-row-member-ada")).toBeVisible();
     expect(screen.getByTestId("daily-briefing-member-row-member-ben")).toBeVisible();
 
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-blocks"));
     expect(screen.getByTestId("daily-briefing-member-pill-member-ada")).toBeChecked();
     expect(await screen.findByTestId("daily-briefing-block-matrix")).toBeVisible();
     for (const day of ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]) {
       expect(screen.getByTestId(`daily-briefing-block-weekday-heading-${day}`)).toBeVisible();
     }
 
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-preview"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-preview"));
     expect(screen.getByTestId("daily-briefing-tab-preview")).toHaveTextContent("Briefings");
     expect(screen.getByTestId("daily-briefing-member-pill-member-ada")).toBeChecked();
     expect(screen.getByTestId("daily-briefing-generate")).toBeVisible();
@@ -183,7 +183,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
       },
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
     await screen.findByTestId("daily-briefing-block-matrix");
     const firstRow = () =>
       screen.getAllByTestId(/^daily-briefing-admin-block-settings-row-/)[0]?.dataset.testid;
@@ -316,7 +316,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
 
     // Nit 5: a single-member Generate clears the stale
     // already_running note instead of leaving it next to the fresh status.
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-preview"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-preview"));
     await screen.findByTestId("daily-briefing-history-empty");
     fireEvent.click(screen.getByTestId("daily-briefing-generate"));
     await waitFor(() =>
@@ -351,7 +351,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
     expect(generateAll).toBeDisabled();
     fireEvent.click(generateAll);
 
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-preview"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-preview"));
     expect(screen.getByTestId("daily-briefing-member-pill-member-ada")).toBeChecked();
     const generate = screen.getByTestId("daily-briefing-generate");
     expect(generate).toBeDisabled();
@@ -392,7 +392,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
       },
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
 
     const sunday = await screen.findByTestId("daily-briefing-schedule-day-sun");
     expect(sunday).not.toBeChecked();
@@ -441,7 +441,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
       },
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
 
     const toggle = await screen.findByTestId("daily-briefing-block-row-toggle-weather");
     fireEvent.click(toggle);
@@ -474,7 +474,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
       },
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
     await screen.findByTestId("daily-briefing-block-matrix");
 
     const ben = screen.getByRole("radio", { name: "Ben (off)" });
@@ -485,10 +485,10 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
     expect(screen.queryByTestId("daily-briefing-opted-out")).not.toBeInTheDocument();
     expect(screen.queryByTestId("daily-briefing-turn-on")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-schedule"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-schedule"));
     fireEvent.click(screen.getByTestId("daily-briefing-opt-in-member-ben"));
     await waitFor(() => expect(benOn).toBe(true));
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-blocks"));
     const benOnPill = screen.getByRole("radio", { name: "Ben" });
     expect(benOnPill).toBeEnabled();
     fireEvent.click(benOnPill);
@@ -505,16 +505,16 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
           : undefined,
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
     await screen.findByTestId("daily-briefing-block-matrix");
     expect(screen.getByTestId("daily-briefing-member-pill-member-ada")).toBeChecked();
 
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-schedule"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-schedule"));
     fireEvent.click(screen.getByTestId("daily-briefing-opt-in-member-ada"));
     await waitFor(() =>
       expect(screen.getByTestId("daily-briefing-opt-in-member-ada")).not.toBeChecked()
     );
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-blocks"));
     expect(screen.getByTestId("daily-briefing-member-pill-member-ben")).toBeChecked();
     expect(screen.getByTestId("daily-briefing-member-pill-member-ada")).toBeDisabled();
     expect(screen.getByTestId("daily-briefing-block-matrix")).toBeVisible();
@@ -550,7 +550,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
       },
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
 
     const friday = await screen.findByTestId("daily-briefing-block-cell-dadJoke-fri");
     expect(screen.getByTestId("daily-briefing-block-cell-dadJoke-mon")).not.toBeChecked();
@@ -583,7 +583,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
     expect(screen.getByTestId("daily-briefing-settings-load-error")).toBeVisible();
     settingsFail = false;
     fireEvent.click(screen.getByTestId("daily-briefing-settings-retry"));
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-blocks"));
     expect(await screen.findByTestId("daily-briefing-block-matrix")).toBeVisible();
   });
 
@@ -686,7 +686,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
       },
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
     fireEvent.click(await screen.findByTestId("daily-briefing-block-cell-weather-mon"));
     fireEvent.click(screen.getByTestId("daily-briefing-block-cell-dadJoke-mon"));
     await waitFor(() => expect(pending).toHaveLength(2));
@@ -785,18 +785,18 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
           : undefined,
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
     expect(await screen.findByTestId("daily-briefing-block-matrix")).toBeVisible();
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-schedule"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-schedule"));
     fireEvent.click(screen.getByTestId("daily-briefing-opt-in-member-ada"));
     await waitFor(() =>
       expect(screen.getByTestId("daily-briefing-opt-in-member-ada")).not.toBeChecked()
     );
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-preview"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-preview"));
     expect(screen.getByTestId("daily-briefing-none-opted-in")).toBeVisible();
     expect(screen.getByRole("radio", { name: "Ada (off)" })).not.toBeChecked();
     expect(screen.queryByTestId("daily-briefing-generate")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-blocks"));
     expect(screen.getByTestId("daily-briefing-none-opted-in")).toBeVisible();
     expect(screen.queryByTestId("daily-briefing-block-matrix")).not.toBeInTheDocument();
 
@@ -809,7 +809,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
     await waitFor(() =>
       expect(screen.getByTestId("daily-briefing-opt-in-member-ada")).toBeChecked()
     );
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-blocks"));
     expect(screen.getByTestId("daily-briefing-member-pill-member-ada")).toBeChecked();
     expect(await screen.findByTestId("daily-briefing-block-matrix")).toBeVisible();
     expect(callsTo("/api/daily-briefing/settings")).toHaveLength(1);
@@ -863,7 +863,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
           : undefined,
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-preview"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-preview"));
     const generate = await screen.findByTestId("daily-briefing-generate");
     await waitFor(() => expect(generate).toBeEnabled());
     fireEvent.click(generate);

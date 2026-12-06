@@ -230,7 +230,7 @@ describe("MealsManagement — view refresh coherence (rework #448)", () => {
 
   /** The admin meals panels are tabs (Preview, Meal plans, Recipes): open the one a query targets. */
   async function openTab(name: "Preview" | "Meal plans" | "Recipes") {
-    fireEvent.click(await screen.findByRole("tab", { name }));
+    fireEvent.mouseDown(await screen.findByRole("tab", { name }));
   }
 
   /** The recipe card, in the Recipes tab. */

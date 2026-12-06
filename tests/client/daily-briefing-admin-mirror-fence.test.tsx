@@ -29,7 +29,7 @@ function jsonResponse(body: unknown, status = 200) {
 }
 
 async function openBlocksTab() {
-  fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+  fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
   await screen.findByTestId("daily-briefing-block-matrix");
 }
 

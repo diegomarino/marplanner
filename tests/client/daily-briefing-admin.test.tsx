@@ -202,7 +202,7 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
 
     renderManagement();
 
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
     await screen.findByTestId("daily-briefing-block-matrix");
 
     // "message" is not corpus-backed — no language override control at all (FR-008).
@@ -259,7 +259,7 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
 
     renderManagement();
 
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
     const cell = (day: string) => screen.getByTestId(`daily-briefing-block-cell-wordOfDay-${day}`);
     await screen.findByTestId("daily-briefing-block-matrix");
 
@@ -315,7 +315,7 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
 
     renderManagement();
 
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
 
     expect(
       await screen.findByTestId("daily-briefing-admin-block-default-disabled-onThisDay")
@@ -373,7 +373,7 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
 
     renderManagement();
 
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-preview"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-preview"));
     fireEvent.change(await screen.findByTestId("daily-briefing-admin-preview-date"), {
       target: { value: "2026-09-07" },
     });
@@ -437,7 +437,7 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
     // matrix exists until the settings GET resolves.
     await screen.findByTestId("daily-briefing-opt-in-member-ada");
     expect(screen.queryByTestId("daily-briefing-admin-settings-save")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-blocks"));
     expect(screen.getByTestId("daily-briefing-blocks-workspace")).toBeVisible();
     expect(screen.queryByTestId("daily-briefing-block-matrix")).not.toBeInTheDocument();
     expect(putCalls(mockFetch)).toHaveLength(0);
@@ -445,7 +445,7 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
     resolveSettingsGet?.(jsonResponse(defaultSettings()));
 
     expect(await screen.findByTestId("daily-briefing-block-matrix")).toBeVisible();
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-schedule"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-schedule"));
     // Present, and disabled until the draft differs from the loaded values.
     expect(await screen.findByTestId("daily-briefing-admin-settings-save")).toBeDisabled();
     expect(putCalls(mockFetch)).toHaveLength(0);
@@ -476,7 +476,7 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
     const loadError = await screen.findByTestId("daily-briefing-settings-load-error");
     expect(loadError).toHaveAttribute("role", "alert");
     expect(screen.queryByTestId("daily-briefing-admin-settings-save")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-blocks"));
     expect(screen.queryByTestId("daily-briefing-block-matrix")).not.toBeInTheDocument();
     // The concrete data-loss scenario (a PUT built from empty local state after a failed GET)
     // has no control to start it from.
@@ -486,7 +486,7 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
     fireEvent.click(screen.getByTestId("daily-briefing-settings-retry"));
     expect(await screen.findByTestId("daily-briefing-block-matrix")).toBeVisible();
     expect(screen.queryByTestId("daily-briefing-settings-load-error")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("daily-briefing-tab-schedule"));
+    fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-schedule"));
     expect(await screen.findByTestId("daily-briefing-admin-settings-save")).toBeDisabled();
     expect(putCalls(mockFetch)).toHaveLength(0);
     assertNoImplicitRegenerate(mockFetch);
@@ -525,7 +525,7 @@ it.each(["en", "es"] as const)(
     );
     try {
       renderManagement();
-      fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+      fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
       const animalFactRow = await screen.findByTestId(
         "daily-briefing-admin-block-settings-row-animalFact"
       );

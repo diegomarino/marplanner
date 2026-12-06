@@ -61,7 +61,7 @@ const CENSUS_CONTROL_SELECTOR = [
   '[role="menuitemcheckbox"]',
   '[role="option"]',
   '[role="tab"]',
-  '[tabindex]:not([tabindex="-1"])',
+  '[tabindex]:not([tabindex="-1"]):not([role="tablist"]):not([role="tabpanel"])',
 ].join(", ");
 
 function countInteractiveControls(container: Document | Element): number {
@@ -580,7 +580,7 @@ describe("DailyBriefingManagement — kiosk density across reachable states (SC-
         await waitFor(() =>
           expect(screen.getByTestId("daily-briefing-opt-in-member-ada")).toBeChecked()
         );
-        fireEvent.click(screen.getByTestId("daily-briefing-tab-blocks"));
+        fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-blocks"));
         await screen.findByTestId("daily-briefing-block-matrix");
         // The Schedule tab is hidden now. 3 tabs + 2 member pills + the matrix: 7 "Briefing days"
         // pause checkboxes, 22 drag handles, 22 x 7 = 154 cells and 15 param selects (level on
@@ -591,7 +591,7 @@ describe("DailyBriefingManagement — kiosk density across reachable states (SC-
         expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
 
         // Phase 3 — the Briefings tab, counted once its history and read have settled.
-        fireEvent.click(screen.getByTestId("daily-briefing-tab-preview"));
+        fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-preview"));
         await screen.findByTestId("daily-briefing-history-empty");
         // 3 tabs + 2 member pills + the workspace's date, Generate, Open image and Print.
         expect(countInteractiveControls(document.body)).toBe(9);
@@ -703,7 +703,7 @@ describe("Matrix cells (DailyBriefingManagement)", () => {
     mockDailyBriefingBackend({ language: "es", optIns: ADA_OPTED_IN });
     renderDailyBriefing();
 
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
     const row = await screen.findByTestId("daily-briefing-admin-block-settings-row-wordOfDay");
     // findByRole, not getByRole: the testid anchors are locale-independent, so the async
     // /api/settings locale fetch may not have applied "es" yet.
@@ -719,7 +719,7 @@ describe("Matrix cells (DailyBriefingManagement)", () => {
     const mockFetch = mockDailyBriefingBackend({ optIns: ADA_OPTED_IN });
     renderDailyBriefing();
 
-    fireEvent.click(await screen.findByTestId("daily-briefing-tab-blocks"));
+    fireEvent.mouseDown(await screen.findByTestId("daily-briefing-tab-blocks"));
     await screen.findByTestId("daily-briefing-block-matrix");
     const cell = (day: string) => screen.getByTestId(`daily-briefing-block-cell-wordOfDay-${day}`);
     const lastPut = () => {

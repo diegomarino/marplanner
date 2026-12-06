@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -185,6 +185,46 @@ it("closes the dialog from a caller-supplied DialogClose action", async () => {
   expect(screen.queryByRole("dialog")).toBeNull();
 });
 
+it("switches tabs from a press or the arrow keys and keeps triggers at the active density", async () => {
+  const { Tabs, TabsContent, TabsList, TabsTrigger } = await import("@/ui");
+  const { injectDensityStyles } = await import("./helpers/densityStyles");
+  const { assertKioskDensityCompliant } = await import("./helpers/density");
+  const uninject = await injectDensityStyles({ extraCandidates: ["text-control"] });
+  try {
+    const onValueChange = vi.fn();
+    render(
+      <Tabs defaultValue="first" onValueChange={onValueChange}>
+        <TabsList aria-label="Sections">
+          <TabsTrigger value="first">First</TabsTrigger>
+          <TabsTrigger value="second">Second</TabsTrigger>
+        </TabsList>
+        <TabsContent value="first">First panel</TabsContent>
+        <TabsContent value="second">Second panel</TabsContent>
+      </Tabs>
+    );
+    const first = screen.getByRole("tab", { name: "First" });
+    const second = screen.getByRole("tab", { name: "Second" });
+    expect(screen.getByRole("tablist", { name: "Sections" })).toBeInTheDocument();
+    expect(first).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("First panel");
+    fireEvent.mouseDown(second);
+    expect(onValueChange).toHaveBeenLastCalledWith("second");
+    expect(second).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("Second panel");
+    second.focus();
+    fireEvent.keyDown(second, { key: "ArrowLeft" });
+    // Roving focus moves on the next tick.
+    await waitFor(() => expect(first).toHaveFocus());
+    expect(getComputedStyle(first).height).toBe("var(--control-height)");
+    expect(getComputedStyle(first).fontSize).toBe("var(--control-font-size)");
+    document.documentElement.setAttribute("data-density", "kiosk");
+    assertKioskDensityCompliant(document.body);
+  } finally {
+    uninject();
+    document.documentElement.removeAttribute("data-density");
+  }
+});
+
 it("renders every interactive primitive in the density census and exposes new omissions", async () => {
   const { readdirSync, readFileSync } = await import("node:fs");
   const { Input, Textarea } = await import("@/ui");
@@ -196,6 +236,7 @@ it("renders every interactive primitive in the density census and exposes new om
     "textarea.tsx": "foundation-primitives.test.tsx",
     "dialog.tsx": "foundation-primitives.test.tsx",
     "select.tsx": "select-item-density.test.tsx",
+    "tabs.tsx": "foundation-primitives.test.tsx",
     "card.tsx": "Noninteractive layout; covered by card composition above",
     "label.tsx": "Noninteractive caption; native label association belongs to Field",
   };
