@@ -68,6 +68,24 @@ const uiPolicy = {
         };
       },
     },
+    typeface: {
+      meta: { type: "problem", schema: [] },
+      create(context) {
+        // Every screen uses the one self-hosted sans family (docs/ui/pattern-contract.md, Y-1).
+        const pattern = /(?:^|[\s:"'`])font-(?:serif|display)(?=$|[\s"'`])/;
+        function check(node, text) {
+          if (typeof text === "string" && pattern.test(text))
+            context.report({
+              node,
+              message: "Y-1: one sans family on every screen; drop font-serif/font-display.",
+            });
+        }
+        return {
+          Literal: (node) => check(node, node.value),
+          TemplateElement: (node) => check(node, node.value.cooked),
+        };
+      },
+    },
     layers: {
       meta: { type: "problem", schema: [] },
       create(context) {
@@ -447,6 +465,7 @@ export default [
       "ui-policy/sizing": "error",
       "ui-policy/raw-controls": "error",
       "ui-policy/layers": "error",
+      "ui-policy/typeface": "error",
     },
   },
   // Stale suppressions are errors, including when ESLint is invoked directly.

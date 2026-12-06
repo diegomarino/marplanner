@@ -1,6 +1,6 @@
 # UI foundation
 
-Use shared tokens, primitives and recipes when building a client surface. The [component contract](../ui/component-contract.md) defines density, accessibility and token guarantees. The [style guide](style-guide.md) gives concrete recipe examples. Installed plugin screens appear only while their contributions are active.
+Use shared tokens, primitives and recipes when building a client surface. The [component contract](../ui/component-contract.md) defines density, accessibility and token guarantees, and the [pattern contract](../ui/pattern-contract.md) defines which component does which job. The [style guide](style-guide.md) gives concrete recipe examples. Installed plugin screens appear only while their contributions are active.
 
 ## Canonical locations
 
@@ -23,6 +23,8 @@ The UI uses Tailwind CSS v4, shared primitives, semantic tokens and Lucide icons
   `src/client/components/ui/` — they are our source, not a dependency.
 - **`cn()`** (clsx + tailwind-merge) for conditional classes.
 - **lucide-react** for icons.
+- **Inter** from `@fontsource/inter`, imported in `src/client/main.tsx`, as the one typeface on every
+  screen (pattern contract Y-1, ADR-068).
 
 ## The one theming rule (this is what makes "adapt later" cheap)
 

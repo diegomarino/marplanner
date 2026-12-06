@@ -206,7 +206,7 @@ export function CompletionCelebration({
           aria-live="polite"
           className="completion-celebration-card bg-card flex max-w-md flex-col items-center gap-2 rounded-3xl border-4 px-10 py-8 text-center shadow-2xl"
         >
-          <p className="font-serif text-4xl font-bold leading-tight">{title}</p>
+          <p className="text-4xl font-bold leading-tight">{title}</p>
           {message && <p className="text-muted-foreground text-xl font-semibold">{message}</p>}
         </div>
       </div>

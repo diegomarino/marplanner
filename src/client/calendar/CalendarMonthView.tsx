@@ -123,7 +123,7 @@ export function CalendarMonthView({
                     >
                       <span className="line-clamp-2 leading-tight break-words">
                         {time && (
-                          <span className="mr-1.5 font-mono text-[10px] whitespace-nowrap opacity-75">
+                          <span className="mr-1.5 text-[10px] whitespace-nowrap tabular-nums opacity-75">
                             {time}
                           </span>
                         )}

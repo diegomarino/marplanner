@@ -492,7 +492,7 @@ function ChoreColumn({
                             <span
                               data-testid={`today-chore-name-${column.memberId}-${chore.id}`}
                               className={cn(
-                                "flex-1 text-left font-serif text-lg leading-tight font-semibold",
+                                "flex-1 text-left text-lg leading-tight font-semibold",
                                 chore.completed && "text-muted-foreground line-through"
                               )}
                             >
