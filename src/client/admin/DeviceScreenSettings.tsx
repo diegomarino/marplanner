@@ -35,7 +35,7 @@ export function DeviceScreenSettings(): React.JSX.Element {
 
   return (
     <AdminPanel
-      title={t("admin.device.title")}
+      title={t("admin.page.screen")}
       description={t("admin.device.description")}
       data-testid="device-screen-settings"
     >

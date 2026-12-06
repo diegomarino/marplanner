@@ -274,7 +274,7 @@ function AdminBreadcrumb({ currentPath }: { currentPath: string }) {
         {trail.map((step, index) => {
           const last = index === trail.length - 1;
           return (
-            <li key={step.path} className="flex items-center gap-1">
+            <li key={`${index}-${step.path}`} className="flex items-center gap-1">
               {index > 0 && (
                 <ChevronRight aria-hidden="true" className="text-muted-foreground size-4" />
               )}

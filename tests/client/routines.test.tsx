@@ -242,9 +242,9 @@ describe("RoutinesManagement — list and selection", () => {
     expect(screen.getByTestId("routines-select-prompt")).toHaveTextContent(
       "Select a routine to manage its chores"
     );
-    expect(screen.getByRole("region", { name: "Routines & Chores" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Routines and chores" })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "Routines & Chores" })
+      screen.getByRole("heading", { level: 2, name: "Routines and chores" })
     ).toBeInTheDocument();
   });
 

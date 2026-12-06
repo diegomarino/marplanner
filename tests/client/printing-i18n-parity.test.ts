@@ -6,7 +6,7 @@ import { messages } from "@/i18n/messages";
  * admin panel) — parity is repo-global, so this covers both `printing.*` prefixes and
  * `admin.nav.printing` together (backups-i18n-parity's filter-based precedent).
  */
-const isPrintingKey = (key: string) => key.startsWith("printing.") || key === "admin.nav.printing";
+const isPrintingKey = (key: string) => key.startsWith("printing.") || key === "admin.page.printing";
 
 describe("printing-i18n-parity", () => {
   it("every printing key in en exists in es", () => {
@@ -60,7 +60,7 @@ describe("printing-i18n-parity", () => {
   });
 
   it("admin.nav.printing resolves in both languages", () => {
-    expect(messages.en["admin.nav.printing"]).toBe("Printing");
-    expect(messages.es["admin.nav.printing"]).toBe("Impresión");
+    expect(messages.en["admin.page.printing"]).toBe("Printer");
+    expect(messages.es["admin.page.printing"]).toBe("Impresora");
   });
 });

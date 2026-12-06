@@ -21,11 +21,11 @@ describe("admin-nav-i18n-parity", () => {
   // affordance and PIN gate stay English.
   it("admin.nav.* label keys resolve in both languages", () => {
     expect(messages.en["admin.nav.memberCreate"]).toBe("Member Create");
-    expect(messages.en["admin.nav.membersManagement"]).toBe("Members Management");
+    expect(messages.en["admin.page.members"]).toBe("Members");
     expect(messages.en["admin.nav.dayPeriods"]).toBe("Day Periods");
 
     expect(messages.es["admin.nav.memberCreate"]).toBe("Crear Miembro");
-    expect(messages.es["admin.nav.membersManagement"]).toBe("Gestión de Miembros");
+    expect(messages.es["admin.page.members"]).toBe("Miembros");
     expect(messages.es["admin.nav.dayPeriods"]).toBe("Períodos Diarios");
   });
 });

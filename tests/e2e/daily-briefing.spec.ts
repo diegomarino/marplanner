@@ -366,7 +366,7 @@ test("admin opt-in -> Generate -> complete ordered catalogue and raster preview 
   await openAdminSection(page, "admin-nav-daily-briefing-management");
   const management = page.getByTestId("daily-briefing-management");
   await expect(
-    management.getByRole("heading", { name: m["admin.sidebar.briefing"], exact: true })
+    management.getByRole("heading", { name: m["admin.page.dailyBriefing"], exact: true })
   ).toBeVisible();
   // Schedule is the default tab and the only home of the opt-in.
   await expect(management.getByTestId("daily-briefing-tab-schedule")).toHaveAttribute(
@@ -1016,7 +1016,7 @@ test(": morning chores done through the real UI auto-prints the daily briefing; 
   await openAdminSection(page, "admin-nav-daily-briefing-management");
   const management = page.getByTestId("daily-briefing-management");
   await expect(
-    management.getByRole("heading", { name: m["admin.sidebar.briefing"], exact: true })
+    management.getByRole("heading", { name: m["admin.page.dailyBriefing"], exact: true })
   ).toBeVisible();
   // Idempotent: checks the binding regardless of whatever state a previously-interrupted run
   // left it in (this spec's own teardown restores it to unbound, but defends against a crash

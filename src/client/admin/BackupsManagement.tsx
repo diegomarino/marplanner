@@ -388,7 +388,7 @@ export function BackupsManagement() {
 
   if (loading) {
     return (
-      <AdminPanel title={t("backups.management.title")} data-testid="backups-management">
+      <AdminPanel title={t("admin.page.backups")} data-testid="backups-management">
         <p className="text-muted-foreground">{t("backups.management.loading")}</p>
       </AdminPanel>
     );
@@ -396,7 +396,7 @@ export function BackupsManagement() {
 
   return (
     <AdminPanel
-      title={t("backups.management.title")}
+      title={t("admin.page.backups")}
       description={t("backups.management.description")}
       data-testid="backups-management"
     >

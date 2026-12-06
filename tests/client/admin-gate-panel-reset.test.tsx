@@ -66,7 +66,7 @@ const PANELS: PanelSpec[] = [
   {
     nav: "admin-nav-members-management",
     path: "/admin/members",
-    heading: "Members Management",
+    heading: "Members",
   },
   {
     nav: "admin-nav-routines-management",
@@ -111,6 +111,7 @@ const PANELS: PanelSpec[] = [
     testId: "access-keys-management",
   },
   { nav: "admin-nav-plugins", path: "/admin/plugins", testId: "plugin-catalog" },
+  { nav: "admin-nav-screen", path: "/admin/screen", testId: "device-screen-settings" },
   { nav: "admin-nav-printing", path: "/admin/printing", testId: "printing-management" },
   { nav: "admin-nav-settings", path: "/admin/settings", testId: "settings-management" },
 ];

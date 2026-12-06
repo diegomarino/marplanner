@@ -183,9 +183,9 @@ describe("telemetry producers", () => {
       const { i18n, logSpy } = await loadI18nWithMockLogger();
 
       const { result } = renderHook(() => i18n.useT());
-      const rendered = result.current("members.management.title");
+      const rendered = result.current("admin.page.members");
 
-      expect(rendered).toBe("Members Management");
+      expect(rendered).toBe("Members");
       expect(logSpy).not.toHaveBeenCalled();
     });
   });

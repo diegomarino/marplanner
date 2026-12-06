@@ -116,7 +116,7 @@ test("reminders admin author→read: apply_to_all + specific-with-matrix (US1/US
 
   // --- 6) Reminders tab ---
   await openAdminSection(page, "admin-nav-reminders-management");
-  await expect(page.getByRole("heading", { name: m["reminders.management.title"] })).toBeVisible({
+  await expect(page.getByRole("heading", { name: m["admin.page.reminders"] })).toBeVisible({
     timeout: 10_000,
   });
   await expect(page.getByText(m["reminders.management.loading"])).toHaveCount(0, {

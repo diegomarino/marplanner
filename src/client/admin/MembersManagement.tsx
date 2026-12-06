@@ -363,7 +363,7 @@ function MembersManagementContent() {
   return (
     <>
       <AdminPanel
-        title={t("members.management.title")}
+        title={t("admin.page.members")}
         className="w-full p-0"
         actions={
           <>

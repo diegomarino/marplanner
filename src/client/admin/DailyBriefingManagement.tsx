@@ -424,7 +424,7 @@ export function DailyBriefingManagement() {
 
   if (loading && members.length === 0 && !membersLoadFailed) {
     return (
-      <AdminPanel title={t("admin.sidebar.briefing")} data-testid="daily-briefing-management">
+      <AdminPanel title={t("admin.page.dailyBriefing")} data-testid="daily-briefing-management">
         <p className="text-control text-muted-foreground">
           {t("dailyBriefing.management.loading")}
         </p>
@@ -434,7 +434,7 @@ export function DailyBriefingManagement() {
 
   return (
     <AdminPanel
-      title={t("admin.sidebar.briefing")}
+      title={t("admin.page.dailyBriefing")}
       description={t("dailyBriefing.admin.pageDescription")}
       data-testid="daily-briefing-management"
     >
@@ -443,7 +443,7 @@ export function DailyBriefingManagement() {
         onValueChange={(value) => setTab(value as BriefingTab)}
         className="contents"
       >
-        <TabsList aria-label={t("admin.sidebar.briefing")}>
+        <TabsList aria-label={t("admin.page.dailyBriefing")}>
           {(["schedule", "blocks", "preview"] as const).map((id) => (
             <TabsTrigger key={id} value={id} data-testid={`daily-briefing-tab-${id}`}>
               {t(TAB_LABEL_KEYS[id])}

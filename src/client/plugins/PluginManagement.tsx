@@ -234,7 +234,7 @@ export function PluginManagement() {
     >
       <div>
         <h1 id="plugin-catalog-title" className="text-xl font-bold">
-          {t("plugins.title")}
+          {t("admin.page.plugins")}
         </h1>
         <p className="text-muted-foreground">{t("plugins.description")}</p>
       </div>

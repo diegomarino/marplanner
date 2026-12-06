@@ -7,7 +7,9 @@ import {
   Database,
   KeyRound,
   ListChecks,
+  LayoutDashboard,
   Lock,
+  Menu,
   MessageSquare,
   Monitor,
   Newspaper,
@@ -21,7 +23,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { AdminOverview } from "./AdminOverview";
@@ -30,6 +35,7 @@ import { CalendarManagement } from "./CalendarManagement";
 import { DailyBriefingManagement } from "./DailyBriefingManagement";
 import { DailyMessagesManagement } from "./DailyMessagesManagement";
 import { DeviceCredentialsManagement } from "./DeviceCredentialsManagement";
+import { DeviceScreenSettings } from "./DeviceScreenSettings";
 import { MealsManagement } from "./MealsManagement";
 import { MembersManagement } from "./MembersManagement";
 import { NetworkDevicesManagement } from "./NetworkDevicesManagement";
@@ -57,25 +63,25 @@ type AdminRoute = {
 export const adminRoutes: readonly AdminRoute[] = [
   {
     path: "/admin/calendar",
-    label: "admin.nav.calendar",
+    label: "admin.page.calendar",
     testId: "admin-nav-calendar",
     Component: CalendarManagement,
   },
   {
     path: "/admin/members",
-    label: "admin.nav.membersManagement",
+    label: "admin.page.members",
     testId: "admin-nav-members-management",
     Component: MembersManagement,
   },
   {
     path: "/admin/routines",
-    label: "admin.nav.routinesManagement",
+    label: "admin.page.routines",
     testId: "admin-nav-routines-management",
     Component: RoutinesManagement,
   },
   {
     path: "/admin/reminders",
-    label: "admin.nav.remindersManagement",
+    label: "admin.page.reminders",
     testId: "admin-nav-reminders-management",
     Component: RemindersManagement,
     pluginId: "reminders",
@@ -83,7 +89,7 @@ export const adminRoutes: readonly AdminRoute[] = [
   },
   {
     path: "/admin/meals",
-    label: "admin.nav.mealsManagement",
+    label: "admin.page.meals",
     testId: "admin-nav-meals-management",
     Component: MealsManagement,
     pluginId: "meals-recipes",
@@ -91,7 +97,7 @@ export const adminRoutes: readonly AdminRoute[] = [
   },
   {
     path: "/admin/daily-messages",
-    label: "admin.nav.dailyMessagesManagement",
+    label: "admin.page.dailyMessages",
     testId: "admin-nav-daily-messages-management",
     Component: DailyMessagesManagement,
     pluginId: "daily-messages",
@@ -99,7 +105,7 @@ export const adminRoutes: readonly AdminRoute[] = [
   },
   {
     path: "/admin/daily-briefing",
-    label: "admin.nav.dailyBriefingManagement",
+    label: "admin.page.dailyBriefing",
     testId: "admin-nav-daily-briefing-management",
     Component: DailyBriefingManagement,
     pluginId: "daily-briefing",
@@ -107,13 +113,13 @@ export const adminRoutes: readonly AdminRoute[] = [
   },
   {
     path: "/admin/telemetry",
-    label: "admin.nav.telemetry",
+    label: "admin.page.telemetry",
     testId: "admin-nav-telemetry",
     Component: TelemetryManagement,
   },
   {
     path: "/admin/backups",
-    label: "admin.nav.backups",
+    label: "admin.page.backups",
     testId: "admin-nav-backups",
     Component: BackupsManagement,
     pluginId: "backups",
@@ -121,7 +127,7 @@ export const adminRoutes: readonly AdminRoute[] = [
   },
   {
     path: "/admin/time-announcements",
-    label: "admin.nav.timeAnnouncements",
+    label: "admin.page.timeAnnouncements",
     testId: "admin-nav-time-announcements",
     Component: TimeAnnouncementsManagement,
     pluginId: "time-announcements",
@@ -129,7 +135,7 @@ export const adminRoutes: readonly AdminRoute[] = [
   },
   {
     path: "/admin/network-devices",
-    label: "admin.nav.networkDevices",
+    label: "admin.page.networkDevices",
     testId: "admin-nav-network-devices",
     Component: NetworkDevicesManagement,
     pluginId: "network-devices",
@@ -137,19 +143,25 @@ export const adminRoutes: readonly AdminRoute[] = [
   },
   {
     path: "/admin/access-keys",
-    label: "admin.nav.accessKeys",
+    label: "admin.page.accessKeys",
     testId: "admin-nav-access-keys",
     Component: DeviceCredentialsManagement,
   },
   {
     path: "/admin/plugins",
-    label: "admin.nav.plugins",
+    label: "admin.page.plugins",
     testId: "admin-nav-plugins",
     Component: PluginManagement,
   },
   {
+    path: "/admin/screen",
+    label: "admin.page.screen",
+    testId: "admin-nav-screen",
+    Component: DeviceScreenSettings,
+  },
+  {
     path: "/admin/printing",
-    label: "admin.nav.printing",
+    label: "admin.page.printing",
     testId: "admin-nav-printing",
     Component: PrintingManagement,
     pluginId: "printing",
@@ -157,7 +169,7 @@ export const adminRoutes: readonly AdminRoute[] = [
   },
   {
     path: "/admin/settings",
-    label: "admin.nav.settings",
+    label: "admin.page.settings",
     testId: "admin-nav-settings",
     Component: SettingsManagement,
   },
@@ -171,105 +183,82 @@ export function navigateAdmin(path: string): void {
 
 const OVERVIEW_PATH = "/admin";
 
-type SidebarItem = {
-  path: string;
-  label: AdminRoute["label"];
-  Icon: LucideIcon;
-  testId?: string;
-  /** Subsections, shown under the item while it or one of them is open. */
-  children?: readonly { path: string; label: AdminRoute["label"] }[];
-};
+type SidebarItem = { path: string; Icon: LucideIcon };
 type SidebarSection = { id: string; label?: AdminRoute["label"]; items: readonly SidebarItem[] };
 
-/** The sidebar's sections, in order. */
+/** The sidebar's groups, in order. An item names a registered page by its path; its label is
+ * that page's own label, so the sidebar, the breadcrumb and the page title cannot drift apart
+ * (pattern contract N-4). */
 export const adminSidebar: readonly SidebarSection[] = [
-  {
-    id: "general",
-    items: [{ path: OVERVIEW_PATH, label: "admin.nav.overview", Icon: Monitor }],
-  },
+  { id: "general", items: [{ path: OVERVIEW_PATH, Icon: LayoutDashboard }] },
   {
     id: "household",
     label: "admin.sidebar.household",
     items: [
-      { path: "/admin/members", label: "admin.sidebar.members", Icon: Users },
-      { path: "/admin/network-devices", label: "admin.sidebar.networkDevices", Icon: Wifi },
-      { path: "/admin/calendar", label: "admin.sidebar.calendar", Icon: CalendarDays },
-      { path: "/admin/routines", label: "admin.sidebar.routines", Icon: ListChecks },
-      { path: "/admin/time-announcements", label: "admin.sidebar.timeAnnouncements", Icon: Clock },
-      { path: "/admin/meals", label: "admin.sidebar.meals", Icon: Utensils },
+      { path: "/admin/members", Icon: Users },
+      { path: "/admin/routines", Icon: ListChecks },
+      { path: "/admin/meals", Icon: Utensils },
+      { path: "/admin/calendar", Icon: CalendarDays },
     ],
   },
   {
     id: "daily-briefing",
     label: "admin.sidebar.dailyBriefing",
     items: [
-      { path: "/admin/daily-briefing", label: "admin.sidebar.briefing", Icon: Newspaper },
-      { path: "/admin/daily-messages", label: "admin.sidebar.messages", Icon: MessageSquare },
-      { path: "/admin/reminders", label: "admin.sidebar.reminders", Icon: Bell },
-      { path: "/admin/printing", label: "admin.sidebar.printer", Icon: Printer },
+      { path: "/admin/daily-briefing", Icon: Newspaper },
+      { path: "/admin/daily-messages", Icon: MessageSquare },
+      { path: "/admin/reminders", Icon: Bell },
+    ],
+  },
+  {
+    id: "screen-and-devices",
+    label: "admin.sidebar.screenAndDevices",
+    items: [
+      { path: "/admin/screen", Icon: Monitor },
+      { path: "/admin/printing", Icon: Printer },
+      { path: "/admin/time-announcements", Icon: Clock },
+      { path: "/admin/network-devices", Icon: Wifi },
     ],
   },
   {
     id: "system",
     label: "admin.sidebar.system",
     items: [
-      { path: "/admin/settings", label: "admin.sidebar.settings", Icon: Settings },
-      { path: "/admin/backups", label: "admin.sidebar.backups", Icon: Database },
-      { path: "/admin/access-keys", label: "admin.sidebar.accessKeys", Icon: KeyRound },
-      { path: "/admin/plugins", label: "admin.sidebar.plugins", Icon: Puzzle },
-      { path: "/admin/telemetry", label: "admin.sidebar.logs", Icon: ScrollText },
+      { path: "/admin/settings", Icon: Settings },
+      { path: "/admin/backups", Icon: Database },
+      { path: "/admin/access-keys", Icon: KeyRound },
+      { path: "/admin/plugins", Icon: Puzzle },
+      { path: "/admin/telemetry", Icon: ScrollText },
     ],
   },
 ];
 
-/** The trail for the admin top bar: every registered page on the way to `pathname`. */
+/** The one label of an admin page: sidebar entry, breadcrumb step and page title. */
+export function adminPageLabel(path: string): AdminRoute["label"] | undefined {
+  if (path === OVERVIEW_PATH) return "admin.page.overview";
+  return adminRoutes.find((route) => route.path === path)?.label;
+}
+
+/** The trail for the admin top bar after its "Admin" root: the overview, or every registered
+ * page on the way to `pathname`. */
 export function adminBreadcrumb(pathname: string): { path: string; label: AdminRoute["label"] }[] {
+  if (pathname === OVERVIEW_PATH) return [{ path: OVERVIEW_PATH, label: "admin.page.overview" }];
   return adminRoutes
     .filter((route) => pathname === route.path || pathname.startsWith(`${route.path}/`))
     .sort((a, b) => a.path.length - b.path.length)
     .map(({ path, label }) => ({ path, label }));
 }
 
-function SidebarLink({
-  path,
-  label,
-  current,
-  nested,
-  Icon,
-  testId,
+/** One sidebar entry. An entry owned by a plugin disappears with it. */
+function SidebarEntry({
+  item,
+  pathname,
+  onNavigate,
 }: {
-  path: string;
-  label: string;
-  current: boolean;
-  nested?: boolean;
-  Icon?: LucideIcon;
-  testId?: string;
+  item: SidebarItem;
+  pathname: string;
+  onNavigate?: () => void;
 }) {
-  return (
-    <a
-      href={appUrl(path)}
-      aria-current={current ? "page" : undefined}
-      data-testid={testId}
-      className={cn(
-        "text-control text-muted-foreground hover:bg-primary/10 hover:text-foreground flex min-h-[var(--control-height)] items-center gap-3 rounded-xl px-3 font-medium",
-        "aria-[current=page]:bg-primary/10 aria-[current=page]:text-foreground aria-[current=page]:font-semibold",
-        nested && "ml-7"
-      )}
-      onClick={(event) => {
-        if (event.defaultPrevented || event.button !== 0) return;
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        navigateAdmin(path);
-      }}
-    >
-      {Icon && <Icon aria-hidden="true" className="size-4 shrink-0" />}
-      {label}
-    </a>
-  );
-}
-
-/** One sidebar item with its subsections. An entry owned by a plugin disappears with it. */
-function SidebarEntry({ item, pathname }: { item: SidebarItem; pathname: string }) {
   const t = useT();
   const route = adminRoutes.find((candidate) => candidate.path === item.path);
   // The hook needs a contribution either way; a core page is always shown.
@@ -278,75 +267,142 @@ function SidebarEntry({ item, pathname }: { item: SidebarItem; pathname: string 
     "admin",
     route?.contributionId ?? ""
   );
+  // The overview is the one entry without a registered route.
+  const label = route?.label ?? "admin.page.overview";
   if (route?.pluginId && route.contributionId && !pluginActive) return null;
-  const open =
-    pathname === item.path || (item.children?.some((child) => child.path === pathname) ?? false);
+  const { Icon } = item;
   return (
-    <div className="flex flex-col gap-1">
-      <SidebarLink
-        path={item.path}
-        label={t(item.label)}
-        Icon={item.Icon}
-        testId={item.testId ?? route?.testId}
-        current={pathname === item.path}
-      />
-      {open &&
-        item.children?.map((child) => (
-          <SidebarLink
-            key={child.path}
-            path={child.path}
-            label={t(child.label)}
-            current={pathname === child.path}
-            nested
-          />
-        ))}
-    </div>
+    <a
+      href={appUrl(item.path)}
+      aria-current={pathname === item.path ? "page" : undefined}
+      data-testid={route?.testId}
+      className={cn(
+        "text-control text-muted-foreground hover:bg-primary/10 hover:text-foreground flex min-h-[var(--control-height)] items-center gap-3 rounded-xl px-3 font-medium",
+        "aria-[current=page]:bg-primary/10 aria-[current=page]:text-foreground aria-[current=page]:font-semibold"
+      )}
+      onClick={(event) => {
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        onNavigate?.();
+        navigateAdmin(item.path);
+      }}
+    >
+      <Icon aria-hidden="true" className="size-4 shrink-0" />
+      {t(label)}
+    </a>
   );
 }
 
-export function AdminSidebar({
+/** The grouped entries, then Lock admin pinned below them: the entries scroll, Lock never does
+ * (pattern contract N-5). */
+function SidebarBody({
   pathname,
   onLock,
-  sections = adminSidebar,
+  onNavigate,
 }: {
   pathname: string;
   onLock: () => void;
-  /** The entries to draw; the registered sidebar unless a caller supplies its own. */
-  sections?: readonly SidebarSection[];
+  onNavigate?: () => void;
 }) {
   const t = useT();
   return (
+    <>
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3">
+        <PluginCatalogNotice />
+        <nav aria-label={t("admin.sidebar.label")} className="flex flex-col gap-4">
+          {adminSidebar.map((section) => (
+            // A group whose every entry belongs to a switched-off plugin hides its heading too.
+            <div key={section.id} className="flex flex-col gap-1 not-has-[a]:hidden">
+              {section.label && (
+                <h2 className="text-foreground px-3 pb-1 text-sm font-semibold">
+                  {t(section.label)}
+                </h2>
+              )}
+              {section.items.map((item) => (
+                <SidebarEntry
+                  key={item.path}
+                  item={item}
+                  pathname={pathname}
+                  onNavigate={onNavigate}
+                />
+              ))}
+            </div>
+          ))}
+        </nav>
+      </div>
+      <div className="shrink-0 border-t p-3">
+        <Button
+          variant="ghost"
+          className="text-muted-foreground w-full justify-start gap-3 px-3"
+          data-testid="admin-lock-button"
+          onClick={onLock}
+        >
+          <Lock aria-hidden="true" />
+          {t("admin.nav.lock")}
+        </Button>
+      </div>
+    </>
+  );
+}
+
+/** The admin sidebar beside the page from the `lg` breakpoint. */
+export function AdminSidebar({ pathname, onLock }: { pathname: string; onLock: () => void }) {
+  return (
     <aside
       data-testid="admin-sidebar"
-      // Pinned beside the page on wide screens, so Lock stays reachable on a long page; a short
-      // screen scrolls the list itself.
-      className="bg-card flex shrink-0 flex-col gap-4 border-b p-3 lg:sticky lg:top-0 lg:h-[calc(100dvh-3.5rem)] lg:w-60 lg:self-start lg:overflow-y-auto lg:border-r lg:border-b-0"
+      className="bg-card sticky top-0 hidden h-[calc(100dvh-3.5rem)] w-60 shrink-0 flex-col self-start border-r lg:flex"
     >
-      <PluginCatalogNotice />
-      <nav aria-label={t("admin.sidebar.label")} className="flex flex-col gap-4">
-        {sections.map((section) => (
-          <div key={section.id} className="flex flex-col">
-            {section.label && (
-              <h2 className="text-foreground px-3 pb-1 text-sm font-semibold">
-                {t(section.label)}
-              </h2>
-            )}
-            {section.items.map((item) => (
-              <SidebarEntry key={item.path} item={item} pathname={pathname} />
-            ))}
-          </div>
-        ))}
-      </nav>
-      <Button
-        variant="ghost"
-        className="text-muted-foreground justify-start gap-3 px-3 lg:mt-auto"
-        data-testid="admin-lock-button"
-        onClick={onLock}
-      >
-        <Lock aria-hidden="true" />
-        {t("admin.nav.lock")}
-      </Button>
+      <SidebarBody pathname={pathname} onLock={onLock} />
     </aside>
+  );
+}
+
+/** Below `lg`, a "Sections" button opens the same sidebar as a sheet, so the page starts at the
+ * top instead of below every entry (pattern contract N-6). */
+export function AdminSectionsSheet({ pathname, onLock }: { pathname: string; onLock: () => void }) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="px-4 pt-4 lg:hidden">
+      <Sheet open={open} onOpenChange={setOpen}>
+        {/* A trigger, so closing the sheet returns the focus to it. */}
+        <SheetTrigger asChild>
+          <Button variant="outline" data-testid="admin-sections-button">
+            <Menu aria-hidden="true" />
+            {t("admin.sidebar.sections")}
+          </Button>
+        </SheetTrigger>
+        <SheetContent
+          side="left"
+          closeLabel={t("admin.sidebar.close")}
+          className="gap-0"
+          data-testid="admin-sections-sheet"
+          aria-describedby={undefined}
+          // Start on the page that is open, not on the first entry of the list.
+          onOpenAutoFocus={(event) => {
+            const entry = document.querySelector<HTMLElement>(
+              '[data-testid="admin-sections-sheet"] [aria-current="page"]'
+            );
+            if (!entry) return;
+            event.preventDefault();
+            entry.focus();
+          }}
+        >
+          <SheetHeader className="border-b">
+            <SheetTitle>{t("admin.sidebar.sections")}</SheetTitle>
+          </SheetHeader>
+          <SidebarBody
+            pathname={pathname}
+            onNavigate={() => setOpen(false)}
+            onLock={() => {
+              setOpen(false);
+              onLock();
+            }}
+          />
+        </SheetContent>
+      </Sheet>
+    </div>
   );
 }
 
@@ -358,6 +414,7 @@ export function AdminRoutes({ pathname, onLock }: { pathname: string; onLock: ()
   return (
     <div className="flex w-full flex-col lg:min-h-[calc(100dvh-3.5rem)] lg:flex-row">
       <AdminSidebar pathname={pathname} onLock={onLock} />
+      <AdminSectionsSheet pathname={pathname} onLock={onLock} />
       <div className="min-w-0 flex-1 p-4 lg:p-6">
         {pathname === OVERVIEW_PATH ? (
           <AdminOverview onOpenTelemetry={() => navigateAdmin("/admin/telemetry")} />
@@ -375,7 +432,7 @@ export function AdminRoutes({ pathname, onLock }: { pathname: string; onLock: ()
                   navigateAdmin(OVERVIEW_PATH);
                 }}
               >
-                {t("admin.nav.overview")}
+                {t("admin.page.overview")}
               </a>
             </Button>
           </div>

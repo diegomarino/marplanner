@@ -6,7 +6,7 @@ import { messages } from "@/i18n/messages";
  * stay English by design; action failures use localized code messages. Only this
  * panel chrome is localized, mirroring telemetry-i18n-parity's `Out of Scope` precedent).
  */
-const isBackupsKey = (key: string) => key.startsWith("backups.") || key === "admin.nav.backups";
+const isBackupsKey = (key: string) => key.startsWith("backups.") || key === "admin.page.backups";
 
 describe("backups-i18n-parity", () => {
   it("every backups key in en exists in es", () => {

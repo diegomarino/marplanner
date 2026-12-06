@@ -878,6 +878,6 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
   it("titles the page with its sidebar label", async () => {
     mockBackend();
     renderManagement();
-    expect(await screen.findByRole("heading", { name: /^Briefing$/ })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: /^Daily briefing$/ })).toBeVisible();
   });
 });

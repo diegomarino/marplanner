@@ -32,8 +32,8 @@ local failure.
 
 ### User Story 4 — Keep the kiosk screen on
 
-On the tablet that serves as the household display, an administrator opens Admin → Settings → This
-device and turns on "Keep the screen on". The shell then holds a Screen Wake Lock so the screen does
+On the tablet that serves as the household display, an administrator opens Admin → This screen and
+turns on "Keep the screen on". The shell then holds a Screen Wake Lock so the screen does
 not go dark between glances, re-acquiring it whenever the page becomes visible again. "At night"
 chooses what happens during the household's `night` day period: **dim** keeps the lock and covers the
 page with a near-black layer that lifts by itself when `morning` starts (a tap lifts it for five
@@ -41,7 +41,7 @@ minutes), while **let it turn off** releases the lock so the operating system ca
 which then stays dark until someone touches it, because a web page cannot turn a screen on. Both
 choices live in this browser's `localStorage` (`marplanner.screenAwake.v1`), never on the server,
 apply immediately and affect no other device. The wake lock needs a secure context (HTTPS or
-localhost); the settings panel says so when the page is served over plain `http://`, and a browser
+localhost); the page says so when the page is served over plain `http://`, and a browser
 without the API simply keeps its default screen timeout.
 
 ### Edge Cases

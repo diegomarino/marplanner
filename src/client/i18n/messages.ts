@@ -182,7 +182,6 @@ export const messages = {
     "shell.deviceTime.label": "Device time",
     "shell.notFound.title": "Page not found",
     "shell.notFound.description": "Use the household navigation to open a page.",
-    "members.management.title": "Members Management",
     "members.management.description": "Member listing — thin UI for assembly verification.",
     "members.management.refresh": "Refresh Members",
     "members.management.refreshing": "Loading…",
@@ -213,45 +212,34 @@ export const messages = {
     // Only the post-unlock admin NAV is localized. Pre-unlock chrome (affordance +
     // PIN gate) stays English by design per ADR-061 (authenticated-only seam).
     "admin.nav.memberCreate": "Member Create",
-    "admin.nav.calendar": "Calendar Management",
-    "admin.nav.membersManagement": "Members Management",
     "admin.nav.dayPeriods": "Day Periods",
-    "admin.nav.routinesManagement": "Routines Management",
-    "admin.nav.remindersManagement": "Reminders Management",
-    "admin.nav.mealsManagement": "Meals Management",
-    "admin.nav.dailyMessagesManagement": "Daily Messages Management",
-    "admin.nav.dailyBriefingManagement": "Briefing",
-    "admin.nav.telemetry": "Telemetry",
-    "admin.nav.backups": "Backups",
-    "admin.nav.timeAnnouncements": "Time Announcements",
     "admin.nav.weather": "Weather",
-    "admin.nav.networkDevices": "Network Devices",
-    "admin.nav.printing": "Printing",
-    "admin.nav.plugins": "Plugins",
     // Explicit re-lock control, alongside the inactivity auto-lock (AdminGate.tsx).
-    "admin.nav.lock": "Lock",
-    "admin.nav.overview": "Overview",
+    "admin.nav.lock": "Lock admin",
     "admin.sidebar.label": "Admin sections",
+    "admin.page.overview": "Overview",
+    "admin.page.members": "Members",
+    "admin.page.routines": "Routines and chores",
+    "admin.page.meals": "Meals",
+    "admin.page.calendar": "Calendars",
+    "admin.page.dailyBriefing": "Daily briefing",
+    "admin.page.dailyMessages": "Messages",
+    "admin.page.reminders": "Reminders",
+    "admin.page.screen": "This screen",
+    "admin.page.printing": "Printer",
+    "admin.page.timeAnnouncements": "Time announcements",
+    "admin.page.networkDevices": "Network devices",
+    "admin.page.settings": "Settings",
+    "admin.page.backups": "Backups",
+    "admin.page.accessKeys": "Access keys",
+    "admin.page.plugins": "Plugins",
+    "admin.page.telemetry": "Logs",
+    "admin.sidebar.screenAndDevices": "Screen and devices",
+    "admin.sidebar.sections": "Sections",
+    "admin.sidebar.close": "Close sections",
     "admin.sidebar.household": "Household",
-    "admin.sidebar.members": "Members",
-    "admin.sidebar.calendar": "Calendars",
-    "admin.sidebar.networkDevices": "Network devices",
-    "admin.sidebar.routines": "Routines & Chores",
-    "admin.sidebar.timeAnnouncements": "Time announcements",
-    "admin.sidebar.meals": "Meals",
     "admin.sidebar.dailyBriefing": "Daily briefing",
-    "admin.sidebar.briefing": "Briefing",
-    "admin.sidebar.messages": "Messages",
-    "admin.sidebar.reminders": "Reminders",
-    "admin.sidebar.printer": "Printer",
     "admin.sidebar.system": "System",
-    "admin.sidebar.backups": "Backups",
-    "admin.sidebar.plugins": "Plugins",
-    "admin.sidebar.logs": "Logs",
-    "admin.sidebar.settings": "Settings",
-    "admin.nav.accessKeys": "Access keys",
-    "admin.sidebar.accessKeys": "Access keys",
-    "accessKeys.title": "Access keys",
     "accessKeys.description":
       "Credentials that can reach this household's server. Revoke a lost or temporary device: it is refused on its next request. New devices join with the bootstrap key.",
     "accessKeys.loading": "Loading access keys…",
@@ -290,8 +278,6 @@ export const messages = {
     "accessKeys.error.labelRequired": "Enter a name.",
     "accessKeys.error.label": "Could not rename the access key.",
     "accessKeys.error.revoke": "Could not revoke the access key.",
-    "admin.nav.settings": "Settings",
-    "admin.settings.title": "Settings",
     "admin.settings.description": "Language, time zone and week start for the whole household.",
     "admin.settings.language": "Language",
     "admin.settings.timezone": "Time zone",
@@ -304,7 +290,6 @@ export const messages = {
     "admin.topbar.home": "Back to the household screens",
     "admin.topbar.breadcrumb": "You are here",
     "admin.topbar.root": "Admin",
-    "admin.overview.title": "Admin",
     "admin.overview.system": "System Status",
     "admin.overview.status": "Status",
     "admin.overview.lastCheck": "Last check",
@@ -382,7 +367,6 @@ export const messages = {
       "Language, week start and time zone were saved; the weather location was not.",
     "admin.settings.scopeNote":
       "Save applies to language, week start, time zone and weather. Day periods are saved on their own.",
-    "admin.device.title": "This device",
     "admin.device.description":
       "Saved in this browser only and applied at once; other devices keep their own choice.",
     "admin.device.screenAwake.label": "Keep the screen on",
@@ -575,7 +559,6 @@ export const messages = {
     "dailyBriefing.admin.settingsLoading": "Loading settings…",
     "dailyBriefing.admin.autoPrintHint":
       "When a member finishes their morning chores, their briefing prints. Needs the Printing plugin on.",
-    "plugins.title": "Plugin Management",
     "plugins.description": "Inspect and control first-party household capabilities.",
     "plugins.loading": "Loading plugins…",
     "plugins.loadError": "The plugin catalog could not be loaded.",
@@ -637,13 +620,13 @@ export const messages = {
     "plugins.error.reconciliation": "Plugin recovery requires attention.",
     "plugins.feedback.busy": "Another lifecycle change is already in progress.",
     "plugins.feedback.failed": "The lifecycle change could not be completed.",
-    "plugins.feedback.unavailable": "Plugin Management is temporarily unavailable.",
+    "plugins.feedback.unavailable": "The Plugins page is temporarily unavailable.",
     "plugins.health.activity": "Plugin change in progress",
     "plugins.health.attention": "Plugins need attention",
     "plugins.unavailable.title": "Plugin unavailable",
     "plugins.unavailable.description":
-      "This feature is not active. Open Plugin Management to review or restore it.",
-    "plugins.unavailable.return": "Return to Plugin Management",
+      "This feature is not active. Open Plugins to review or restore it.",
+    "plugins.unavailable.return": "Return to Plugins",
     "members.lifecycle.active": "active",
     "members.lifecycle.archived": "archived",
     "members.card.label": "{displayName} — {role} ({lifecycle})",
@@ -793,7 +776,6 @@ export const messages = {
     "calendar.editParticipants": "Edit participants",
     "calendar.externalParticipantsHint":
       "If you remove someone the title names, they can come back when the calendar changes.",
-    "calendar.admin.title": "Calendar Management",
     "calendar.admin.externalCalendars": "External Calendars",
     "calendar.admin.emojiHighlights": "Emoji Highlights",
     "calendar.admin.emoji": "Emoji",
@@ -859,7 +841,6 @@ export const messages = {
     "calendar.weekday.thu": "Thu",
     "calendar.weekday.fri": "Fri",
     "calendar.weekday.sat": "Sat",
-    "routines.management.title": "Routines & Chores",
     "routines.management.description": "Configure routines, chores, and weekday assignments.",
     "routines.management.loading": "Loading…",
     "routines.management.error": "Failed to load data.",
@@ -906,7 +887,7 @@ export const messages = {
     "chores.board.title": "Daily Chores Board",
     "chores.board.loading": "Loading…",
     "chores.board.error": "Failed to load the board.",
-    "chores.board.noChildren": "No active children yet. Add a child in Members Management.",
+    "chores.board.noChildren": "No active children yet. Add a child in Admin › Members.",
     "chores.board.streakLabel": "Streak:",
     "chores.board.progressLabel": "Progress:",
     "chores.board.toggleError": "Could not update the chore. Please try again.",
@@ -935,7 +916,6 @@ export const messages = {
     "todayChores.uncompleteConfirmDescription": "This marks it as not done.",
     "todayChores.uncompleteConfirmConfirm": "Undo",
     "todayChores.uncompleteConfirmCancel": "Cancel",
-    "reminders.management.title": "Reminders",
     "reminders.management.description":
       "Author scheduled reminders — apply to all members on shared weekdays, or target specific members on their own weekdays via the assignment matrix.",
     "reminders.management.loading": "Loading…",
@@ -998,7 +978,6 @@ export const messages = {
     "reminders.dryRun.reason.matched_but_unassigned":
       "A matching event exists on this date, but is not assigned to this member.",
     "reminders.dryRun.reason.query_miss": "No event matched the query text on this date.",
-    "meals.management.title": "Meals Management",
     "meals.management.description":
       "Manage recipes, author one-off meal entries, and view the derived daily menu.",
     "meals.management.loading": "Loading…",
@@ -1112,7 +1091,6 @@ export const messages = {
     "todayMeals.error": "Today's meals could not be loaded.",
     "todayMeals.open": "Today's meals — open Meals",
     "home.widgetError": "This section could not be displayed.",
-    "dailyMessages.management.title": "Messages",
     "dailyMessages.management.description":
       "Author, replace, and remove per-member daily messages over a date window.",
     "dailyMessages.management.loading": "Loading…",
@@ -1223,7 +1201,6 @@ export const messages = {
     // ─── Client Logging / Telemetry chrome ─────────────────────────────────
     // Panel CHROME only — row content (level/component/message/data) stays English by design
     // Telemetry rows are operator diagnostics, so their content stays English.
-    "telemetry.management.title": "Telemetry",
     "telemetry.management.description":
       "Redacted kiosk diagnostics — filter, page, and inspect client_log rows.",
     "telemetry.management.levelLabel": "Level",
@@ -1253,7 +1230,6 @@ export const messages = {
     // ─── Backups & Restore chrome ────────────────────────────────────────────
     // Panel CHROME only — server-provided error `message` text stays English by design
     // (FR-014 "English operational messages"), shown verbatim, never routed through t.
-    "backups.management.title": "Backups",
     "backups.management.description":
       "Nightly and manual snapshots, restore, and the import/export envelope.",
     "backups.management.loading": "Loading backups…",
@@ -1332,7 +1308,6 @@ export const messages = {
     // Time Announcements admin panel chrome (list/create/edit/
     // toggle/delete + Test-voice). Phrase CONTENT lives in the
     // `timeAnnouncements.phrase.*` block above; these are UI labels only.
-    "timeAnnouncements.management.title": "Time announcements",
     "timeAnnouncements.management.description":
       "Rules the kiosk speaks out loud at the scheduled time, in the household language.",
     "timeAnnouncements.management.loading": "Loading time announcements…",
@@ -1417,7 +1392,6 @@ export const messages = {
     // registry list, picker-modal registration, block/unblock divergence display. Raw MAC
     // is NEVER rendered here except inside the PICKER's own client list (a distinct,
     // pre-naming surface — see NetworkDevicesManagement.tsx's module comment).
-    "networkDevices.management.title": "Network devices",
     "networkDevices.management.description":
       "Register family devices and control their internet access.",
     "networkDevices.management.loading": "Loading network devices…",
@@ -1852,7 +1826,6 @@ export const messages = {
     "shell.deviceTime.label": "Hora del dispositivo",
     "shell.notFound.title": "Página no encontrada",
     "shell.notFound.description": "Usa la navegación del hogar para abrir una página.",
-    "members.management.title": "Gestión de Miembros",
     "members.management.description":
       "Lista de miembros — UI minimal para verificación de assembly.",
     "members.management.refresh": "Actualizar Miembros",
@@ -1879,44 +1852,33 @@ export const messages = {
     "members.action.restore": "Restaurar",
     "members.management.archived.noMembers": "No hay miembros archivados.",
     "admin.nav.memberCreate": "Crear Miembro",
-    "admin.nav.calendar": "Gestión del Calendario",
-    "admin.nav.membersManagement": "Gestión de Miembros",
     "admin.nav.dayPeriods": "Períodos Diarios",
-    "admin.nav.routinesManagement": "Gestión de Rutinas",
-    "admin.nav.remindersManagement": "Gestión de Recordatorios",
-    "admin.nav.mealsManagement": "Gestión de Comidas",
-    "admin.nav.dailyMessagesManagement": "Gestión de Mensajes Diarios",
-    "admin.nav.dailyBriefingManagement": "Resumen",
-    "admin.nav.telemetry": "Telemetría",
-    "admin.nav.backups": "Copias de Seguridad",
-    "admin.nav.timeAnnouncements": "Anuncios Horarios",
     "admin.nav.weather": "Meteorología",
-    "admin.nav.networkDevices": "Dispositivos de Red",
-    "admin.nav.printing": "Impresión",
-    "admin.nav.plugins": "Complementos",
-    "admin.nav.lock": "Bloquear",
-    "admin.nav.overview": "Vista general",
+    "admin.nav.lock": "Bloquear admin",
     "admin.sidebar.label": "Secciones de administración",
+    "admin.page.overview": "Resumen",
+    "admin.page.members": "Miembros",
+    "admin.page.routines": "Rutinas y tareas",
+    "admin.page.meals": "Comidas",
+    "admin.page.calendar": "Calendarios",
+    "admin.page.dailyBriefing": "Resumen diario",
+    "admin.page.dailyMessages": "Mensajes",
+    "admin.page.reminders": "Recordatorios",
+    "admin.page.screen": "Esta pantalla",
+    "admin.page.printing": "Impresora",
+    "admin.page.timeAnnouncements": "Avisos de hora",
+    "admin.page.networkDevices": "Dispositivos de red",
+    "admin.page.settings": "Ajustes",
+    "admin.page.backups": "Copias de seguridad",
+    "admin.page.accessKeys": "Claves de acceso",
+    "admin.page.plugins": "Complementos",
+    "admin.page.telemetry": "Registros",
+    "admin.sidebar.screenAndDevices": "Pantalla y dispositivos",
+    "admin.sidebar.sections": "Secciones",
+    "admin.sidebar.close": "Cerrar secciones",
     "admin.sidebar.household": "Hogar",
-    "admin.sidebar.members": "Miembros",
-    "admin.sidebar.calendar": "Calendarios",
-    "admin.sidebar.networkDevices": "Dispositivos de red",
-    "admin.sidebar.routines": "Rutinas y tareas",
-    "admin.sidebar.timeAnnouncements": "Anuncios horarios",
-    "admin.sidebar.meals": "Comidas",
     "admin.sidebar.dailyBriefing": "Resumen diario",
-    "admin.sidebar.briefing": "Resumen",
-    "admin.sidebar.messages": "Mensajes",
-    "admin.sidebar.reminders": "Recordatorios",
-    "admin.sidebar.printer": "Impresora",
     "admin.sidebar.system": "Sistema",
-    "admin.sidebar.backups": "Copias de seguridad",
-    "admin.sidebar.plugins": "Complementos",
-    "admin.sidebar.logs": "Registros",
-    "admin.sidebar.settings": "Ajustes",
-    "admin.nav.accessKeys": "Claves de acceso",
-    "admin.sidebar.accessKeys": "Claves de acceso",
-    "accessKeys.title": "Claves de acceso",
     "accessKeys.description":
       "Credenciales que pueden acceder al servidor de la casa. Revoca un dispositivo perdido o temporal: se rechaza en su siguiente petición. Los dispositivos nuevos se dan de alta con la clave de arranque.",
     "accessKeys.loading": "Cargando claves de acceso…",
@@ -1955,8 +1917,6 @@ export const messages = {
     "accessKeys.error.labelRequired": "Escribe un nombre.",
     "accessKeys.error.label": "No se pudo renombrar la clave de acceso.",
     "accessKeys.error.revoke": "No se pudo revocar la clave de acceso.",
-    "admin.nav.settings": "Ajustes",
-    "admin.settings.title": "Ajustes",
     "admin.settings.description": "Idioma, zona horaria e inicio de semana para todo el hogar.",
     "admin.settings.language": "Idioma",
     "admin.settings.timezone": "Zona horaria",
@@ -1969,7 +1929,6 @@ export const messages = {
     "admin.topbar.home": "Volver a las pantallas del hogar",
     "admin.topbar.breadcrumb": "Estás aquí",
     "admin.topbar.root": "Admin",
-    "admin.overview.title": "Admin",
     "admin.overview.system": "Estado del sistema",
     "admin.overview.status": "Estado",
     "admin.overview.lastCheck": "Última comprobación",
@@ -2048,7 +2007,6 @@ export const messages = {
       "Se guardaron el idioma, el inicio de semana y la zona horaria; la ubicación del tiempo no.",
     "admin.settings.scopeNote":
       "Guardar aplica al idioma, el inicio de semana, la zona horaria y el tiempo. Los periodos del día se guardan por separado.",
-    "admin.device.title": "Este dispositivo",
     "admin.device.description":
       "Se guarda solo en este navegador y se aplica al momento; cada dispositivo tiene su propia elección.",
     "admin.device.screenAwake.label": "Mantener la pantalla encendida",
@@ -2245,7 +2203,6 @@ export const messages = {
     "dailyBriefing.admin.settingsLoading": "Cargando ajustes…",
     "dailyBriefing.admin.autoPrintHint":
       "Cuando un miembro termina las tareas de la mañana, se imprime su resumen. Requiere el complemento de impresión activado.",
-    "plugins.title": "Gestión de Complementos",
     "plugins.description": "Consulta y controla las capacidades propias del hogar.",
     "plugins.loading": "Cargando complementos…",
     "plugins.loadError": "No se pudo cargar el catálogo de complementos.",
@@ -2311,13 +2268,13 @@ export const messages = {
     "plugins.error.reconciliation": "La recuperación del complemento requiere atención.",
     "plugins.feedback.busy": "Ya hay otro cambio de ciclo de vida en curso.",
     "plugins.feedback.failed": "No se pudo completar el cambio de ciclo de vida.",
-    "plugins.feedback.unavailable": "La gestión de complementos no está disponible temporalmente.",
+    "plugins.feedback.unavailable": "La página de complementos no está disponible temporalmente.",
     "plugins.health.activity": "Cambio de complemento en curso",
     "plugins.health.attention": "Los complementos requieren atención",
     "plugins.unavailable.title": "Complemento no disponible",
     "plugins.unavailable.description":
-      "Esta función no está activa. Abre Gestión de Complementos para revisarla o restaurarla.",
-    "plugins.unavailable.return": "Volver a Gestión de Complementos",
+      "Esta función no está activa. Abre Complementos para revisarla o restaurarla.",
+    "plugins.unavailable.return": "Volver a Complementos",
     "members.lifecycle.active": "activo",
     "members.lifecycle.archived": "archivado",
     "members.card.label": "{displayName} — {role} ({lifecycle})",
@@ -2471,7 +2428,6 @@ export const messages = {
     "calendar.editParticipants": "Editar participantes",
     "calendar.externalParticipantsHint":
       "Si quitas a alguien que aparece en el título, puede volver cuando cambie el calendario.",
-    "calendar.admin.title": "Gestión del Calendario",
     "calendar.admin.externalCalendars": "Calendarios externos",
     "calendar.admin.emojiHighlights": "Destacados con emoji",
     "calendar.admin.emoji": "Emoji",
@@ -2537,7 +2493,6 @@ export const messages = {
     "calendar.weekday.thu": "Jue",
     "calendar.weekday.fri": "Vie",
     "calendar.weekday.sat": "Sáb",
-    "routines.management.title": "Rutinas y tareas",
     "routines.management.description": "Configurar rutinas, tareas y asignaciones de días.",
     "routines.management.loading": "Cargando…",
     "routines.management.error": "Error al cargar datos.",
@@ -2584,7 +2539,7 @@ export const messages = {
     "chores.board.title": "Tablero de Tareas Diarias",
     "chores.board.loading": "Cargando…",
     "chores.board.error": "Error al cargar el tablero.",
-    "chores.board.noChildren": "No hay niños activos todavía. Añade uno en Gestión de Miembros.",
+    "chores.board.noChildren": "No hay niños activos todavía. Añade uno en Admin › Miembros.",
     "chores.board.streakLabel": "Racha:",
     "chores.board.progressLabel": "Progreso:",
     "chores.board.toggleError": "No se pudo actualizar la tarea. Inténtalo de nuevo.",
@@ -2613,7 +2568,6 @@ export const messages = {
     "todayChores.uncompleteConfirmDescription": "Esto la marca como no hecha.",
     "todayChores.uncompleteConfirmConfirm": "Deshacer",
     "todayChores.uncompleteConfirmCancel": "Cancelar",
-    "reminders.management.title": "Recordatorios",
     "reminders.management.description":
       "Crea recordatorios programados — aplica a todos los miembros en días compartidos, o dirige a miembros específicos en sus propios días mediante la matriz de asignación.",
     "reminders.management.loading": "Cargando…",
@@ -2678,7 +2632,6 @@ export const messages = {
       "Existe un evento coincidente en esta fecha, pero no está asignado a este miembro.",
     "reminders.dryRun.reason.query_miss":
       "Ningún evento coincidió con el texto de búsqueda en esta fecha.",
-    "meals.management.title": "Gestión de Comidas",
     "meals.management.description":
       "Gestiona recetas, crea entradas puntuales y visualiza el menú diario derivado.",
     "meals.management.loading": "Cargando…",
@@ -2795,7 +2748,6 @@ export const messages = {
     "todayMeals.error": "No se pudieron cargar las comidas de hoy.",
     "todayMeals.open": "Comidas de hoy — abrir Comidas",
     "home.widgetError": "No se pudo mostrar esta sección.",
-    "dailyMessages.management.title": "Mensajes",
     "dailyMessages.management.description":
       "Crea, reemplaza y elimina mensajes diarios por miembro sobre una ventana de fechas.",
     "dailyMessages.management.loading": "Cargando…",
@@ -2905,7 +2857,6 @@ export const messages = {
       "No hay ningún renderizado guardado para este miembro/fecha.",
 
     // ─── Client Logging / Telemetry chrome ─────────────────────────────────
-    "telemetry.management.title": "Telemetría",
     "telemetry.management.description":
       "Diagnósticos redactados del kiosco — filtra, pagina e inspecciona filas de client_log.",
     "telemetry.management.levelLabel": "Nivel",
@@ -2933,7 +2884,6 @@ export const messages = {
     "telemetry.management.loadingMore": "Cargando más…",
 
     // ─── Backups & Restore chrome ────────────────────────────────────────────
-    "backups.management.title": "Copias de seguridad",
     "backups.management.description":
       "Copias nocturnas y manuales, restauración, e importación/exportación.",
     "backups.management.loading": "Cargando copias de seguridad…",
@@ -3007,7 +2957,6 @@ export const messages = {
 
     // Time Announcements admin panel chrome, es mirror of the
     // en block above (same key set — parity test).
-    "timeAnnouncements.management.title": "Anuncios horarios",
     "timeAnnouncements.management.description":
       "Reglas que el kiosco dice en voz alta a la hora programada, en el idioma del hogar.",
     "timeAnnouncements.management.loading": "Cargando anuncios horarios…",
@@ -3085,7 +3034,6 @@ export const messages = {
     "weather.condition.unknown": "Tiempo desconocido",
 
     // Network Devices admin panel — Spanish parity for the en block above.
-    "networkDevices.management.title": "Dispositivos de red",
     "networkDevices.management.description":
       "Registra los dispositivos de la familia y controla su acceso a internet.",
     "networkDevices.management.loading": "Cargando dispositivos de red…",

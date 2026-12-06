@@ -87,7 +87,7 @@ describe("network-devices-i18n-parity", () => {
   });
 
   it("admin.nav.networkDevices resolves in both languages (exact strings, per admin-nav-i18n-parity precedent)", () => {
-    expect(messages.en["admin.nav.networkDevices"]).toBe("Network Devices");
-    expect(messages.es["admin.nav.networkDevices"]).toBe("Dispositivos de Red");
+    expect(messages.en["admin.page.networkDevices"]).toBe("Network devices");
+    expect(messages.es["admin.page.networkDevices"]).toBe("Dispositivos de red");
   });
 });

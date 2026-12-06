@@ -23,7 +23,7 @@ export function NetworkDevicesManagement() {
   // load settles (failure included), so the "Add device" control stays reachable after a 403.
   if (data.loading && tab === "registered") {
     return (
-      <AdminPanel title={t("networkDevices.management.title")}>
+      <AdminPanel title={t("admin.page.networkDevices")}>
         <p className="text-muted-foreground text-control">
           {t("networkDevices.management.loading")}
         </p>
@@ -38,7 +38,7 @@ export function NetworkDevicesManagement() {
 
   return (
     <AdminPanel
-      title={t("networkDevices.management.title")}
+      title={t("admin.page.networkDevices")}
       description={t("networkDevices.management.description")}
       data-testid="network-devices-management"
       actions={

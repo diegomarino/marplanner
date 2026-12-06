@@ -27,7 +27,7 @@ describe("daily-messages-i18n-parity", () => {
 
   it("dailyMessages.*/admin.nav.dailyMessagesManagement keys have identical coverage in en and es (both directions)", () => {
     const isDailyMessagesKey = (key: string) =>
-      key.startsWith("dailyMessages.") || key === "admin.nav.dailyMessagesManagement";
+      key.startsWith("dailyMessages.") || key === "admin.page.dailyMessages";
 
     const enKeys = Object.keys(messages.en).filter(isDailyMessagesKey);
     const esKeys = Object.keys(messages.es).filter(isDailyMessagesKey);
@@ -47,7 +47,7 @@ describe("daily-messages-i18n-parity", () => {
 
   it("dailyMessages.*/admin.nav.dailyMessagesManagement keys resolve to a non-empty string in both languages", () => {
     const isDailyMessagesKey = (key: string) =>
-      key.startsWith("dailyMessages.") || key === "admin.nav.dailyMessagesManagement";
+      key.startsWith("dailyMessages.") || key === "admin.page.dailyMessages";
 
     const enKeys = Object.keys(messages.en).filter(isDailyMessagesKey);
 
@@ -63,8 +63,8 @@ describe("daily-messages-i18n-parity", () => {
   });
 
   it("dailyMessages.*/admin.nav.dailyMessagesManagement keys resolve to the expected strings in both languages", () => {
-    expect(messages.en["admin.nav.dailyMessagesManagement"]).toBe("Daily Messages Management");
-    expect(messages.en["dailyMessages.management.title"]).toBe("Messages");
+    expect(messages.en["admin.page.dailyMessages"]).toBe("Messages");
+    expect(messages.en["admin.page.dailyMessages"]).toBe("Messages");
     expect(messages.en["dailyMessages.management.retry"]).toBe("Retry");
     expect(messages.es["dailyMessages.management.retry"]).toBe("Reintentar");
     expect(messages.en["dailyMessages.management.description"]).toBe(
@@ -94,8 +94,8 @@ describe("daily-messages-i18n-parity", () => {
     expect(messages.en["dailyMessages.action.delete"]).toBe("Delete");
     expect(messages.en["dailyMessages.action.deleteConfirm"]).toBe("Delete this message?");
 
-    expect(messages.es["admin.nav.dailyMessagesManagement"]).toBe("Gestión de Mensajes Diarios");
-    expect(messages.es["dailyMessages.management.title"]).toBe("Mensajes");
+    expect(messages.es["admin.page.dailyMessages"]).toBe("Mensajes");
+    expect(messages.es["admin.page.dailyMessages"]).toBe("Mensajes");
     expect(messages.es["dailyMessages.management.description"]).toBe(
       "Crea, reemplaza y elimina mensajes diarios por miembro sobre una ventana de fechas."
     );

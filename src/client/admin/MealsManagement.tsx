@@ -439,7 +439,7 @@ export function MealsManagement() {
       : buildWeekDays(weekAnchorDate, weekStartDay === 0 ? 0 : 1);
 
   return (
-    <AdminPanel title={t("admin.sidebar.meals")} description={t("meals.management.description")}>
+    <AdminPanel title={t("admin.page.meals")} description={t("meals.management.description")}>
       <ErrorNotice message={error} />
       {recipesLoadFailed && (
         <Button

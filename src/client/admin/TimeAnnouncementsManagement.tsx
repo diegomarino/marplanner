@@ -233,7 +233,7 @@ export function TimeAnnouncementsManagement() {
     }
   }
 
-  const title = t("timeAnnouncements.management.title");
+  const title = t("admin.page.timeAnnouncements");
 
   if (loading) {
     return (

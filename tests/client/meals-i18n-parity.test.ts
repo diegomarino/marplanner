@@ -24,8 +24,7 @@ describe("meals-i18n-parity", () => {
   });
 
   it("meals.*/admin.nav.mealsManagement keys have identical coverage in en and es (both directions)", () => {
-    const isMealsKey = (key: string) =>
-      key.startsWith("meals.") || key === "admin.nav.mealsManagement";
+    const isMealsKey = (key: string) => key.startsWith("meals.") || key === "admin.page.meals";
 
     const enKeys = Object.keys(messages.en).filter(isMealsKey);
     const esKeys = Object.keys(messages.es).filter(isMealsKey);
@@ -44,8 +43,7 @@ describe("meals-i18n-parity", () => {
   });
 
   it("meals.*/admin.nav.mealsManagement keys resolve to a non-empty string in both languages", () => {
-    const isMealsKey = (key: string) =>
-      key.startsWith("meals.") || key === "admin.nav.mealsManagement";
+    const isMealsKey = (key: string) => key.startsWith("meals.") || key === "admin.page.meals";
 
     const enKeys = Object.keys(messages.en).filter(isMealsKey);
 
@@ -61,8 +59,7 @@ describe("meals-i18n-parity", () => {
   });
 
   it("meals.*/admin.nav.mealsManagement keys resolve to the expected strings in both languages", () => {
-    expect(messages.en["admin.nav.mealsManagement"]).toBe("Meals Management");
-    expect(messages.en["meals.management.title"]).toBe("Meals Management");
+    expect(messages.en["admin.page.meals"]).toBe("Meals");
     expect(messages.en["meals.management.description"]).toBe(
       "Manage recipes, author one-off meal entries, and view the derived daily menu."
     );
@@ -157,8 +154,7 @@ describe("meals-i18n-parity", () => {
     expect(messages.en["meals.board.error"]).toBe("Failed to load today's menu.");
     expect(messages.en["meals.board.emptySlot"]).toBe("Nothing planned.");
 
-    expect(messages.es["admin.nav.mealsManagement"]).toBe("Gestión de Comidas");
-    expect(messages.es["meals.management.title"]).toBe("Gestión de Comidas");
+    expect(messages.es["admin.page.meals"]).toBe("Comidas");
     expect(messages.es["meals.management.description"]).toBe(
       "Gestiona recetas, crea entradas puntuales y visualiza el menú diario derivado."
     );

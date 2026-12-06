@@ -212,8 +212,8 @@ describe("BackupsManagement / TelemetryManagement — the shared AdminPanel L2 f
     mockTelemetryBackend();
     renderTelemetry();
 
-    expect(await screen.findByRole("region", { name: "Telemetry" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Telemetry" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Logs" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Logs" })).toBeInTheDocument();
   });
 });
 

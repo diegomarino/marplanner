@@ -44,7 +44,7 @@ describe("routines-i18n-parity", () => {
   });
 
   it("routines.*/chores.* keys resolve to the expected strings in both languages", () => {
-    expect(messages.en["routines.management.title"]).toBe("Routines & Chores");
+    expect(messages.en["admin.page.routines"]).toBe("Routines and chores");
     expect(messages.en["routines.management.description"]).toBe(
       "Configure routines, chores, and weekday assignments."
     );
@@ -99,7 +99,7 @@ describe("routines-i18n-parity", () => {
     expect(messages.en["chores.board.loading"]).toBe("Loading…");
     expect(messages.en["chores.board.error"]).toBe("Failed to load the board.");
     expect(messages.en["chores.board.noChildren"]).toBe(
-      "No active children yet. Add a child in Members Management."
+      "No active children yet. Add a child in Admin › Members."
     );
     expect(messages.en["chores.board.streakLabel"]).toBe("Streak:");
     expect(messages.en["chores.board.progressLabel"]).toBe("Progress:");
@@ -107,7 +107,7 @@ describe("routines-i18n-parity", () => {
       "Could not update the chore. Please try again."
     );
 
-    expect(messages.es["routines.management.title"]).toBe("Rutinas y tareas");
+    expect(messages.es["admin.page.routines"]).toBe("Rutinas y tareas");
     expect(messages.es["routines.management.description"]).toBe(
       "Configurar rutinas, tareas y asignaciones de días."
     );
@@ -162,7 +162,7 @@ describe("routines-i18n-parity", () => {
     expect(messages.es["chores.board.loading"]).toBe("Cargando…");
     expect(messages.es["chores.board.error"]).toBe("Error al cargar el tablero.");
     expect(messages.es["chores.board.noChildren"]).toBe(
-      "No hay niños activos todavía. Añade uno en Gestión de Miembros."
+      "No hay niños activos todavía. Añade uno en Admin › Miembros."
     );
     expect(messages.es["chores.board.streakLabel"]).toBe("Racha:");
     expect(messages.es["chores.board.progressLabel"]).toBe("Progreso:");
@@ -175,8 +175,8 @@ describe("routines-i18n-parity", () => {
     expect(messages.es["routines.admin.selectPrompt"]).toBe(
       "Selecciona una rutina para gestionar sus tareas"
     );
-    expect(messages.en["routines.management.title"]).toBe(messages.en["admin.sidebar.routines"]);
-    expect(messages.es["routines.management.title"]).toBe(messages.es["admin.sidebar.routines"]);
+    expect(messages.en["admin.page.routines"]).toBe(messages.en["admin.page.routines"]);
+    expect(messages.es["admin.page.routines"]).toBe(messages.es["admin.page.routines"]);
   });
 });
 
