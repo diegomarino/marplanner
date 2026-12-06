@@ -195,7 +195,7 @@ export function TodayAgenda(): React.JSX.Element {
           {item.kind === "timed" && (
             <div
               data-testid="agenda-time"
-              className="flex shrink-0 flex-col items-center pt-0.5 font-mono text-xs leading-tight font-semibold tabular-nums"
+              className="flex shrink-0 flex-col items-center pt-0.5 text-xs leading-tight font-semibold tabular-nums"
             >
               <time dateTime={item.event.occurrenceStart}>
                 {time!.format(new Date(item.event.occurrenceStart))}
@@ -229,11 +229,7 @@ export function TodayAgenda(): React.JSX.Element {
       className="bg-card flex h-full min-h-0 flex-col rounded-3xl border p-5 text-control shadow-sm"
     >
       <header className="flex shrink-0 items-center justify-between gap-4 border-b pb-4">
-        {date && (
-          <h2 className="font-display min-w-0 text-xl leading-tight font-bold capitalize">
-            {date}
-          </h2>
-        )}
+        {date && <h2 className="min-w-0 text-xl leading-tight font-bold capitalize">{date}</h2>}
         <a
           className="ml-auto inline-flex shrink-0 items-center text-sm font-semibold underline-offset-4 hover:underline"
           href={appUrl("/calendar")}

@@ -257,10 +257,7 @@ export function WeatherPillView({
               <WeatherConditionIcon conditionKey={current.conditionKey} isDay={current.isDay} />
               <span className="sr-only">{conditionLabel}</span>
             </span>
-            <span
-              data-testid="weather-pill-temp"
-              className="font-display font-semibold tabular-nums"
-            >
+            <span data-testid="weather-pill-temp" className="font-semibold tabular-nums">
               {Math.round(current.tempC)}°
             </span>
             {todayRange && (
@@ -301,7 +298,7 @@ export function WeatherPillView({
               className="text-7xl"
             />
             <div>
-              <p className="font-display text-5xl leading-none font-bold tabular-nums">
+              <p className="text-5xl leading-none font-bold tabular-nums">
                 {Math.round(current.tempC)}°C
               </p>
               <p className="mt-1 text-muted-foreground">

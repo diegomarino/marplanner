@@ -3,6 +3,14 @@
 Marplanner's own source is licensed under the [MIT License](LICENSE). Dependencies
 and bundled assets retain their own licenses.
 
+## Inter
+
+The client serves Inter for every screen from the `@fontsource/inter` package (Latin and Latin
+Extended subsets, weights 400 to 700). Copyright 2016 The Inter Project Authors. The font is
+licensed under the SIL Open Font License 1.1; the license ships in the package
+(`node_modules/@fontsource/inter/LICENSE`).
+[Upstream project](https://github.com/rsms/inter).
+
 ## JetBrains Mono
 
 The briefing renderer bundles Regular, Medium, Bold and ExtraBold TTF files from

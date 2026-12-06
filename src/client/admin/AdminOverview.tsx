@@ -146,7 +146,7 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
 
   return (
     <div className="flex flex-col gap-6" data-testid="admin-overview">
-      <h1 className="font-display text-2xl font-bold">{t("admin.overview.title")}</h1>
+      <h1 className="text-2xl font-bold">{t("admin.overview.title")}</h1>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <div className="flex flex-col gap-6">

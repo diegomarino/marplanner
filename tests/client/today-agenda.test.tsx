@@ -510,7 +510,7 @@ describe("TodayAgenda", () => {
     expect(row("First tie").style.getPropertyValue("--member-event-background")).toContain(
       "--color-member-blue-500"
     );
-    expect(within(row("First tie")).getByTestId("agenda-time")).toHaveClass("font-mono");
+    expect(within(row("First tie")).getByTestId("agenda-time")).toHaveClass("tabular-nums");
     expect(within(row("First tie")).getByText("11:30")).toBeVisible();
     for (const title of ["First tie", "Second tie", "Starting now"]) {
       expect(within(row(title)).getByText("In progress")).toBeVisible();
