@@ -5050,7 +5050,7 @@
             "assertKioskDensityCompliant — min-height fallback does not throw when min-height alone meets the kiosk minimum",
             "assertKioskDensityCompliant — rem resolves against the real root font-size certifies a rem token that is genuinely large enough at a NON-default root size",
             "assertKioskDensityCompliant — rem resolves against the real root font-size rejects a rem token that is too small because the root font-size is small",
-            "assertKioskDensityCompliant — em inside a token stays unresolvable throws rather than resolving an em-valued custom property against the root"
+            "assertKioskDensityCompliant — em inside a token resolves against the control measures an em-valued custom property against the control's own font-size, not the root"
           ],
           "tests/client/ui-smoke.test.tsx": [
             "ui primitives smoke test renders a Button through the @ alias under jsdom + RTL"
