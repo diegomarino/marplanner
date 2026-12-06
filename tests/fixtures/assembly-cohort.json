@@ -3524,7 +3524,7 @@
           ],
           "tests/client/calendar-view.test.tsx": [
             "CalendarView — provisioned Calendar authoring shows ephemeral filters for active members only with the approved defaults",
-            "CalendarView — provisioned Calendar authoring draws member filters as member pills while All-day keeps the accent pill",
+            "CalendarView — provisioned Calendar authoring draws member filters as member pills while All-day keeps the selected pill",
             "CalendarView — provisioned Calendar authoring restores ephemeral filter defaults after the component remounts",
             "CalendarView — provisioned Calendar authoring applies member and all-day filters to the shared visible collection",
             "CalendarView — provisioned Calendar authoring switches between month and week presentations",
@@ -4263,7 +4263,7 @@
             "PillToggle is a native checkbox named by its label and reports the new state",
             "PillToggle does not report a change while disabled",
             "PillToggle draws a coloured pill from the caller's colour class and reserves its bold width",
-            "PillToggle keeps the plain accent pill when no colour class is given",
+            "PillToggle keeps the plain selected pill when no colour class is given",
             "PillToggle meets kiosk density: the hidden checkbox spans the full control height"
           ],
           "tests/client/plugin-catalog-refresh.test.tsx": [

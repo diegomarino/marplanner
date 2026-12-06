@@ -47,14 +47,14 @@ describe("PillToggle", () => {
       "has-[:checked]:font-semibold",
       "bg-muted"
     );
-    expect(pill).not.toHaveClass("has-[:checked]:bg-accent");
+    expect(pill).not.toHaveClass("has-[:checked]:bg-selected");
     expect(pill.querySelector('[data-text="School lunches"]')).not.toBeNull();
   });
 
-  it("keeps the plain accent pill when no colour class is given", () => {
+  it("keeps the plain selected pill when no colour class is given", () => {
     render(<PillToggle checked onChange={vi.fn()} label="Dinner" />);
     const pill = screen.getByRole("checkbox", { name: "Dinner" }).closest("label") as HTMLElement;
-    expect(pill).toHaveClass("has-[:checked]:bg-accent");
+    expect(pill).toHaveClass("has-[:checked]:bg-selected");
     expect(pill.querySelector("[data-text]")).toBeNull();
   });
 

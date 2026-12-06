@@ -141,7 +141,7 @@ export function MealPlanGrid({
             <div
               key={date}
               data-testid={`meal-day-heading-${date}`}
-              className={`flex flex-col items-center justify-center border-r p-3 text-sm font-semibold tracking-wide last:border-r-0 ${todayDate === date ? "bg-accent/20 text-accent-foreground" : "text-muted-foreground"}`}
+              className={`flex flex-col items-center justify-center border-r p-3 text-sm font-semibold tracking-wide last:border-r-0 ${todayDate === date ? "bg-selected/20 text-selected-foreground" : "text-muted-foreground"}`}
             >
               <span>{formatWeekday(date, language)}</span>
               <span className="mt-0.5 text-xs opacity-75">{dayNumber(date)}</span>

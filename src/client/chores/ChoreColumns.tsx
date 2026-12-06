@@ -385,7 +385,7 @@ function ChoreColumn({
         <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2 text-sm font-semibold tabular-nums">
           {column.streak !== null && (
             <span className="inline-flex items-center gap-1 rounded-full border px-2 py-1 [background:color-mix(in_oklch,var(--member-color)_12%,var(--member-mix-ground))] [border-color:color-mix(in_oklch,var(--member-color)_34%,var(--member-mix-ground))]">
-              <Flame aria-hidden="true" className="size-4 fill-current text-accent" />
+              <Flame aria-hidden="true" className="size-4 fill-current text-selected" />
               <span className="sr-only">{t("chores.board.streakLabel")}</span> {column.streak}
             </span>
           )}

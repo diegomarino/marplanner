@@ -383,7 +383,7 @@ function MembersManagementContent() {
                   className={cn(
                     "rounded-none px-4 font-medium",
                     tab === option
-                      ? "bg-accent text-accent-foreground"
+                      ? "bg-selected text-selected-foreground"
                       : "bg-background text-muted-foreground hover:bg-primary/10 hover:text-foreground"
                   )}
                 >

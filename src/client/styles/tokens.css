@@ -24,9 +24,18 @@
   --secondary: oklch(0.95 0.008 60);
   --secondary-foreground: oklch(0.37 0.01 60);
   --muted: oklch(0.95 0.008 60);
-  --muted-foreground: oklch(0.55 0.015 60);
-  --accent: oklch(0.78 0.17 85);
-  --accent-foreground: oklch(0.28 0.17 85);
+  /* Secondary text: at least 4.5:1 on the page, card and muted surfaces. */
+  --muted-foreground: oklch(0.5 0.015 60);
+  /* shadcn meaning: the subtle hover / highlighted-item surface of ghost and outline buttons,
+     menu and select items. Never a selected state. */
+  --accent: oklch(0.92 0.012 60);
+  --accent-foreground: oklch(0.21 0.006 60);
+  /* Amber roles: --selected marks a chosen option and "today"; --warning marks something that
+     needs attention (warning badges, notices). */
+  --selected: oklch(0.78 0.17 85);
+  --selected-foreground: oklch(0.28 0.17 85);
+  --warning: oklch(0.78 0.17 85);
+  --warning-foreground: oklch(0.28 0.17 85);
   --destructive: oklch(0.58 0.22 25);
   --success: oklch(0.5 0.11 150);
   --border: oklch(0.91 0.01 60);
@@ -47,7 +56,7 @@
   --meal-snack: oklch(0.55 0.17 25);
   --meal-dinner: oklch(0.48 0.12 275);
   /* Meal origins: one muted hue per meal plan (assigned by creation order) and a warm grey for
-     one-off meals, kept apart from the high-chroma member colours and the amber "today" accent. */
+     one-off meals, kept apart from the high-chroma member colours and the amber --selected "today" marker. */
   --meal-origin-oneoff: oklch(0.62 0.01 60);
   --meal-origin-plan-1: oklch(0.52 0.09 150); /* sage */
   --meal-origin-plan-2: oklch(0.52 0.11 30); /* clay */

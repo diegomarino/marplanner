@@ -28,7 +28,30 @@ the rule. A rule marked **[enforced]** names the check that guards it.
 - **P5 Household words, not system words.** Internal names (routes, jobs, timestamps, file
   formats) stay out of household and admin copy unless the page is explicitly technical.
 
-## 2. Type
+## 2. Colour roles
+
+Each colour token has one role. Amber appears in two roles with separate tokens so a selected
+option never reads as an alert.
+
+| ID  | Role                | Token                | Used for                                                                | Never for                           |
+| --- | ------------------- | -------------------- | ----------------------------------------------------------------------- | ----------------------------------- |
+| C-1 | Primary action      | `--primary`          | The one main action of a view; the today marker in date grids           | The chosen option of a choice group |
+| C-2 | Selected / today    | `--selected`         | The chosen option of a choice group; the today column; the streak flame | Actions                             |
+| C-3 | Destructive / error | `--destructive`      | Destructive actions and error states                                    | Selection, decoration               |
+| C-4 | Identity            | `--color-member-*`   | Who something belongs to                                                | State, emphasis, decoration         |
+| C-5 | Secondary text      | `--muted-foreground` | Meta lines and hints; at least 4.5:1 on page, card and muted            | Text the person must read to act    |
+| C-6 | Attention           | `--warning`          | Warning badges and notices that ask for an action                       | Selection, decoration               |
+
+`--accent` keeps its shadcn meaning: the subtle surface of a hovered ghost or outline button and
+of a highlighted menu or select item. It is never a resting or selected state. **[enforced:
+`ui-policy/accent` rejects accent utilities in `src/client` unless they sit behind a hover or
+focus variant]**
+
+Member badges keep white text on every member colour, a deliberate exception to the 4.5:1 floor:
+the household recognises each child by the familiar badge, and the six lighter colours sit
+between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
+
+## 3. Type
 
 - **Y-1** Every screen uses one sans family, Inter, self-hosted from `@fontsource/inter` so each
   device renders the same face without a network request. Serif and display faces are not used.
@@ -37,7 +60,7 @@ the rule. A rule marked **[enforced]** names the check that guards it.
   server renderer bundles. **[enforced: `ui-policy/typeface` rejects `font-serif` and
   `font-display` in `src/client`]**
 
-## 3. Changing this contract
+## 4. Changing this contract
 
 - A new interaction pattern, or an exception to a rule, is added here first, with its reason, in
   the same pull request that introduces it.

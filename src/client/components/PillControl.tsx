@@ -24,7 +24,7 @@ export interface PillControlProps {
   reserveBoldLabel?: boolean;
   /** "colour": a caller class sets `--pill-color` (checked border) and `--pill-color-selected`
    * (checked ground). Unchecked it is muted like a member pill; checked it has foreground text in
-   * semibold. "default" (the default) is the plain accent pill. */
+   * semibold. "default" (the default) is the plain amber selected pill. */
   tone?: "default" | "colour";
   /** Native radio group name. */
   name?: string;
@@ -61,7 +61,7 @@ export function PillControl({
       className={cn(
         "border-input bg-background text-muted-foreground text-control relative inline-flex h-[var(--control-height)] cursor-pointer items-center rounded-lg border px-4 font-medium",
         "not-has-[:checked]:hover:bg-primary/10 not-has-[:checked]:hover:text-foreground",
-        "has-[:checked]:bg-accent has-[:checked]:text-accent-foreground",
+        "has-[:checked]:bg-selected has-[:checked]:text-selected-foreground",
         "has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:ring-[3px]",
         tone === "colour" && COLOUR_TONE_CLASS,
         disabled && "cursor-not-allowed opacity-50",
