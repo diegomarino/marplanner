@@ -66,8 +66,22 @@ same list as a sheet. Each page has one name, used in the sidebar, the breadcrum
 Every page opens with the same header: that title, an optional one-line fact and its primary
 action on the right.
 
-`/admin` is the overview: the deployed commit and server status and how long the server has been
-running, the commit this device runs and whether it matches, and the most recent warnings and errors from the client log.
+`/admin` is the overview. It opens with what needs the adult, each item with the action that
+fixes it, and shows nothing there when all is well:
+
+- this screen runs another version than the server (Reload);
+- no printer is paired on this screen while printing is active (Pair printer, or the Printer
+  page where the browser cannot pair);
+- the public demo credentials are in use (how to change them);
+- the network controller is not configured (Network devices);
+- the last backup failed (Backups);
+- an external calendar cannot sync, by name (Calendars).
+
+Below come Status (the server running and for how long, the last backup, how many external
+calendars are up to date, how many errors the log holds), Version (the server's commit, subject
+and build time; the commit this screen runs and whether it is the server's, with Check now) and the
+most recent warnings and errors from the client log, with a link to Logs. A fact that cannot be
+read is shown as unknown and never blocks the page.
 
 Members are created, edited, archived and restored from `/admin/members` in one form. A card
 opens it. Archiving and restoring ask for confirmation, an archived member opens read-only, and a

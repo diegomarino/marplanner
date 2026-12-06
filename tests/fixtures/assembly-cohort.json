@@ -3342,7 +3342,7 @@
           ],
           "tests/client/admin-overview.test.tsx": [
             "AdminOverview shows what the server runs and lists warnings and errors newest first",
-            "AdminOverview reads the status again on Check now and opens telemetry on request",
+            "AdminOverview reads the status again on Check now and opens the logs on request",
             "AdminOverview announces an unreadable status without inventing a deploy",
             "Admin shell navigation keeps Overview and Lock in the sidebar on every admin page",
             "Admin shell navigation marks Overview as the current page on the landing page and lists every section there",
@@ -3353,7 +3353,14 @@
             "Admin shell navigation opens the sections as a sheet that closes on navigation and on Lock admin",
             "formatUptime shows the two largest non-zero units",
             "formatUptime shows seconds below one minute and clamps nonsense to zero",
-            "AdminOverview uptime shows the uptime, or a dash when the server does not report it"
+            "AdminOverview uptime shows the uptime, or only Running when the server does not report it",
+            "AdminOverview — what needs attention comes first, each with its fix shows nothing to attend to when everything is in order",
+            "AdminOverview — what needs attention comes first, each with its fix offers Reload when this screen runs another version than the server",
+            "AdminOverview — what needs attention comes first, each with its fix asks to pair the printer from the overview",
+            "AdminOverview — what needs attention comes first, each with its fix warns about the public demo credentials and says how to change them",
+            "AdminOverview — what needs attention comes first, each with its fix points to the page that fixes a missing controller, a failed backup and a failing calendar",
+            "AdminOverview — what needs attention comes first, each with its fix leaves a fact unknown when its answer is not what the page expects",
+            "AdminOverview — what needs attention comes first, each with its fix counts the errors in the log apart from the excerpt, and says when there are more"
           ],
           "tests/client/admin-panel.test.tsx": [
             "AdminPanel renders a landmark region whose aria-labelledby points at its own heading",
