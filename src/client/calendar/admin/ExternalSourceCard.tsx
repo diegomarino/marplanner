@@ -1,4 +1,4 @@
-import { PillToggle } from "@/components/PillToggle";
+import { OnOffSwitch } from "@/components/OnOffSwitch";
 import { useState } from "react";
 import { RefreshCcw, Trash2 } from "lucide-react";
 import type { ExternalSourcePublic, SynchronizationPhase } from "../../../shared";
@@ -90,11 +90,11 @@ export function ExternalSourceCard({
         {errorKey && <ErrorNotice message={t(errorKey)} />}
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <PillToggle
+        <OnOffSwitch
           checked={source.enabled}
-          disabled={busy}
-          onChange={(checked) => onToggle(source.id, checked)}
-          label={t("calendar.admin.enabled")}
+          busy={busy}
+          onCheckedChange={(checked) => onToggle(source.id, checked)}
+          accessibleName={source.name}
         />
         <Button
           type="button"

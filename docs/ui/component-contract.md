@@ -58,6 +58,7 @@ what a call site is allowed to stop implementing:
 | Pill toggle            | an on/off pill; with a caller colour class it draws the coloured pill (muted off, tinted and bordered on) |
 | Checkbox / radio field | label association and grouping semantics                                                                  |
 | Status toggle          | the pressed-state contract                                                                                |
+| On/off switch          | turning one item on or off: `role="switch"`, a state-invariant name and a visible On/Off word             |
 
 **The confirmation dialog carries a scope rule, not just an interface**: it guards the destructive
 direction of a chore toggle only. Completing is one tap; undoing asks. A call site that wraps the

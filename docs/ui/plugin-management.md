@@ -17,7 +17,7 @@ Each of the exact nine manifest entries presents:
 
 - localized name and concise contribution description;
 - the first-party trust label, declared contribution groups, runtime/compatibility requirements, and settings-schema metadata without configured or default values;
-- one toggle button whose visible text is the canonical status label (Active, Inactive, or Needs attention), pressed only when Active, named by the plugin's own label; pressing it activates an inactive or errored plugin and deactivates an active one;
+- one switch, checked only when Active and named by the plugin's own label, with the canonical status label (Active, Inactive, or Needs attention) beside it; switching it activates an inactive or errored plugin and deactivates an active one;
 - a muted (grey) card ground while Inactive; Needs attention keeps the normal ground;
 - an allow-listed safe error message only for `errored`;
 - a transient operation label when `operation` is non-null.

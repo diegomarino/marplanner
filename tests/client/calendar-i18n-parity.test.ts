@@ -107,7 +107,6 @@ describe("calendar-i18n-parity", () => {
       "calendar.admin.providerMicrosoft",
       "calendar.admin.providerApple",
       "calendar.admin.addSource",
-      "calendar.admin.enabled",
       "calendar.admin.syncNow",
       "calendar.admin.deleteSource",
       "calendar.admin.phase.requesting",

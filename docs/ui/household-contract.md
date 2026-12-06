@@ -75,7 +75,7 @@ free one.
 
 Reminders are listed at `/admin/reminders`, one row per rule naming who it applies to (a pill in
 each member's colour, or a neutral "All members" label) and on which days or match text, with an
-Active/Off badge. "Add rule" and the row's edit icon open one dialog; editing can switch
+On/Off switch that saves at once. "Add rule" and the row's edit icon open one dialog; editing can switch
 a rule between all members and specific members. The dialog's choices are pills: kind and
 applies-to as segmented choices, weekdays in the household's week-start order, and for specific
 members a pill in each member's colour with a weekday-pill row beneath it while selected. Deleting
@@ -98,10 +98,10 @@ The ordered capability table is:
 2. `/admin/members` — members
 3. `/admin/routines` — routines and chores
 4. `/admin/reminders` — reminders
-5. `/admin/meals` — Meals: three tabs (local state, no sub-paths). Preview (default): the editable family week grid with origin pills; a cell adds a one-off or, via "Every <weekday>", a recurring entry in an active plan (preselected when exactly one plan pill is selected); a meal opens for content edit or delete, and recurring changes apply every week. Meal plans: each plan lists its recurring entries by weekday with an in-card add form and activate/deactivate. Recipes: search, create, edit, delete with dependent counts.
+5. `/admin/meals` — Meals: three tabs (local state, no sub-paths). Preview (default): the editable family week grid with origin pills; a cell adds a one-off or, via "Every <weekday>", a recurring entry in an active plan (preselected when exactly one plan pill is selected); a meal opens for content edit or delete, and recurring changes apply every week. Meal plans: each plan lists its recurring entries by weekday with an in-card add form and an On/Off switch. Recipes: search, create, edit, delete with dependent counts.
 6. `/admin/daily-messages` — daily messages
 7. `/admin/daily-briefing` — Briefing: three tabs (local state, no sub-paths).
-   - Schedule (default): automatic generation time and auto-print after morning chores (Save enabled when changed); Generate briefings for a chosen date (Generate for all members); a Members table naming each member as their member-colour chip, with the per-member opt-in (its only home), the briefing days summary, the result for the chosen date and Blocks/Briefings shortcuts.
+   - Schedule (default): automatic generation time and auto-print after morning chores (Save enabled when changed); Generate briefings for a chosen date (Generate for all members); a Members table naming each member as their member-colour chip, with the per-member opt-in switch (its only home), the briefing days summary, the result for the chosen date and Blocks/Briefings shortcuts.
    - Blocks and Briefings share one member pill bar: opted-out members are "off" pills that cannot be picked (opt-in lives only in the Schedule members table); opting the selected member out selects the first opted-in member, and with nobody opted in one line points to Schedule with a button that opens it.
    - Blocks: per-member blocks × weekdays matrix in household week-start order, with a "Briefing runs" pause row, an "Every day" column whose per-row button turns the block off on every day (or on every day when it is off on all of them) without touching the pause row, inline block parameters and drag/keyboard reorder of the household block order; "settings changed" notice links to Briefings.
    - Briefings: 30-day history, date, Generate/Regenerate, View PNG, Print to the queue, payload and image states; the paused notice links to Blocks.

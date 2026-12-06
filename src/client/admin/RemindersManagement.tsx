@@ -19,6 +19,7 @@ import {
 } from "../../shared";
 import type { MessageKey } from "@/i18n/messages";
 import { useTranslation } from "@/i18n";
+import { OnOffSwitch } from "@/components/OnOffSwitch";
 import { AdminPanel } from "@/components/AdminPanel";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
@@ -39,7 +40,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 import { NATIVE_SELECT_CLASSES } from "@/lib/recipes";
 
 /* RemindersManagement — the reminders admin page: a list of rules, one add/edit Dialog
@@ -456,27 +456,17 @@ function ReminderRow({
           </p>
           <ReminderWho reminder={reminder} t={t} memberById={memberById} />
         </div>
-        <span
-          className={cn(
-            "rounded-full px-2.5 py-0.5 text-sm font-medium",
-            reminder.active ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
-          )}
-        >
-          {reminder.active ? t("reminders.status.active") : t("reminders.status.off")}
-        </span>
         {isCalendarGated && (
           <Button type="button" variant="link" onClick={() => setShowDryRun((prev) => !prev)}>
             {showDryRun ? t("reminders.dryRun.close") : t("reminders.dryRun.toggleShow")}
           </Button>
         )}
-        <Button
-          type="button"
-          variant="secondary"
+        <OnOffSwitch
+          checked={reminder.active}
+          onCheckedChange={() => onToggleActive()}
+          accessibleName={reminderName(reminder)}
           data-testid={`reminder-toggle-${reminder.id}`}
-          onClick={onToggleActive}
-        >
-          {reminder.active ? t("reminders.action.deactivate") : t("reminders.action.activate")}
-        </Button>
+        />
         <Button
           type="button"
           variant="ghost"

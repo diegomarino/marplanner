@@ -101,8 +101,14 @@ describe("TimeAnnouncementsManagement", () => {
     const eveningRow = await screen.findByTestId("time-announcements-rule-rule-evening");
     expect(morningRow).toHaveTextContent("07:00");
     expect(eveningRow).toHaveTextContent("20:00");
-    expect(eveningRow).toHaveTextContent("Inactive");
-    expect(morningRow).not.toHaveTextContent("Inactive");
+    expect(screen.getByTestId("time-announcements-toggle-rule-evening")).toHaveAttribute(
+      "aria-checked",
+      "false"
+    );
+    expect(screen.getByTestId("time-announcements-toggle-rule-morning")).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
 
     // Server-returned order preserved (no client re-sort): morning before evening in the DOM.
     const rows = screen.getAllByTestId(/^time-announcements-rule-/);
@@ -237,7 +243,10 @@ describe("TimeAnnouncementsManagement", () => {
 
     const row = await screen.findByTestId("time-announcements-rule-rule-morning");
     expect(row).toHaveTextContent("08:00");
-    expect(row).toHaveTextContent("Inactive");
+    expect(screen.getByTestId("time-announcements-toggle-rule-morning")).toHaveAttribute(
+      "aria-checked",
+      "false"
+    );
   });
 
   it("toggles active via a PATCH carrying only the inverted isActive value", async () => {
@@ -263,8 +272,10 @@ describe("TimeAnnouncementsManagement", () => {
     fireEvent.click(screen.getByTestId("time-announcements-toggle-rule-morning"));
 
     await waitFor(() => {
-      const row = screen.getByTestId("time-announcements-rule-rule-morning");
-      expect(row).toHaveTextContent("Inactive");
+      expect(screen.getByTestId("time-announcements-toggle-rule-morning")).toHaveAttribute(
+        "aria-checked",
+        "false"
+      );
     });
   });
 
@@ -490,7 +501,7 @@ describe("TimeAnnouncementsManagement", () => {
     );
   });
 
-  it("inactive rules are dimmed and tagged", async () => {
+  it("inactive rules are dimmed and their switch is off", async () => {
     vi.mocked(globalThis.fetch).mockImplementation(async () =>
       jsonResponse([RULE_MORNING, RULE_EVENING_INACTIVE])
     );
@@ -500,7 +511,11 @@ describe("TimeAnnouncementsManagement", () => {
 
     expect(within(evening).getByText("20:00").className).toContain("opacity-60");
     expect(within(morning).getByText("07:00").className).not.toContain("opacity-60");
-    expect(evening).toHaveTextContent("Inactive");
+    expect(within(evening).getByRole("switch", { name: "20:00" })).toHaveAttribute(
+      "aria-checked",
+      "false"
+    );
+    expect(evening).toHaveTextContent("Off");
   });
 
   it("weekday circles show initials and on/off state", async () => {

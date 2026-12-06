@@ -66,10 +66,8 @@ describe("reminders-i18n-parity", () => {
     expect(messages.en["reminders.management.title"]).toBe("Reminders");
     expect(messages.en["reminders.action.addRule"]).toBe("Add rule");
     expect(messages.en["reminders.management.retry"]).toBe("Retry");
-    expect(messages.en["reminders.status.off"]).toBe("Off");
     expect(messages.es["reminders.action.addRule"]).toBe("Añadir regla");
     expect(messages.es["reminders.management.retry"]).toBe("Reintentar");
-    expect(messages.es["reminders.status.off"]).toBe("Apagado");
     expect(messages.en["reminders.management.description"]).toBe(
       "Author scheduled reminders — apply to all members on shared weekdays, or target specific members on their own weekdays via the assignment matrix."
     );
@@ -87,9 +85,6 @@ describe("reminders-i18n-parity", () => {
     expect(messages.en["reminders.action.cancel"]).toBe("Cancel");
     expect(messages.en["reminders.action.delete"]).toBe("Delete");
     expect(messages.en["reminders.action.deleteConfirm"]).toBe("Delete this reminder?");
-    expect(messages.en["reminders.action.activate"]).toBe("Activate");
-    expect(messages.en["reminders.action.deactivate"]).toBe("Deactivate");
-    expect(messages.en["reminders.status.active"]).toBe("Active");
     expect(messages.en["reminders.status.inactive"]).toBe("Inactive");
     expect(messages.en["reminders.weekday.mon"]).toBe("Mon");
     expect(messages.en["reminders.weekday.tue"]).toBe("Tue");
@@ -133,9 +128,6 @@ describe("reminders-i18n-parity", () => {
     expect(messages.es["reminders.action.cancel"]).toBe("Cancelar");
     expect(messages.es["reminders.action.delete"]).toBe("Eliminar");
     expect(messages.es["reminders.action.deleteConfirm"]).toBe("¿Eliminar este recordatorio?");
-    expect(messages.es["reminders.action.activate"]).toBe("Activar");
-    expect(messages.es["reminders.action.deactivate"]).toBe("Desactivar");
-    expect(messages.es["reminders.status.active"]).toBe("Activo");
     expect(messages.es["reminders.status.inactive"]).toBe("Inactivo");
     expect(messages.es["reminders.weekday.mon"]).toBe("Lun");
     expect(messages.es["reminders.weekday.tue"]).toBe("Mar");

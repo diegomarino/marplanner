@@ -1,3 +1,4 @@
+import { OnOffSwitch } from "@/components/OnOffSwitch";
 import { Textarea } from "@/components/ui/textarea";
 import { useState, useEffect, useRef } from "react";
 import { authFetch } from "@/lib/credential";
@@ -25,7 +26,6 @@ import { ErrorNotice } from "@/components/ErrorNotice";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { CheckboxField } from "@/components/CheckboxField";
 import { RadioField } from "@/components/RadioField";
-import { StatusToggle } from "@/components/StatusToggle";
 import { Field } from "@/components/Field";
 import { WeekdayPicker, weekdayDisplayOrder, type WeekdayLabels } from "@/components/WeekdayPicker";
 import { Button } from "@/components/ui/button";
@@ -1042,20 +1042,10 @@ function MealPlanCard({
               {t("meals.action.edit")}
             </Button>
           )}
-          <StatusToggle
-            pressed={plan.active}
-            label={
-              plan.active ? t("meals.plan.action.deactivate") : t("meals.plan.action.activate")
-            }
-            // (doctrine settled by the): `aria-pressed` already carries
-            // the state, so appending it to the name (the MEDIUM-b shape this replaces)
-            // announces it twice and re-announces the whole name on every toggle. `plan.name`
-            // alone is ALREADY state-invariant — mirrors ChoresBoard's own `chore.name` call site
-            // (StatusToggle.tsx's doc comment names both as the same pattern) — while the visible
-            // `label` above stays action-shaped for sighted users; that combination is what
-            // satisfies both the ARIA toggle-button pattern and WCAG 2.5.3 Label-in-Name.
+          <OnOffSwitch
+            checked={plan.active}
             accessibleName={plan.name}
-            onPress={() => void onToggleActive()}
+            onCheckedChange={() => void onToggleActive()}
           />
         </div>
       </div>

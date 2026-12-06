@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
+import { OnOffSwitch } from "@/components/OnOffSwitch";
 import { ErrorNotice } from "@/components/ErrorNotice";
-import { StatusToggle } from "@/components/StatusToggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useT } from "@/i18n";
@@ -125,9 +125,9 @@ function CatalogRow({ plugin }: { plugin: PluginCatalogEntry }) {
           <CardDescription className="wrap-anywhere">{t(copy.description)}</CardDescription>
         </div>
         <div ref={actionBoxRef} className="flex flex-col items-start gap-2 sm:items-end">
-          <StatusToggle
-            pressed={plugin.state === "active"}
-            label={
+          <OnOffSwitch
+            checked={plugin.state === "active"}
+            stateLabel={
               <span data-testid={`plugin-state-${plugin.id}`}>
                 {t(`plugins.state.${plugin.state}`)}
               </span>
@@ -135,7 +135,7 @@ function CatalogRow({ plugin }: { plugin: PluginCatalogEntry }) {
             accessibleName={label}
             busy={busy}
             aria-describedby={busy ? operationMessageId : undefined}
-            onPress={() => void transition(plugin.id, action)}
+            onCheckedChange={() => void transition(plugin.id, action)}
           />
           {busy && (
             <span

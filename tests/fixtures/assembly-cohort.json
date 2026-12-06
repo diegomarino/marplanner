@@ -3940,6 +3940,7 @@
             "scales the localized built-in dialog close in both densities and closes the portal",
             "closes the dialog from a caller-supplied DialogClose action",
             "switches tabs from a press or the arrow keys and keeps triggers at the active density",
+            "toggles a switch, names it by its item and keeps it at the active density",
             "renders every interactive primitive in the density census and exposes new omissions"
           ],
           "tests/client/foundation-settings.test.tsx": [
@@ -4067,8 +4068,8 @@
             "MealsManagement — adopts the AdminPanel L2 frame (M20, independent review on PR #760; heading half retrofitted by c) wraps the surface in a landmark region labelled by its own title, with a heading of the same name",
             "MealsManagement — accessible names (MEDIUM-b, MEDIUM-c) gives the recurring-entry weekday radios their own accessible group name",
             "MealsManagement — accessible names (MEDIUM-b, MEDIUM-c) gives the recipe-create slots fieldset its accessible group name",
-            "MealsManagement — MealPlanCard's StatusToggle accessible name is state-invariant (#781) gives an active plan's toggle just its name as the accessible name, action-shaped visible text, and aria-pressed=true",
-            "MealsManagement — MealPlanCard's StatusToggle accessible name is state-invariant (#781) gives an inactive plan's toggle just its OWN name — not appended with a state word — action-shaped visible text, and aria-pressed=false",
+            "MealsManagement — a plan card's switch has a state-invariant name (#781) names an active plan's switch by the plan alone and reports it checked",
+            "MealsManagement — a plan card's switch has a state-invariant name (#781) names an inactive plan's switch by its own name, without a state word, and reports it unchecked",
             "MealsManagement — each plan card contains its recurring entries lists a plan's entries without a toggle, grouped by weekday",
             "MealsManagement — each plan card contains its recurring entries orders weekday groups and slots inside the card (week-start order, then slot order)",
             "MealsManagement — each plan card contains its recurring entries shows the inactive hint on an inactive plan only",
@@ -4077,6 +4078,7 @@
             "MealsManagement — writes keep the week grid and plan cards coherent shows a failed week-grid write inside the dialog, not as a page error",
             "MealsManagement — writes keep the week grid and plan cards coherent keeps an entry edit open in one plan card while another card adds a recurring entry",
             "MealsManagement — writes keep the week grid and plan cards coherent shows a failed recurring add inside its plan card, next to the form",
+            "MealsManagement — tabs and origins searches recipes by the trimmed text and lists all of them again when the search is cleared",
             "MealsManagement — tabs and origins opens on Preview and switches tabs without losing an open edit",
             "MealsManagement — tabs and origins preselects the only selected plan pill when adding from a cell",
             "MealsManagement — tabs and origins adds a one-off by default when the One-off pill is selected",
@@ -4877,7 +4879,7 @@
             "TimeAnnouncementsManagement a failed load shows the error and a Retry that reloads",
             "TimeAnnouncementsManagement Cancel closes the dialog without any write",
             "TimeAnnouncementsManagement shows the selected voice name, or a no-voice hint",
-            "TimeAnnouncementsManagement inactive rules are dimmed and tagged",
+            "TimeAnnouncementsManagement inactive rules are dimmed and their switch is off",
             "TimeAnnouncementsManagement weekday circles show initials and on/off state",
             "TimeAnnouncementsManagement weekday circles follow a Sunday-first household week",
             "TimeAnnouncementsManagement closing is blocked while a save is in flight",
@@ -6345,7 +6347,7 @@
           "lines": 354,
           "statements": 403,
           "functions": 138,
-          "branches": 204
+          "branches": 202
         },
         "minimumRates": {
           "lines": 81.07,
@@ -11603,6 +11605,36 @@
           "statements": 100,
           "functions": 100,
           "branches": 87.5
+        }
+      },
+      "src/client/components/ui/switch.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 1,
+          "statements": 1,
+          "functions": 1,
+          "branches": 0
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
+        }
+      },
+      "src/client/components/OnOffSwitch.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 2,
+          "statements": 2,
+          "functions": 1,
+          "branches": 12
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
         }
       }
     }

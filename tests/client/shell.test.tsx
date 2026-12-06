@@ -302,11 +302,11 @@ describe("Shell — unprovisioned gate", () => {
     });
 
     render(<Shell />);
-    const deactivate = await screen.findByRole("button", { name: "Printing", pressed: true });
+    const deactivate = await screen.findByRole("switch", { name: "Printing", checked: true });
     vi.stubEnv("VITE_DEV_BYPASS_ADMIN_PIN", "0");
     fireEvent.click(deactivate);
 
-    await screen.findByRole("button", { name: "Printing", pressed: false });
+    await screen.findByRole("switch", { name: "Printing", checked: false });
     expect(screen.queryByTestId("admin-affordance")).not.toBeInTheDocument();
     expect(screen.getByTestId("plugin-catalog")).toBeInTheDocument();
   });

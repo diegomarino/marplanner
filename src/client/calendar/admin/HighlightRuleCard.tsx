@@ -1,4 +1,4 @@
-import { PillToggle } from "@/components/PillToggle";
+import { OnOffSwitch } from "@/components/OnOffSwitch";
 import { useState, type CSSProperties } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -54,11 +54,11 @@ export function HighlightRuleCard({
         <p className="min-w-0 flex-1 font-medium break-words">
           {rule.emoji} {rule.keywords.join(", ")}
         </p>
-        <PillToggle
+        <OnOffSwitch
           checked={rule.enabled}
-          disabled={busy}
-          onChange={(checked) => onToggle(rule.id, checked)}
-          label={t("calendar.admin.enabled")}
+          busy={busy}
+          onCheckedChange={(checked) => onToggle(rule.id, checked)}
+          accessibleName={`${rule.emoji} ${rule.keywords.join(", ")}`}
         />
         <Button
           type="button"
