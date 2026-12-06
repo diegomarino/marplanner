@@ -258,7 +258,7 @@ export function TimeAnnouncementsManagement() {
         loadFailed ? undefined : (
           <Button type="button" data-testid="time-announcements-create" onClick={openCreate}>
             <Plus aria-hidden="true" />
-            {t("timeAnnouncements.management.create")}
+            {t("timeAnnouncements.management.add")}
           </Button>
         )
       }
@@ -311,7 +311,7 @@ export function TimeAnnouncementsManagement() {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="text-destructive hover:text-destructive/80"
+                    className="text-muted-foreground hover:text-destructive"
                     aria-label={`${t("timeAnnouncements.management.delete")} ${rule.time}`}
                     data-testid={`time-announcements-delete-${rule.id}`}
                     onClick={() => setDeleteId(rule.id)}

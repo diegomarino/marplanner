@@ -689,7 +689,7 @@ export function CalendarView() {
               }}
             >
               <Plus />
-              {t("calendar.newEvent")}
+              {t("calendar.addEvent")}
             </Button>
             <Button
               type="button"

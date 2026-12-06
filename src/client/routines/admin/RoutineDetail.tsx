@@ -105,7 +105,6 @@ export function RoutineDetail({
           <Button
             variant="ghost"
             size="sm"
-            className="text-destructive"
             onClick={() => setConfirmDelete(true)}
             data-testid="routine-delete"
           >

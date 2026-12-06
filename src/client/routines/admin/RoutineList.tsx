@@ -36,7 +36,7 @@ export function RoutineList({
         </h3>
         <Button size="sm" onClick={onNew} data-testid="routines-new">
           <Plus aria-hidden="true" />
-          {t("routines.admin.new")}
+          {t("routines.admin.add")}
         </Button>
       </div>
       {groups.length === 0 ? (

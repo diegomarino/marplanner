@@ -285,7 +285,7 @@ describe("MealsManagement — view refresh coherence (rework #448)", () => {
     await openTab("Recipes");
     fireEvent.click(within(recipeCard("Old Recipe")).getByRole("button", { name: "Delete" }));
     // Recipe delete confirms through the shared ConfirmDialog — click its confirm button.
-    const deleteDialog = await screen.findByRole("dialog");
+    const deleteDialog = await screen.findByRole("alertdialog");
     fireEvent.click(within(deleteDialog).getByRole("button", { name: "Delete" }));
 
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
@@ -351,7 +351,7 @@ describe("MealsManagement — view refresh coherence (rework #448)", () => {
     // otherwise "look" different without disappearing, masking the real defect.)
     await openTab("Recipes");
     fireEvent.click(within(recipeCard("Old Recipe")).getByRole("button", { name: "Delete" }));
-    const deleteDialog = await screen.findByRole("dialog");
+    const deleteDialog = await screen.findByRole("alertdialog");
     fireEvent.click(within(deleteDialog).getByRole("button", { name: "Delete" }));
 
     await waitFor(() => {

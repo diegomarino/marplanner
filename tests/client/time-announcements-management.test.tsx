@@ -300,7 +300,7 @@ describe("TimeAnnouncementsManagement", () => {
     await screen.findByTestId("time-announcements-rule-rule-morning");
 
     fireEvent.click(screen.getByTestId("time-announcements-delete-rule-morning"));
-    const dialog = await screen.findByRole("dialog", { name: "Delete announcement" });
+    const dialog = await screen.findByRole("alertdialog", { name: "Delete announcement" });
     expect(dialog).toHaveTextContent("Delete this time announcement rule?");
     fireEvent.click(screen.getByTestId("time-announcements-delete-confirm"));
 
@@ -330,7 +330,7 @@ describe("TimeAnnouncementsManagement", () => {
     await screen.findByTestId("time-announcements-rule-rule-morning");
 
     fireEvent.click(screen.getByTestId("time-announcements-delete-rule-morning"));
-    const dialog = await screen.findByRole("dialog", { name: "Delete announcement" });
+    const dialog = await screen.findByRole("alertdialog", { name: "Delete announcement" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
 
     await waitFor(() =>
@@ -593,7 +593,9 @@ it.each(["en", "es"] as const)(
     );
     try {
       renderManagement();
-      await screen.findByRole("button", { name: language === "es" ? "Crear" : "Create" });
+      await screen.findByRole("button", {
+        name: language === "es" ? "Añadir aviso" : "Add announcement",
+      });
       fireEvent.click(screen.getByTestId("time-announcements-create"));
       fireEvent.change(screen.getByTestId("time-announcements-time-input"), {
         target: { value: "07:00" },

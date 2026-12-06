@@ -650,7 +650,7 @@ describe("CalendarView — New Event dialog", () => {
 
     await screen.findByTestId("calendar-event-row");
     fireEvent.click(screen.getByTestId("calendar-create-btn"));
-    const dialog = within(await screen.findByRole("dialog", { name: "New Event" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "New event" }));
     fireEvent.change(screen.getByTestId("calendar-create-title-input"), {
       target: { value: "Swimming" },
     });
@@ -797,7 +797,7 @@ describe("CalendarView — timed events and saved details", () => {
     await screen.findByTestId("calendar-event-row");
 
     fireEvent.click(screen.getByTestId("calendar-create-btn"));
-    const dialog = within(await screen.findByRole("dialog", { name: "New Event" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "New event" }));
     fireEvent.change(dialog.getByTestId("calendar-create-title-input"), {
       target: { value: "Match" },
     });
@@ -887,7 +887,7 @@ describe("CalendarView — timed events and saved details", () => {
     await screen.findByTestId("calendar-event-row");
 
     fireEvent.click(screen.getByTestId("calendar-create-btn"));
-    const dialog = within(await screen.findByRole("dialog", { name: "New Event" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "New event" }));
     fireEvent.change(dialog.getByTestId("calendar-create-title-input"), {
       target: { value: "Swim" },
     });
@@ -898,7 +898,7 @@ describe("CalendarView — timed events and saved details", () => {
     fireEvent.click(dialog.getByTestId("calendar-create-submit"));
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Failed to update assignment.");
-    expect(screen.queryByRole("dialog", { name: "New Event" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "New event" })).not.toBeInTheDocument();
   });
 });
 

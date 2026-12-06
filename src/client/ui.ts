@@ -1,4 +1,5 @@
 /** Shared UI entrypoint. Read COMPONENTS.md and the component contract before adding a pattern. */
+export * from "./components/ui/alert-dialog";
 export * from "./components/ui/button";
 export * from "./components/ui/card";
 export * from "./components/ui/dialog";

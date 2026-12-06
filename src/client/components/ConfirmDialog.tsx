@@ -1,15 +1,19 @@
 import { useRef } from "react";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { buttonVariants } from "@/components/ui/button";
 
-/** L2 composed component (FR-005/FR-008 — wiring and accessibility).
+/** L2 composed component (FR-005/FR-008 — wiring and accessibility), built on the shadcn
+ * `alert-dialog` primitive: `role="alertdialog"`, focus starts on Cancel, and a tap outside
+ * does not dismiss it.
  * * Wiring:* coordinates focus trapping, portal behavior, and the Escape/confirm keyboard
  * contract. Radix mounts the portal to `document.body`, outside the surface that opened it, so
  * density styling must apply there too. Callers would otherwise assemble this behavior from
@@ -78,10 +82,8 @@ export function ConfirmDialog({
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        showCloseButton={false}
-        closeLabel={cancelLabel}
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent
         onOpenAutoFocus={() => {
           returnFocusRef.current =
             document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -93,33 +95,22 @@ export function ConfirmDialog({
           }
         }}
       >
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          {description && <DialogDescription>{description}</DialogDescription>}
-        </DialogHeader>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          {description && <AlertDialogDescription>{description}</AlertDialogDescription>}
+        </AlertDialogHeader>
         {/* The grid `gap-4` leaves 16px above the buttons; `mt-2` adds the 8px that makes it 24px. */}
-        <DialogFooter className="mt-2">
-          <Button
-            type="button"
-            variant="outline"
-            data-testid={cancelTestId}
-            onClick={() => onOpenChange(false)}
-          >
-            {cancelLabel}
-          </Button>
-          <Button
-            type="button"
-            variant={destructive ? "destructive" : "default"}
+        <AlertDialogFooter className="mt-2">
+          <AlertDialogCancel data-testid={cancelTestId}>{cancelLabel}</AlertDialogCancel>
+          <AlertDialogAction
+            className={destructive ? undefined : buttonVariants({ variant: "default" })}
             data-testid={confirmTestId}
-            onClick={() => {
-              onConfirm();
-              onOpenChange(false);
-            }}
+            onClick={() => onConfirm()}
           >
             {confirmLabel}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

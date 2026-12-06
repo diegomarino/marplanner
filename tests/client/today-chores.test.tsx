@@ -343,7 +343,7 @@ describe("TodayChores behavior", () => {
     expect(screen.getByTestId("today-chore-icon-ari-read")).toHaveClass("line-through");
     fireEvent.click(screen.getByTestId("today-chore-toggle-ari-read"));
 
-    expect(screen.getByRole("dialog")).toHaveTextContent("Undo this chore?");
+    expect(screen.getByRole("alertdialog")).toHaveTextContent("Undo this chore?");
     expect(
       (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls.filter(
         ([input, init]) => String(input).includes("/completions") && init?.method === "DELETE"

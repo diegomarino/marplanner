@@ -268,7 +268,7 @@ describe("RemindersManagement — kiosk density (SC-001, SC-002, SC-003, SC-009)
       const card = await screen.findByTestId("reminder-r1");
 
       fireEvent.click(within(card).getByRole("button", { name: /^Delete/ }));
-      await screen.findByRole("dialog");
+      await screen.findByRole("alertdialog");
 
       // Asserted over document.body — the one shape that reaches a control Radix mounted
       // outside `card`'s own DOM subtree.
@@ -413,7 +413,7 @@ describe("RemindersManagement — deleting a reminder opens a themed ConfirmDial
 
     const card = await screen.findByTestId("reminder-r1");
     fireEvent.click(within(card).getByRole("button", { name: /^Delete/ }));
-    const dialog = await screen.findByRole("dialog");
+    const dialog = await screen.findByRole("alertdialog");
     expect(dialog).toHaveTextContent("Delete this reminder?");
 
     // Cancel first — no DELETE must have fired.
@@ -427,7 +427,7 @@ describe("RemindersManagement — deleting a reminder opens a themed ConfirmDial
 
     // Now confirm.
     fireEvent.click(within(card).getByRole("button", { name: /^Delete/ }));
-    await screen.findByRole("dialog");
+    await screen.findByRole("alertdialog");
     fireEvent.click(screen.getByTestId("reminder-delete-confirm-r1"));
 
     await waitFor(() => {

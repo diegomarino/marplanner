@@ -47,7 +47,7 @@ describe("ConfirmDialog", () => {
         onConfirm={() => {}}
       />
     );
-    const dialog = screen.getByRole("dialog");
+    const dialog = screen.getByRole("alertdialog");
     expect(dialog).toHaveTextContent("Undo this completed chore?");
     expect(dialog).toHaveTextContent("This clears today's completion for this chore.");
     expect(screen.getByRole("button", { name: "Undo" })).toBeInTheDocument();
@@ -172,7 +172,7 @@ describe("ConfirmDialog + StatusToggle — DP2/FR-008 one-direction guard", () =
     expect(toggle).toHaveAttribute("aria-pressed", "true");
 
     fireEvent.click(toggle); // attempt to un-complete — must be guarded
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
     // Still completed — the dialog intercepted the transition, it did not happen yet.
     expect(toggle).toHaveAttribute("aria-pressed", "true");
 
@@ -204,7 +204,7 @@ describe("ConfirmDialog — focus returns to the control that opened it on close
     fireEvent.click(toggle); // complete
     toggle.focus();
     fireEvent.click(toggle); // attempt undo -> dialog opens
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
 

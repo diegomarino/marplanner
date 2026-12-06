@@ -141,7 +141,7 @@ describe("Admin Calendar sources", () => {
     await waitFor(() => expect(calls.some((call) => call.startsWith("PATCH "))).toBe(true));
     expect(calls.some((call) => call.startsWith("DELETE "))).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Delete source" }));
-    expect(screen.getByRole("dialog", { name: "Delete School?" })).toBeInTheDocument();
+    expect(screen.getByRole("alertdialog", { name: "Delete School?" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(calls.some((call) => call.startsWith("DELETE "))).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Delete source" }));
@@ -159,7 +159,7 @@ describe("Admin Calendar sources", () => {
     );
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: "Delete source" }));
-    expect(screen.getByRole("dialog")).toHaveAccessibleName(`Delete ${name}?`);
+    expect(screen.getByRole("alertdialog")).toHaveAccessibleName(`Delete ${name}?`);
   });
 
   it("polls only active phases and refreshes Calendar events after success", async () => {
@@ -370,7 +370,7 @@ describe("Admin Calendar highlights", () => {
     const deleteButton = within(row).getByRole("button", { name: "Delete rule" });
     deleteButton.focus();
     fireEvent.click(deleteButton);
-    expect(screen.getByRole("dialog", { name: "Delete ⚽ rule?" })).toBeInTheDocument();
+    expect(screen.getByRole("alertdialog", { name: "Delete ⚽ rule?" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(deleteButton).toHaveFocus());
     expect(calls.some((call) => call.method === "DELETE")).toBe(false);
