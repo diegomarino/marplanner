@@ -1,5 +1,5 @@
 import { LocalizedApiError, responseMessage as readResponseMessage } from "@/lib/api-error";
-import { Loader2 } from "lucide-react";
+import { Loader2, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { authFetch } from "@/lib/credential";
 import { useHouseholdSettings } from "@/lib/householdSettings";
@@ -44,10 +44,9 @@ import { browserTimezone } from "@/lib/household-date";
 /* (token dialect, FR-009): migrated to the shared L2 */
 /* components — AdminPage for the page frame, ErrorNotice */
 /* for every error/refusal surface (SC-011: the ONE way a migrated */
-/* surface announces an error), Field for the two labelled inputs */
-/* (the restore-confirm typed input and the upload file input, the */
-/* latter closing this file's one accessible-names-baseline row, */
-/* /). */
+/* surface announces an error), Field for the restore-confirm typed */
+/* input. The upload file input is hidden behind a styled button and */
+/* named by its own aria-label. */
 /* */
 /* Restore keeps the stronger BACKUPS-AC-01 typed-exact-filename */
 /* confirmation. adds ConfirmDialog to deletion so the */
@@ -669,16 +668,29 @@ export function BackupsManagement() {
         <p className="text-muted-foreground mb-2 text-control">
           {t("backups.management.uploadDropHint")}
         </p>
-        <Field label={t("backups.management.uploadFileLabel")}>
-          <Input
-            ref={fileInputRef}
-            type="file"
-            accept=".db"
-            disabled={uploading}
-            data-testid="backups-upload-input"
-            onChange={(event) => void uploadBackupFile(event.target.files?.[0])}
-          />
-        </Field>
+        {/* The browser's own file control would show its own words ("Choose File / No file
+            chosen") in its own language; a styled button opens the same picker (pattern
+            contract K-7). */}
+        <Input
+          ref={fileInputRef}
+          type="file"
+          accept=".db"
+          hidden
+          aria-label={t("backups.management.uploadFileLabel")}
+          disabled={uploading}
+          data-testid="backups-upload-input"
+          onChange={(event) => void uploadBackupFile(event.target.files?.[0])}
+        />
+        <Button
+          type="button"
+          variant="outline"
+          disabled={uploading}
+          data-testid="backups-upload-choose"
+          onClick={() => fileInputRef.current?.click()}
+        >
+          <Upload aria-hidden="true" />
+          {t("backups.management.chooseFile")}
+        </Button>
         {uploading && (
           <p className="text-muted-foreground mt-2 text-control" role="status" aria-live="polite">
             {interpolate(t("backups.management.uploadingFile"), { filename: uploadingName })}

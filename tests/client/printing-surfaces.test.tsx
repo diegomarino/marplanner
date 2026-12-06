@@ -207,13 +207,13 @@ describe("PrintingManagement — kiosk density across every reachable state (SC-
 
     try {
       renderManagement();
-      await screen.findByTestId("printer-paper-width");
+      await screen.findByTestId("printer-paper-width-576");
       await flushMicrotasks();
 
-      // 2 tabs, plugin link, auto-print link, paper width, name, device id, service UUID,
-      // characteristic UUID (no session provider, so no Pair button; the save bar shows only
-      // after a change).
-      expect(countInteractiveControls(document.body)).toBe(9);
+      // 2 tabs, plugin link, auto-print link, the 58 mm / 80 mm paper width pills, name, device
+      // id, service UUID, characteristic UUID (no session provider, so no Pair button; the save
+      // bar shows only after a change).
+      expect(countInteractiveControls(document.body)).toBe(10);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
     } finally {
       uninject();

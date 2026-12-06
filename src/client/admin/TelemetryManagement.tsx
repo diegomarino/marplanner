@@ -1,13 +1,23 @@
 import { LocalizedApiError, responseMessage } from "@/lib/api-error";
 import { useEffect, useRef, useState } from "react";
 import { authFetch } from "@/lib/credential";
-import { useT } from "@/i18n";
+import { useTranslation } from "@/i18n";
+import type { MessageKey } from "@/i18n/messages";
 import { AdminPage } from "@/components/AdminPage";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Field } from "@/components/Field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { NATIVE_SELECT_CLASSES } from "@/lib/recipes";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { formatInstant } from "@/lib/dates";
+import { householdWallTimeToInstant, householdZoneOrBrowser } from "@/lib/household-date";
+import { useHouseholdSettings } from "@/lib/householdSettings";
 import type { ClientLogLevel, ClientLogPage, ClientLogRow } from "../../shared";
 
 /* ------------------------------------------------------------------ */
@@ -50,8 +60,18 @@ interface Filters {
 
 const EMPTY_FILTERS: Filters = { level: "", component: "", from: "", to: "" };
 
+/** Level choices; the select needs a value for "every level". */
+const ALL_LEVELS = "all";
+const LEVELS: { value: ClientLogLevel; label: MessageKey }[] = [
+  { value: "debug", label: "telemetry.management.levelDebug" },
+  { value: "info", label: "telemetry.management.levelInfo" },
+  { value: "warn", label: "telemetry.management.levelWarn" },
+  { value: "error", label: "telemetry.management.levelError" },
+];
+
 export function TelemetryManagement() {
-  const t = useT();
+  const { t, language } = useTranslation();
+  const timezone = householdZoneOrBrowser(useHouseholdSettings().timezone);
 
   // Draft filter inputs — live as the admin types/selects, NOT yet applied to any fetch.
   const [level, setLevel] = useState<ClientLogLevel | "">("");
@@ -89,8 +109,11 @@ export function TelemetryManagement() {
     const params = new URLSearchParams();
     if (filters.level) params.set("level", filters.level);
     if (filters.component.trim()) params.set("component", filters.component.trim());
-    if (filters.from.trim()) params.set("from", filters.from.trim());
-    if (filters.to.trim()) params.set("to", filters.to.trim());
+    // The pickers hold household wall-clock times; the API filters on received-at epoch ms.
+    const from = householdWallTimeToInstant(filters.from, timezone);
+    const to = householdWallTimeToInstant(filters.to, timezone);
+    if (from !== null) params.set("from", String(from));
+    if (to !== null) params.set("to", String(to));
     if (cursor) params.set("cursor", cursor);
     return params;
   }
@@ -176,20 +199,24 @@ export function TelemetryManagement() {
       <ErrorNotice message={error} />
 
       <div className="bg-card flex flex-wrap items-end gap-3 rounded-lg p-4 shadow">
-        <Field label={t("telemetry.management.levelLabel")}>
-          <select
-            value={level}
-            data-testid="telemetry-filter-level"
-            onChange={(event) => setLevel(event.target.value as ClientLogLevel | "")}
-            className={NATIVE_SELECT_CLASSES}
-          >
-            <option value="">{t("telemetry.management.levelAll")}</option>
-            <option value="debug">{t("telemetry.management.levelDebug")}</option>
-            <option value="info">{t("telemetry.management.levelInfo")}</option>
-            <option value="warn">{t("telemetry.management.levelWarn")}</option>
-            <option value="error">{t("telemetry.management.levelError")}</option>
-          </select>
-        </Field>
+        <Select
+          value={level || ALL_LEVELS}
+          onValueChange={(value) => setLevel(value === ALL_LEVELS ? "" : (value as ClientLogLevel))}
+        >
+          <Field label={t("telemetry.management.levelLabel")}>
+            <SelectTrigger data-testid="telemetry-filter-level" className="w-44">
+              <SelectValue />
+            </SelectTrigger>
+          </Field>
+          <SelectContent>
+            <SelectItem value={ALL_LEVELS}>{t("telemetry.management.levelAll")}</SelectItem>
+            {LEVELS.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {t(option.label)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Field label={t("telemetry.management.componentLabel")}>
           <Input
             type="text"
@@ -201,7 +228,7 @@ export function TelemetryManagement() {
         </Field>
         <Field label={t("telemetry.management.fromLabel")}>
           <Input
-            type="number"
+            type="datetime-local"
             value={from}
             data-testid="telemetry-filter-from"
             onChange={(event) => setFrom(event.target.value)}
@@ -209,7 +236,7 @@ export function TelemetryManagement() {
         </Field>
         <Field label={t("telemetry.management.toLabel")}>
           <Input
-            type="number"
+            type="datetime-local"
             value={to}
             data-testid="telemetry-filter-to"
             onChange={(event) => setTo(event.target.value)}
@@ -225,7 +252,13 @@ export function TelemetryManagement() {
         </Button>
       </div>
 
-      <Button type="button" disabled={busy} onClick={showSubscriberFailures}>
+      <Button
+        type="button"
+        variant="outline"
+        className="self-start"
+        disabled={busy}
+        onClick={showSubscriberFailures}
+      >
         {t("telemetry.management.subscriberFailures")}
       </Button>
 
@@ -250,7 +283,11 @@ export function TelemetryManagement() {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.id} className="border-b" data-testid={`telemetry-row-${row.id}`}>
-                  <td className="p-2 align-top">{row.receivedAt}</td>
+                  <td className="p-2 align-top whitespace-nowrap">
+                    <time dateTime={new Date(row.receivedAt).toISOString()}>
+                      {formatInstant(row.receivedAt, language, timezone, "dateTime")}
+                    </time>
+                  </td>
                   <td className="p-2 align-top">{row.level}</td>
                   <td className="p-2 align-top">{row.component}</td>
                   <td className="p-2 align-top" data-testid={`telemetry-row-message-${row.id}`}>

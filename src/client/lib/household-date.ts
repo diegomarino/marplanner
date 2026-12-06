@@ -33,6 +33,8 @@ export function todayInHouseholdTimezone(timezone: string | null | undefined): s
   );
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 function wallClockParts(now: Date, timezone: string | null | undefined): Record<string, string> {
   return Object.fromEntries(
     new Intl.DateTimeFormat("en-CA", {
@@ -59,4 +61,38 @@ export function householdMinutesOfDay(timezone: string, now: Date = new Date()):
 export function householdHourKey(nowMs: number, timezone: string | null | undefined): string {
   const parts = wallClockParts(new Date(nowMs), timezone);
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}`;
+}
+
+/** The instant a household wall-clock time (`YYYY-MM-DDTHH:mm`, as a `datetime-local` input
+ * gives it) names in the household `timezone`, or null for anything else. When the clocks go
+ * back and the time happens twice, the earlier instant is used; when they go forward and the time
+ * never happens, it moves forward by the gap (02:30 in a skipped hour becomes 03:30). */
+export function householdWallTimeToInstant(value: string, timezone: string): number | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+  if (!match) return null;
+  const [, year, month, day, hour, minute] = match.map(Number);
+  const wall = Date.UTC(year, month - 1, day, hour, minute);
+  // The zone's offset at a moment: what its wall clock reads, taken as UTC, minus the moment.
+  const offsetAt = (instant: number) => {
+    const parts = wallClockParts(new Date(instant), timezone);
+    return (
+      Date.UTC(
+        Number(parts.year),
+        Number(parts.month) - 1,
+        Number(parts.day),
+        Number(parts.hour),
+        Number(parts.minute)
+      ) - instant
+    );
+  };
+  // A day either side of the wanted time lies outside any clock change, so these are the offsets
+  // in force before and after it.
+  const before = offsetAt(wall - DAY_MS);
+  const after = offsetAt(wall + DAY_MS);
+  const matching = [wall - before, wall - after].filter(
+    (instant) => instant + offsetAt(instant) === wall
+  );
+  // Twice (clocks went back): the earlier. Never (clocks went forward): the pre-change offset,
+  // whose instant reads the wanted time plus the gap.
+  return matching.length > 0 ? Math.min(...matching) : wall - before;
 }

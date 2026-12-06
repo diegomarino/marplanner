@@ -82,7 +82,7 @@ test("database recovery journey uses the existing Backups UI without a product r
     await openAdminSection(page, "admin-nav-backups");
     await expect(page.getByTestId("backups-management")).toBeVisible();
     await expect(page.getByTestId("backups-snapshot-now")).toBeVisible();
-    await expect(page.getByTestId("backups-upload-input")).toBeVisible();
+    await expect(page.getByTestId("backups-upload-choose")).toBeVisible();
 
     // List + snapshot: the only snapshot used for restoration is made through the UI.
     await page.getByTestId("backups-snapshot-now").click();
@@ -94,7 +94,12 @@ test("database recovery journey uses the existing Backups UI without a product r
     await page.getByTestId(`backups-download-${snapshot.filename}`).click();
     expect((await download).suggestedFilename()).toBe(snapshot.filename);
 
-    await page.getByTestId("backups-upload-input").setInputFiles({
+    // The styled "Choose file" button opens the browser's file picker.
+    const chooser = page.waitForEvent("filechooser");
+    await page.getByTestId("backups-upload-choose").click();
+    await (
+      await chooser
+    ).setFiles({
       name: "recovery-journey-upload.db",
       mimeType: "application/x-sqlite3",
       buffer: readFileSync(join(dataDirectory, "marplanner.db")),

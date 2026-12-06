@@ -4,6 +4,7 @@
  * them. Auto-print belongs to Daily Briefing (Printing FR-006): shown read-only with a link. */
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { ChoicePills } from "@/components/ChoicePills";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { SaveBar } from "@/components/SaveBar";
 import { Field } from "@/components/Field";
@@ -51,6 +52,18 @@ export function parsePaperWidth(raw: string): number | null {
   if (!/^\d+$/.test(trimmed)) return null;
   const value = Number(trimmed);
   return Number.isSafeInteger(value) && value > 0 ? value : null;
+}
+
+/** The two thermal paper widths, in printer dots at 203 dpi, and a stored width that is neither,
+ * so choosing a pill never hides what is saved. */
+const PAPER_WIDTHS = [
+  { mm: 58, dots: 384 },
+  { mm: 80, dots: 576 },
+] as const;
+
+export function paperWidthOptions(stored: number | undefined): { mm?: number; dots: number }[] {
+  const known = PAPER_WIDTHS.some((width) => width.dots === stored);
+  return stored === undefined || known ? [...PAPER_WIDTHS] : [...PAPER_WIDTHS, { dots: stored }];
 }
 
 function sameTransport(a: PrinterTransportSettings, b: PrinterTransportSettings): boolean {
@@ -349,25 +362,25 @@ export function PrinterSettingsTab(): React.JSX.Element {
       </section>
 
       <section className="bg-card flex flex-col gap-4 rounded-lg p-4 shadow">
-        <Field
-          label={t("admin.printer.paperWidth")}
-          hint={t("admin.printer.paperWidth.hint")}
-          error={width === null ? t("admin.printer.paperWidth.invalid") : null}
-        >
-          <Input
-            type="number"
-            min={1}
-            step={1}
-            inputMode="numeric"
-            className="w-40"
-            data-testid="printer-paper-width"
+        <div className="flex flex-col gap-1">
+          <span className="text-control font-semibold">{t("admin.printer.paperWidth")}</span>
+          <p className="text-muted-foreground text-sm">{t("admin.printer.paperWidth.hint")}</p>
+          <ChoicePills
             value={paperWidth}
-            onChange={(event) => {
-              setPaperWidth(event.target.value);
+            groupLabel={t("admin.printer.paperWidth")}
+            onChange={(value) => {
+              setPaperWidth(value);
               setSaved(false);
             }}
+            options={paperWidthOptions(baseline?.paperWidthDots).map((option) => ({
+              value: String(option.dots),
+              label: option.mm
+                ? interpolate(t("admin.printer.paperWidth.mm"), { mm: String(option.mm) })
+                : interpolate(t("admin.printer.paperWidth.dots"), { dots: String(option.dots) }),
+              "data-testid": `printer-paper-width-${option.dots}`,
+            }))}
           />
-        </Field>
+        </div>
       </section>
 
       <section className="bg-card flex flex-col gap-4 rounded-lg p-4 shadow">

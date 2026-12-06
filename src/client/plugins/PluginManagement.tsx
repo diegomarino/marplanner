@@ -155,51 +155,6 @@ function CatalogRow({ plugin }: { plugin: PluginCatalogEntry }) {
         </div>
       </CardHeader>
       <CardContent className="flex min-w-0 flex-col gap-4 px-4">
-        <dl className="grid min-w-0 gap-3 sm:grid-cols-2">
-          <div>
-            <dt className="font-medium">{t("plugins.trust.label")}</dt>
-            <dd>{t("plugins.trust.firstParty")}</dd>
-          </div>
-          <div className="min-w-0">
-            <dt className="font-medium">{t("plugins.requirements")}</dt>
-            <dd className="wrap-anywhere">
-              {plugin.requirements.length > 0 ? plugin.requirements.join(", ") : t("plugins.none")}
-            </dd>
-          </div>
-        </dl>
-
-        <div className="grid min-w-0 gap-2 sm:grid-cols-2">
-          {(Object.keys(GROUP_COPY) as (keyof PluginContributionSummary)[]).map((group) => (
-            <div key={group} className="min-w-0">
-              <h3 className="font-medium">{t(GROUP_COPY[group])}</h3>
-              <p className="text-muted-foreground wrap-anywhere text-sm">
-                {plugin.contributions[group].length > 0
-                  ? plugin.contributions[group].join(", ")
-                  : t("plugins.none")}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {plugin.settingsSchema.length > 0 && (
-          <div>
-            <h3 className="font-medium">{t("plugins.settingsSchema")}</h3>
-            <ul className="list-disc space-y-1 pl-5">
-              {plugin.settingsSchema.map((setting) => {
-                const settingLabel = safeSettingLabel(plugin, setting.key);
-                if (settingLabel === null) return null;
-                return (
-                  <li key={setting.key} className="wrap-anywhere">
-                    {t(settingLabel)} · {t(`plugins.valueType.${setting.valueType}`)} ·{" "}
-                    {setting.required ? t("plugins.required") : t("plugins.optional")}
-                    {setting.sensitive ? ` · ${t("plugins.protectedValue")}` : ""}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-
         {plugin.state === "errored" && plugin.error !== null && (
           <ErrorNotice message={t(PUBLIC_ERROR_COPY[plugin.error.code])} politeness="polite" />
         )}
@@ -207,6 +162,61 @@ function CatalogRow({ plugin }: { plugin: PluginCatalogEntry }) {
           message={currentFeedback ? t(FEEDBACK_COPY[currentFeedback]) : null}
           politeness="polite"
         />
+        {/* What the plugin is made of, for whoever maintains the server: folded away so the page
+            reads as one sentence and one switch per plugin. */}
+        <details data-testid={`plugin-details-${plugin.id}`} className="group min-w-0">
+          <summary className="text-muted-foreground text-control min-h-[var(--control-height)] cursor-pointer content-center font-medium">
+            {t("plugins.technicalDetails")}
+          </summary>
+          <div className="flex min-w-0 flex-col gap-4 pt-2">
+            <dl className="grid min-w-0 gap-3 sm:grid-cols-2">
+              <div>
+                <dt className="font-medium">{t("plugins.trust.label")}</dt>
+                <dd>{t("plugins.trust.firstParty")}</dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="font-medium">{t("plugins.requirements")}</dt>
+                <dd className="wrap-anywhere">
+                  {plugin.requirements.length > 0
+                    ? plugin.requirements.join(", ")
+                    : t("plugins.none")}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="grid min-w-0 gap-2 sm:grid-cols-2">
+              {(Object.keys(GROUP_COPY) as (keyof PluginContributionSummary)[]).map((group) => (
+                <div key={group} className="min-w-0">
+                  <h3 className="font-medium">{t(GROUP_COPY[group])}</h3>
+                  <p className="text-muted-foreground wrap-anywhere text-sm">
+                    {plugin.contributions[group].length > 0
+                      ? plugin.contributions[group].join(", ")
+                      : t("plugins.none")}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {plugin.settingsSchema.length > 0 && (
+              <div>
+                <h3 className="font-medium">{t("plugins.settingsSchema")}</h3>
+                <ul className="list-disc space-y-1 pl-5">
+                  {plugin.settingsSchema.map((setting) => {
+                    const settingLabel = safeSettingLabel(plugin, setting.key);
+                    if (settingLabel === null) return null;
+                    return (
+                      <li key={setting.key} className="wrap-anywhere">
+                        {t(settingLabel)} · {t(`plugins.valueType.${setting.valueType}`)} ·{" "}
+                        {setting.required ? t("plugins.required") : t("plugins.optional")}
+                        {setting.sensitive ? ` · ${t("plugins.protectedValue")}` : ""}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+          </div>
+        </details>
       </CardContent>
     </Card>
   );

@@ -69,7 +69,7 @@ describe("reminders-i18n-parity", () => {
     expect(messages.es["reminders.action.addRule"]).toBe("Añadir regla");
     expect(messages.es["reminders.management.retry"]).toBe("Reintentar");
     expect(messages.en["reminders.management.description"]).toBe(
-      "Author scheduled reminders — apply to all members on shared weekdays, or target specific members on their own weekdays via the assignment matrix."
+      "Prompts that appear on each member's daily briefing: on chosen weekdays, or on days when a calendar event matches."
     );
     expect(messages.en["reminders.management.loading"]).toBe("Loading…");
     expect(messages.en["reminders.management.error"]).toBe("Failed to load reminders.");
@@ -93,7 +93,7 @@ describe("reminders-i18n-parity", () => {
     expect(messages.en["reminders.weekday.fri"]).toBe("Fri");
     expect(messages.en["reminders.weekday.sat"]).toBe("Sat");
     expect(messages.en["reminders.weekday.sun"]).toBe("Sun");
-    expect(messages.en["reminders.matrix.title"]).toBe("Assignment matrix");
+    expect(messages.en["reminders.matrix.title"]).toBe("Who and on which days");
     expect(messages.en["reminders.matrix.toggleShow"]).toBe("Assignments");
     expect(messages.en["reminders.matrix.close"]).toBe("Close");
     expect(messages.en["reminders.matrix.member"]).toBe("Member");
@@ -110,7 +110,7 @@ describe("reminders-i18n-parity", () => {
     expect(messages.es["admin.page.reminders"]).toBe("Recordatorios");
     expect(messages.es["admin.page.reminders"]).toBe("Recordatorios");
     expect(messages.es["reminders.management.description"]).toBe(
-      "Crea recordatorios programados — aplica a todos los miembros en días compartidos, o dirige a miembros específicos en sus propios días mediante la matriz de asignación."
+      "Avisos que salen en el resumen diario de cada miembro: en los días de la semana elegidos o los días en que coincide un evento del calendario."
     );
     expect(messages.es["reminders.management.loading"]).toBe("Cargando…");
     expect(messages.es["reminders.management.error"]).toBe("Error al cargar recordatorios.");
@@ -136,7 +136,7 @@ describe("reminders-i18n-parity", () => {
     expect(messages.es["reminders.weekday.fri"]).toBe("Vie");
     expect(messages.es["reminders.weekday.sat"]).toBe("Sáb");
     expect(messages.es["reminders.weekday.sun"]).toBe("Dom");
-    expect(messages.es["reminders.matrix.title"]).toBe("Matriz de asignación");
+    expect(messages.es["reminders.matrix.title"]).toBe("Quién y qué días");
     expect(messages.es["reminders.matrix.toggleShow"]).toBe("Asignaciones");
     expect(messages.es["reminders.matrix.close"]).toBe("Cerrar");
     expect(messages.es["reminders.matrix.member"]).toBe("Miembro");

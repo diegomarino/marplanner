@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { LanguageProvider } from "@/i18n";
@@ -113,7 +113,7 @@ describe("PrinterSettingsTab", () => {
     await flush();
     expect(screen.getByTestId("printer-plugin-state")).toHaveTextContent("Active");
     expect(screen.getByTestId("printer-autoprint-state")).toHaveTextContent("On");
-    expect(screen.getByTestId("printer-paper-width")).toHaveValue(576);
+    expect(screen.getByTestId("printer-paper-width-576")).toBeChecked();
     expect(screen.getByTestId("printer-name")).toHaveValue("Kitchen");
     expect(screen.getByTestId("printer-device-id")).toHaveValue("dev-kitchen");
     expect(screen.getByTestId("printer-device-id")).toHaveAttribute("readonly");
@@ -135,7 +135,7 @@ describe("PrinterSettingsTab", () => {
     fail = false;
     fireEvent.click(screen.getByTestId("printer-settings-retry"));
     await flush();
-    expect(screen.getByTestId("printer-paper-width")).toBeInTheDocument();
+    expect(screen.getByTestId("printer-paper-width-576")).toBeInTheDocument();
   });
 
   it("auto-print read failure shows its own Retry and does not block the form", async () => {
@@ -147,7 +147,7 @@ describe("PrinterSettingsTab", () => {
     renderTab();
     await flush();
     expect(screen.getByTestId("printer-autoprint-error")).toBeInTheDocument();
-    expect(screen.getByTestId("printer-paper-width")).toBeInTheDocument();
+    expect(screen.getByTestId("printer-paper-width-576")).toBeInTheDocument();
     fail = false;
     fireEvent.click(screen.getByTestId("printer-autoprint-retry"));
     await flush();
@@ -158,7 +158,7 @@ describe("PrinterSettingsTab", () => {
     const mock = baseRoutes({ "PUT /api/settings": () => json(settings(EMPTY, 384)) });
     renderTab();
     await flush();
-    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "384" } });
+    fireEvent.click(screen.getByTestId("printer-paper-width-384"));
     fireEvent.click(screen.getByTestId("printer-settings-save"));
     await flush();
     expect(putBodies(mock)).toEqual([{ object: "printer", settings: { paperWidthDots: 384 } }]);
@@ -183,11 +183,11 @@ describe("PrinterSettingsTab", () => {
     });
     renderTab();
     await flush();
-    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "384" } });
+    fireEvent.click(screen.getByTestId("printer-paper-width-384"));
     fireEvent.change(screen.getByTestId("printer-name"), { target: { value: "Hall" } });
     fireEvent.click(screen.getByTestId("printer-settings-save"));
     await flush();
-    expect(screen.getByTestId("printer-paper-width")).toHaveValue(384);
+    expect(screen.getByTestId("printer-paper-width-384")).toBeChecked();
     expect(screen.getByTestId("printer-name")).toHaveValue("Hall");
     expect(screen.queryByTestId("printer-settings-save")).not.toBeInTheDocument();
   });
@@ -196,11 +196,11 @@ describe("PrinterSettingsTab", () => {
     baseRoutes({ "GET /api/settings": () => json(settings(KITCHEN, 576)) });
     renderTab();
     await flush();
-    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "384" } });
+    fireEvent.click(screen.getByTestId("printer-paper-width-384"));
     fireEvent.change(screen.getByTestId("printer-name"), { target: { value: "Hall" } });
     expect(screen.getByTestId("printer-settings-save")).toHaveTextContent("Save 2 changes");
     fireEvent.click(screen.getByRole("button", { name: "Discard" }));
-    expect(screen.getByTestId("printer-paper-width")).toHaveValue(576);
+    expect(screen.getByTestId("printer-paper-width-576")).toBeChecked();
     expect(screen.getByTestId("printer-name")).toHaveValue("Kitchen");
     expect(screen.queryByTestId("printer-settings-save")).not.toBeInTheDocument();
   });
@@ -209,25 +209,34 @@ describe("PrinterSettingsTab", () => {
     baseRoutes({ "GET /api/settings": () => json(settings(KITCHEN, 576)) });
     const first = renderTab();
     await flush();
-    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "384" } });
+    fireEvent.click(screen.getByTestId("printer-paper-width-384"));
     first.unmount();
 
     renderTab();
     await flush();
-    expect(screen.getByTestId("printer-paper-width")).toHaveValue(576);
+    expect(screen.getByTestId("printer-paper-width-576")).toBeChecked();
     fireEvent.click(screen.getByTestId("admin-draft-restore"));
-    expect(screen.getByTestId("printer-paper-width")).toHaveValue(384);
+    expect(screen.getByTestId("printer-paper-width-384")).toBeChecked();
     expect(screen.getByTestId("printer-settings-save")).toHaveTextContent("Save 1 change");
   });
 
-  it("blocks Save on an invalid width or a half-filled printer", async () => {
+  it("offers the paper widths as 58 mm and 80 mm, keeping another stored width as its own choice", async () => {
+    baseRoutes({ "GET /api/settings": () => json(settings(KITCHEN, 500)) });
+    renderTab();
+    await flush();
+    const widths = screen.getByRole("radiogroup", { name: "Paper width" });
+    expect(
+      within(widths)
+        .getAllByRole("radio")
+        .map((radio) => radio.closest("label")?.textContent)
+    ).toEqual(["58 mm", "80 mm", "500 dots"]);
+    expect(screen.getByTestId("printer-paper-width-500")).toBeChecked();
+  });
+
+  it("blocks Save on a half-filled printer", async () => {
     baseRoutes();
     renderTab();
     await flush();
-    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "0" } });
-    expect(screen.getByText("Enter a whole number greater than 0.")).toBeInTheDocument();
-    expect(screen.getByTestId("printer-settings-save")).toBeDisabled();
-    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "576" } });
     fireEvent.change(screen.getByTestId("printer-name"), { target: { value: "Kitchen" } });
     expect(screen.getByTestId("printer-transport-error")).toBeInTheDocument();
     expect(screen.getByTestId("printer-settings-save")).toBeDisabled();
@@ -243,7 +252,7 @@ describe("PrinterSettingsTab", () => {
     });
     renderTab();
     await flush();
-    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "384" } });
+    fireEvent.click(screen.getByTestId("printer-paper-width-384"));
     fireEvent.change(screen.getByTestId("printer-name"), { target: { value: "Hall" } });
     fireEvent.click(screen.getByTestId("printer-settings-save"));
     await flush();
@@ -268,13 +277,13 @@ describe("PrinterSettingsTab", () => {
     renderTab(true);
     await flush();
     expect(screen.getByTestId("printer-connection-status")).toHaveTextContent("Not paired");
-    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "384" } });
+    fireEvent.click(screen.getByTestId("printer-paper-width-384"));
     fireEvent.click(screen.getByTestId("printing-management-pair"));
     await flush();
 
     expect(screen.getByTestId("printer-device-id")).toHaveValue(FAKE_PRINTER_IDENTITY.deviceId);
     expect(screen.getByTestId("printer-name")).toHaveValue(FAKE_PRINTER_IDENTITY.name);
-    expect(screen.getByTestId("printer-paper-width")).toHaveValue(384);
+    expect(screen.getByTestId("printer-paper-width-384")).toBeChecked();
     expect(screen.getByTestId("printer-paired-unsaved")).toBeInTheDocument();
     expect(screen.getByTestId("printer-connection-status")).toHaveTextContent(
       `Connected to ${FAKE_PRINTER_IDENTITY.name}`

@@ -364,6 +364,11 @@ describe("BackupsManagement", () => {
 
     renderManagement();
     const fileInput = await screen.findByTestId("backups-upload-input");
+    // The browser's own file control stays hidden; the styled button opens its picker.
+    expect(fileInput).not.toBeVisible();
+    const openPicker = vi.spyOn(fileInput as HTMLInputElement, "click");
+    fireEvent.click(screen.getByRole("button", { name: "Choose file" }));
+    expect(openPicker).toHaveBeenCalledTimes(1);
     const file = new File(["SQLite format 3\0"], "mine.db", { type: "application/octet-stream" });
     fireEvent.change(fileInput, { target: { files: [file] } });
 

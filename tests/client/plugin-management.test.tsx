@@ -104,6 +104,12 @@ describe("Plugin Management", () => {
     expect(rows[0]).toHaveTextContent("Inactive");
     expect(rows[0]).toHaveTextContent("Routes");
     expect(rows[0]).toHaveTextContent("Requirements");
+    // What a plugin is made of is folded under Technical details; the row reads as a name, a
+    // sentence and a switch.
+    const details = screen.getByTestId("plugin-details-daily-briefing");
+    expect(details).not.toHaveAttribute("open");
+    expect(details.querySelector("summary")).toHaveTextContent("Technical details");
+    expect(details).toHaveTextContent("Requirements");
 
     const weather = screen.getByTestId("plugin-row-weather");
     expect(weather).toHaveTextContent("Latitude");

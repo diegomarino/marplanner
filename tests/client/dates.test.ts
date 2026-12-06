@@ -14,6 +14,7 @@ import {
   householdZoneOrBrowser,
   householdHourKey,
   householdMinutesOfDay,
+  householdWallTimeToInstant,
   isUsableTimezone,
   todayInHouseholdTimezone,
 } from "@/lib/household-date";
@@ -88,5 +89,37 @@ describe("lib/household-date", () => {
     expect(isUsableTimezone(browserTimezone())).toBe(true);
     expect(householdZoneOrBrowser("Europe/Madrid")).toBe("Europe/Madrid");
     expect(householdZoneOrBrowser(null)).toBe(browserTimezone());
+  });
+
+  it("turns a household wall-clock time into the instant it names, across clock changes", () => {
+    expect(householdWallTimeToInstant("2026-12-06T10:00", "Europe/Madrid")).toBe(
+      Date.parse("2026-12-06T09:00:00Z")
+    );
+    expect(householdWallTimeToInstant("2026-07-06T10:00", "Europe/Madrid")).toBe(
+      Date.parse("2026-07-06T08:00:00Z")
+    );
+    expect(householdWallTimeToInstant("2026-12-06T10:00", "America/New_York")).toBe(
+      Date.parse("2026-12-06T15:00:00Z")
+    );
+    // A time the spring change skips moves forward by the gap, east and west of UTC.
+    expect(householdWallTimeToInstant("2026-03-29T02:30", "Europe/Madrid")).toBe(
+      Date.parse("2026-03-29T01:30:00Z") // 03:30 CEST
+    );
+    expect(householdWallTimeToInstant("2026-03-08T02:30", "America/New_York")).toBe(
+      Date.parse("2026-03-08T07:30:00Z") // 03:30 EDT
+    );
+    // A time the autumn change repeats is the earlier of the two, east and west of UTC.
+    expect(householdWallTimeToInstant("2026-10-25T02:30", "Europe/Madrid")).toBe(
+      Date.parse("2026-10-25T00:30:00Z") // 02:30 CEST, not 02:30 CET
+    );
+    expect(householdWallTimeToInstant("2026-11-01T01:30", "America/New_York")).toBe(
+      Date.parse("2026-11-01T05:30:00Z") // 01:30 EDT, not 01:30 EST
+    );
+    // A zone ahead of UTC across the date line.
+    expect(householdWallTimeToInstant("2026-12-06T10:00", "Pacific/Kiritimati")).toBe(
+      Date.parse("2026-12-05T20:00:00Z")
+    );
+    expect(householdWallTimeToInstant("", "Europe/Madrid")).toBeNull();
+    expect(householdWallTimeToInstant("12/06/2026", "Europe/Madrid")).toBeNull();
   });
 });
