@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "@/i18n";
 import { interpolate } from "@/i18n/interpolate";
 import type { MessageKey } from "@/i18n/messages";
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Field } from "@/components/Field";
@@ -42,7 +42,7 @@ import { browserTimezone } from "@/lib/household-date";
 /* diagnostic strings remain operational log content. */
 /* */
 /* (token dialect, FR-009): migrated to the shared L2 */
-/* components — AdminPanel for the panel frame, ErrorNotice */
+/* components — AdminPage for the page frame, ErrorNotice */
 /* for every error/refusal surface (SC-011: the ONE way a migrated */
 /* surface announces an error), Field for the two labelled inputs */
 /* (the restore-confirm typed input and the upload file input, the */
@@ -388,14 +388,14 @@ export function BackupsManagement() {
 
   if (loading) {
     return (
-      <AdminPanel title={t("admin.page.backups")} data-testid="backups-management">
+      <AdminPage title={t("admin.page.backups")} data-testid="backups-management">
         <p className="text-muted-foreground">{t("backups.management.loading")}</p>
-      </AdminPanel>
+      </AdminPage>
     );
   }
 
   return (
-    <AdminPanel
+    <AdminPage
       title={t("admin.page.backups")}
       description={t("backups.management.description")}
       data-testid="backups-management"
@@ -696,6 +696,6 @@ export function BackupsManagement() {
           </p>
         )}
       </div>
-    </AdminPanel>
+    </AdminPage>
   );
 }

@@ -20,7 +20,7 @@ import {
 import type { MessageKey } from "@/i18n/messages";
 import { useTranslation } from "@/i18n";
 import { OnOffSwitch } from "@/components/OnOffSwitch";
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { WeekdayPicker, type WeekdayLabels } from "@/components/WeekdayPicker";
@@ -236,15 +236,15 @@ export function RemindersManagement() {
 
   if (loading) {
     return (
-      <AdminPanel title={t("admin.page.reminders")}>
+      <AdminPage title={t("admin.page.reminders")}>
         <p>{t("reminders.management.loading")}</p>
-      </AdminPanel>
+      </AdminPage>
     );
   }
 
   return (
     <>
-      <AdminPanel
+      <AdminPage
         title={t("admin.page.reminders")}
         description={t("reminders.management.description")}
         actions={
@@ -299,7 +299,7 @@ export function RemindersManagement() {
             ))}
           </ul>
         )}
-      </AdminPanel>
+      </AdminPage>
 
       {form && (
         <ReminderFormDialog

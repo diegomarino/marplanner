@@ -113,6 +113,8 @@ export function WeatherManagement({ value, onChange, disabled = false }: Weather
     <AdminPanel
       title={t("weather.management.title")}
       description={t("weather.management.description")}
+      // A section of the Settings page: the page already sets the inset.
+      className="p-0"
       data-testid="weather-management"
     >
       <ErrorNotice message={error} data-testid="weather-error" />

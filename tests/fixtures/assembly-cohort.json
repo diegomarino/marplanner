@@ -6115,8 +6115,13 @@
           "tests/client/admin-page-names.test.ts": [
             "admin page names lists every registered page in exactly one sidebar group",
             "admin page names opens every page in the sidebar as an admin destination of the shell",
-            "admin page names uses the page's own key for its sidebar entry, breadcrumb step and title",
+            "admin page names uses the page's own key for its sidebar entry, breadcrumb step and AdminPage title",
             "admin page names names pages plainly in both languages, without a Management suffix"
+          ],
+          "tests/client/page-header.test.tsx": [
+            "PageHeader titles the page with its only h1, a one-line fact and the primary action",
+            "PageHeader leaves out the fact and the action when a page has none",
+            "AdminPage is a region named by its page header, with the page content below it"
           ]
         }
       },
@@ -6934,6 +6939,21 @@
           "branches": 79.41
         }
       },
+      "src/client/components/AdminPage.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 2,
+          "statements": 2,
+          "functions": 1,
+          "branches": 0
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
+        }
+      },
       "src/client/components/AdminPanel.tsx": {
         "layer": "client",
         "minimumTotals": {
@@ -7031,6 +7051,21 @@
           "statements": 25,
           "functions": 11,
           "branches": 12
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
+        }
+      },
+      "src/client/components/PageHeader.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 1,
+          "statements": 1,
+          "functions": 1,
+          "branches": 4
         },
         "minimumRates": {
           "lines": 100,

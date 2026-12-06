@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { CheckboxField } from "@/components/CheckboxField";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorNotice } from "@/components/ErrorNotice";
@@ -164,9 +164,9 @@ export function DeviceCredentialsManagement() {
 
   if (credentials === null && loadError === null) {
     return (
-      <AdminPanel title={t("admin.page.accessKeys")}>
+      <AdminPage title={t("admin.page.accessKeys")}>
         <p className="text-muted-foreground text-control">{t("accessKeys.loading")}</p>
-      </AdminPanel>
+      </AdminPage>
     );
   }
 
@@ -175,7 +175,7 @@ export function DeviceCredentialsManagement() {
   const visible = showRevoked ? all : all.filter((c) => c.state !== "revoked");
 
   return (
-    <AdminPanel
+    <AdminPage
       title={t("admin.page.accessKeys")}
       description={t("accessKeys.description")}
       data-testid="access-keys-management"
@@ -386,6 +386,6 @@ export function DeviceCredentialsManagement() {
           if (revoking) void revoke(revoking);
         }}
       />
-    </AdminPanel>
+    </AdminPage>
   );
 }

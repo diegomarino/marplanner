@@ -201,6 +201,8 @@ function DayPeriodsManagementContent() {
     <AdminPanel
       title={t("dayPeriods.management.title")}
       description={t("dayPeriods.management.description")}
+      // A section of the Settings page: the page already sets the inset.
+      className="p-0"
       data-testid="day-periods-management"
     >
       {loading && periods.length === 0 && (

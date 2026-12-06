@@ -4,7 +4,7 @@
  * reads fresh data when opened. */
 import { useState } from "react";
 
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useT } from "@/i18n";
 import { PrinterDiagnosticsTab } from "./printer/PrinterDiagnosticsTab";
@@ -21,7 +21,7 @@ export function PrintingManagement(): React.JSX.Element {
   ];
 
   return (
-    <AdminPanel
+    <AdminPage
       title={t("admin.page.printing")}
       description={t("admin.printer.description")}
       data-testid="printing-management"
@@ -41,6 +41,6 @@ export function PrintingManagement(): React.JSX.Element {
           <PrinterDiagnosticsTab />
         </TabsContent>
       </Tabs>
-    </AdminPanel>
+    </AdminPage>
   );
 }

@@ -2,7 +2,7 @@ import { LocalizedApiError, responseMessage } from "@/lib/api-error";
 import { useEffect, useRef, useState } from "react";
 import { authFetch } from "@/lib/credential";
 import { useT } from "@/i18n";
-import { AdminPanel } from "@/components/AdminPanel";
+import { AdminPage } from "@/components/AdminPage";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Field } from "@/components/Field";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,7 @@ import type { ClientLogLevel, ClientLogPage, ClientLogRow } from "../../shared";
 /* ("Out of Scope") — only the panel chrome below is localized.*/
 /* */
 /* (token dialect, FR-009): migrated to the shared L2 */
-/* components — AdminPanel for the panel frame, ErrorNotice for */
+/* components — AdminPage for the page frame, ErrorNotice for */
 /* the load-error live region (SC-011), Field for the four filter */
 /* controls. The level filter keeps a plain native `<select>` (the */
 /* `NATIVE_SELECT_CLASSES` recipe, `src/client/lib/recipes.ts` — see */
@@ -168,7 +168,7 @@ export function TelemetryManagement() {
   const busy = loading || loadingMore;
 
   return (
-    <AdminPanel
+    <AdminPage
       title={t("admin.page.telemetry")}
       description={t("telemetry.management.description")}
       data-testid="telemetry-management"
@@ -277,6 +277,6 @@ export function TelemetryManagement() {
           {loadingMore ? t("telemetry.management.loadingMore") : t("telemetry.management.loadMore")}
         </Button>
       )}
-    </AdminPanel>
+    </AdminPage>
   );
 }

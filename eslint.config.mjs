@@ -114,6 +114,33 @@ const uiPolicy = {
         };
       },
     },
+    "page-heading": {
+      meta: { type: "problem", schema: [] },
+      create(context) {
+        // An admin page's title is its PageHeader, through AdminPage (pattern contract T-1).
+        if (!/\/src\/client\/(?:admin|plugins|calendar\/admin)\//.test(context.filename)) return {};
+        return {
+          JSXOpeningElement(node) {
+            const name = node.name?.name;
+            if (name === "h1")
+              context.report({
+                node,
+                message: "T-1: <h1> in admin — the page title comes from AdminPage or PageHeader.",
+              });
+            if (name !== "AdminPanel") return;
+            const level = node.attributes.find(
+              (attribute) =>
+                attribute.type === "JSXAttribute" && attribute.name?.name === "headingLevel"
+            );
+            if (level?.value?.type === "Literal" && level.value.value === "h1")
+              context.report({
+                node,
+                message: 'T-1: AdminPanel headingLevel="h1" in admin — use AdminPage for a page.',
+              });
+          },
+        };
+      },
+    },
     tabs: {
       meta: { type: "problem", schema: [] },
       create(context) {
@@ -565,6 +592,7 @@ export default [
       "ui-policy/accent": "error",
       "ui-policy/tabs": "error",
       "ui-policy/dates": "error",
+      "ui-policy/page-heading": "error",
     },
   },
   // Stale suppressions are errors, including when ESLint is invoked directly.

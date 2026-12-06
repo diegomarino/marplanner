@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 
+import { AdminPage } from "@/components/AdminPage";
 import { OnOffSwitch } from "@/components/OnOffSwitch";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Button } from "@/components/ui/button";
@@ -215,34 +216,36 @@ export function PluginManagement() {
   const t = useT();
   const { plugins, refreshing, reload, status } = usePluginCatalog();
 
-  if (status === "loading") return <p aria-live="polite">{t("plugins.loading")}</p>;
+  if (status === "loading")
+    return (
+      <AdminPage title={t("admin.page.plugins")}>
+        <p aria-live="polite">{t("plugins.loading")}</p>
+      </AdminPage>
+    );
   if (status === "error") {
     return (
-      <section className="flex min-w-0 flex-col gap-4">
+      <AdminPage title={t("admin.page.plugins")}>
         <ErrorNotice message={t("plugins.loadError")} politeness="polite" />
-        <Button type="button" variant="outline" disabled={refreshing} onClick={() => void reload()}>
+        <Button
+          type="button"
+          variant="outline"
+          className="self-start"
+          disabled={refreshing}
+          onClick={() => void reload()}
+        >
           {refreshing ? t("plugins.retrying") : t("plugins.retry")}
         </Button>
-      </section>
+      </AdminPage>
     );
   }
 
   return (
-    <section
-      className="flex min-w-0 max-w-full flex-col gap-4"
-      aria-labelledby="plugin-catalog-title"
-    >
-      <div>
-        <h1 id="plugin-catalog-title" className="text-xl font-bold">
-          {t("admin.page.plugins")}
-        </h1>
-        <p className="text-muted-foreground">{t("plugins.description")}</p>
-      </div>
+    <AdminPage title={t("admin.page.plugins")} description={t("plugins.description")}>
       <div data-testid="plugin-catalog" className="grid min-w-0 max-w-full gap-4">
         {plugins.map((plugin) => (
           <CatalogRow key={plugin.id} plugin={plugin} />
         ))}
       </div>
-    </section>
+    </AdminPage>
   );
 }

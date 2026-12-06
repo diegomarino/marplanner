@@ -76,7 +76,7 @@ test("meals admin: edit the week menu and see recurring entries inside their pla
     await expect(page.getByTestId("admin-overview")).toBeVisible({ timeout: 10_000 });
     await openAdminSection(page, "admin-nav-meals-management");
     await expect(
-      page.getByRole("heading", { level: 2, name: m["admin.page.meals"], exact: true })
+      page.getByRole("heading", { level: 1, name: m["admin.page.meals"], exact: true })
     ).toBeVisible({ timeout: 10_000 });
     await expect(page.getByRole("tab", { name: m["meals.tabs.preview"] })).toHaveAttribute(
       "aria-selected",

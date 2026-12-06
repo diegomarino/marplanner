@@ -19,6 +19,7 @@ import {
 import { useT } from "@/i18n";
 import { interpolate } from "@/i18n/interpolate";
 import { authFetch } from "@/lib/credential";
+import { AdminPage } from "@/components/AdminPage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -285,8 +286,7 @@ export function CalendarManagement() {
   }
 
   return (
-    <div className="w-full space-y-6" data-testid="calendar-management">
-      <h1 className="text-2xl font-semibold">{t("admin.page.calendar")}</h1>
+    <AdminPage title={t("admin.page.calendar")} className="gap-6" data-testid="calendar-management">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2" data-testid="calendar-admin-grid">
         <section aria-labelledby="external-calendars-heading" className="min-w-0 space-y-4">
           <h2 id="external-calendars-heading" className="text-lg font-semibold">
@@ -449,6 +449,6 @@ export function CalendarManagement() {
           </DndContext>
         </section>
       </div>
-    </div>
+    </AdminPage>
   );
 }

@@ -79,7 +79,18 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   `forceMount` and hides the inactive ones. **[enforced: `ui-policy/tabs` rejects
   `role="tablist"`, `role="tab"` and `role="tabpanel"` outside `components/ui/tabs.tsx`]**
 
-## 4. Controls
+## 4. Page template
+
+- **T-1** Every admin page starts with `PageHeader`, through the `AdminPage` frame: the title as
+  the page's only `<h1>`, in one size, an optional one-line fact, and at most one primary action
+  aligned right (a view control such as Active/Archived may sit beside it). Sections inside a page
+  use `AdminPanel` with an `<h2>` one step smaller. **[enforced: `ui-policy/page-heading` rejects
+  `<h1>` and `AdminPanel headingLevel="h1"` under `admin/`, `plugins/` and `calendar/admin/`;
+  `tests/client/admin-page-names.test.ts` checks that every admin route renders `AdminPage`]**
+- **T-3** Page content uses one horizontal inset: the admin shell sets it, and `AdminPage` adds
+  none of its own.
+
+## 5. Controls
 
 - **K-2 On/off.** Turning one item on or off (a calendar feed, a highlight rule, a reminder, a meal
   plan, a time announcement, a plugin, a member's daily briefing) uses `OnOffSwitch`: the shadcn
@@ -87,7 +98,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   canonical state, such as a plugin's "Needs attention") beside it. The change saves at once, with
   no Save button. A field inside a form that is saved with the form keeps its checkbox.
 
-## 5. Actions
+## 6. Actions
 
 - **A-1 Create.** The action that creates an item is named "Add …" ("Añadir …") with a plus icon:
   Add member, Add routine, Add chore, Add event, Add recipe, Add rule, Add source, Add device,
@@ -99,7 +110,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   outside does not dismiss it), and its confirm button is the only red element. Revoking an
   access key and deleting a network device follow the same rule.
 
-## 6. Dates and times
+## 7. Dates and times
 
 - **F-1** Dates and times become text only through `src/client/lib/dates.ts`, and calculations on
   household time (today's business date, the time of day, a usable time zone) live in
@@ -114,7 +125,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   `new Date(…).toLocaleString` and `toISOString().slice` outside those two files]**
 - **F-2** Times use the sans family with tabular figures. Monospace is not used for dates.
 
-## 7. Type
+## 8. Type
 
 - **Y-1** Every screen uses one sans family, Inter, self-hosted from `@fontsource/inter` so each
   device renders the same face without a network request. Serif and display faces are not used.
@@ -123,7 +134,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   server renderer bundles. **[enforced: `ui-policy/typeface` rejects `font-serif` and
   `font-display` in `src/client`]**
 
-## 8. Changing this contract
+## 9. Changing this contract
 
 - A new interaction pattern, or an exception to a rule, is added here first, with its reason, in
   the same pull request that introduces it.
