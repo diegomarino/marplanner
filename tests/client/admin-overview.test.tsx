@@ -3,7 +3,20 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AdminOverview, formatUptime } from "@/admin/AdminOverview";
 import { AdminRoutes, AdminSidebar, adminBreadcrumb } from "@/admin/AdminRoutes";
-import type { ClientLogRow, SystemStatus } from "../../src/shared";
+import type { BuildInfo, ClientLogRow, SystemStatus } from "../../src/shared";
+
+const build = vi.hoisted(() => ({ current: null as BuildInfo | null }));
+vi.mock("@/lib/build-info", () => ({ clientBuildInfo: () => build.current }));
+
+const printer = vi.hoisted(() => ({
+  current: null as null | {
+    active: boolean;
+    displayState: string;
+    canPair: boolean;
+    pair: () => void;
+  },
+}));
+vi.mock("@/printing/PrinterSession", () => ({ usePrinterSession: () => printer.current }));
 
 const STATUS: SystemStatus = {
   status: "ok",
@@ -59,7 +72,7 @@ describe("AdminOverview", () => {
     expect(screen.getByText("fix: deliver briefings")).toBeInTheDocument();
     // Neither the server (run from source) nor this test bundle was built.
     expect(screen.getAllByText("running from source")).toHaveLength(2);
-    expect(screen.getByRole("heading", { name: "This device" })).toBeInTheDocument();
+    expect(screen.getByText("This screen")).toBeInTheDocument();
 
     const logs = within(await screen.findByTestId("admin-overview-logs")).getAllByRole("listitem");
     expect(logs.map((item) => item.textContent)).toEqual([
@@ -68,7 +81,7 @@ describe("AdminOverview", () => {
     ]);
   });
 
-  it("reads the status again on Check now and opens telemetry on request", async () => {
+  it("reads the status again on Check now and opens the logs on request", async () => {
     const fetchMock = mockBackend();
     const onOpenTelemetry = vi.fn();
     render(<AdminOverview onOpenTelemetry={onOpenTelemetry} />);
@@ -80,7 +93,7 @@ describe("AdminOverview", () => {
     fireEvent.click(screen.getByTestId("admin-overview-check"));
     await waitFor(() => expect(statusReads()).toBe(2));
 
-    fireEvent.click(screen.getByRole("button", { name: "Open telemetry" }));
+    fireEvent.click(screen.getByRole("button", { name: "Logs" }));
     expect(onOpenTelemetry).toHaveBeenCalledTimes(1);
   });
 
@@ -132,7 +145,9 @@ describe("Admin shell navigation", () => {
     fireEvent.click(await screen.findByTestId("admin-nav-settings"));
     expect(window.location.pathname).toBe("/admin/settings");
 
-    fireEvent.click(screen.getByRole("button", { name: "Open telemetry" }));
+    fireEvent.click(
+      within(screen.getByTestId("admin-overview")).getByRole("button", { name: "Logs" })
+    );
     expect(window.location.pathname).toBe("/admin/telemetry");
 
     const members = within(screen.getByTestId("admin-sidebar")).getByRole("link", {
@@ -231,7 +246,7 @@ describe("formatUptime", () => {
 
 describe("AdminOverview uptime", () => {
   afterEach(() => cleanup());
-  it("shows the uptime, or a dash when the server does not report it", async () => {
+  it("shows the uptime, or only Running when the server does not report it", async () => {
     mockBackend();
     const { unmount } = render(<AdminOverview onOpenTelemetry={vi.fn()} />);
     expect(await screen.findByTestId("admin-overview-uptime")).toHaveTextContent(/2\s?d\s?3\s?h/);
@@ -241,6 +256,148 @@ describe("AdminOverview uptime", () => {
     delete legacy.uptimeSeconds;
     mockBackend({ status: legacy });
     render(<AdminOverview onOpenTelemetry={vi.fn()} />);
-    expect(await screen.findByTestId("admin-overview-uptime")).toHaveTextContent("—");
+    expect(await screen.findByText("Running")).toBeInTheDocument();
+    expect(screen.queryByTestId("admin-overview-uptime")).not.toBeInTheDocument();
+  });
+});
+
+/** The facts the overview reads besides the status and the log. */
+function mockFacts({
+  backups = { backups: [], dbGeneration: 1, lastBackupError: null, lastPruneError: null },
+  sources = [] as unknown[],
+  cacheState = "fresh",
+}: {
+  backups?: unknown;
+  sources?: unknown[];
+  cacheState?: string;
+} = {}) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: Parameters<typeof globalThis.fetch>[0]) => {
+      const url = String(input);
+      if (url.includes("/api/telemetry/system-status")) return new Response(JSON.stringify(STATUS));
+      if (url.includes("level=warn")) return new Response(JSON.stringify({ rows: [] }));
+      if (url.includes("level=error")) {
+        return new Response(
+          JSON.stringify({ rows: [row("e1", "error", 200), row("e2", "error", 300)] })
+        );
+      }
+      if (url === "/api/backups") return new Response(JSON.stringify(backups));
+      if (url === "/api/calendar/external-sources") return new Response(JSON.stringify(sources));
+      if (url === "/api/network-devices") {
+        return new Response(JSON.stringify({ devices: [], cacheState }));
+      }
+      return new Response("{}", { status: 404 });
+    })
+  );
+}
+
+function source(name: string, consecutiveFailures: number) {
+  return { id: name, name, enabled: true, consecutiveFailures, lastSuccessAt: 1 };
+}
+
+describe("AdminOverview — what needs attention comes first, each with its fix", () => {
+  afterEach(() => {
+    build.current = null;
+    printer.current = null;
+    document.querySelector('meta[name="mp-default-credentials"]')?.remove();
+  });
+
+  it("shows nothing to attend to when everything is in order", async () => {
+    mockFacts();
+    render(<AdminOverview onOpenTelemetry={vi.fn()} />);
+    expect(await screen.findByTestId("admin-overview-calendars")).toHaveTextContent("None");
+    expect(screen.getByTestId("admin-overview-backup")).toHaveTextContent("None yet");
+    expect(await screen.findByTestId("admin-overview-errors")).toHaveTextContent("2");
+    expect(screen.queryByTestId("admin-attention")).not.toBeInTheDocument();
+  });
+
+  it("offers Reload when this screen runs another version than the server", async () => {
+    build.current = { sha: "old1234", subject: null, builtAt: "2026-12-01T00:00:00.000Z" };
+    mockFacts();
+    const reload = vi.fn();
+    vi.spyOn(window, "location", "get").mockReturnValue({
+      ...window.location,
+      reload,
+    } as Location);
+    render(<AdminOverview onOpenTelemetry={vi.fn()} />);
+    const item = await screen.findByTestId("admin-attention-version");
+    expect(screen.getByTestId("admin-overview-build-match")).toHaveTextContent(
+      "not the server's version"
+    );
+    fireEvent.click(within(item).getByRole("button", { name: "Reload" }));
+    expect(reload).toHaveBeenCalledTimes(1);
+    vi.restoreAllMocks();
+  });
+
+  it("asks to pair the printer from the overview", async () => {
+    const pair = vi.fn();
+    printer.current = { active: true, displayState: "unpaired", canPair: true, pair };
+    mockFacts();
+    const { unmount } = render(<AdminOverview onOpenTelemetry={vi.fn()} />);
+    const item = await screen.findByTestId("admin-attention-printer");
+    fireEvent.click(within(item).getByRole("button", { name: "Pair printer" }));
+    expect(pair).toHaveBeenCalledTimes(1);
+    unmount();
+
+    // A browser that cannot pair is sent to the Printer page instead.
+    printer.current = { active: true, displayState: "disconnected", canPair: false, pair };
+    render(<AdminOverview onOpenTelemetry={vi.fn()} />);
+    const link = within(await screen.findByTestId("admin-attention-printer")).getByRole("link", {
+      name: "Printer",
+    });
+    expect(link).toHaveAttribute("href", "/admin/printing");
+  });
+
+  it("warns about the public demo credentials and says how to change them", async () => {
+    const meta = document.createElement("meta");
+    meta.name = "mp-default-credentials";
+    meta.content = JSON.stringify({ adminPin: "1234" });
+    document.head.append(meta);
+    mockFacts();
+    render(<AdminOverview onOpenTelemetry={vi.fn()} />);
+    const item = await screen.findByTestId("admin-attention-credentials");
+    expect(item).toHaveTextContent("Anyone who has read the README can get in.");
+    fireEvent.click(within(item).getByRole("button", { name: "How to change them" }));
+    expect(item).toHaveTextContent("MP_ADMIN_PIN");
+  });
+
+  it("points to the page that fixes a missing controller, a failed backup and a failing calendar", async () => {
+    mockFacts({
+      cacheState: "unconfigured",
+      backups: {
+        backups: [{ filename: "a.db", type: "manual", createdAt: Date.now() - 3_600_000 }],
+        dbGeneration: 1,
+        lastBackupError: "disk full",
+        lastPruneError: null,
+      },
+      sources: [source("School", 3), source("Football", 0)],
+    });
+    window.history.replaceState({}, "", "/admin");
+    render(<AdminOverview onOpenTelemetry={vi.fn()} />);
+
+    const network = await screen.findByTestId("admin-attention-network");
+    const backup = await screen.findByTestId("admin-attention-backup");
+    const calendars = await screen.findByTestId("admin-attention-calendars");
+    expect(calendars).toHaveTextContent("School");
+    expect(calendars).not.toHaveTextContent("Football");
+    expect(screen.getByTestId("admin-overview-calendars")).toHaveTextContent("1 of 2 up to date");
+    expect(screen.getByTestId("admin-overview-backup")).toHaveTextContent("1 hour ago");
+
+    fireEvent.click(within(network).getByRole("link", { name: "Network devices" }));
+    expect(window.location.pathname).toBe("/admin/network-devices");
+    expect(within(backup).getByRole("link", { name: "Backups" })).toHaveAttribute(
+      "href",
+      "/admin/backups"
+    );
+    window.history.replaceState({}, "", "/");
+  });
+
+  it("leaves a fact unknown when its answer is not what the page expects", async () => {
+    mockFacts({ backups: { files: [] }, sources: { nope: true } as unknown as unknown[] });
+    render(<AdminOverview onOpenTelemetry={vi.fn()} />);
+    expect(await screen.findByTestId("admin-overview-errors")).toHaveTextContent("2");
+    expect(screen.getByTestId("admin-overview-backup")).toHaveTextContent("—");
+    expect(screen.getByTestId("admin-overview-calendars")).toHaveTextContent("—");
   });
 });
