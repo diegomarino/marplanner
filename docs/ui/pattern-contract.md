@@ -51,7 +51,25 @@ Member badges keep white text on every member colour, a deliberate exception to 
 the household recognises each child by the familiar badge, and the six lighter colours sit
 between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
 
-## 3. Navigation inside a page
+## 3. Navigation
+
+### Admin shell
+
+- **N-4** An admin page has one name, from one message key: its sidebar entry, its breadcrumb step
+  and its page title. The sidebar takes the label from the route table, so it cannot differ, and
+  no name carries a "Management" suffix. **[enforced: `tests/client/admin-page-names.test.ts`
+  checks every route's sidebar entry, breadcrumb step and title key]**
+- **N-5** "Lock admin" is pinned at the foot of the sidebar, outside the scrolling list of pages,
+  so it is visible on every page whatever the screen height.
+- **N-6** Below the `lg` breakpoint the sidebar is a "Sections" button that opens it as a sheet
+  (the vendored shadcn `Sheet`); the page content starts at the top. Choosing a page or Lock admin
+  closes the sheet.
+- **N-7** The sidebar has four groups under the overview: Household (Members, Routines and
+  chores, Meals, Calendars), Daily briefing (Daily briefing, Messages, Reminders), Screen and
+  devices (This screen, Printer, Time announcements, Network devices) and System (Settings,
+  Backups, Access keys, Plugins, Logs). Technical pages stay in System.
+
+### Inside a page
 
 - **N-8 Tabs** switch between sections of one page through the shared `Tabs`, `TabsList`,
   `TabsTrigger` and `TabsContent` primitives (Radix, vendored from shadcn). One look everywhere: a

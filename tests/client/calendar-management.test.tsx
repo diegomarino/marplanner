@@ -65,9 +65,7 @@ describe("Admin Calendar sources", () => {
     expect(resolveHouseholdRoute("/admin/calendar").kind).toBe("admin");
     expect(adminRoutes.some((route) => route.path === "/admin/calendar")).toBe(true);
     renderPage();
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Calendar Management" })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Calendars" })).toBeInTheDocument();
     const grid = screen.getByTestId("calendar-admin-grid");
     expect(grid.className).toContain("lg:grid-cols-2");
     expect(within(grid).getByRole("region", { name: "External Calendars" })).toBeInTheDocument();

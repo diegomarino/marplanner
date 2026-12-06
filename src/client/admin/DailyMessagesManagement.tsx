@@ -218,7 +218,7 @@ export function DailyMessagesManagement() {
 
   return (
     <AdminPanel
-      title={t("dailyMessages.management.title")}
+      title={t("admin.page.dailyMessages")}
       description={t("dailyMessages.management.description")}
       data-testid="daily-messages-management"
     >

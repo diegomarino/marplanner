@@ -48,7 +48,7 @@ describe("ChoresBoard — zero-active-children empty state (#415)", () => {
     );
 
     expect(
-      await screen.findByText("No active children yet. Add a child in Members Management.")
+      await screen.findByText("No active children yet. Add a child in Admin › Members.")
     ).toBeInTheDocument();
     expect(screen.queryByTestId("chores-board")).not.toBeInTheDocument();
   });

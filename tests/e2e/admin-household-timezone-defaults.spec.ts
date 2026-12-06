@@ -64,9 +64,7 @@ test("admin date defaults use the household timezone, not the browser timezone (
   ).toBe("2026-01-15");
 
   await openAdminSection(page, "admin-nav-daily-messages-management");
-  await expect(
-    page.getByRole("heading", { name: m["dailyMessages.management.title"] })
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: m["admin.page.dailyMessages"] })).toBeVisible();
   const dailyMessageDays = page.getByTestId(/^daily-messages-day-/);
   await expect(dailyMessageDays).toHaveCount(14);
   await expect(dailyMessageDays.first()).toHaveAttribute(

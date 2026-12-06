@@ -169,7 +169,7 @@ export function TelemetryManagement() {
 
   return (
     <AdminPanel
-      title={t("telemetry.management.title")}
+      title={t("admin.page.telemetry")}
       description={t("telemetry.management.description")}
       data-testid="telemetry-management"
     >

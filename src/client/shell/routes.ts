@@ -37,6 +37,7 @@ const adminDestinations = [
   { id: "network-devices", path: "/admin/network-devices" },
   { id: "access-keys", path: "/admin/access-keys" },
   { id: "plugins", path: "/admin/plugins" },
+  { id: "screen", path: "/admin/screen" },
   { id: "printing", path: "/admin/printing" },
   { id: "settings", path: "/admin/settings" },
 ] as const;

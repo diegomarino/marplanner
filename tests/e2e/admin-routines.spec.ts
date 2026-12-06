@@ -45,7 +45,7 @@ test("routines admin: create, add a chore, assign a child and move to another pe
   await expect(page.getByTestId("admin-overview")).toBeVisible({ timeout: 10_000 });
   await openAdminSection(page, "admin-nav-routines-management");
   await expect(
-    page.getByRole("heading", { name: m["routines.management.title"], exact: true })
+    page.getByRole("heading", { name: m["admin.page.routines"], exact: true })
   ).toBeVisible({ timeout: 10_000 });
 
   // Create — a long name without spaces must wrap instead of widening the page.

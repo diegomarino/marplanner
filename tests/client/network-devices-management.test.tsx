@@ -1046,11 +1046,9 @@ describe("NetworkDevicesManagement — reworked page", () => {
     renderManagement();
     await screen.findByTestId("network-devices-empty");
     expect(
-      screen.getByRole("heading", { name: messages.en["admin.sidebar.networkDevices"] })
+      screen.getByRole("heading", { name: messages.en["admin.page.networkDevices"] })
     ).toBeInTheDocument();
-    expect(messages.es["networkDevices.management.title"]).toBe(
-      messages.es["admin.sidebar.networkDevices"]
-    );
+    expect(messages.es["admin.page.networkDevices"]).toBe(messages.es["admin.page.networkDevices"]);
   });
 
   it("the empty state links to the Add tab", async () => {

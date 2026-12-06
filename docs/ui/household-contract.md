@@ -60,9 +60,9 @@ meals on Home are unchanged.
 
 Once unlocked, the top bar becomes the admin bar: a home icon back to the household screens and a
 breadcrumb of the registered admin pages on the way to the current one. The household navigation
-and the Options menu are not shown there. A sidebar holds the admin sections and Lock; a page
-appears in it once it has been redesigned, and until then it is reached from the overview's list
-of all sections.
+and the Options menu are not shown there. A sidebar lists every admin page in four groups, with
+"Lock admin" pinned at its foot; below the `lg` breakpoint it is a "Sections" button that opens the
+same list as a sheet. Each page has one name, used in the sidebar, the breadcrumb and its title.
 
 `/admin` is the overview: the deployed commit and server status and how long the server has been
 running, the commit this device runs and whether it matches, and the most recent warnings and errors from the client log.
@@ -114,16 +114,20 @@ The ordered capability table is:
     "Show revoked" filter and dimmed when shown. Rename opens a dialog; Revoke asks for
     confirmation, with a log-out warning on this device. The configured `MP_BOOTSTRAP_KEY` row
     cannot be revoked and says how to rotate it. Minting stays on the bootstrap flow
-13. `/admin/printing` — Printer: Settings tab (plugin and auto-print state, paper width, Bluetooth
+13. `/admin/screen` — This screen: keep this browser's screen on and what it does at night,
+    saved in this browser the moment they change
+14. `/admin/printing` — Printer: Settings tab (plugin and auto-print state, paper width, Bluetooth
     printer with pair/re-pair, name, device id and UUIDs, saved to `printer`/`printerTransport`) and
     Diagnostics tab (test print, reset today's print, recent prints)
-14. `/admin/settings` — language, week start and time zone in the left column and, while the
+15. `/admin/settings` — language, week start and time zone in the left column and, while the
     weather plugin is active, the weather location in the right column (stacked on narrow
     content), with one Save below both columns that is enabled only while a value differs from the
     stored one; below, the four day periods in a row, each always editable with its own Save
 
-Every destination is reached from the admin sidebar, grouped as Household, Daily briefing and
-System.
+Every destination is reached from the admin sidebar, grouped as Household (Members, Routines and
+chores, Meals, Calendars), Daily briefing (Daily briefing, Messages, Reminders), Screen and devices
+(This screen, Printer, Time announcements, Network devices) and System (Settings, Backups, Access
+keys, Plugins, Logs). A group whose pages all belong to switched-off plugins is hidden.
 
 While locked, the Admin tap and PIN flow is the only route to content. The keypad submits the PIN
 by itself once it has 4, 5 or 6 digits; 4- and 5-digit rejections are silent (no error, digits

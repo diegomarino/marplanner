@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { messages } from "@/i18n/messages";
 
 const isDailyBriefingKey = (key: string) =>
-  key.startsWith("dailyBriefing.") || key === "admin.nav.dailyBriefingManagement";
+  key.startsWith("dailyBriefing.") || key === "admin.page.dailyBriefing";
 
 describe("daily-briefing-i18n-parity", () => {
   it("every daily briefing key in en exists in es", () => {

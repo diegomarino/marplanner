@@ -294,6 +294,53 @@ it("asks in an alert dialog that starts on Cancel, ignores outside taps and meet
   }
 });
 
+it("opens a sheet from its trigger, names it by its title, closes from its close buttons and meets kiosk density", async () => {
+  const {
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetDescription,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+  } = await import("@/ui");
+  const { injectDensityStyles } = await import("./helpers/densityStyles");
+  const { assertKioskDensityCompliant } = await import("./helpers/density");
+  const uninject = await injectDensityStyles();
+  try {
+    render(
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button>Sections</Button>
+        </SheetTrigger>
+        <SheetContent side="left" closeLabel="Close sections">
+          <SheetHeader>
+            <SheetTitle>Sections</SheetTitle>
+            <SheetDescription>Every admin page.</SheetDescription>
+          </SheetHeader>
+          <SheetClose asChild>
+            <Button>Done</Button>
+          </SheetClose>
+        </SheetContent>
+      </Sheet>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Sections" }));
+    const sheet = await screen.findByRole("dialog", { name: "Sections" });
+    expect(sheet).toHaveAccessibleDescription("Every admin page.");
+    document.documentElement.setAttribute("data-density", "kiosk");
+    assertKioskDensityCompliant(document.body);
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole("button", { name: "Sections" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Close sections" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  } finally {
+    uninject();
+    document.documentElement.removeAttribute("data-density");
+  }
+});
+
 it("renders every interactive primitive in the density census and exposes new omissions", async () => {
   const { readdirSync, readFileSync } = await import("node:fs");
   const { Input, Textarea } = await import("@/ui");
@@ -306,6 +353,7 @@ it("renders every interactive primitive in the density census and exposes new om
     "textarea.tsx": "foundation-primitives.test.tsx",
     "dialog.tsx": "foundation-primitives.test.tsx",
     "select.tsx": "select-item-density.test.tsx",
+    "sheet.tsx": "foundation-primitives.test.tsx",
     "switch.tsx": "foundation-primitives.test.tsx",
     "tabs.tsx": "foundation-primitives.test.tsx",
     "card.tsx": "Noninteractive layout; covered by card composition above",

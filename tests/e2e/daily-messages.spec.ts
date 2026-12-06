@@ -82,9 +82,9 @@ test("daily-messages admin author→read: PUT then GET window + current (#462)",
 
   // --- 5) Daily Messages tab ---
   await openAdminSection(page, "admin-nav-daily-messages-management");
-  await expect(
-    page.getByRole("heading", { name: m["dailyMessages.management.title"] })
-  ).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole("heading", { name: m["admin.page.dailyMessages"] })).toBeVisible({
+    timeout: 10_000,
+  });
   await expect(page.getByText(m["dailyMessages.management.loading"])).toHaveCount(0, {
     timeout: 10_000,
   });

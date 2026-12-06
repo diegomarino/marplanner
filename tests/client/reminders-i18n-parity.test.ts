@@ -26,7 +26,7 @@ describe("reminders-i18n-parity", () => {
 
   it("reminders.*/admin.nav.remindersManagement keys have identical coverage in en and es (both directions)", () => {
     const isRemindersKey = (key: string) =>
-      key.startsWith("reminders.") || key === "admin.nav.remindersManagement";
+      key.startsWith("reminders.") || key === "admin.page.reminders";
 
     const enKeys = Object.keys(messages.en).filter(isRemindersKey);
     const esKeys = Object.keys(messages.es).filter(isRemindersKey);
@@ -46,7 +46,7 @@ describe("reminders-i18n-parity", () => {
 
   it("reminders.*/admin.nav.remindersManagement keys resolve to a non-empty string in both languages", () => {
     const isRemindersKey = (key: string) =>
-      key.startsWith("reminders.") || key === "admin.nav.remindersManagement";
+      key.startsWith("reminders.") || key === "admin.page.reminders";
 
     const enKeys = Object.keys(messages.en).filter(isRemindersKey);
 
@@ -62,8 +62,8 @@ describe("reminders-i18n-parity", () => {
   });
 
   it("reminders.*/admin.nav.remindersManagement keys resolve to the expected strings in both languages", () => {
-    expect(messages.en["admin.nav.remindersManagement"]).toBe("Reminders Management");
-    expect(messages.en["reminders.management.title"]).toBe("Reminders");
+    expect(messages.en["admin.page.reminders"]).toBe("Reminders");
+    expect(messages.en["admin.page.reminders"]).toBe("Reminders");
     expect(messages.en["reminders.action.addRule"]).toBe("Add rule");
     expect(messages.en["reminders.management.retry"]).toBe("Retry");
     expect(messages.es["reminders.action.addRule"]).toBe("Añadir regla");
@@ -107,8 +107,8 @@ describe("reminders-i18n-parity", () => {
       "Select at least one weekday."
     );
 
-    expect(messages.es["admin.nav.remindersManagement"]).toBe("Gestión de Recordatorios");
-    expect(messages.es["reminders.management.title"]).toBe("Recordatorios");
+    expect(messages.es["admin.page.reminders"]).toBe("Recordatorios");
+    expect(messages.es["admin.page.reminders"]).toBe("Recordatorios");
     expect(messages.es["reminders.management.description"]).toBe(
       "Crea recordatorios programados — aplica a todos los miembros en días compartidos, o dirige a miembros específicos en sus propios días mediante la matriz de asignación."
     );

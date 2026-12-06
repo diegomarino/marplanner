@@ -548,6 +548,7 @@
     "network-devices",
     "access-keys",
     "plugins",
+    "screen",
     "printing",
     "settings"
   ],
@@ -3308,7 +3309,8 @@
             "AdminGate — hideAllPanels resets every panel on switch (review P1-1, table-driven) navigating from /admin/time-announcements to /admin/network-devices removes the first panel entirely",
             "AdminGate — hideAllPanels resets every panel on switch (review P1-1, table-driven) navigating from /admin/network-devices to /admin/access-keys removes the first panel entirely",
             "AdminGate — hideAllPanels resets every panel on switch (review P1-1, table-driven) navigating from /admin/access-keys to /admin/plugins removes the first panel entirely",
-            "AdminGate — hideAllPanels resets every panel on switch (review P1-1, table-driven) navigating from /admin/plugins to /admin/printing removes the first panel entirely",
+            "AdminGate — hideAllPanels resets every panel on switch (review P1-1, table-driven) navigating from /admin/plugins to /admin/screen removes the first panel entirely",
+            "AdminGate — hideAllPanels resets every panel on switch (review P1-1, table-driven) navigating from /admin/screen to /admin/printing removes the first panel entirely",
             "AdminGate — hideAllPanels resets every panel on switch (review P1-1, table-driven) navigating from /admin/printing to /admin/settings removes the first panel entirely",
             "AdminGate — hideAllPanels resets every panel on switch (review P1-1, table-driven) navigating from /admin/settings to /admin/calendar removes the first panel entirely"
           ],
@@ -3347,7 +3349,8 @@
             "Admin shell navigation builds the breadcrumb trail from every registered page on the way",
             "Admin shell navigation navigates from the telemetry shortcut and the sidebar",
             "Admin shell navigation offers the overview from an unknown admin page",
-            "Admin shell navigation shows an item's subsections only while that item or one of them is open",
+            "Admin shell navigation groups the sidebar into Household, Daily briefing, Screen and devices and System",
+            "Admin shell navigation opens the sections as a sheet that closes on navigation and on Lock admin",
             "formatUptime shows the two largest non-zero units",
             "formatUptime shows seconds below one minute and clamps nonsense to zero",
             "AdminOverview uptime shows the uptime, or a dash when the server does not report it"
@@ -3379,7 +3382,7 @@
           ],
           "tests/client/admin-routes.test.tsx": [
             "AdminRoutes renders the directly requested printing destination instead of the member-create default",
-            "AdminRoutes keeps the complete ordered fifteen-destination inventory",
+            "AdminRoutes keeps the complete ordered sixteen-destination inventory",
             "AdminRoutes shows the localized unknown-admin outcome without mounting a management panel"
           ],
           "tests/client/announcements-briefing-admin.test.tsx": [
@@ -3943,6 +3946,7 @@
             "switches tabs from a press or the arrow keys and keeps triggers at the active density",
             "toggles a switch, names it by its item and keeps it at the active density",
             "asks in an alert dialog that starts on Cancel, ignores outside taps and meets kiosk density",
+            "opens a sheet from its trigger, names it by its title, closes from its close buttons and meets kiosk density",
             "renders every interactive primitive in the density census and exposes new omissions"
           ],
           "tests/client/foundation-settings.test.tsx": [
@@ -6107,6 +6111,12 @@
             "lib/dates upper-cases only the first letter of a sentence",
             "lib/household-date reads the household business date, time of day and hour",
             "lib/household-date accepts only time zones this browser can use"
+          ],
+          "tests/client/admin-page-names.test.ts": [
+            "admin page names lists every registered page in exactly one sidebar group",
+            "admin page names opens every page in the sidebar as an admin destination of the shell",
+            "admin page names uses the page's own key for its sidebar entry, breadcrumb step and title",
+            "admin page names names pages plainly in both languages, without a Management suffix"
           ]
         }
       },
@@ -7192,6 +7202,21 @@
           "statements": 70,
           "functions": 70,
           "branches": 100
+        }
+      },
+      "src/client/components/ui/sheet.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 9,
+          "statements": 9,
+          "functions": 9,
+          "branches": 10
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 70
         }
       },
       "src/client/components/ui/tabs.tsx": {

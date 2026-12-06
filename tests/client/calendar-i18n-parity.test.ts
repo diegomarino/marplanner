@@ -95,8 +95,8 @@ describe("calendar-i18n-parity", () => {
 
   it("Admin Calendar source labels, phases, and safe errors have English and Spanish entries", () => {
     const keys = [
-      "admin.nav.calendar",
-      "calendar.admin.title",
+      "admin.page.calendar",
+      "admin.page.calendar",
       "calendar.admin.externalCalendars",
       "calendar.admin.emojiHighlights",
       "calendar.admin.sourceName",

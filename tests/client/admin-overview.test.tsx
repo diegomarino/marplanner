@@ -119,7 +119,7 @@ describe("Admin shell navigation", () => {
   });
 
   it("builds the breadcrumb trail from every registered page on the way", () => {
-    expect(adminBreadcrumb("/admin")).toEqual([]);
+    expect(adminBreadcrumb("/admin")).toEqual([{ path: "/admin", label: "admin.page.overview" }]);
     expect(adminBreadcrumb("/admin/members").map((step) => step.path)).toEqual(["/admin/members"]);
     expect(adminBreadcrumb("/admin/not-a-page")).toEqual([]);
   });
@@ -143,13 +143,26 @@ describe("Admin shell navigation", () => {
     expect(window.location.pathname).toBe("/admin/telemetry");
     fireEvent.click(members);
     expect(window.location.pathname).toBe("/admin/members");
+    // Choosing the page already open, or clicking with another button, adds no history entry.
+    const entries = window.history.length;
+    fireEvent.click(members);
+    fireEvent.click(members, { button: 1 });
+    expect(window.history.length).toBe(entries);
     window.history.replaceState({}, "", "/");
   });
 
-  it("offers the overview from an unknown admin page", () => {
+  it("offers the overview from an unknown admin page", async () => {
     mockBackend();
     window.history.replaceState({}, "", "/admin/not-a-page");
     render(<AdminRoutes pathname="/admin/not-a-page" onLock={vi.fn()} />);
+
+    // No entry is current on an unknown page; the sheet still takes the focus.
+    fireEvent.click(screen.getByTestId("admin-sections-button"));
+    const sheet = await screen.findByRole("dialog", { name: "Sections" });
+    await waitFor(() => expect(sheet.contains(document.activeElement)).toBe(true));
+    expect(within(sheet).queryByRole("link", { current: "page" })).toBeNull();
+    fireEvent.keyDown(sheet, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
     fireEvent.click(
       within(screen.getByTestId("admin-route-not-found")).getByRole("link", { name: "Overview" })
@@ -158,34 +171,48 @@ describe("Admin shell navigation", () => {
     window.history.replaceState({}, "", "/");
   });
 
-  it("shows an item's subsections only while that item or one of them is open", () => {
-    const sections = [
-      {
-        id: "household",
-        label: "admin.sidebar.household",
-        items: [
-          {
-            path: "/admin/members",
-            label: "admin.sidebar.members",
-            Icon: () => null,
-            children: [{ path: "/admin/members/roles", label: "admin.sidebar.calendar" }],
-          },
-        ],
-      },
-    ] as unknown as Parameters<typeof AdminSidebar>[0]["sections"];
+  it("groups the sidebar into Household, Daily briefing, Screen and devices and System", () => {
+    mockBackend();
+    render(<AdminSidebar pathname="/admin/screen" onLock={vi.fn()} />);
 
-    const { rerender } = render(
-      <AdminSidebar pathname="/admin" onLock={vi.fn()} sections={sections} />
+    const sidebar = within(screen.getByTestId("admin-sidebar"));
+    expect(sidebar.getAllByRole("heading").map((heading) => heading.textContent)).toEqual([
+      "Household",
+      "Daily briefing",
+      "Screen and devices",
+      "System",
+    ]);
+    expect(sidebar.getByRole("link", { name: "This screen" })).toHaveAttribute(
+      "aria-current",
+      "page"
     );
-    expect(screen.getByRole("heading", { name: "Household" })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Calendars" })).not.toBeInTheDocument();
+    expect(sidebar.getByRole("link", { name: "Printer" })).toHaveAttribute(
+      "href",
+      "/admin/printing"
+    );
+  });
 
-    rerender(<AdminSidebar pathname="/admin/members" onLock={vi.fn()} sections={sections} />);
-    expect(screen.getByRole("link", { name: "Calendars" })).not.toHaveAttribute("aria-current");
+  it("opens the sections as a sheet that closes on navigation and on Lock admin", async () => {
+    const onLock = vi.fn();
+    mockBackend();
+    window.history.replaceState({}, "", "/admin");
+    render(<AdminRoutes pathname="/admin" onLock={onLock} />);
 
-    rerender(<AdminSidebar pathname="/admin/members/roles" onLock={vi.fn()} sections={sections} />);
-    expect(screen.getByRole("link", { name: "Calendars" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Members" })).not.toHaveAttribute("aria-current");
+    fireEvent.click(screen.getByTestId("admin-sections-button"));
+    const sheet = await screen.findByRole("dialog", { name: "Sections" });
+    await waitFor(() =>
+      expect(within(sheet).getByRole("link", { name: "Overview" })).toHaveFocus()
+    );
+    fireEvent.click(within(sheet).getByRole("link", { name: "Backups" }));
+    expect(window.location.pathname).toBe("/admin/backups");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByTestId("admin-sections-button"));
+    const again = await screen.findByRole("dialog", { name: "Sections" });
+    fireEvent.click(within(again).getByRole("button", { name: "Lock admin" }));
+    expect(onLock).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    window.history.replaceState({}, "", "/");
   });
 });
 

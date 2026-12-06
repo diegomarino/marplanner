@@ -96,7 +96,7 @@ describe("plugin catalog refresh and recovery", () => {
     fetchMock.mockResolvedValueOnce(catalogResponse("inactive"));
     renderSidebar();
     await settle();
-    expect(screen.queryByText("Briefing")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Daily briefing" })).toBeNull();
 
     fetchMock.mockResolvedValueOnce(catalogResponse("active"));
     setVisibility("hidden");
@@ -106,7 +106,7 @@ describe("plugin catalog refresh and recovery", () => {
     await settle();
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(screen.getByText("Briefing")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Daily briefing" })).toBeTruthy();
   });
 
   it("refetches on window focus", async () => {
@@ -118,7 +118,7 @@ describe("plugin catalog refresh and recovery", () => {
     act(() => void window.dispatchEvent(new Event("focus")));
     await settle();
 
-    expect(screen.getByText("Briefing")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Daily briefing" })).toBeTruthy();
   });
 
   it("shows a notice, logs once, and recovers by itself after a failed first fetch", async () => {
@@ -129,7 +129,7 @@ describe("plugin catalog refresh and recovery", () => {
     expect(screen.getByTestId("plugin-catalog-notice").textContent).toContain(
       "Plugin list unavailable"
     );
-    expect(screen.queryByText("Briefing")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Daily briefing" })).toBeNull();
     expect(telemetryLog).toHaveBeenCalledTimes(1);
     expect(telemetryLog).toHaveBeenCalledWith(
       "error",
@@ -150,20 +150,20 @@ describe("plugin catalog refresh and recovery", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(screen.queryByTestId("plugin-catalog-notice")).toBeNull();
-    expect(screen.getByText("Briefing")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Daily briefing" })).toBeTruthy();
   });
 
   it("keeps the last good catalog while a failed refresh retries", async () => {
     fetchMock.mockResolvedValueOnce(catalogResponse("active"));
     renderSidebar();
     await settle();
-    expect(screen.getByText("Briefing")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Daily briefing" })).toBeTruthy();
 
     fetchMock.mockResolvedValue(failure());
     act(() => void window.dispatchEvent(new Event("focus")));
     await settle();
 
-    expect(screen.getByText("Briefing")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Daily briefing" })).toBeTruthy();
     expect(screen.getByTestId("plugin-catalog-notice").textContent).toContain(
       "Plugin list may be out of date"
     );
@@ -173,7 +173,7 @@ describe("plugin catalog refresh and recovery", () => {
     await act(async () => void vi.advanceTimersByTime(2_000));
     await settle();
     expect(screen.queryByTestId("plugin-catalog-notice")).toBeNull();
-    expect(screen.getByText("Briefing")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Daily briefing" })).toBeTruthy();
   });
 
   it("retries from the notice button", async () => {
@@ -187,7 +187,7 @@ describe("plugin catalog refresh and recovery", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(screen.queryByTestId("plugin-catalog-notice")).toBeNull();
-    expect(screen.getByText("Briefing")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Daily briefing" })).toBeTruthy();
   });
 
   it("logs a parse failure as an invalid catalog", async () => {
@@ -229,11 +229,11 @@ describe("plugin catalog refresh and recovery", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Activate briefing" }));
     await settle();
-    expect(screen.getByText("Briefing")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Daily briefing" })).toBeTruthy();
 
     resolveStaleRead(catalogResponse("inactive"));
     await settle();
-    expect(screen.getByText("Briefing")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Daily briefing" })).toBeTruthy();
   });
 
   it("disables the Plugins page retry while a retry is in flight", async () => {

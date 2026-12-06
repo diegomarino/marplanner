@@ -443,12 +443,12 @@ describe("MembersManagement — adopts the AdminPanel L2 frame (F2, independent 
     // A bare `<div>` in place of `AdminPanel` passes every functional test in this file — this
     // is the only assertion that would catch it, mirroring `calendar-view.test.tsx` and
     // `meals-management.test.tsx`'s own identical assertion for their own surfaces.
-    expect(await screen.findByRole("region", { name: "Members Management" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Members" })).toBeInTheDocument();
     // Region alone is bypassable: `AdminPanel` names its region via `aria-labelledby` pointing
-    // at its own heading, so a hand-rolled `<section aria-label="Members Management">` with NO
+    // at its own heading, so a hand-rolled `<section aria-label="Members">` with NO
     // heading reproduces the landmark and its name and passes. The heading is the half a
     // substitute would have to reproduce the component to satisfy (per-change DoD).
-    expect(screen.getByRole("heading", { name: "Members Management" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Members" })).toBeInTheDocument();
   });
 });
 

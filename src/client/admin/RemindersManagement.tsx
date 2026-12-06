@@ -236,7 +236,7 @@ export function RemindersManagement() {
 
   if (loading) {
     return (
-      <AdminPanel title={t("reminders.management.title")}>
+      <AdminPanel title={t("admin.page.reminders")}>
         <p>{t("reminders.management.loading")}</p>
       </AdminPanel>
     );
@@ -245,7 +245,7 @@ export function RemindersManagement() {
   return (
     <>
       <AdminPanel
-        title={t("reminders.management.title")}
+        title={t("admin.page.reminders")}
         description={t("reminders.management.description")}
         actions={
           loadFailed ? undefined : (

@@ -27,7 +27,6 @@ import {
   type LocaleObject,
 } from "../../shared";
 import { DayPeriodsManagement } from "./DayPeriodsManagement";
-import { DeviceScreenSettings } from "./DeviceScreenSettings";
 import { timeZoneGroups } from "./timezones";
 import {
   WeatherManagement,
@@ -236,7 +235,7 @@ export function SettingsManagement() {
   return (
     <div className="@container flex flex-col gap-8" data-testid="settings-management">
       <div className="grid items-start gap-6 @2xl:grid-cols-2" data-testid="settings-columns">
-        <AdminPanel title={t("admin.settings.title")} description={t("admin.settings.description")}>
+        <AdminPanel title={t("admin.page.settings")} description={t("admin.settings.description")}>
           <ErrorNotice
             message={loadFailed ? t("admin.settings.loadError") : error}
             data-testid="settings-error"
@@ -376,8 +375,6 @@ export function SettingsManagement() {
       )}
 
       <DayPeriodsManagement />
-
-      <DeviceScreenSettings />
     </div>
   );
 }

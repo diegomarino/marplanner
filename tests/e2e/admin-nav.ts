@@ -1,18 +1,65 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
-/** Admin pages are reached from the sidebar. These helpers keep that detail out of the specs. */
+/** Admin pages are reached from the sidebar, which below the `lg` breakpoint is a "Sections"
+ * button that opens it as a sheet. These helpers keep that detail out of the specs. */
+
+/** The visible list of admin pages: the sidebar, or the Sections sheet opened for it. */
+export async function adminNav(page: Page): Promise<Locator> {
+  // A sheet still sliding out after a page was chosen is not the list to use.
+  await expect(
+    page.locator('[data-testid="admin-sections-sheet"][data-state="closed"]')
+  ).toHaveCount(0);
+  const sheet = page.getByTestId("admin-sections-sheet");
+  if (await sheet.isVisible()) return sheet;
+  const sections = page.getByTestId("admin-sections-button");
+  if (await sections.isVisible()) {
+    await sections.click();
+    await expect(sheet).toBeVisible();
+    return sheet;
+  }
+  return page.getByTestId("admin-sidebar");
+}
+
+/** Closes the Sections sheet if one is open. */
+export async function closeAdminNav(page: Page): Promise<void> {
+  const sheet = page.getByTestId("admin-sections-sheet");
+  if (!(await sheet.isVisible())) return;
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+}
+
+/** Waits until admin is unlocked: the sidebar, or the Sections button on a narrow screen. */
+export async function expectAdminUnlocked(page: Page, timeout = 10_000): Promise<void> {
+  const sidebar = page.getByTestId("admin-sidebar");
+  const sections = page.getByTestId("admin-sections-button");
+  // Both are in the page; only one of them is shown, depending on the width.
+  await expect(sidebar.locator("visible=true").or(sections.locator("visible=true"))).toBeVisible({
+    timeout,
+  });
+}
+
+/** Checks that an admin page is offered in the sidebar (or the Sections sheet). */
+export async function expectAdminEntryVisible(page: Page, testId: string): Promise<void> {
+  await expect((await adminNav(page)).getByTestId(testId)).toBeVisible();
+  await closeAdminNav(page);
+}
 
 /** Shows the admin overview. */
 export async function showAdminOverview(page: Page): Promise<void> {
   if (await page.getByTestId("admin-overview").isVisible()) return;
-  await page.getByTestId("admin-sidebar").getByRole("link").first().click();
+  await (await adminNav(page)).getByRole("link").first().click();
   await expect(page.getByTestId("admin-overview")).toBeVisible();
 }
 
 /** Opens an admin section by its `admin-nav-*` id, from wherever in admin the page is. */
 export async function openAdminSection(page: Page, testId: string): Promise<void> {
-  const entry = page.getByTestId(testId);
-  if (!(await entry.isVisible())) await showAdminOverview(page);
+  const entry = (await adminNav(page)).getByTestId(testId);
+  if (!(await entry.isVisible())) {
+    await closeAdminNav(page);
+    await showAdminOverview(page);
+    await (await adminNav(page)).getByTestId(testId).click();
+    return;
+  }
   await entry.click();
 }
 
@@ -65,7 +112,8 @@ export async function expectAdminSectionListed(
     await expect(page.getByTestId(embedded.panel)).toHaveCount(listed ? 1 : 0);
   } else {
     await showAdminOverview(page);
-    await expect(page.getByTestId(testId)).toHaveCount(listed ? 1 : 0);
+    await expect((await adminNav(page)).getByTestId(testId)).toHaveCount(listed ? 1 : 0);
+    await closeAdminNav(page);
   }
   if (returnTo === "back") await page.goBack();
   else if (returnTo) await openAdminSection(page, returnTo);

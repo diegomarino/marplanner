@@ -1,5 +1,10 @@
 import { join } from "node:path";
-import { expectAdminSectionListed } from "./admin-nav";
+import {
+  adminNav,
+  expectAdminEntryVisible,
+  expectAdminSectionListed,
+  expectAdminUnlocked,
+} from "./admin-nav";
 
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import Database from "better-sqlite3";
@@ -183,7 +188,7 @@ async function unlockCurrentAdminRouteWithKeyboard(page: Page): Promise<void> {
     await page.keyboard.press("Enter");
   }
   // The completed PIN submits itself. Unlocked: the admin sidebar is on every admin page, whichever one was requested.
-  await expect(page.getByTestId("admin-sidebar")).toBeVisible({ timeout: 10_000 });
+  await expectAdminUnlocked(page);
 }
 
 async function navigateFromHomeToPluginManagementWithKeyboard(
@@ -196,10 +201,18 @@ async function navigateFromHomeToPluginManagementWithKeyboard(
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/admin$/);
   await unlockCurrentAdminRouteWithKeyboard(page);
-  const plugins = page.getByTestId("admin-nav-plugins");
+  // On a narrow screen the pages sit behind the Sections button; open it from the keyboard too.
+  const sections = page.getByTestId("admin-sections-button");
+  if (await sections.isVisible()) {
+    await tabTo(page, sections);
+    await page.keyboard.press("Enter");
+  }
+  const plugins = (await adminNav(page)).getByTestId("admin-nav-plugins");
   await tabTo(page, plugins);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/admin\/plugins$/);
+  // Choosing a page closes the Sections sheet; wait for it before tabbing through the page.
+  await expect(page.getByTestId("admin-sections-sheet")).toHaveCount(0);
   await expect(page.getByTestId("plugin-catalog")).toBeVisible();
 }
 
@@ -430,7 +443,7 @@ test("prepares every visual-review fixture at narrow and wide viewports", async 
         expect(bodyText).not.toMatch(
           /(?:mpk-|mpg-|\/Users\/|https?:\/\/|sqlite|SELECT|INSERT|UPDATE)/i
         );
-        await expect(page.getByTestId("admin-nav-members-management")).toBeVisible();
+        await expectAdminEntryVisible(page, "admin-nav-members-management");
         await expectNoHorizontalPageOverflow(page);
         await maybePauseForHumanReview(page);
         await expectAdminSectionListed(page, "admin-nav-weather", false);
@@ -457,7 +470,7 @@ test("prepares every visual-review fixture at narrow and wide viewports", async 
           page.getByRole("heading", { name: copy["plugins.unavailable.title"], exact: true })
         ).toBeVisible();
         await expect(page.getByTestId("backups-management")).toHaveCount(0);
-        await expect(page.getByTestId("admin-nav-members-management")).toBeVisible();
+        await expectAdminEntryVisible(page, "admin-nav-members-management");
         await expectNoHorizontalPageOverflow(page);
         await maybePauseForHumanReview(page);
         await expectAdminSectionListed(page, "admin-nav-backups", false);

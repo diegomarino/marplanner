@@ -6,7 +6,7 @@ import { messages } from "@/i18n/messages";
  * by design, "Out of Scope"; only this chrome is localized).
  */
 const isTelemetryKey = (key: string) =>
-  key.startsWith("telemetry.") || key === "admin.nav.telemetry";
+  key.startsWith("telemetry.") || key === "admin.page.telemetry";
 
 describe("telemetry-i18n-parity", () => {
   it("every telemetry key in en exists in es", () => {

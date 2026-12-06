@@ -164,7 +164,7 @@ export function DeviceCredentialsManagement() {
 
   if (credentials === null && loadError === null) {
     return (
-      <AdminPanel title={t("accessKeys.title")}>
+      <AdminPanel title={t("admin.page.accessKeys")}>
         <p className="text-muted-foreground text-control">{t("accessKeys.loading")}</p>
       </AdminPanel>
     );
@@ -176,7 +176,7 @@ export function DeviceCredentialsManagement() {
 
   return (
     <AdminPanel
-      title={t("accessKeys.title")}
+      title={t("admin.page.accessKeys")}
       description={t("accessKeys.description")}
       data-testid="access-keys-management"
     >

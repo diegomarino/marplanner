@@ -22,7 +22,7 @@ export function PrintingManagement(): React.JSX.Element {
 
   return (
     <AdminPanel
-      title={t("admin.sidebar.printer")}
+      title={t("admin.page.printing")}
       description={t("admin.printer.description")}
       data-testid="printing-management"
     >

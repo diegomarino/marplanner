@@ -522,8 +522,8 @@ describe("DailyBriefingManagement — the panel is a real landmark (FR-009 L2-ad
 
     await screen.findByTestId("daily-briefing-opt-in-member-ada");
 
-    const region = await screen.findByRole("region", { name: "Briefing" });
-    const heading = within(region).getByRole("heading", { name: "Briefing" });
+    const region = await screen.findByRole("region", { name: "Daily briefing" });
+    const heading = within(region).getByRole("heading", { name: "Daily briefing" });
     expect(heading).toBeInTheDocument();
   });
 });

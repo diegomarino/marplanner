@@ -286,7 +286,7 @@ export function CalendarManagement() {
 
   return (
     <div className="w-full space-y-6" data-testid="calendar-management">
-      <h1 className="text-2xl font-semibold">{t("calendar.admin.title")}</h1>
+      <h1 className="text-2xl font-semibold">{t("admin.page.calendar")}</h1>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2" data-testid="calendar-admin-grid">
         <section aria-labelledby="external-calendars-heading" className="min-w-0 space-y-4">
           <h2 id="external-calendars-heading" className="text-lg font-semibold">

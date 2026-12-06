@@ -270,7 +270,7 @@ export function RoutinesManagement() {
 
   return (
     <AdminPanel
-      title={t("routines.management.title")}
+      title={t("admin.page.routines")}
       description={t("routines.management.description")}
       className="w-full"
       data-testid="routines-management"

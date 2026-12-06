@@ -240,7 +240,7 @@ describe("Plugin Management", () => {
 
   it("keeps every supported locale complete for the plugin surface", () => {
     const pluginKeys = Object.keys(messages.en).filter(
-      (key) => key.startsWith("plugins.") || key === "admin.nav.plugins"
+      (key) => key.startsWith("plugins.") || key === "admin.page.plugins"
     ) as (keyof typeof messages.en)[];
     expect(pluginKeys.length).toBeGreaterThan(20);
     for (const key of pluginKeys) {
