@@ -110,7 +110,22 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   outside does not dismiss it), and its confirm button is the only red element. Revoking an
   access key and deleting a network device follow the same rule.
 
-## 7. Dates and times
+## 7. Saving
+
+- **S-1** One save per page or dialog. A page edited in place (Settings, Printer settings, the
+  Daily briefing schedule) writes every change through one `SaveBar`; a setting that saves the
+  moment it changes (a switch) has no Save button at all.
+- **S-2** The save bar appears only while something changed, and says how many changes it will
+  write ("Save 1 change", "Save 3 changes") beside Discard. While a change cannot be written its
+  Save stays outlined and disabled, with the reason on the page: a disabled primary button is
+  outlined, never a faded primary.
+- **S-3** Leaving a page with unsaved changes asks once: in-app navigation and Lock admin through
+  one leave guard (`lib/leaveGuard.ts`), and closing or reloading the tab through the browser's
+  prompt. When the page goes away without asking (the inactivity lock, the browser's back button,
+  the tab closing anyway) its changes are kept as a draft in this browser for a day and offered
+  when the page opens again.
+
+## 8. Dates and times
 
 - **F-1** Dates and times become text only through `src/client/lib/dates.ts`, and calculations on
   household time (today's business date, the time of day, a usable time zone) live in
@@ -125,7 +140,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   `new Date(…).toLocaleString` and `toISOString().slice` outside those two files]**
 - **F-2** Times use the sans family with tabular figures. Monospace is not used for dates.
 
-## 8. Type
+## 9. Type
 
 - **Y-1** Every screen uses one sans family, Inter, self-hosted from `@fontsource/inter` so each
   device renders the same face without a network request. Serif and display faces are not used.
@@ -134,7 +149,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   server renderer bundles. **[enforced: `ui-policy/typeface` rejects `font-serif` and
   `font-display` in `src/client`]**
 
-## 9. Changing this contract
+## 10. Changing this contract
 
 - A new interaction pattern, or an exception to a rule, is added here first, with its reason, in
   the same pull request that introduces it.

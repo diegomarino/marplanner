@@ -103,7 +103,7 @@ const adminDestinations: ReadonlyArray<{
   },
   {
     path: "/admin/settings",
-    primary: (page: Page) => page.getByTestId("settings-save"),
+    primary: (page: Page) => page.getByTestId("settings-language-en"),
   },
 ] as const;
 

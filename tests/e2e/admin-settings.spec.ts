@@ -47,16 +47,24 @@ test("settings: pill change saves in one click and survives a reload; overview s
         async (id) => (await page.getByTestId(id).boundingBox())!
       )
     );
+    // Grouped list rows: each control sits at the right edge of its row.
     for (const box of boxes) {
-      expect(Math.abs(box.x - boxes[0].x)).toBeLessThan(1);
-      expect(Math.abs(box.width - boxes[0].width)).toBeLessThan(1);
+      expect(Math.abs(box.x + box.width - (boxes[0].x + boxes[0].width))).toBeLessThan(1);
     }
-    await expect(page.getByTestId("settings-save")).toBeDisabled();
+    // One save bar, only while something changed (pattern contract S-1, S-2).
+    await expect(page.getByTestId("settings-save")).toHaveCount(0);
     await page.getByTestId(`settings-week-start-${target}`).click();
     await expect(page.getByTestId("settings-save")).toBeEnabled();
     await page.getByTestId(`settings-week-start-${before.locale.weekStartDay}`).click();
-    await expect(page.getByTestId("settings-save")).toBeDisabled();
+    await expect(page.getByTestId("settings-save")).toHaveCount(0);
     await page.getByTestId(`settings-week-start-${target}`).click();
+    // Leaving with the change unsaved asks first; Keep editing stays on the page with the change
+    // (pattern contract S-3).
+    await page.getByTestId("admin-nav-backups").click();
+    await expect(page.getByRole("alertdialog")).toBeVisible();
+    await page.getByTestId("admin-unsaved-stay").click();
+    await expect(page.getByTestId("settings-management")).toBeVisible();
+    await expect(page.getByTestId(`settings-week-start-${target}`)).toBeChecked();
     const put = page.waitForResponse(
       (res) => res.url().includes("/api/settings") && res.request().method() === "PUT"
     );

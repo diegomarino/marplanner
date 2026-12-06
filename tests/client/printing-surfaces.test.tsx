@@ -211,8 +211,9 @@ describe("PrintingManagement — kiosk density across every reachable state (SC-
       await flushMicrotasks();
 
       // 2 tabs, plugin link, auto-print link, paper width, name, device id, service UUID,
-      // characteristic UUID, Save (no session provider, so no Pair button).
-      expect(countInteractiveControls(document.body)).toBe(10);
+      // characteristic UUID (no session provider, so no Pair button; the save bar shows only
+      // after a change).
+      expect(countInteractiveControls(document.body)).toBe(9);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
     } finally {
       uninject();

@@ -4,7 +4,7 @@ import { unlockAdmin } from "./admin-unlock";
 import { messages, resolveLang } from "../../src/client/i18n/messages";
 
 /** — day periods critical-flow e2e (· FR-002/FR-003/FR-005/FR-006/FR-007/FR-008/FR-009).
- * Flow: auth prelude → Períodos Diarios screen → US1 (view 4 periods ordered)
+ * Flow: auth prelude → the day periods on the Settings page → US1 (view 4 periods ordered)
  * → US2 (edit boundary + assert persistence + neighbour derived end follows + invalid rejected)
  * → US3 (active-now indicator).
  * Cards are located by the stable data-testid `day-period-<id>` (matches the codebase precedent of
@@ -17,7 +17,7 @@ const BOOTSTRAP_KEY = process.env.MP_BOOTSTRAP_KEY ?? "mpk-e2e-bootstrap-key";
 const MP_ADMIN_PIN = process.env.MP_ADMIN_PIN ?? "1234";
 
 test("day periods critical-flow: view → edit → active now (US1, US2, US3)", async ({ page }) => {
-  // --- Prelude: reach admin Períodos Diarios UI (copy member-lifecycle.spec.ts pattern) ---
+  // --- Prelude: reach the admin Settings page (copy member-lifecycle.spec.ts pattern) ---
   await page.goto("/");
   await expect(page.getByTestId("access-gate-form")).toBeVisible();
 
@@ -40,14 +40,10 @@ test("day periods critical-flow: view → edit → active now (US1, US2, US3)", 
   const settings = (await settingsResp.json()) as { locale: { language: string } };
   const m = messages[resolveLang(settings.locale.language)];
 
-  // --- Navigate to Períodos Diarios screen ---
+  // --- Navigate to the Settings page, which holds the day periods ---
   await openAdminSection(page, "admin-nav-settings");
 
   // --- US1 (view): exactly FOUR periods render, with their i18n labels ---
-  await expect(page.getByText(m["dayPeriods.management.loading"])).toHaveCount(0, {
-    timeout: 5000,
-  });
-
   // Stable, non-fragile card locators (the whole point of the data-testid).
   const cards = page.getByTestId(/^day-period-/);
   await expect(cards).toHaveCount(4, { timeout: 10_000 });
@@ -84,8 +80,7 @@ test("day periods critical-flow: view → edit → active now (US1, US2, US3)", 
     cardIds.map(async (id) => (await page.getByTestId(`day-period-${id}`).boundingBox())!)
   );
   for (const box of boxesBefore) {
-    expect(Math.abs(box.y - boxesBefore[0].y)).toBeLessThan(1); // one row at 1280px
-    expect(Math.abs(box.height - boxesBefore[0].height)).toBeLessThan(1);
+    expect(Math.abs(box.x - boxesBefore[0].x)).toBeLessThan(1); // rows of one group
   }
 
   const timeInput = page.getByTestId("day-periods-start-input-afternoon");
@@ -105,19 +100,17 @@ test("day periods critical-flow: view → edit → active now (US1, US2, US3)", 
     expect(box.y - boxesAfter[0].y).toBeCloseTo(boxesBefore[i].y - boxesBefore[0].y, 0);
     expect(box.height).toBeCloseTo(boxesBefore[i].height, 0);
   });
-  await afternoonCard.getByRole("button", { name: m["dayPeriods.action.save"] }).click();
-  await expect(
-    afternoonCard.getByRole("button", { name: m["dayPeriods.management.saving"] })
-  ).toHaveCount(0, {
-    timeout: 5000,
-  });
+  // The page's one save bar writes it (pattern contract S-1).
+  await page.getByTestId("settings-save").click();
+  await expect(page.getByTestId("settings-saved")).toBeVisible({ timeout: 5000 });
+  await expect(page.getByTestId("settings-save")).toHaveCount(0);
 
   // Persisted: afternoon shows the new start.
-  await expect(afternoonCard).toContainText(newAfternoonStart, { timeout: 5000 });
+  await expect(timeInput).toHaveValue(newAfternoonStart, { timeout: 5000 });
   // Neighbour follows: morning's derived end (= afternoon's start) is now the new start.
-  await expect(morningCard).toContainText(newAfternoonStart);
-  // Afternoon still renders a start–end range.
-  await expect(afternoonCard).toContainText(/\d{2}:\d{2}\s*–\s*\d{2}:\d{2}/);
+  await expect(morningCard).toContainText(`– ${newAfternoonStart}`);
+  // Afternoon still shows where it ends.
+  await expect(afternoonCard).toContainText(/–\s*\d{2}:\d{2}/);
 
   // --- US3 (active): exactly one "active now" indicator, on the CORRECT (server-authoritative) period ---
   await expect(page.getByText(m["dayPeriods.activeNow"], { exact: true })).toHaveCount(1, {
@@ -133,19 +126,16 @@ test("day periods critical-flow: view → edit → active now (US1, US2, US3)", 
 
   // --- US2 (negative): an out-of-order edit is rejected and does not persist ---
   await timeInput.fill("04:00"); // before morning's 05:00 → strict-order violation
-  await afternoonCard.getByRole("button", { name: m["dayPeriods.action.save"] }).click();
 
-  // A save/validation error is surfaced via the shared ErrorNotice live region (
-  // migrated this off an inline `style="color: crimson"` selector, which the token-dialect
-  // migration removes entirely — the stable testid is the decoupled replacement).
-  await expect(page.getByTestId("day-periods-error")).toBeVisible({ timeout: 5000 });
+  // The order error is said through the shared ErrorNotice live region before any request, and
+  // the save bar cannot write it.
+  await expect(page.getByTestId("settings-error")).toBeVisible({ timeout: 5000 });
+  await expect(page.getByTestId("settings-save")).toBeDisabled();
 
   await timeInput.fill(newAfternoonStart);
-  await expect(
-    afternoonCard.getByRole("button", { name: m["dayPeriods.action.save"] })
-  ).toBeDisabled();
+  await expect(page.getByTestId("settings-save")).toHaveCount(0);
   // The rejected edit persisted nothing (client): afternoon still shows the last accepted value.
-  await expect(afternoonCard).toContainText(newAfternoonStart, { timeout: 5000 });
+  await expect(timeInput).toHaveValue(newAfternoonStart, { timeout: 5000 });
 
   //...and nothing persisted SERVER-side either: refetch the catalog from the API and confirm 11:30, not 04:00.
   const afterReject = await page.request.get("/api/day-periods");

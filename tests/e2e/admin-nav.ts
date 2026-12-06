@@ -108,7 +108,7 @@ export async function expectAdminSectionListed(
     await openAdminSection(page, embedded.host);
     await expect(page.getByTestId("settings-management")).toBeVisible();
     // The host page loads its own values first; the hosted panel follows.
-    await expect(page.getByTestId("settings-save")).toBeVisible();
+    await expect(page.getByTestId("settings-columns")).toBeVisible();
     await expect(page.getByTestId(embedded.panel)).toHaveCount(listed ? 1 : 0);
   } else {
     await showAdminOverview(page);

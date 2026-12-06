@@ -5,12 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SettingsManagement } from "@/admin/SettingsManagement";
 import { LanguageProvider } from "@/i18n";
 import { messages } from "@/i18n/messages";
-import type { EffectiveSettings } from "../../src/shared";
+import type { DayPeriodDTO, EffectiveSettings } from "../../src/shared";
 
-/** The Settings page: language and week start as pills, a grouped time zone list, the weather
- * location, and one Save for all of them, with the day periods on the same page. The Radix select
- * is replaced by a native one so the tests can pick a value; the day periods panel is a stub, it
- * has its own suite. WeatherManagement renders for real, it is part of this page's Save.
+/** The Settings page: grouped lists for the household (language and week start as pills, the
+ * completion sound, a grouped time zone list), the day periods and the weather location, with
+ * one save bar for all of them (pattern contract S-1, S-2). The Radix select is replaced by a
+ * native one so the tests can pick a value. Day periods and WeatherManagement render for real,
+ * they are part of this page's save.
  */
 
 const retry = vi.fn();
@@ -19,10 +20,6 @@ const household = { timezone: "Europe/Madrid", language: "en", weekStartDay: 1, 
 vi.mock("@/lib/householdSettings", () => ({
   useHouseholdSettings: () => household,
   useHouseholdSettingsContext: () => household,
-}));
-
-vi.mock("@/admin/DayPeriodsManagement", () => ({
-  DayPeriodsManagement: () => <div data-testid="day-periods-stub" />,
 }));
 
 vi.mock("@/components/ui/select", async () => {
@@ -38,11 +35,12 @@ vi.mock("@/components/ui/select", async () => {
       </Ctx.Provider>
     ),
     // The trigger carries the label association and the test id, as the real one does.
-    SelectTrigger: ({ id, "data-testid": testId }: Props) => {
+    SelectTrigger: ({ id, "data-testid": testId, "aria-label": label }: Props) => {
       const select = useContext(Ctx)!;
       return (
         <input
           id={id as string}
+          aria-label={label as string}
           data-testid={testId as string}
           value={select.value}
           onChange={(event) => select.onValueChange(event.target.value)}
@@ -68,6 +66,24 @@ function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status });
 }
 
+const PERIODS: DayPeriodDTO[] = [
+  { id: "morning", labelKey: "dayPeriod.morning", start: "05:00", sortOrder: 0 },
+  { id: "afternoon", labelKey: "dayPeriod.afternoon", start: "12:00", sortOrder: 1 },
+  { id: "evening", labelKey: "dayPeriod.evening", start: "18:00", sortOrder: 2 },
+  { id: "night", labelKey: "dayPeriod.night", start: "21:00", sortOrder: 3 },
+];
+
+/** The PATCHes made to day periods so far, in order, as `[id, start]`. */
+function patches() {
+  return vi
+    .mocked(globalThis.fetch)
+    .mock.calls.filter(([, init]) => init?.method === "PATCH")
+    .map(([input, init]) => [
+      String(input).split("/").at(-1),
+      (JSON.parse(String(init!.body)) as { start: string }).start,
+    ]);
+}
+
 /** The bodies of the PUTs made so far, in order. */
 function puts() {
   return vi
@@ -77,11 +93,22 @@ function puts() {
 }
 
 /** A GET that returns `initial`; each PUT echoes the object it wrote into the stored settings
- * unless `refuse` names that object.
+ * unless `refuse` names that object. Day periods are listed and patched the same way; "period"
+ * refuses every PATCH.
  */
-function mockApi(initial: EffectiveSettings, refuse?: "locale" | "weather") {
+function mockApi(initial: EffectiveSettings, refuse?: "locale" | "weather" | "period") {
   let stored = initial;
-  vi.mocked(globalThis.fetch).mockImplementation(async (_input, init) => {
+  let periods = PERIODS.map((period) => ({ ...period }));
+  vi.mocked(globalThis.fetch).mockImplementation(async (input, init) => {
+    const url = String(input);
+    if (url.startsWith("/api/day-periods")) {
+      if (init?.method !== "PATCH") return jsonResponse(periods);
+      if (refuse === "period") return jsonResponse({ message: "no" }, 400);
+      const id = url.split("/").at(-1);
+      const { start } = JSON.parse(String(init.body)) as { start: string };
+      periods = periods.map((period) => (period.id === id ? { ...period, start } : period));
+      return jsonResponse(periods.find((period) => period.id === id));
+    }
     if (init?.method !== "PUT") return jsonResponse(stored);
     const body = JSON.parse(String(init.body)) as { object: "locale" | "weather"; settings: never };
     if (body.object === refuse) return jsonResponse({ message: "Unknown time zone" }, 400);
@@ -97,6 +124,14 @@ function renderSettings() {
     </LanguageProvider>
   );
 }
+
+/** Waits until the stored settings and the day periods are on the page. */
+async function loaded() {
+  await screen.findByTestId("settings-columns");
+  await screen.findByTestId("day-period-night");
+}
+
+const saveButton = () => screen.getByTestId("settings-save");
 
 const optionValues = () =>
   [...document.querySelectorAll("[data-option]")].map((option) =>
@@ -119,15 +154,15 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     expect(screen.getByRole("radio", { name: "English" })).toBeChecked();
     expect(screen.getByRole("radio", { name: "Español" })).not.toBeChecked();
     expect(screen.getByRole("radio", { name: "Monday" })).toBeChecked();
     expect(screen.getByLabelText("Time zone")).toHaveValue("Europe/Madrid");
-    expect(screen.getByTestId("settings-save")).toBeDisabled();
+    // Nothing changed, so there is no save bar (pattern contract S-2).
+    expect(screen.queryByTestId("settings-save")).not.toBeInTheDocument();
     for (const key of [
-      "admin.settings.languageDescription",
-      "admin.settings.weekStartDescription",
+      "admin.settings.celebrationSoundDescription",
       "admin.settings.timezoneDescription",
     ] as const) {
       expect(screen.getByText(messages.en[key])).toBeInTheDocument();
@@ -138,7 +173,7 @@ describe("SettingsManagement", () => {
     mockApi({ ...SETTINGS, locale: { ...SETTINGS.locale, timezone: "Etc/GMT+3" } });
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     const options = optionValues();
     expect(options).toEqual(expect.arrayContaining(["UTC", "Europe/Madrid", "Etc/GMT+3"]));
     for (const zone of ["UTC", "Europe/Madrid", "Etc/GMT+3"]) {
@@ -153,36 +188,64 @@ describe("SettingsManagement", () => {
     expect(optionValues()).toContain("Etc/GMT+3");
   });
 
-  it("puts the Settings and Weather panels in one two-column grid above a single Save", async () => {
+  it("groups the household and the day periods beside the weather, with one save bar below", async () => {
     mockApi(SETTINGS);
     renderSettings();
-    const save = await screen.findByTestId("settings-save");
+    await loaded();
     const columns = screen.getByTestId("settings-columns");
     expect(columns).toContainElement(screen.getByTestId("settings-timezone"));
+    expect(columns).toContainElement(screen.getByTestId("day-periods-management"));
     expect(columns).toContainElement(screen.getByTestId("weather-management"));
-    expect(columns).not.toContainElement(save);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "Household",
+      "Day Periods",
+      "Weather",
+    ]);
+    fireEvent.click(screen.getByTestId("settings-week-start-0"));
+    expect(columns).not.toContainElement(saveButton());
     expect(screen.getAllByTestId("settings-save")).toHaveLength(1);
   });
 
-  it("enables Save on any edit and disables it again when the edit is reverted", async () => {
+  it("counts the changes on the save bar and hides it again when every edit is reverted", async () => {
     mockApi(SETTINGS);
     renderSettings();
-    const save = await screen.findByTestId("settings-save");
-    expect(save).toBeDisabled();
+    await loaded();
     fireEvent.click(screen.getByRole("radio", { name: "Español" }));
-    expect(save).toBeEnabled();
+    expect(saveButton()).toHaveTextContent("Save 1 change");
+    expect(saveButton()).toBeEnabled();
     fireEvent.click(screen.getByRole("radio", { name: "English" }));
-    expect(save).toBeDisabled();
+    expect(screen.queryByTestId("settings-save")).not.toBeInTheDocument();
     const lat = screen.getByTestId("weather-lat-input");
     const lon = screen.getByTestId("weather-lon-input");
     const originalLat = (lat as HTMLInputElement).value;
     const originalLon = (lon as HTMLInputElement).value;
     fireEvent.change(lat, { target: { value: "1.5" } });
     fireEvent.change(lon, { target: { value: "2.5" } });
-    expect(save).toBeEnabled();
+    fireEvent.change(screen.getByTestId("day-periods-start-input-night"), {
+      target: { value: "22:00" },
+    });
+    expect(saveButton()).toHaveTextContent("Save 3 changes");
     fireEvent.change(lat, { target: { value: originalLat } });
     fireEvent.change(lon, { target: { value: originalLon } });
-    expect(save).toBeDisabled();
+    fireEvent.change(screen.getByTestId("day-periods-start-input-night"), {
+      target: { value: "21:00" },
+    });
+    expect(screen.queryByTestId("settings-save")).not.toBeInTheDocument();
+  });
+
+  it("puts every stored value back on Discard", async () => {
+    mockApi(SETTINGS);
+    renderSettings();
+    await loaded();
+    fireEvent.click(screen.getByTestId("settings-language-es"));
+    fireEvent.change(screen.getByTestId("day-periods-start-input-night"), {
+      target: { value: "22:00" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    expect(screen.getByTestId("settings-language-en")).toBeChecked();
+    expect(screen.getByTestId("day-periods-start-input-night")).toHaveValue("21:00");
+    expect(screen.queryByTestId("settings-save")).not.toBeInTheDocument();
+    expect(puts()).toEqual([]);
   });
 
   it.each(["0x10", "1e3", "abc"])(
@@ -190,10 +253,10 @@ describe("SettingsManagement", () => {
     async (bad) => {
       mockApi(SETTINGS);
       renderSettings();
-      const save = await screen.findByTestId("settings-save");
+      await loaded();
       fireEvent.change(screen.getByTestId("weather-lat-input"), { target: { value: bad } });
       fireEvent.change(screen.getByTestId("weather-lon-input"), { target: { value: "2" } });
-      expect(save).toBeDisabled();
+      expect(saveButton()).toBeDisabled();
       expect(screen.getByTestId("weather-hint")).toBeInTheDocument();
     }
   );
@@ -207,15 +270,15 @@ describe("SettingsManagement", () => {
     async (lat, lon) => {
       mockApi(SETTINGS);
       renderSettings();
-      const save = await screen.findByTestId("settings-save");
+      await loaded();
       fireEvent.click(screen.getByTestId("settings-week-start-0"));
       fireEvent.change(screen.getByTestId("weather-lat-input"), { target: { value: lat } });
       fireEvent.change(screen.getByTestId("weather-lon-input"), { target: { value: lon } });
-      expect(save).toBeDisabled();
+      expect(saveButton()).toBeDisabled();
       expect(screen.getByTestId("weather-hint")).toHaveTextContent(
         messages.en["admin.settings.weatherRange"]
       );
-      fireEvent.click(save);
+      fireEvent.click(saveButton());
       expect(puts()).toEqual([]);
     }
   );
@@ -224,7 +287,7 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.click(screen.getByTestId("settings-language-es"));
     fireEvent.click(screen.getByTestId("settings-week-start-0"));
     fireEvent.click(screen.getByTestId("settings-save"));
@@ -237,14 +300,14 @@ describe("SettingsManagement", () => {
       },
     ]);
     expect(await screen.findByTestId("settings-saved")).toBeInTheDocument();
-    expect(screen.getByTestId("settings-save")).toBeDisabled();
+    expect(screen.queryByTestId("settings-save")).not.toBeInTheDocument();
   });
 
   it("saves the completion sound switch as its own household object", async () => {
     mockApi(SETTINGS);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     expect(screen.getByTestId("settings-celebration-sound-on")).toBeChecked();
     fireEvent.click(screen.getByTestId("settings-celebration-sound-off"));
     fireEvent.click(screen.getByTestId("settings-save"));
@@ -258,7 +321,7 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.change(screen.getByTestId("weather-lat-input"), { target: { value: "41" } });
     fireEvent.click(screen.getByTestId("settings-save"));
 
@@ -272,7 +335,7 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.click(screen.getByTestId("settings-week-start-0"));
     fireEvent.change(screen.getByTestId("weather-label-input"), { target: { value: "Home" } });
     fireEvent.click(screen.getByTestId("settings-save"));
@@ -287,7 +350,7 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS, "weather");
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.click(screen.getByTestId("settings-week-start-0"));
     fireEvent.change(screen.getByTestId("weather-lat-input"), { target: { value: "41" } });
     fireEvent.click(screen.getByTestId("settings-save"));
@@ -296,7 +359,7 @@ describe("SettingsManagement", () => {
     // Truthful: the locale write succeeded, only the weather failed.
     expect(error).toHaveTextContent(messages.en["admin.settings.partialSaved"]);
     expect(error).toHaveTextContent(messages.en["admin.settings.saveError"]);
-    expect(screen.getByTestId("settings-save")).toBeEnabled();
+    expect(saveButton()).toBeEnabled();
     expect(screen.getByTestId("weather-lat-input")).toHaveValue("41");
     expect(screen.getByTestId("settings-week-start-0")).toBeChecked();
     expect(retry).toHaveBeenCalledTimes(1);
@@ -307,7 +370,7 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS, "locale");
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.click(screen.getByTestId("settings-week-start-0"));
     fireEvent.click(screen.getByTestId("settings-save"));
 
@@ -315,18 +378,18 @@ describe("SettingsManagement", () => {
     expect(error).toHaveTextContent(messages.en["admin.settings.saveError"]);
     expect(error).not.toHaveTextContent(messages.en["admin.settings.partialSaved"]);
     expect(screen.getByTestId("settings-week-start-0")).toBeChecked();
-    expect(screen.getByTestId("settings-save")).toBeEnabled();
+    expect(saveButton()).toBeEnabled();
     expect(retry).not.toHaveBeenCalled();
   });
 
   it("falls back to its own message when the save never reaches the server", async () => {
-    vi.mocked(globalThis.fetch).mockImplementation(async (_input, init) => {
+    vi.mocked(globalThis.fetch).mockImplementation(async (input, init) => {
       if (init?.method === "PUT") throw new TypeError("network down");
-      return jsonResponse(SETTINGS);
+      return jsonResponse(String(input) === "/api/day-periods" ? PERIODS : SETTINGS);
     });
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.click(screen.getByTestId("settings-week-start-0"));
     fireEvent.click(screen.getByTestId("settings-save"));
 
@@ -339,7 +402,7 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.click(screen.getByTestId("weather-clear"));
     expect(puts()).toEqual([]);
     fireEvent.click(screen.getByTestId("settings-save"));
@@ -352,9 +415,9 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.change(screen.getByTestId("weather-lon-input"), { target: { value: "" } });
-    expect(screen.getByTestId("settings-save")).toBeDisabled();
+    expect(saveButton()).toBeDisabled();
     expect(screen.getByTestId("weather-hint")).toBeInTheDocument();
     expect(puts()).toEqual([]);
   });
@@ -363,7 +426,7 @@ describe("SettingsManagement", () => {
     mockApi(NO_WEATHER);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     expect(screen.queryByTestId("weather-management")).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId("settings-language-es"));
     fireEvent.click(screen.getByTestId("settings-save"));
@@ -376,7 +439,7 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.click(screen.getByTestId("settings-week-start-0"));
     fireEvent.click(screen.getByTestId("settings-save"));
     expect(await screen.findByTestId("settings-saved")).toBeInTheDocument();
@@ -389,7 +452,7 @@ describe("SettingsManagement", () => {
     mockApi(SETTINGS);
     renderSettings();
 
-    await screen.findByTestId("settings-save");
+    await loaded();
     fireEvent.click(screen.getByTestId("settings-week-start-0"));
     fireEvent.click(screen.getByTestId("settings-save"));
     await screen.findByTestId("settings-saved");
@@ -398,26 +461,101 @@ describe("SettingsManagement", () => {
   });
 
   it("announces a failed load and retries it", async () => {
-    vi.mocked(globalThis.fetch)
-      .mockResolvedValueOnce(jsonResponse({}, 500))
-      .mockResolvedValue(jsonResponse(SETTINGS));
+    let settingsCalls = 0;
+    vi.mocked(globalThis.fetch).mockImplementation(async (input) => {
+      if (String(input) === "/api/day-periods") return jsonResponse(PERIODS);
+      settingsCalls += 1;
+      return settingsCalls === 1 ? jsonResponse({}, 500) : jsonResponse(SETTINGS);
+    });
     renderSettings();
 
     expect(await screen.findByTestId("settings-error")).toHaveTextContent(
       messages.en["admin.settings.loadError"]
     );
-    expect(screen.queryByTestId("settings-save")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("settings-columns")).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId("settings-retry"));
 
-    expect(await screen.findByTestId("settings-save")).toBeInTheDocument();
+    await loaded();
     expect(screen.queryByTestId("settings-error")).not.toBeInTheDocument();
   });
 
-  it("hosts the day periods on the same page", async () => {
+  it("writes moved day periods with the other changes, in an order the server accepts", async () => {
     mockApi(SETTINGS);
     renderSettings();
+    await loaded();
+    fireEvent.click(screen.getByTestId("settings-week-start-0"));
+    fireEvent.change(screen.getByTestId("day-periods-start-input-morning"), {
+      target: { value: "12:30" },
+    });
+    fireEvent.change(screen.getByTestId("day-periods-start-input-afternoon"), {
+      target: { value: "13:00" },
+    });
+    expect(saveButton()).toHaveTextContent("Save 3 changes");
+    fireEvent.click(saveButton());
 
-    await screen.findByTestId("settings-save");
-    expect(screen.getByTestId("day-periods-stub")).toBeInTheDocument();
+    await screen.findByTestId("settings-saved");
+    expect(puts().map((put) => put.object)).toEqual(["locale"]);
+    expect(patches()).toEqual([
+      ["afternoon", "13:00"],
+      ["morning", "12:30"],
+    ]);
+    expect(screen.getByTestId("day-period-morning")).toHaveTextContent("– 13:00");
+  });
+
+  it("says why out-of-order day periods cannot be saved, before any request", async () => {
+    mockApi(SETTINGS);
+    renderSettings();
+    await loaded();
+    fireEvent.change(screen.getByTestId("day-periods-start-input-afternoon"), {
+      target: { value: "04:00" },
+    });
+    expect(screen.getByTestId("settings-error")).toHaveTextContent(
+      "Afternoon must start after Morning."
+    );
+    expect(saveButton()).toBeDisabled();
+    expect(patches()).toEqual([]);
+  });
+
+  it("keeps a refused day period edit and says what was saved", async () => {
+    mockApi(SETTINGS, "period");
+    renderSettings();
+    await loaded();
+    fireEvent.click(screen.getByTestId("settings-week-start-0"));
+    fireEvent.change(screen.getByTestId("day-periods-start-input-night"), {
+      target: { value: "22:00" },
+    });
+    fireEvent.click(saveButton());
+
+    const error = await screen.findByTestId("settings-error");
+    expect(error).toHaveTextContent(messages.en["admin.settings.partialSaved"]);
+    expect(screen.getByTestId("day-periods-start-input-night")).toHaveValue("22:00");
+    expect(saveButton()).toHaveTextContent("Save 1 change");
+  });
+
+  it("offers the changes kept when the page went away without saving, day periods included", async () => {
+    mockApi(SETTINGS);
+    const first = render(
+      <LanguageProvider>
+        <SettingsManagement />
+      </LanguageProvider>
+    );
+    await loaded();
+    fireEvent.click(screen.getByTestId("settings-week-start-0"));
+    fireEvent.change(screen.getByTestId("weather-label-input"), { target: { value: "Home" } });
+    fireEvent.change(screen.getByTestId("day-periods-start-input-night"), {
+      target: { value: "22:00" },
+    });
+    // Admin locking itself after inactivity unmounts the page without asking.
+    first.unmount();
+
+    renderSettings();
+    await loaded();
+    expect(screen.getByTestId("settings-week-start-1")).toBeChecked();
+    fireEvent.click(screen.getByTestId("admin-draft-restore"));
+    expect(screen.getByTestId("settings-week-start-0")).toBeChecked();
+    expect(screen.getByTestId("weather-label-input")).toHaveValue("Home");
+    expect(screen.getByTestId("day-periods-start-input-night")).toHaveValue("22:00");
+    expect(saveButton()).toHaveTextContent("Save 3 changes");
+    expect(screen.queryByTestId("admin-draft-notice")).not.toBeInTheDocument();
   });
 });

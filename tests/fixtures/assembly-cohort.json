@@ -3727,7 +3727,8 @@
             "BriefingScheduleTab hides results that belong to another date",
             "BriefingScheduleTab disables Generate for all members when it cannot run, with the hint",
             "BriefingScheduleTab does not render the automation card until settings load",
-            "BriefingAutomationCard enables Save only while a value differs from the stored one, then saves"
+            "BriefingAutomationCard shows the save bar only while a value differs from the stored one, then saves",
+            "BriefingAutomationCard puts the stored values back on Discard and offers edits kept when the card went away"
           ],
           "tests/client/daily-briefing-view.test.tsx": [
             "DailyBriefingView — full block registry keeps existing scalar meal snapshots visible",
@@ -3814,20 +3815,21 @@
             "shared day period labels resolve without importing a feature view"
           ],
           "tests/client/day-periods-management.test.tsx": [
-            "DayPeriodsManagement — household timezone drives the active-period badge (#648) highlights the period active in the HOUSEHOLD timezone, not the one active in UTC",
-            "DayPeriodsManagement — always-editable cards renders four cards with editable inputs and no Edit button",
-            "DayPeriodsManagement — always-editable cards enables only the edited card's Save and disables it again when reverted",
-            "DayPeriodsManagement — always-editable cards saves one card with PATCH, keeps other drafts, and never shows Loading again",
-            "DayPeriodsManagement — always-editable cards rejects an out-of-order time before any request and keeps the draft",
-            "DayPeriodsManagement — always-editable cards offers Retry when the list cannot be loaded"
+            "Day periods — household timezone drives the active-period badge (#648) highlights the period active in the HOUSEHOLD timezone, not the one active in UTC",
+            "Day periods — rows and writes shows each period's editable start and the end that follows from the next start",
+            "Day periods — rows and writes offers Retry when the list cannot be loaded",
+            "Day periods — rows and writes counts only the starts that differ from the stored ones",
+            "Day periods — rows and writes says in words why a set of starts cannot be saved",
+            "Day periods — rows and writes writes moved periods in an order that keeps the stored ones in order after each write",
+            "Day periods — rows and writes writes each changed start with one PATCH and stops at the first refusal"
           ],
           "tests/client/day-periods-messages-admin.test.tsx": [
-            "DayPeriodsManagement / DailyMessagesManagement — the shared AdminPanel L2 frame was ADOPTED (FR-009) DayPeriodsManagement wraps the surface in a landmark region labelled by its own title",
-            "DayPeriodsManagement / DailyMessagesManagement — the shared AdminPanel L2 frame was ADOPTED (FR-009) DailyMessagesManagement wraps the surface in a landmark region labelled by its own title",
-            "DayPeriodsManagement — kiosk density across every reachable state (SC-001, SC-002) renders the DELIBERATE zero-control census while the initial /api/day-periods fetch is unresolved",
-            "DayPeriodsManagement — kiosk density across every reachable state (SC-001, SC-002) meets kiosk density with all four periods editable (4 inputs + 4 Save buttons = 8 controls)",
-            "DayPeriodsManagement — kiosk density across every reachable state (SC-001, SC-002) census fires on change: editing a time does not add or remove controls",
-            "DayPeriodsManagement — kiosk density across every reachable state (SC-001, SC-002) DELIBERATE NEGATIVE — forcing this surface's own Save button below the kiosk minimum makes the assertion fail, and reverting restores compliance",
+            "Day periods / DailyMessagesManagement — each is a landmark named by its own heading (FR-009) the day periods are a region of the Settings page named by their own heading",
+            "Day periods / DailyMessagesManagement — each is a landmark named by its own heading (FR-009) DailyMessagesManagement wraps the surface in a landmark region labelled by its own title",
+            "Day periods — kiosk density across every reachable state (SC-001, SC-002) renders the DELIBERATE zero-control census while the initial /api/day-periods fetch is unresolved",
+            "Day periods — kiosk density across every reachable state (SC-001, SC-002) meets kiosk density with all four periods editable (7 household controls + 4 period inputs = 11 controls)",
+            "Day periods — kiosk density across every reachable state (SC-001, SC-002) census fires on change: editing a time adds the save bar's Save and Discard",
+            "Day periods — kiosk density across every reachable state (SC-001, SC-002) DELIBERATE NEGATIVE — forcing the page's own Save button below the kiosk minimum makes the assertion fail, and reverting restores compliance",
             "DailyMessagesManagement — kiosk density across every reachable state (SC-001, SC-002) renders the DELIBERATE zero-control census while the initial /api/members fetch is unresolved",
             "DailyMessagesManagement — kiosk density across every reachable state (SC-001, SC-002) meets kiosk density with NO active members (still 0 — just the empty-state message)",
             "DailyMessagesManagement — kiosk density across every reachable state (SC-001, SC-002) meets kiosk density with an active member and an empty 14-day editor (2 navigation buttons + 1 member pill + 14 textareas)",
@@ -3836,17 +3838,17 @@
             "DailyMessagesManagement — kiosk density across every reachable state (SC-001, SC-002) meets kiosk density with the delete-confirmation ConfirmDialog open outside the surface",
             "DailyMessagesManagement — kiosk density across every reachable state (SC-001, SC-002) CENSUS FIRES ON REMOVAL — deleting a message removes its delete control but preserves the date textarea",
             "DailyMessagesManagement — kiosk density across every reachable state (SC-001, SC-002) DELIBERATE NEGATIVE — forcing a date textarea below the kiosk minimum makes the assertion fail, and reverting restores compliance",
-            "DayPeriodsManagement — every error state is announced through ErrorNotice, with its own identity (SC-011) a load failure",
-            "DayPeriodsManagement — every error state is announced through ErrorNotice, with its own identity (SC-011) a save-ordering validation error (client-side, no round-trip)",
-            "DayPeriodsManagement — every error state is announced through ErrorNotice, with its own identity (SC-011) a save API failure",
+            "Day periods — every error state is announced through ErrorNotice, with its own identity (SC-011) a load failure",
+            "Day periods — every error state is announced through ErrorNotice, with its own identity (SC-011) a save-ordering validation error (client-side, no round-trip)",
+            "Day periods — every error state is announced through ErrorNotice, with its own identity (SC-011) a save API failure",
             "DailyMessagesManagement — every error state is announced through ErrorNotice, with its own identity (SC-011) a members load failure",
             "DailyMessagesManagement — every error state is announced through ErrorNotice, with its own identity (SC-011) a create/save failure",
             "DailyMessagesManagement — every error state is announced through ErrorNotice, with its own identity (SC-011) a delete failure (AFTER confirming)",
             "DailyMessagesManagement — ConfirmDialog guards delete: no fetch until confirmed, cancel leaves it undone (per-batch DoD falsifier) does NOT fire the DELETE fetch merely by clicking Delete — only Confirm does",
             "DailyMessagesManagement — ConfirmDialog guards delete: no fetch until confirmed, cancel leaves it undone (per-batch DoD falsifier) CANCELLING the dialog leaves the message undone — no fetch, row still present, dialog closes",
-            "DayPeriodsManagement — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN translation key (SC-007) ITERATES all four mechanically-derivable keys against the `dayPeriod.${id}` template",
-            "DayPeriodsManagement — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN translation key (SC-007) every key resolves in BOTH locale catalogues",
-            "DayPeriodsManagement — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN translation key (SC-007) renders every one of the four periods' OWN localized label, under a non-English household locale — order-and-content, not a set comparison (a swap would preserve the SET while breaking which period gets which label)"
+            "Day periods — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN translation key (SC-007) ITERATES all four mechanically-derivable keys against the `dayPeriod.${id}` template",
+            "Day periods — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN translation key (SC-007) every key resolves in BOTH locale catalogues",
+            "Day periods — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN translation key (SC-007) renders every one of the four periods' OWN localized label, under a non-English household locale — order-and-content, not a set comparison (a swap would preserve the SET while breaking which period gets which label)"
           ],
           "tests/client/default-credentials.test.tsx": [
             "readPublicDefaultCredentials reads the public defaults the server reported",
@@ -4351,6 +4353,10 @@
             "PrinterSettingsTab offers Retry when the settings cannot be loaded",
             "PrinterSettingsTab auto-print read failure shows its own Retry and does not block the form",
             "PrinterSettingsTab saves only the changed object and shows Saved",
+            "PrinterSettingsTab opens the Plugins page from its link without reloading",
+            "PrinterSettingsTab keeps what was typed when the server answers without the saved objects",
+            "PrinterSettingsTab puts the stored printer back on Discard",
+            "PrinterSettingsTab offers the printer edits kept when the tab went away without saving",
             "PrinterSettingsTab blocks Save on an invalid width or a half-filled printer",
             "PrinterSettingsTab keeps the edits and shows the error when the transport save fails after the width saved",
             "PrinterSettingsTab pairing fills the printer fields, keeps an unsaved width edit, and Save persists them",
@@ -4664,12 +4670,17 @@
           "tests/client/settings-management.test.tsx": [
             "SettingsManagement shows the stored values as pills and a time zone, with nothing to save yet",
             "SettingsManagement offers UTC, the curated groups and a stored zone outside the list, each once",
-            "SettingsManagement puts the Settings and Weather panels in one two-column grid above a single Save",
-            "SettingsManagement enables Save on any edit and disables it again when the edit is reverted",
+            "SettingsManagement groups the household and the day periods beside the weather, with one save bar below",
+            "SettingsManagement counts the changes on the save bar and hides it again when every edit is reverted",
+            "SettingsManagement puts every stored value back on Discard",
             "SettingsManagement keeps Save blocked for the non-decimal latitude 0x10",
             "SettingsManagement keeps Save blocked for the non-decimal latitude 1e3",
             "SettingsManagement keeps Save blocked for the non-decimal latitude abc",
+            "SettingsManagement blocks the out-of-range location 100, 2 before any request, even with a locale edit",
+            "SettingsManagement blocks the out-of-range location -90.5, 2 before any request, even with a locale edit",
+            "SettingsManagement blocks the out-of-range location 40, 180.01 before any request, even with a locale edit",
             "SettingsManagement saves a pill change as one locale object and asks the app to reload",
+            "SettingsManagement saves the completion sound switch as its own household object",
             "SettingsManagement saves only the weather when only the weather changed",
             "SettingsManagement saves locale then weather on one click",
             "SettingsManagement keeps the weather edit and still reloads the app when the second request is refused",
@@ -4681,11 +4692,10 @@
             "SettingsManagement hides \"Saved\" by itself",
             "SettingsManagement clears \"Saved\" as soon as the form is edited again",
             "SettingsManagement announces a failed load and retries it",
-            "SettingsManagement hosts the day periods on the same page",
-            "SettingsManagement blocks the out-of-range location 100, 2 before any request, even with a locale edit",
-            "SettingsManagement blocks the out-of-range location -90.5, 2 before any request, even with a locale edit",
-            "SettingsManagement blocks the out-of-range location 40, 180.01 before any request, even with a locale edit",
-            "SettingsManagement saves the completion sound switch as its own household object"
+            "SettingsManagement writes moved day periods with the other changes, in an order the server accepts",
+            "SettingsManagement says why out-of-order day periods cannot be saved, before any request",
+            "SettingsManagement keeps a refused day period edit and says what was saved",
+            "SettingsManagement offers the changes kept when the page went away without saving, day periods included"
           ],
           "tests/client/settings-timezones.test.ts": [
             "timeZoneGroups lists UTC first and the curated groups in order",
@@ -5092,7 +5102,7 @@
             "weather form helpers compares forms field by field",
             "WeatherManagement shows the values it is given and blank inputs when unset",
             "WeatherManagement reports edits through onChange and never touches the network",
-            "WeatherManagement lays the fields out as label/input pairs in one grid, inputs full width",
+            "WeatherManagement lays the fields out as rows of one Weather group, each label naming its input",
             "WeatherManagement disables Locate when geolocation is absent",
             "WeatherManagement geolocation prefills rounded lat/lon and writes nothing (FR-010)",
             "WeatherManagement announces a refused geolocation without changing the fields",
@@ -6122,6 +6132,18 @@
             "PageHeader titles the page with its only h1, a one-line fact and the primary action",
             "PageHeader leaves out the fact and the action when a page has none",
             "AdminPage is a region named by its page header, with the page content below it"
+          ],
+          "tests/client/unsaved-changes.test.tsx": [
+            "SaveBar is absent with no changes and says how many it writes when there are",
+            "SaveBar keeps Save outlined and out of reach while a change cannot be written or a save runs",
+            "leaving a page with unsaved changes goes straight on while nothing changed",
+            "leaving a page with unsaved changes asks first, stays on Keep editing and leaves without the changes on Leave",
+            "leaving a page with unsaved changes asks before Lock admin",
+            "leaving a page with unsaved changes asks the browser to confirm closing or reloading the tab",
+            "drafts keeps the changes when the page goes away without asking and offers them next time",
+            "drafts offers a draft once and keeps none after leaving on purpose or discarding it",
+            "drafts keeps the changes when the tab is closed anyway",
+            "drafts drops a draft older than a day and survives storage that refuses it"
           ]
         }
       },
@@ -6327,10 +6349,10 @@
       "src/client/admin/DayPeriodsManagement.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 89,
-          "statements": 96,
-          "functions": 26,
-          "branches": 50
+          "lines": 84,
+          "statements": 93,
+          "functions": 24,
+          "branches": 40
         },
         "minimumRates": {
           "lines": 87.87,
@@ -6667,6 +6689,36 @@
           "statements": 95.16,
           "functions": 91.17,
           "branches": 85.95
+        }
+      },
+      "src/client/admin/saveBarLabel.ts": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 2,
+          "statements": 3,
+          "functions": 1,
+          "branches": 4
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
+        }
+      },
+      "src/client/admin/settingsLayout.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 3,
+          "statements": 3,
+          "functions": 2,
+          "branches": 4
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
         }
       },
       "src/client/admin/timezones.ts": {
@@ -11732,6 +11784,66 @@
           "statements": 8,
           "functions": 8,
           "branches": 0
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
+        }
+      },
+      "src/client/admin/unsavedChanges.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 53,
+          "statements": 62,
+          "functions": 19,
+          "branches": 16
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 93.75
+        }
+      },
+      "src/client/components/SaveBar.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 2,
+          "statements": 3,
+          "functions": 1,
+          "branches": 7
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
+        }
+      },
+      "src/client/lib/adminDrafts.ts": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 15,
+          "statements": 16,
+          "functions": 3,
+          "branches": 10
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 90
+        }
+      },
+      "src/client/lib/leaveGuard.ts": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 4,
+          "statements": 5,
+          "functions": 2,
+          "branches": 2
         },
         "minimumRates": {
           "lines": 100,

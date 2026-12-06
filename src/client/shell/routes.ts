@@ -1,4 +1,5 @@
 import { appUrl, appPathname } from "@/lib/base-path";
+import { guardLeave } from "@/lib/leaveGuard";
 import { CalendarView } from "@/calendar/CalendarView";
 import { ChoresBoard } from "@/chores/ChoresBoard";
 import { HomeSurface } from "@/home/HomeSurface";
@@ -63,6 +64,9 @@ export function resolveHouseholdRoute(path: string): HouseholdRoute {
 /** Keep the shell's existing popstate seam for same-document navigation and history. */
 export function navigateHousehold(path: KnownHouseholdPath): void {
   if (appPathname() === path) return;
-  window.history.pushState(null, "", appUrl(path));
-  window.dispatchEvent(new PopStateEvent("popstate"));
+  // An admin page with unsaved changes asks first (pattern contract S-3).
+  guardLeave(() => {
+    window.history.pushState(null, "", appUrl(path));
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  });
 }

@@ -186,7 +186,7 @@ describe("active plugin contribution projection", () => {
       </PluginCatalogProvider>
     );
 
-    expect(await screen.findByTestId("settings-save")).toBeInTheDocument();
+    expect(await screen.findByTestId("settings-columns")).toBeInTheDocument();
     expect(screen.queryByTestId("weather-management")).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Plugin unavailable" })).not.toBeInTheDocument();
   });

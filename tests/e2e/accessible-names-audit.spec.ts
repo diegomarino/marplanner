@@ -151,10 +151,8 @@ test("runtime accessible-name audit: Day Periods list (default view) has no unna
 // re-finding — same conversion as the member-create test above, same reason:
 // `test.fail` has a proven false-green channel (a broken `reachAdmin` prelude — e.g. a wrong PIN —
 // produced `1 failed, 2 passed` with BOTH `test.fail` specs going green while asserting nothing).
-// FIXED by (token-dialect migration of DayPeriodsManagement.tsx): the start-time
-// editor now renders inside the shared `Field` L2 component, which associates a visible label
-// ("Start time" / "Hora de inicio") via `<label for>` — the real Chromium accessibility tree
-// computes a non-empty name for it, so the previously-known single violation is gone. Converted
+// Each period's start-time input is named after its period ("Start of Afternoon" / "Inicio de
+// Mediodía"), so the real Chromium accessibility tree computes a non-empty name for it. Converted
 // from the exact-known-violation-set shape to the same `toEqual([])` shape the member-create test
 // above already uses, now that there is nothing left to pin.
 test("runtime accessible-name audit: Day Periods (always editable) has no unnamed control", async ({
@@ -164,11 +162,11 @@ test("runtime accessible-name audit: Day Periods (always editable) has no unname
   await openAdminSection(page, "admin-nav-settings");
   await expect(page.getByTestId(/^day-period-/)).toHaveCount(4, { timeout: 10_000 });
 
-  // An unsaved draft, so the enabled Save state is audited too.
+  // An unsaved draft, so the page's save bar is audited too.
   const afternoonInput = page.getByTestId("day-periods-start-input-afternoon");
   await expect(afternoonInput).toBeVisible({ timeout: 5000 });
   await afternoonInput.fill("11:31");
-  await expect(page.getByTestId("day-periods-save-afternoon")).toBeEnabled();
+  await expect(page.getByTestId("settings-save")).toBeEnabled();
 
   const tree = (await page.locator("body").ariaSnapshotJSON()) as AriaNode[];
   const violations: Violation[] = [];

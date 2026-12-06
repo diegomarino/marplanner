@@ -153,7 +153,7 @@ describe("BriefingScheduleTab", () => {
 describe("BriefingAutomationCard", () => {
   beforeEach(() => vi.stubGlobal("fetch", vi.fn()));
 
-  it("enables Save only while a value differs from the stored one, then saves", async () => {
+  it("shows the save bar only while a value differs from the stored one, then saves", async () => {
     vi.mocked(globalThis.fetch).mockResolvedValue(
       new Response(
         JSON.stringify({
@@ -171,21 +171,22 @@ describe("BriefingAutomationCard", () => {
         onSaved={onSaved}
       />
     );
-    const save = screen.getByTestId("daily-briefing-admin-settings-save");
-    expect(save).toBeDisabled();
+    const save = () => screen.queryByTestId("daily-briefing-admin-settings-save");
+    expect(save()).not.toBeInTheDocument();
     fireEvent.change(screen.getByTestId("daily-briefing-admin-generation-time"), {
       target: { value: "07:30" },
     });
-    expect(save).toBeEnabled();
+    expect(save()).toHaveTextContent("Save 1 change");
     fireEvent.change(screen.getByTestId("daily-briefing-admin-generation-time"), {
       target: { value: "06:00" },
     });
-    expect(save).toBeDisabled();
+    expect(save()).not.toBeInTheDocument();
     fireEvent.change(screen.getByTestId("daily-briefing-admin-generation-time"), {
       target: { value: "07:30" },
     });
     fireEvent.click(screen.getByRole("checkbox", { name: "Auto-print after morning chores" }));
-    fireEvent.click(save);
+    expect(save()).toHaveTextContent("Save 2 changes");
+    fireEvent.click(save()!);
     await waitFor(() =>
       expect(onSaved).toHaveBeenCalledWith({ generationTime: "07:30", autoPrintBound: true })
     );
@@ -193,5 +194,27 @@ describe("BriefingAutomationCard", () => {
       generationTime: "07:30",
       autoPrintTrigger: "morning_complete",
     });
+  });
+
+  it("puts the stored values back on Discard and offers edits kept when the card went away", () => {
+    const stored = { generationTime: "06:00", autoPrintBound: false };
+    const first = render(<BriefingAutomationCard stored={stored} onSaved={vi.fn()} />);
+    fireEvent.change(screen.getByTestId("daily-briefing-admin-generation-time"), {
+      target: { value: "07:30" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    expect(screen.getByTestId("daily-briefing-admin-generation-time")).toHaveValue("06:00");
+
+    fireEvent.change(screen.getByTestId("daily-briefing-admin-generation-time"), {
+      target: { value: "08:15" },
+    });
+    first.unmount();
+    render(<BriefingAutomationCard stored={stored} onSaved={vi.fn()} />);
+    expect(screen.getByTestId("daily-briefing-admin-generation-time")).toHaveValue("06:00");
+    fireEvent.click(screen.getByTestId("admin-draft-restore"));
+    expect(screen.getByTestId("daily-briefing-admin-generation-time")).toHaveValue("08:15");
+    expect(screen.getByTestId("daily-briefing-admin-settings-save")).toHaveTextContent(
+      "Save 1 change"
+    );
   });
 });

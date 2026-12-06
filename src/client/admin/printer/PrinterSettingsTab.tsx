@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ErrorNotice } from "@/components/ErrorNotice";
+import { SaveBar } from "@/components/SaveBar";
 import { Field } from "@/components/Field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +18,8 @@ import { usePluginActive } from "@/plugins/contributions";
 import { usePrinterSession } from "@/printing/PrinterSession";
 import { navigateHousehold } from "@/shell/routes";
 import type { EffectiveSettings, PrinterTransportSettings } from "../../../shared";
+import { saveBarLabel } from "../saveBarLabel";
+import { DraftNotice, useUnsavedChanges } from "../unsavedChanges";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMPTY_TRANSPORT: PrinterTransportSettings = {
@@ -207,6 +210,29 @@ export function PrinterSettingsTab(): React.JSX.Element {
   const widthChanged = baseline !== null && width !== null && width !== baseline.paperWidthDots;
   const transportChanged = baseline !== null && !sameTransport(transport, baseline.transport);
   const canSave = !saving && width !== null && transportValid && (widthChanged || transportChanged);
+  const changes =
+    baseline === null
+      ? 0
+      : (paperWidth !== String(baseline.paperWidthDots) ? 1 : 0) +
+        (["deviceId", "name", "serviceUuid", "characteristicUuid"] as const).filter(
+          (field) => transport[field] !== baseline.transport[field]
+        ).length;
+
+  function discard(): void {
+    // Nothing to put back until the stored settings have loaded.
+    if (!baseline) return;
+    setPaperWidth(String(baseline.paperWidthDots));
+    setTransport(baseline.transport);
+    setPairedUnsaved(false);
+    setSaveError(null);
+  }
+
+  const { draft, clearDraft } = useUnsavedChanges({
+    changes,
+    discard,
+    draftKey: "printer",
+    draftValue: { paperWidth, transport },
+  });
 
   function editTransport(patch: Partial<PrinterTransportSettings>): void {
     setTransport((current) => ({ ...current, ...patch }));
@@ -299,6 +325,16 @@ export function PrinterSettingsTab(): React.JSX.Element {
 
   return (
     <div className="flex flex-col gap-6" data-testid="printer-settings">
+      {draft && (
+        <DraftNotice
+          onRestore={() => {
+            setPaperWidth(draft.paperWidth);
+            setTransport(draft.transport);
+            clearDraft();
+          }}
+          onDiscard={clearDraft}
+        />
+      )}
       <section className="bg-card flex flex-col gap-3 rounded-lg p-4 shadow">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-medium">{t("admin.printer.plugin.title")}</span>
@@ -413,26 +449,26 @@ export function PrinterSettingsTab(): React.JSX.Element {
         )}
       </section>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Button
-          type="button"
-          data-testid="printer-settings-save"
-          disabled={!canSave}
-          onClick={() => void save()}
-        >
-          {saving ? t("admin.printer.saving") : t("admin.printer.save")}
-        </Button>
-        {saved && (
-          <p
-            className="text-muted-foreground text-sm"
-            data-testid="printer-settings-saved"
-            role="status"
-          >
-            {t("admin.printer.saved")}
-          </p>
-        )}
-      </div>
       <ErrorNotice message={saveError} data-testid="printer-settings-save-error" />
+      {saved && changes === 0 && (
+        <p
+          className="text-muted-foreground text-sm"
+          data-testid="printer-settings-saved"
+          role="status"
+        >
+          {t("admin.save.saved")}
+        </p>
+      )}
+      <SaveBar
+        changes={changes}
+        saving={saving}
+        canSave={canSave}
+        onSave={() => void save()}
+        onDiscard={discard}
+        saveLabel={saveBarLabel(t, changes, saving)}
+        discardLabel={t("admin.save.discard")}
+        saveTestId="printer-settings-save"
+      />
     </div>
   );
 }

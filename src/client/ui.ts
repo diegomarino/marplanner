@@ -22,5 +22,6 @@ export * from "./components/OnOffSwitch";
 export * from "./components/PageHeader";
 export * from "./components/PillToggle";
 export * from "./components/RadioField";
+export * from "./components/SaveBar";
 export * from "./components/StatusToggle";
 export * from "./components/WeekdayPicker";

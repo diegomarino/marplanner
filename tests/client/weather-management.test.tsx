@@ -90,17 +90,20 @@ describe("WeatherManagement", () => {
     expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 
-  it("lays the fields out as label/input pairs in one grid, inputs full width", () => {
+  it("lays the fields out as rows of one Weather group, each label naming its input", () => {
     render(<Harness />);
-    const grid = screen.getByTestId("weather-fields");
-    for (const id of ["weather-lat-input", "weather-lon-input", "weather-label-input"]) {
+    const group = screen.getByRole("region", { name: "Weather" });
+    for (const [label, id] of [
+      ["Latitude", "weather-lat-input"],
+      ["Longitude", "weather-lon-input"],
+    ] as const) {
       const input = screen.getByTestId(id);
-      expect(grid).toContainElement(input);
-      expect(input).toHaveClass("w-full");
-      // The label is a sibling grid item bound by htmlFor, not a wrapper.
+      expect(group).toContainElement(input);
+      // The label is a sibling bound by htmlFor, not a wrapper.
       expect(input.closest("label")).toBeNull();
+      expect(screen.getByLabelText(label)).toBe(input);
     }
-    expect(screen.getByLabelText("Latitude")).toBe(screen.getByTestId("weather-lat-input"));
+    expect(group).toContainElement(screen.getByTestId("weather-label-input"));
   });
 
   it("disables Locate when geolocation is absent", () => {

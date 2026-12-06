@@ -29,6 +29,7 @@ import { AdminPage } from "@/components/AdminPage";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useT } from "@/i18n";
+import { guardLeave } from "@/lib/leaveGuard";
 import { cn } from "@/lib/utils";
 import { AdminOverview } from "./AdminOverview";
 import { BackupsManagement } from "./BackupsManagement";
@@ -37,6 +38,7 @@ import { DailyBriefingManagement } from "./DailyBriefingManagement";
 import { DailyMessagesManagement } from "./DailyMessagesManagement";
 import { DeviceCredentialsManagement } from "./DeviceCredentialsManagement";
 import { DeviceScreenSettings } from "./DeviceScreenSettings";
+import { UnsavedChangesProvider } from "./unsavedChanges";
 import { MealsManagement } from "./MealsManagement";
 import { MembersManagement } from "./MembersManagement";
 import { NetworkDevicesManagement } from "./NetworkDevicesManagement";
@@ -178,8 +180,11 @@ export const adminRoutes: readonly AdminRoute[] = [
 
 export function navigateAdmin(path: string): void {
   if (appPathname() === path) return;
-  window.history.pushState(null, "", appUrl(path));
-  window.dispatchEvent(new PopStateEvent("popstate"));
+  // A page with unsaved changes asks first (pattern contract S-3).
+  guardLeave(() => {
+    window.history.pushState(null, "", appUrl(path));
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  });
 }
 
 const OVERVIEW_PATH = "/admin";
@@ -411,45 +416,49 @@ export function AdminRoutes({ pathname, onLock }: { pathname: string; onLock: ()
   const t = useT();
   const route = adminRoutes.find((candidate) => candidate.path === pathname);
   const Panel = route?.Component;
+  // Locking leaves the page too, so unsaved changes ask first (pattern contract S-3).
+  const lock = () => guardLeave(onLock);
 
   return (
-    <div className="flex w-full flex-col lg:min-h-[calc(100dvh-3.5rem)] lg:flex-row">
-      <AdminSidebar pathname={pathname} onLock={onLock} />
-      <AdminSectionsSheet pathname={pathname} onLock={onLock} />
-      <div className="min-w-0 flex-1 p-4 lg:p-6">
-        {pathname === OVERVIEW_PATH ? (
-          <AdminOverview onOpenTelemetry={() => navigateAdmin("/admin/telemetry")} />
-        ) : !route || !Panel ? (
-          <AdminPage
-            title={t("admin.notFound.title")}
-            description={t("admin.notFound.description")}
-            data-testid="admin-route-not-found"
-          >
-            <Button asChild variant="outline" className="self-start">
-              <a
-                href={appUrl(OVERVIEW_PATH)}
-                onClick={(event) => {
-                  event.preventDefault();
-                  navigateAdmin(OVERVIEW_PATH);
-                }}
-              >
-                {t("admin.page.overview")}
-              </a>
-            </Button>
-          </AdminPage>
-        ) : route.pluginId && route.contributionId ? (
-          <PluginContribution
-            pluginId={route.pluginId}
-            group="admin"
-            contributionId={route.contributionId}
-            direct
-          >
+    <UnsavedChangesProvider>
+      <div className="flex w-full flex-col lg:min-h-[calc(100dvh-3.5rem)] lg:flex-row">
+        <AdminSidebar pathname={pathname} onLock={lock} />
+        <AdminSectionsSheet pathname={pathname} onLock={lock} />
+        <div className="min-w-0 flex-1 p-4 lg:p-6">
+          {pathname === OVERVIEW_PATH ? (
+            <AdminOverview onOpenTelemetry={() => navigateAdmin("/admin/telemetry")} />
+          ) : !route || !Panel ? (
+            <AdminPage
+              title={t("admin.notFound.title")}
+              description={t("admin.notFound.description")}
+              data-testid="admin-route-not-found"
+            >
+              <Button asChild variant="outline" className="self-start">
+                <a
+                  href={appUrl(OVERVIEW_PATH)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    navigateAdmin(OVERVIEW_PATH);
+                  }}
+                >
+                  {t("admin.page.overview")}
+                </a>
+              </Button>
+            </AdminPage>
+          ) : route.pluginId && route.contributionId ? (
+            <PluginContribution
+              pluginId={route.pluginId}
+              group="admin"
+              contributionId={route.contributionId}
+              direct
+            >
+              <Panel />
+            </PluginContribution>
+          ) : (
             <Panel />
-          </PluginContribution>
-        ) : (
-          <Panel />
-        )}
+          )}
+        </div>
       </div>
-    </div>
+    </UnsavedChangesProvider>
   );
 }

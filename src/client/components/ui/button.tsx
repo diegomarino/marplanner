@@ -18,7 +18,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        // A disabled primary is outlined, not a faded primary that still reads as the action to
+        // take (pattern contract S-2).
+        default:
+          "bg-primary text-primary-foreground hover:bg-primary/90 disabled:border disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-100",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/20",
         outline: "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
