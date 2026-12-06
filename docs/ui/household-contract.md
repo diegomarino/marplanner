@@ -103,7 +103,7 @@ The ordered capability table is:
 5. `/admin/meals` — Meals: three tabs (local state, no sub-paths). Preview (default): the editable family week grid with origin pills; a cell adds a one-off or, via "Every <weekday>", a recurring entry in an active plan (preselected when exactly one plan pill is selected); a meal opens for content edit or delete, and recurring changes apply every week. Meal plans: each plan lists its recurring entries by weekday with an in-card add form and an On/Off switch. Recipes: search, create, edit, delete with dependent counts.
 6. `/admin/daily-messages` — daily messages
 7. `/admin/daily-briefing` — Briefing: three tabs (local state, no sub-paths).
-   - Schedule (default): automatic generation time and auto-print after morning chores (Save enabled when changed); Generate briefings for a chosen date (Generate for all members); a Members table naming each member as their member-colour chip, with the per-member opt-in switch (its only home), the briefing days summary, the result for the chosen date and Blocks/Briefings shortcuts.
+   - Schedule (default): automatic generation time and auto-print after morning chores (a save bar appears once either changes); Generate briefings for a chosen date (Generate for all members); a Members table naming each member as their member-colour chip, with the per-member opt-in switch (its only home), the briefing days summary, the result for the chosen date and Blocks/Briefings shortcuts.
    - Blocks and Briefings share one member pill bar: opted-out members are "off" pills that cannot be picked (opt-in lives only in the Schedule members table); opting the selected member out selects the first opted-in member, and with nobody opted in one line points to Schedule with a button that opens it.
    - Blocks: per-member blocks × weekdays matrix in household week-start order, with a "Briefing runs" pause row, an "Every day" column whose per-row button turns the block off on every day (or on every day when it is off on all of them) without touching the pause row, inline block parameters and drag/keyboard reorder of the household block order; "settings changed" notice links to Briefings.
    - Briefings: 30-day history, date, Generate/Regenerate, View PNG, Print to the queue, payload and image states; the paused notice links to Blocks.
@@ -119,17 +119,27 @@ The ordered capability table is:
 13. `/admin/screen` — This screen: keep this browser's screen on and what it does at night,
     saved in this browser the moment they change
 14. `/admin/printing` — Printer: Settings tab (plugin and auto-print state, paper width, Bluetooth
-    printer with pair/re-pair, name, device id and UUIDs, saved to `printer`/`printerTransport`) and
+    printer with pair/re-pair, name, device id and UUIDs, written to `printer`/`printerTransport`
+    by the save bar) and
     Diagnostics tab (test print, reset today's print, recent prints)
-15. `/admin/settings` — language, week start and time zone in the left column and, while the
-    weather plugin is active, the weather location in the right column (stacked on narrow
-    content), with one Save below both columns that is enabled only while a value differs from the
-    stored one; below, the four day periods in a row, each always editable with its own Save
+15. `/admin/settings` — grouped lists, a label on the left and its control on the right: Household
+    (language, week start, completion sound, time zone) and Day periods (each start editable, its
+    end following from the next start, the period active now marked) in the left column and,
+    while the weather plugin is active, Weather (latitude, longitude, place name, use my location,
+    clear) in the right column, stacked on narrow content. One save bar writes every change
 
 Every destination is reached from the admin sidebar, grouped as Household (Members, Routines and
 chores, Meals, Calendars), Daily briefing (Daily briefing, Messages, Reminders), Screen and devices
 (This screen, Printer, Time announcements, Network devices) and System (Settings, Backups, Access
 keys, Plugins, Logs). A group whose pages all belong to switched-off plugins is hidden.
+
+A page edited in place (Settings, Printer settings, the Daily briefing schedule) has one save bar
+that appears with the first change, says how many changes it will write ("Save 2 changes") and
+offers Discard. Leaving such a page with unsaved changes asks once ("Leave without saving?"), from
+the sidebar, the breadcrumb, the home button or Lock admin, and closing or reloading the tab gets
+the browser's prompt. When the page goes away without asking (admin locking itself after
+inactivity, the browser's back button, the tab closing anyway) its changes are kept in this
+browser for a day and offered when the page opens again.
 
 While locked, the Admin tap and PIN flow is the only route to content. The keypad submits the PIN
 by itself once it has 4, 5 or 6 digits; 4- and 5-digit rejections are silent (no error, digits

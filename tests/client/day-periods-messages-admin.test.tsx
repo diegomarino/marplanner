@@ -1,4 +1,4 @@
-/** DayPeriodsManagement + DailyMessagesManagement spec (FR-009) —
+/** Day periods (a section of the Settings page) + DailyMessagesManagement spec (FR-009) —
  * the two surfaces that configure what the household sees each day.
  * This is the executable evidence for the verification policy (verification policy): it CALLS
  * the frozen density assertion over each surface's rendered control set with kiosk density
@@ -12,8 +12,8 @@
  * * `ConfirmDialog` is adopted by `DailyMessagesManagement` for its one destructive action* * (deleting a daily message) — this REPLACES the previous `window.confirm(...)` synchronous
  * browser dialog. The falsifying assertion (verification policy): the delete fetch does not fire until
  * the dialog is confirmed, and cancelling leaves the message undone/still present.
- * * `ConfirmDialog` is deliberately NOT adopted by `DayPeriodsManagement`* — it has no
- * destructive action at all (only an in-place start-time edit, saved per card).
+ * * `ConfirmDialog` is deliberately NOT adopted by the day periods* — they have no destructive
+ * action at all (only an in-place start-time edit, written by the Settings save bar).
  * * `WeekdayPicker`/`StatusToggle`/`CheckboxField`/`RadioField` do not apply to either surface* —
  * neither renders a weekday list, a pressed-state toggle, a checkbox or a radio control.
  * Functional CRUD coverage already exists (`tests/client/day-periods-management.test.tsx`,
@@ -24,7 +24,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { DAY_PERIOD_LABEL_KEYS, DayPeriodsManagement } from "@/admin/DayPeriodsManagement";
+import { DAY_PERIOD_LABEL_KEYS } from "@/admin/DayPeriodsManagement";
+import { SettingsManagement } from "@/admin/SettingsManagement";
 import { DailyMessagesManagement } from "@/admin/DailyMessagesManagement";
 import { HouseholdSettingsProvider } from "@/lib/householdSettings";
 import { LanguageProvider } from "@/i18n";
@@ -39,9 +40,6 @@ import {
 import { DensityViolationError, assertKioskDensityCompliant } from "./helpers/density";
 import { injectDensityStyles } from "./helpers/densityStyles";
 
-// DayPeriodsManagement's own admin-unlock double-gate (see the file's exported wrapper) — every
-// spec in this file exercises the always-rendering `DayPeriodsManagementContent`, mirroring
-// `day-periods-management.test.tsx`'s existing mock.
 vi.mock("@/lib/adminUnlock", () => ({
   useAdminUnlock: () => ({ unlocked: true, setUnlocked: vi.fn() }),
 }));
@@ -131,11 +129,12 @@ function mockDayPeriodsBackend(
   return mockFetch;
 }
 
+/** The day periods as they are shown: a section of the Settings page. */
 function renderDayPeriods() {
   return render(
     <HouseholdSettingsProvider>
       <LanguageProvider>
-        <DayPeriodsManagement />
+        <SettingsManagement />
       </LanguageProvider>
     </HouseholdSettingsProvider>
   );
@@ -227,19 +226,17 @@ afterEach(() => {
   document.documentElement.removeAttribute("data-density");
 });
 
-describe("DayPeriodsManagement / DailyMessagesManagement — the shared AdminPanel L2 frame was ADOPTED (FR-009)", () => {
-  it("DayPeriodsManagement wraps the surface in a landmark region labelled by its own title", async () => {
+describe("Day periods / DailyMessagesManagement — each is a landmark named by its own heading (FR-009)", () => {
+  it("the day periods are a region of the Settings page named by their own heading", async () => {
     mockDayPeriodsBackend();
     renderDayPeriods();
 
-    // A bare `<div>` in place of AdminPanel passes every functional test in this file — this is
-    // the only assertion that would catch it (verification policy).
-    expect(await screen.findByRole("region", { name: "Day Periods" })).toBeInTheDocument();
-    // Region alone is bypassable: AdminPanel names its region via `aria-labelledby` pointing at
+    // Region alone is bypassable: the group names its region via `aria-labelledby` pointing at
     // its own heading, so a hand-rolled `<section aria-label="Day Periods">` with NO heading
     // reproduces the landmark and its name and passes. The heading is the half a substitute
-    // would have to reproduce the component to satisfy.
-    expect(screen.getByRole("heading", { name: "Day Periods" })).toBeInTheDocument();
+    // would have to reproduce to satisfy.
+    expect(await screen.findByRole("region", { name: "Day Periods" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Day Periods" })).toBeInTheDocument();
   });
 
   it("DailyMessagesManagement wraps the surface in a landmark region labelled by its own title", async () => {
@@ -251,7 +248,7 @@ describe("DayPeriodsManagement / DailyMessagesManagement — the shared AdminPan
   });
 });
 
-describe("DayPeriodsManagement — kiosk density across every reachable state (SC-001, SC-002)", () => {
+describe("Day periods — kiosk density across every reachable state (SC-001, SC-002)", () => {
   it("renders the DELIBERATE zero-control census while the initial /api/day-periods fetch is unresolved", async () => {
     let resolveList: (() => void) | undefined;
     const mockFetch = vi.fn((input: string | URL) => {
@@ -272,7 +269,9 @@ describe("DayPeriodsManagement — kiosk density across every reachable state (S
 
     try {
       renderDayPeriods();
-      await screen.findByText("Loading…");
+      // The Settings page waits for the day periods before it shows any setting.
+      await screen.findByRole("heading", { level: 1, name: "Settings" });
+      await screen.findByText("…");
 
       // No button/input exists anywhere while the list is unresolved — zero is the correct,
       // DELIBERATE value (the frozen helper fails closed on an empty set by design,
@@ -287,7 +286,7 @@ describe("DayPeriodsManagement — kiosk density across every reachable state (S
     }
   });
 
-  it("meets kiosk density with all four periods editable (4 inputs + 4 Save buttons = 8 controls)", async () => {
+  it("meets kiosk density with all four periods editable (7 household controls + 4 period inputs = 11 controls)", async () => {
     mockDayPeriodsBackend();
     const uninject = await injectDensityStyles();
     document.documentElement.setAttribute("data-density", "kiosk");
@@ -296,14 +295,14 @@ describe("DayPeriodsManagement — kiosk density across every reachable state (S
       renderDayPeriods();
       await screen.findByTestId("day-period-morning");
 
-      expect(countInteractiveControls(document.body)).toBe(8);
+      expect(countInteractiveControls(document.body)).toBe(11);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
     } finally {
       uninject();
     }
   });
 
-  it("census fires on change: editing a time does not add or remove controls", async () => {
+  it("census fires on change: editing a time adds the save bar's Save and Discard", async () => {
     mockDayPeriodsBackend();
     const uninject = await injectDensityStyles();
     document.documentElement.setAttribute("data-density", "kiosk");
@@ -316,21 +315,24 @@ describe("DayPeriodsManagement — kiosk density across every reachable state (S
         target: { value: "11:30" },
       });
 
-      expect(countInteractiveControls(document.body)).toBe(8);
+      expect(countInteractiveControls(document.body)).toBe(13);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
     } finally {
       uninject();
     }
   });
 
-  it("DELIBERATE NEGATIVE — forcing this surface's own Save button below the kiosk minimum makes the assertion fail, and reverting restores compliance", async () => {
+  it("DELIBERATE NEGATIVE — forcing the page's own Save button below the kiosk minimum makes the assertion fail, and reverting restores compliance", async () => {
     mockDayPeriodsBackend();
     const uninject = await injectDensityStyles();
     document.documentElement.setAttribute("data-density", "kiosk");
 
     try {
       const { container } = renderDayPeriods();
-      const saveButton = await screen.findByTestId("day-periods-save-morning");
+      fireEvent.change(await screen.findByTestId("day-periods-start-input-morning"), {
+        target: { value: "06:00" },
+      });
+      const saveButton = screen.getByTestId("settings-save");
 
       // A real control from this surface, not a synthetic fixture.
       saveButton.style.height = "16px";
@@ -586,13 +588,13 @@ function expectErrorNoticeIdentity(alert: HTMLElement, expectedAriaLive: "assert
   expect(alert).toHaveClass("text-destructive");
 }
 
-describe("DayPeriodsManagement — every error state is announced through ErrorNotice, with its own identity (SC-011)", () => {
+describe("Day periods — every error state is announced through ErrorNotice, with its own identity (SC-011)", () => {
   it("a load failure", async () => {
     mockDayPeriodsBackend({ list: () => new Response(null, { status: 500 }) });
     renderDayPeriods();
 
-    const alert = await screen.findByTestId("day-periods-error");
-    expect(alert).toHaveTextContent("Failed to load day periods.");
+    const alert = await screen.findByTestId("settings-error");
+    expect(alert).toHaveTextContent(messages.en["admin.settings.loadError"]);
     expectErrorNoticeIdentity(alert, "assertive");
   });
 
@@ -603,9 +605,8 @@ describe("DayPeriodsManagement — every error state is announced through ErrorN
 
     const timeInput = await screen.findByTestId("day-periods-start-input-afternoon");
     fireEvent.change(timeInput, { target: { value: "04:00" } }); // before morning's 05:00
-    fireEvent.click(screen.getByTestId("day-periods-save-afternoon"));
 
-    const alert = await screen.findByTestId("day-periods-error");
+    const alert = await screen.findByTestId("settings-error");
     expect(alert).toHaveTextContent("must start after");
     expectErrorNoticeIdentity(alert, "assertive");
   });
@@ -617,10 +618,10 @@ describe("DayPeriodsManagement — every error state is announced through ErrorN
 
     const timeInput = await screen.findByTestId("day-periods-start-input-morning");
     fireEvent.change(timeInput, { target: { value: "06:00" } });
-    fireEvent.click(screen.getByTestId("day-periods-save-morning"));
+    fireEvent.click(screen.getByTestId("settings-save"));
 
-    const alert = await screen.findByTestId("day-periods-error");
-    expect(alert).toHaveTextContent("Couldn't save the change. Please try again.");
+    const alert = await screen.findByTestId("settings-error");
+    expect(alert).toHaveTextContent(messages.en["admin.settings.saveError"]);
     expectErrorNoticeIdentity(alert, "assertive");
   });
 });
@@ -727,7 +728,7 @@ describe("DailyMessagesManagement — ConfirmDialog guards delete: no fetch unti
 // (MealsManagement): assert EVERY map an `as MessageKey` -> typed-map refactor creates, ITERATING
 // the map rather than hand-writing the expectations — a hand-written list carries the same
 // transcription problem it is meant to solve.
-describe("DayPeriodsManagement — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN translation key (SC-007)", () => {
+describe("Day periods — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN translation key (SC-007)", () => {
   it("ITERATES all four mechanically-derivable keys against the `dayPeriod.${id}` template", () => {
     for (const id of Object.keys(DAY_PERIOD_LABEL_KEYS) as PeriodId[]) {
       expect(DAY_PERIOD_LABEL_KEYS[id]).toBe(`dayPeriod.${id}`);

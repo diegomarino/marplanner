@@ -1,12 +1,11 @@
 import { useState } from "react";
 
-import { AdminPanel } from "@/components/AdminPanel";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Field } from "@/components/Field";
 import { useT } from "@/i18n";
 import type { WeatherSettingsObject } from "../../shared";
+import { SettingRow, SettingsGroup } from "./settingsLayout";
 
 /**
  * The household weather location, as a controlled panel: the Settings page owns the values and
@@ -110,55 +109,49 @@ export function WeatherManagement({ value, onChange, disabled = false }: Weather
   const blank = value.lat === "" && value.lon === "" && value.label === "";
 
   return (
-    <AdminPanel
-      title={t("weather.management.title")}
-      description={t("weather.management.description")}
-      // A section of the Settings page: the page already sets the inset.
-      className="p-0"
-      data-testid="weather-management"
-    >
-      <ErrorNotice message={error} data-testid="weather-error" />
-
-      <div className="bg-card flex flex-col gap-4 rounded-lg p-4 shadow">
-        <div
-          data-testid="weather-fields"
-          className="grid grid-cols-1 items-center gap-x-3 gap-y-3 @sm:grid-cols-[max-content_1fr]"
-        >
-          <Field label={t("weather.management.latLabel")} className="contents">
-            <Input
-              type="text"
-              inputMode="decimal"
-              data-testid="weather-lat-input"
-              value={value.lat}
-              disabled={disabled}
-              onChange={(e) => onChange({ lat: e.target.value })}
-              className="w-full min-w-0"
-            />
-          </Field>
-          <Field label={t("weather.management.lonLabel")} className="contents">
-            <Input
-              type="text"
-              inputMode="decimal"
-              data-testid="weather-lon-input"
-              value={value.lon}
-              disabled={disabled}
-              onChange={(e) => onChange({ lon: e.target.value })}
-              className="w-full min-w-0"
-            />
-          </Field>
-          <Field label={t("weather.management.labelLabel")} className="contents">
-            <Input
-              type="text"
-              data-testid="weather-label-input"
-              value={value.label}
-              disabled={disabled}
-              onChange={(e) => onChange({ label: e.target.value })}
-              placeholder={t("weather.management.labelPlaceholder")}
-              className="w-full min-w-0"
-            />
-          </Field>
-        </div>
-
+    <SettingsGroup title={t("weather.management.title")} data-testid="weather-management">
+      <SettingRow label={t("weather.management.latLabel")} labelFor="weather-lat">
+        <Input
+          id="weather-lat"
+          aria-label={t("weather.management.latLabel")}
+          type="text"
+          inputMode="decimal"
+          data-testid="weather-lat-input"
+          value={value.lat}
+          disabled={disabled}
+          onChange={(e) => onChange({ lat: e.target.value })}
+          className="w-40"
+        />
+      </SettingRow>
+      <SettingRow label={t("weather.management.lonLabel")} labelFor="weather-lon">
+        <Input
+          id="weather-lon"
+          aria-label={t("weather.management.lonLabel")}
+          type="text"
+          inputMode="decimal"
+          data-testid="weather-lon-input"
+          value={value.lon}
+          disabled={disabled}
+          onChange={(e) => onChange({ lon: e.target.value })}
+          className="w-40"
+        />
+      </SettingRow>
+      <SettingRow label={t("weather.management.labelLabel")} labelFor="weather-label">
+        <Input
+          id="weather-label"
+          aria-label={t("weather.management.labelLabel")}
+          type="text"
+          data-testid="weather-label-input"
+          value={value.label}
+          disabled={disabled}
+          onChange={(e) => onChange({ label: e.target.value })}
+          placeholder={t("weather.management.labelPlaceholder")}
+          className="w-56"
+        />
+      </SettingRow>
+      <div className="flex flex-col gap-2 px-4 py-3">
+        <p className="text-muted-foreground text-sm">{t("weather.management.description")}</p>
+        <ErrorNotice message={error} data-testid="weather-error" />
         {problem !== null && (
           <p data-testid="weather-hint" className="text-muted-foreground text-control">
             {problem === "invalid"
@@ -168,8 +161,7 @@ export function WeatherManagement({ value, onChange, disabled = false }: Weather
                 : t("admin.settings.weatherIncomplete")}
           </p>
         )}
-
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap justify-between gap-2">
           <Button
             type="button"
             variant="outline"
@@ -190,6 +182,6 @@ export function WeatherManagement({ value, onChange, disabled = false }: Weather
           </Button>
         </div>
       </div>
-    </AdminPanel>
+    </SettingsGroup>
   );
 }

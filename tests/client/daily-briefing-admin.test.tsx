@@ -136,10 +136,11 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
     await waitFor(() => {
       expect(putBody).toEqual({ generationTime: "07:30", autoPrintTrigger: "morning_complete" });
     });
-    // Saved: the draft equals the stored values again, so Save is disabled until the next change.
+    // Saved: the draft equals the stored values again, so the save bar is gone until the next
+    // change.
     await waitFor(() => {
       expect(screen.getByTestId("daily-briefing-admin-trigger-binding")).toBeEnabled();
-      expect(screen.getByTestId("daily-briefing-admin-settings-save")).toBeDisabled();
+      expect(screen.queryByTestId("daily-briefing-admin-settings-save")).not.toBeInTheDocument();
     });
     expect(screen.getByTestId("daily-briefing-admin-trigger-binding")).toBeChecked();
 
@@ -446,8 +447,9 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
 
     expect(await screen.findByTestId("daily-briefing-block-matrix")).toBeVisible();
     fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-schedule"));
-    // Present, and disabled until the draft differs from the loaded values.
-    expect(await screen.findByTestId("daily-briefing-admin-settings-save")).toBeDisabled();
+    // The card is there, and its save bar waits until the draft differs from the loaded values.
+    expect(await screen.findByTestId("daily-briefing-admin-generation-time")).toBeEnabled();
+    expect(screen.queryByTestId("daily-briefing-admin-settings-save")).not.toBeInTheDocument();
     expect(putCalls(mockFetch)).toHaveLength(0);
     assertNoImplicitRegenerate(mockFetch);
   });
@@ -487,7 +489,8 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
     expect(await screen.findByTestId("daily-briefing-block-matrix")).toBeVisible();
     expect(screen.queryByTestId("daily-briefing-settings-load-error")).not.toBeInTheDocument();
     fireEvent.mouseDown(screen.getByTestId("daily-briefing-tab-schedule"));
-    expect(await screen.findByTestId("daily-briefing-admin-settings-save")).toBeDisabled();
+    expect(await screen.findByTestId("daily-briefing-admin-generation-time")).toBeEnabled();
+    expect(screen.queryByTestId("daily-briefing-admin-settings-save")).not.toBeInTheDocument();
     expect(putCalls(mockFetch)).toHaveLength(0);
     assertNoImplicitRegenerate(mockFetch);
   });

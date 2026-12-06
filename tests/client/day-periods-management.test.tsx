@@ -1,12 +1,26 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { DayPeriodsManagement } from "@/admin/DayPeriodsManagement";
+import { useState } from "react";
+
+import {
+  changedDayPeriods,
+  DayPeriodRows,
+  dayPeriodSaveOrder,
+  dayPeriodsProblem,
+  saveDayPeriods,
+  useDayPeriods,
+  type DayPeriodDrafts,
+} from "@/admin/DayPeriodsManagement";
+import { messages } from "@/i18n/messages";
 import { HouseholdSettingsProvider } from "@/lib/householdSettings";
 import { LanguageProvider } from "@/i18n";
 import type { DayPeriodDTO } from "../../src/shared";
 
-/** review (P3-a): fences that DayPeriodsManagement's "active now" badge is computed
+/** The day periods as rows of the Settings page: loading, the rows, the checks on a set of edits
+ * and the order of the writes. Settings' own suite covers the one save bar around them.
+ *
+ * review (P3-a): fences that the "active now" badge is computed
  * from the household timezone in the shared `useHouseholdSettings` context (* retrofit), not the component's own `useState<string>("Europe/Madrid")` fallback default —
  * a distinctive, non-UTC/non-"Europe/Madrid" zone (Pacific/Kiritimati, UTC+14) at an instant
  * that resolves to a DIFFERENT active period in UTC than in the household zone makes a
@@ -66,17 +80,39 @@ function stubPeriods({ failFirstList = false }: { failFirstList?: boolean } = {}
   return { patches };
 }
 
+/** The rows as Settings draws them, with their own drafts. */
+function Rows() {
+  const { periods, loadFailed, reload, activePeriodId } = useDayPeriods();
+  const [drafts, setDrafts] = useState<DayPeriodDrafts>({});
+  if (loadFailed)
+    return (
+      <button type="button" onClick={() => void reload()}>
+        Retry
+      </button>
+    );
+  if (!periods) return null;
+  return (
+    <DayPeriodRows
+      periods={periods}
+      drafts={drafts}
+      activePeriodId={activePeriodId}
+      disabled={false}
+      onChange={(id, start) => setDrafts((current) => ({ ...current, [id]: start }))}
+    />
+  );
+}
+
 function renderManagement() {
   render(
     <HouseholdSettingsProvider>
       <LanguageProvider>
-        <DayPeriodsManagement />
+        <Rows />
       </LanguageProvider>
     </HouseholdSettingsProvider>
   );
 }
 
-describe("DayPeriodsManagement — household timezone drives the active-period badge (#648)", () => {
+describe("Day periods — household timezone drives the active-period badge (#648)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.useRealTimers();
@@ -136,69 +172,90 @@ describe("DayPeriodsManagement — household timezone drives the active-period b
   });
 });
 
-describe("DayPeriodsManagement — always-editable cards", () => {
+describe("Day periods — rows and writes", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     cleanup();
   });
 
-  it("renders four cards with editable inputs and no Edit button", async () => {
+  it("shows each period's editable start and the end that follows from the next start", async () => {
     stubPeriods();
     renderManagement();
-    const grid = await screen.findByTestId("day-periods-grid");
-    expect(grid.children).toHaveLength(4);
-    for (const id of ["morning", "afternoon", "evening", "night"]) {
-      expect(screen.getByTestId(`day-periods-start-input-${id}`)).toBeEnabled();
-      expect(screen.getByTestId(`day-periods-save-${id}`)).toBeDisabled();
-    }
-    expect(screen.queryByTestId("day-periods-edit-morning")).toBeNull();
-  });
-
-  it("enables only the edited card's Save and disables it again when reverted", async () => {
-    stubPeriods();
-    renderManagement();
-    const input = await screen.findByTestId("day-periods-start-input-afternoon");
-    fireEvent.change(input, { target: { value: "11:30" } });
-    expect(screen.getByTestId("day-periods-save-afternoon")).toBeEnabled();
-    expect(screen.getByTestId("day-periods-save-evening")).toBeDisabled();
-    fireEvent.change(input, { target: { value: "12:00" } });
-    expect(screen.getByTestId("day-periods-save-afternoon")).toBeDisabled();
-  });
-
-  it("saves one card with PATCH, keeps other drafts, and never shows Loading again", async () => {
-    const { patches } = stubPeriods();
-    renderManagement();
-    await screen.findByTestId("day-periods-grid");
+    const morning = await screen.findByTestId("day-period-morning");
+    expect(morning).toHaveTextContent("– 12:00");
     fireEvent.change(screen.getByTestId("day-periods-start-input-afternoon"), {
-      target: { value: "11:30" },
+      target: { value: "13:00" },
     });
-    fireEvent.change(screen.getByTestId("day-periods-start-input-evening"), {
-      target: { value: "18:30" },
-    });
-    fireEvent.click(screen.getByTestId("day-periods-save-afternoon"));
-    await waitFor(() => expect(patches).toEqual([["afternoon", { start: "11:30" }]]));
-    expect(screen.queryByText("Loading…")).toBeNull();
-    await waitFor(() => expect(screen.getByTestId("day-periods-save-afternoon")).toBeDisabled());
-    expect(screen.getByTestId("day-periods-start-input-afternoon")).toHaveValue("11:30");
-    expect(screen.getByTestId("day-periods-start-input-evening")).toHaveValue("18:30");
-    expect(screen.getByTestId("day-periods-save-evening")).toBeEnabled();
-  });
-
-  it("rejects an out-of-order time before any request and keeps the draft", async () => {
-    const { patches } = stubPeriods();
-    renderManagement();
-    const input = await screen.findByTestId("day-periods-start-input-afternoon");
-    fireEvent.change(input, { target: { value: "04:00" } });
-    fireEvent.click(screen.getByTestId("day-periods-save-afternoon"));
-    expect(await screen.findByTestId("day-periods-error")).toBeInTheDocument();
-    expect(patches).toEqual([]);
-    expect(input).toHaveValue("04:00");
+    // The end of the period before moves with the edited start.
+    expect(screen.getByTestId("day-period-morning")).toHaveTextContent("– 13:00");
+    expect(screen.getByLabelText("Start of Afternoon")).toHaveValue("13:00");
   });
 
   it("offers Retry when the list cannot be loaded", async () => {
     stubPeriods({ failFirstList: true });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("day-periods-retry"));
-    expect(await screen.findByTestId("day-periods-grid")).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+    expect(await screen.findByTestId("day-period-night")).toBeInTheDocument();
+  });
+
+  it("counts only the starts that differ from the stored ones", () => {
+    expect(changedDayPeriods(PERIODS, { morning: "05:00", evening: "19:00" })).toEqual(["evening"]);
+  });
+
+  it("says in words why a set of starts cannot be saved", () => {
+    const t = (key: keyof typeof messages.en) => messages.en[key];
+    expect(dayPeriodsProblem(PERIODS, { evening: "19:00" }, t)).toBeNull();
+    expect(dayPeriodsProblem(PERIODS, { afternoon: "04:00" }, t)).toBe(
+      "Afternoon must start after Morning."
+    );
+    expect(dayPeriodsProblem(PERIODS, { evening: "12:00" }, t)).toBe(
+      "Afternoon and Evening cannot start at the same time."
+    );
+    expect(dayPeriodsProblem(PERIODS, { night: "" }, t)).toBe(
+      messages.en["dayPeriods.action.saveError"]
+    );
+  });
+
+  it("writes moved periods in an order that keeps the stored ones in order after each write", () => {
+    // Morning moving past the stored afternoon start must wait for afternoon to move first.
+    expect(dayPeriodSaveOrder(PERIODS, { morning: "12:30", afternoon: "13:00" })).toEqual([
+      "afternoon",
+      "morning",
+    ]);
+    expect(dayPeriodSaveOrder(PERIODS, { evening: "19:00" })).toEqual(["evening"]);
+  });
+
+  it("writes each changed start with one PATCH and stops at the first refusal", async () => {
+    const changed = vi.fn();
+    window.addEventListener("marplanner:day-periods-changed", changed);
+    const { patches } = stubPeriods();
+    await saveDayPeriods(PERIODS, { morning: "12:30", afternoon: "13:00" });
+    expect(patches).toEqual([
+      ["afternoon", { start: "13:00" }],
+      ["morning", { start: "12:30" }],
+    ]);
+    expect(changed).toHaveBeenCalledTimes(1);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => jsonResponse({ message: "no" }, 400))
+    );
+    await expect(saveDayPeriods(PERIODS, { night: "22:00" })).rejects.toThrow();
+    // Nothing was written, so nothing is announced.
+    expect(changed).toHaveBeenCalledTimes(1);
+
+    // A write that lands before a refusal is announced, so night dimming follows it.
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        ++calls === 1 ? jsonResponse(PERIODS[1]) : jsonResponse({ message: "no" }, 400)
+      )
+    );
+    await expect(
+      saveDayPeriods(PERIODS, { morning: "12:30", afternoon: "13:00" })
+    ).rejects.toThrow();
+    expect(changed).toHaveBeenCalledTimes(2);
+    window.removeEventListener("marplanner:day-periods-changed", changed);
   });
 });

@@ -2,20 +2,23 @@ import { useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n";
 import { authFetch } from "@/lib/credential";
 import { LocalizedApiError, responseMessage } from "@/lib/api-error";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CheckboxField } from "@/components/CheckboxField";
 import { ErrorNotice } from "@/components/ErrorNotice";
+import { SaveBar } from "@/components/SaveBar";
+import { saveBarLabel } from "@/admin/saveBarLabel";
+import { DraftNotice, useUnsavedChanges } from "@/admin/unsavedChanges";
 
 export interface AutomationSettings {
   generationTime: string;
   autoPrintBound: boolean;
 }
 
-/** Household-wide automatic generation (spec D10). Save is enabled only while the draft differs
- * from the stored values. The trigger is sent as a BINDING ("morning_complete" | null). */
+/** Household-wide automatic generation (spec D10). The save bar appears only while the draft
+ * differs from the stored values (pattern contract S-2). The trigger is sent as a BINDING
+ * ("morning_complete" | null). */
 export function BriefingAutomationCard({
   stored,
   onSaved,
@@ -42,9 +45,21 @@ export function BriefingAutomationCard({
     setDraft(stored);
   }, [stored.generationTime, stored.autoPrintBound]);
 
-  const dirty =
-    draft.generationTime !== stored.generationTime ||
-    draft.autoPrintBound !== stored.autoPrintBound;
+  const changes =
+    (draft.generationTime !== stored.generationTime ? 1 : 0) +
+    (draft.autoPrintBound !== stored.autoPrintBound ? 1 : 0);
+
+  function discard() {
+    setDraft(stored);
+    setError(null);
+  }
+
+  const { draft: kept, clearDraft } = useUnsavedChanges({
+    changes,
+    discard,
+    draftKey: "daily-briefing-schedule",
+    draftValue: draft,
+  });
 
   async function save() {
     setSaving(true);
@@ -89,6 +104,15 @@ export function BriefingAutomationCard({
         <CardTitle>{t("dailyBriefing.admin.automationTitle")}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
+        {kept && (
+          <DraftNotice
+            onRestore={() => {
+              setDraft(kept);
+              clearDraft();
+            }}
+            onDiscard={clearDraft}
+          />
+        )}
         <ErrorNotice message={error} data-testid="daily-briefing-admin-settings-error" />
         <Label className="flex flex-col items-start gap-1">
           {t("dailyBriefing.admin.generationTimeLabel")}
@@ -110,17 +134,15 @@ export function BriefingAutomationCard({
         />
         <p className="text-sm text-muted-foreground">{t("dailyBriefing.admin.automationHint")}</p>
         <p className="text-sm text-muted-foreground">{t("dailyBriefing.admin.autoPrintHint")}</p>
-        <Button
-          type="button"
-          className="w-fit"
-          data-testid="daily-briefing-admin-settings-save"
-          disabled={!dirty || saving}
-          onClick={() => void save()}
-        >
-          {saving
-            ? t("dailyBriefing.admin.settingsSaving")
-            : t("dailyBriefing.admin.settingsSaveButton")}
-        </Button>
+        <SaveBar
+          changes={changes}
+          saving={saving}
+          onSave={() => void save()}
+          onDiscard={discard}
+          saveLabel={saveBarLabel(t, changes, saving)}
+          discardLabel={t("admin.save.discard")}
+          saveTestId="daily-briefing-admin-settings-save"
+        />
       </CardContent>
     </Card>
   );

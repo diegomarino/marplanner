@@ -559,12 +559,13 @@ describe("DailyBriefingManagement — kiosk density across reachable states (SC-
       try {
         renderDailyBriefing();
         await screen.findByTestId("daily-briefing-opt-in-member-ada");
-        await screen.findByTestId("daily-briefing-admin-settings-save");
+        await screen.findByTestId("daily-briefing-admin-generation-time");
 
         // Phase 1 — Schedule tab (default), nobody opted in yet: the 3 tabs, the automation card
-        // (generation time, auto-print, Save), Generate briefings (date, Generate for all) and each
-        // member row's opt-in + Blocks + Briefings shortcuts (2 x 3) = 3 + 3 + 2 + 6.
-        expect(countInteractiveControls(document.body)).toBe(14);
+        // (generation time, auto-print; its save bar shows only after a change), Generate briefings
+        // (date, Generate for all) and each member row's opt-in + Blocks + Briefings shortcuts
+        // (2 x 3) = 3 + 2 + 2 + 6.
+        expect(countInteractiveControls(document.body)).toBe(13);
         expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
 
         // Phase 2 — opt Ada in, then the Blocks tab (the matrix renders only for an opted-in member).
@@ -611,6 +612,7 @@ describe("DailyBriefingManagement — kiosk density across reachable states (SC-
 
     try {
       const { container } = renderDailyBriefing();
+      fireEvent.click(await screen.findByTestId("daily-briefing-admin-trigger-binding"));
       const saveButton = await screen.findByTestId("daily-briefing-admin-settings-save");
 
       saveButton.style.height = "16px";

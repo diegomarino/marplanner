@@ -51,6 +51,7 @@ what a call site is allowed to stop implementing:
 | Page header            | choosing a page title's heading level and size, and placing its one-line fact and primary action                                           |
 | Admin page frame       | the region landmark named by the page title, the page header and the page's own inset (the admin shell sets the one inset)                 |
 | Admin panel frame      | laying out a section's header/body/actions consistently inside a page                                                                      |
+| Save bar               | showing the one save of a page only while something changed, with the change count, Discard and the disabled state                         |
 | Field                  | associating label, hint and error with the input                                                                                           |
 | Error notice           | announcing errors to assistive technology                                                                                                  |
 | Confirmation dialog    | focus trapping, portalling, and the escape/confirm keyboard contract, as an alert dialog (focus on Cancel, no dismissal by an outside tap) |

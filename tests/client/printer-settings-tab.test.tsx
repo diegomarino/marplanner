@@ -118,7 +118,8 @@ describe("PrinterSettingsTab", () => {
     expect(screen.getByTestId("printer-device-id")).toHaveValue("dev-kitchen");
     expect(screen.getByTestId("printer-device-id")).toHaveAttribute("readonly");
     expect(screen.getByTestId("printer-service-uuid")).toHaveValue(KITCHEN.serviceUuid);
-    expect(screen.getByTestId("printer-settings-save")).toBeDisabled(); // nothing changed
+    // Nothing changed, so there is no save bar.
+    expect(screen.queryByTestId("printer-settings-save")).not.toBeInTheDocument();
   });
 
   it("offers Retry when the settings cannot be loaded", async () => {
@@ -161,7 +162,62 @@ describe("PrinterSettingsTab", () => {
     fireEvent.click(screen.getByTestId("printer-settings-save"));
     await flush();
     expect(putBodies(mock)).toEqual([{ object: "printer", settings: { paperWidthDots: 384 } }]);
-    expect(screen.getByTestId("printer-settings-saved")).toHaveTextContent("Saved.");
+    expect(screen.getByTestId("printer-settings-saved")).toHaveTextContent("Saved");
+    expect(screen.queryByTestId("printer-settings-save")).not.toBeInTheDocument();
+  });
+
+  it("opens the Plugins page from its link without reloading", async () => {
+    baseRoutes();
+    renderTab();
+    await flush();
+    window.history.replaceState({}, "", "/admin/printing");
+    fireEvent.click(screen.getByTestId("printer-plugin-link"));
+    expect(window.location.pathname).toBe("/admin/plugins");
+    window.history.replaceState({}, "", "/");
+  });
+
+  it("keeps what was typed when the server answers without the saved objects", async () => {
+    baseRoutes({
+      "GET /api/settings": () => json(settings(KITCHEN, 576)),
+      "PUT /api/settings": () => json({}),
+    });
+    renderTab();
+    await flush();
+    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "384" } });
+    fireEvent.change(screen.getByTestId("printer-name"), { target: { value: "Hall" } });
+    fireEvent.click(screen.getByTestId("printer-settings-save"));
+    await flush();
+    expect(screen.getByTestId("printer-paper-width")).toHaveValue(384);
+    expect(screen.getByTestId("printer-name")).toHaveValue("Hall");
+    expect(screen.queryByTestId("printer-settings-save")).not.toBeInTheDocument();
+  });
+
+  it("puts the stored printer back on Discard", async () => {
+    baseRoutes({ "GET /api/settings": () => json(settings(KITCHEN, 576)) });
+    renderTab();
+    await flush();
+    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "384" } });
+    fireEvent.change(screen.getByTestId("printer-name"), { target: { value: "Hall" } });
+    expect(screen.getByTestId("printer-settings-save")).toHaveTextContent("Save 2 changes");
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    expect(screen.getByTestId("printer-paper-width")).toHaveValue(576);
+    expect(screen.getByTestId("printer-name")).toHaveValue("Kitchen");
+    expect(screen.queryByTestId("printer-settings-save")).not.toBeInTheDocument();
+  });
+
+  it("offers the printer edits kept when the tab went away without saving", async () => {
+    baseRoutes({ "GET /api/settings": () => json(settings(KITCHEN, 576)) });
+    const first = renderTab();
+    await flush();
+    fireEvent.change(screen.getByTestId("printer-paper-width"), { target: { value: "384" } });
+    first.unmount();
+
+    renderTab();
+    await flush();
+    expect(screen.getByTestId("printer-paper-width")).toHaveValue(576);
+    fireEvent.click(screen.getByTestId("admin-draft-restore"));
+    expect(screen.getByTestId("printer-paper-width")).toHaveValue(384);
+    expect(screen.getByTestId("printer-settings-save")).toHaveTextContent("Save 1 change");
   });
 
   it("blocks Save on an invalid width or a half-filled printer", async () => {

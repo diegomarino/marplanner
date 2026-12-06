@@ -14,6 +14,8 @@ Use shared tokens, primitives and recipes when building a client surface. The [c
 | `src/client/lib/recipes.ts`        | Reusable class-string recipes without component state or behavior     |
 | `src/client/lib/dates.ts`          | Dates and times as text: calendar dates, household-time instants      |
 | `src/client/lib/household-date.ts` | Household-time calculations: business date, time of day, time zone    |
+| `src/client/lib/leaveGuard.ts`     | The one gate in front of in-app navigation and Lock admin (S-3)       |
+| `src/client/lib/adminDrafts.ts`    | Unsaved admin edits kept in this browser for a day (S-3)              |
 
 ## The UI stack
 
