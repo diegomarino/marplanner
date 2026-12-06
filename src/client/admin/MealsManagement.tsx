@@ -29,6 +29,7 @@ import { StatusToggle } from "@/components/StatusToggle";
 import { Field } from "@/components/Field";
 import { WeekdayPicker, weekdayDisplayOrder, type WeekdayLabels } from "@/components/WeekdayPicker";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { LABEL_INLINE_CLASSES, NATIVE_SELECT_CLASSES } from "@/lib/recipes";
 import { useHouseholdSettings } from "@/lib/householdSettings";
@@ -452,162 +453,134 @@ export function MealsManagement() {
         </Button>
       )}
 
-      <div
-        role="tablist"
-        aria-label={t("meals.tabs.label")}
-        className="bg-muted mt-4 flex w-fit max-w-full flex-wrap gap-1 rounded-lg border p-1"
-      >
-        {MEALS_TABS.map((id) => (
-          <Button
-            key={id}
-            id={`meals-tab-${id}`}
-            type="button"
-            role="tab"
-            variant={tab === id ? "default" : "ghost"}
-            aria-selected={tab === id}
-            aria-controls={`meals-tabpanel-${id}`}
-            data-testid={`meals-tab-${id}`}
-            onClick={() => setTab(id)}
-          >
-            {t(TAB_LABEL_KEYS[id])}
-          </Button>
-        ))}
-      </div>
+      <Tabs value={tab} onValueChange={(value) => setTab(value as MealsTab)} className="mt-4 gap-0">
+        <TabsList aria-label={t("meals.tabs.label")}>
+          {MEALS_TABS.map((id) => (
+            <TabsTrigger key={id} value={id} data-testid={`meals-tab-${id}`}>
+              {t(TAB_LABEL_KEYS[id])}
+            </TabsTrigger>
+          ))}
+        </TabsList>
 
-      <div
-        role="tabpanel"
-        id="meals-tabpanel-preview"
-        aria-labelledby="meals-tab-preview"
-        hidden={tab !== "preview"}
-        className="mt-6"
-      >
-        <p className="text-muted-foreground text-sm mb-4">{t("meals.week.editHint")}</p>
-        {weekError && (
-          <div className="mb-4">
-            <ErrorNotice message={weekError} />
-            <Button
-              type="button"
-              variant="secondary"
-              className="mt-3"
-              data-testid="meals-week-retry"
-              onClick={() => void loadWeekMenu()}
-            >
-              {t("meals.week.retry")}
-            </Button>
-          </div>
-        )}
-        <MealPlanGrid
-          titleAs="h3"
-          weekDates={weekDates}
-          weekMenu={weekMenu}
-          todayDate={todayDate || null}
-          pending={weekLoading}
-          onPrevious={() => setWeekAnchorDate((date) => addCalendarDays(date, -7))}
-          onCurrent={() => setWeekAnchorDate(todayDate)}
-          onNext={() => setWeekAnchorDate((date) => addCalendarDays(date, 7))}
-          origin={{
-            pills: origins.pills,
-            tones: origins.tones,
-            selected: origins.selected,
-            onSelectedChange: origins.setSelected,
-          }}
-          onAdd={(date, slot) => {
-            setEntryInitialPlanId(origins.preselectPlanId);
-            setEntryTarget({ date, slot });
-          }}
-          onSelect={(date, item) => {
-            setEntryInitialPlanId(undefined);
-            setEntryTarget({ date, slot: item.slot, item });
-          }}
-        />
-        {entryTarget && (
-          <MealEntryDialog
-            open
-            target={entryTarget}
-            recipes={recipes}
+        <TabsContent value="preview" forceMount hidden={tab !== "preview"} className="mt-6">
+          <p className="text-muted-foreground text-sm mb-4">{t("meals.week.editHint")}</p>
+          {weekError && (
+            <div className="mb-4">
+              <ErrorNotice message={weekError} />
+              <Button
+                type="button"
+                variant="secondary"
+                className="mt-3"
+                data-testid="meals-week-retry"
+                onClick={() => void loadWeekMenu()}
+              >
+                {t("meals.week.retry")}
+              </Button>
+            </div>
+          )}
+          <MealPlanGrid
+            titleAs="h3"
+            weekDates={weekDates}
+            weekMenu={weekMenu}
+            todayDate={todayDate || null}
+            pending={weekLoading}
+            onPrevious={() => setWeekAnchorDate((date) => addCalendarDays(date, -7))}
+            onCurrent={() => setWeekAnchorDate(todayDate)}
+            onNext={() => setWeekAnchorDate((date) => addCalendarDays(date, 7))}
+            origin={{
+              pills: origins.pills,
+              tones: origins.tones,
+              selected: origins.selected,
+              onSelectedChange: origins.setSelected,
+            }}
+            onAdd={(date, slot) => {
+              setEntryInitialPlanId(origins.preselectPlanId);
+              setEntryTarget({ date, slot });
+            }}
+            onSelect={(date, item) => {
+              setEntryInitialPlanId(undefined);
+              setEntryTarget({ date, slot: item.slot, item });
+            }}
+          />
+          {entryTarget && (
+            <MealEntryDialog
+              open
+              target={entryTarget}
+              recipes={recipes}
+              plans={plans}
+              initialPlanId={entryInitialPlanId}
+              onClose={() => setEntryTarget(null)}
+              onCreate={(input) => mutateEntry("/api/meal-entries", "POST", input)}
+              onEdit={(id, input) =>
+                mutateEntry(`/api/meal-entries/${encodeURIComponent(id)}`, "PATCH", input)
+              }
+              onDelete={(id) =>
+                mutateEntry(`/api/meal-entries/${encodeURIComponent(id)}`, "DELETE")
+              }
+            />
+          )}
+        </TabsContent>
+
+        <TabsContent value="plans" forceMount hidden={tab !== "plans"} className="mt-6">
+          <MealPlanManagement
+            t={t}
             plans={plans}
-            initialPlanId={entryInitialPlanId}
-            onClose={() => setEntryTarget(null)}
-            onCreate={(input) => mutateEntry("/api/meal-entries", "POST", input)}
-            onEdit={(id, input) =>
-              mutateEntry(`/api/meal-entries/${encodeURIComponent(id)}`, "PATCH", input)
-            }
-            onDelete={(id) => mutateEntry(`/api/meal-entries/${encodeURIComponent(id)}`, "DELETE")}
+            loading={plansLoading}
+            error={plansError}
+            loadFailed={plansLoadFailed}
+            onRetry={() => void loadPlans()}
+            recipes={recipes}
+            onCreate={createPlan}
+            onRename={renamePlan}
+            onToggleActive={togglePlanActive}
+            onCreateRecurring={createRecurringEntry}
+            onEntriesChanged={refreshMenus}
+            entriesRefreshToken={planEntriesRefreshToken}
           />
-        )}
-      </div>
+        </TabsContent>
 
-      <div
-        role="tabpanel"
-        id="meals-tabpanel-plans"
-        aria-labelledby="meals-tab-plans"
-        hidden={tab !== "plans"}
-        className="mt-6"
-      >
-        <MealPlanManagement
-          t={t}
-          plans={plans}
-          loading={plansLoading}
-          error={plansError}
-          loadFailed={plansLoadFailed}
-          onRetry={() => void loadPlans()}
-          recipes={recipes}
-          onCreate={createPlan}
-          onRename={renamePlan}
-          onToggleActive={togglePlanActive}
-          onCreateRecurring={createRecurringEntry}
-          onEntriesChanged={refreshMenus}
-          entriesRefreshToken={planEntriesRefreshToken}
-        />
-      </div>
+        <TabsContent value="recipes" forceMount hidden={tab !== "recipes"} className="mt-6">
+          <form
+            className="flex gap-2 items-center mb-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void loadRecipes(searchInput);
+            }}
+          >
+            <Input
+              type="text"
+              aria-label={t("meals.recipes.searchPlaceholder")}
+              placeholder={t("meals.recipes.searchPlaceholder")}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+            />
+            <Button type="submit" variant="secondary">
+              {t("meals.recipes.searchPlaceholder")}
+            </Button>
+          </form>
 
-      <div
-        role="tabpanel"
-        id="meals-tabpanel-recipes"
-        aria-labelledby="meals-tab-recipes"
-        hidden={tab !== "recipes"}
-        className="mt-6"
-      >
-        <form
-          className="flex gap-2 items-center mb-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void loadRecipes(searchInput);
-          }}
-        >
-          <Input
-            type="text"
-            aria-label={t("meals.recipes.searchPlaceholder")}
-            placeholder={t("meals.recipes.searchPlaceholder")}
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-          />
-          <Button type="submit" variant="secondary">
-            {t("meals.recipes.searchPlaceholder")}
-          </Button>
-        </form>
+          <RecipeCreateForm t={t} onCreate={createRecipe} />
 
-        <RecipeCreateForm t={t} onCreate={createRecipe} />
-
-        {loading ? (
-          <p>{t("meals.management.loading")}</p>
-        ) : recipes.length === 0 ? (
-          <p className="text-muted-foreground">{t("meals.recipes.noRecipes")}</p>
-        ) : (
-          <div className="space-y-4">
-            {recipes.map((recipe) => (
-              <RecipeCard
-                key={recipe.id}
-                recipe={recipe}
-                t={t}
-                onSave={(updates) => editRecipe(recipe.id, updates)}
-                onPrepareDelete={() => prepareRecipeDeletion(recipe)}
-                onConfirmDelete={() => void confirmRecipeDeletion(recipe)}
-              />
-            ))}
-          </div>
-        )}
-      </div>
+          {loading ? (
+            <p>{t("meals.management.loading")}</p>
+          ) : recipes.length === 0 ? (
+            <p className="text-muted-foreground">{t("meals.recipes.noRecipes")}</p>
+          ) : (
+            <div className="space-y-4">
+              {recipes.map((recipe) => (
+                <RecipeCard
+                  key={recipe.id}
+                  recipe={recipe}
+                  t={t}
+                  onSave={(updates) => editRecipe(recipe.id, updates)}
+                  onPrepareDelete={() => prepareRecipeDeletion(recipe)}
+                  onConfirmDelete={() => void confirmRecipeDeletion(recipe)}
+                />
+              ))}
+            </div>
+          )}
+        </TabsContent>
+      </Tabs>
     </AdminPanel>
   );
 }

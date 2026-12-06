@@ -62,7 +62,7 @@ const CENSUS_CONTROL_SELECTOR = [
   '[role="menuitemcheckbox"]',
   '[role="option"]',
   '[role="tab"]',
-  '[tabindex]:not([tabindex="-1"])',
+  '[tabindex]:not([tabindex="-1"]):not([role="tablist"]):not([role="tabpanel"])',
 ].join(", ");
 
 function countInteractiveControls(container: Document | Element): number {
@@ -140,7 +140,7 @@ function printerRoutes(jobs: PrintJob[], extra: Record<string, RouteHandler> = {
 }
 
 async function openDiagnostics(): Promise<void> {
-  fireEvent.click(await screen.findByTestId("printing-tab-diagnostics"));
+  fireEvent.mouseDown(await screen.findByTestId("printing-tab-diagnostics"));
   await flushMicrotasks();
 }
 

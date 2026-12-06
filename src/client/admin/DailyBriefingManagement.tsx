@@ -8,6 +8,7 @@ import { todayInHouseholdTimezone } from "@/lib/household-date";
 import { AdminPanel } from "@/components/AdminPanel";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CANONICAL_WEEKDAY_ORDER, type WeekdayCode } from "@/components/WeekdayPicker";
 import { BlockMatrix } from "@/daily-briefing/admin/BlockMatrix";
 import { BriefingMemberBar } from "@/daily-briefing/admin/BriefingMemberBar";
@@ -437,209 +438,222 @@ export function DailyBriefingManagement() {
       description={t("dailyBriefing.admin.pageDescription")}
       data-testid="daily-briefing-management"
     >
-      <div
-        role="tablist"
-        aria-label={t("admin.sidebar.briefing")}
-        className="flex w-fit max-w-full flex-wrap gap-1 rounded-lg border bg-muted p-1"
+      <Tabs
+        value={tab}
+        onValueChange={(value) => setTab(value as BriefingTab)}
+        className="contents"
       >
-        {(["schedule", "blocks", "preview"] as const).map((id) => (
-          <Button
-            key={id}
-            type="button"
-            role="tab"
-            variant={tab === id ? "default" : "ghost"}
-            aria-selected={tab === id}
-            data-testid={`daily-briefing-tab-${id}`}
-            onClick={() => setTab(id)}
-          >
-            {t(TAB_LABEL_KEYS[id])}
-          </Button>
-        ))}
-      </div>
+        <TabsList aria-label={t("admin.sidebar.briefing")}>
+          {(["schedule", "blocks", "preview"] as const).map((id) => (
+            <TabsTrigger key={id} value={id} data-testid={`daily-briefing-tab-${id}`}>
+              {t(TAB_LABEL_KEYS[id])}
+            </TabsTrigger>
+          ))}
+        </TabsList>
 
-      <ErrorNotice message={error} />
-      {membersLoadFailed && (
-        <Button
-          type="button"
-          variant="outline"
-          className="w-fit"
-          data-testid="daily-briefing-retry"
-          onClick={() => void loadMembers()}
-        >
-          {t("dailyBriefing.admin.retry")}
-        </Button>
-      )}
-      {!settingsLoading && settingsLoadError && (
-        <div className="flex flex-col items-start gap-2">
-          <ErrorNotice
-            message={settingsLoadError}
-            data-testid="daily-briefing-settings-load-error"
-          />
+        <ErrorNotice message={error} />
+        {membersLoadFailed && (
           <Button
             type="button"
             variant="outline"
-            data-testid="daily-briefing-settings-retry"
-            onClick={() => void loadSettings()}
+            className="w-fit"
+            data-testid="daily-briefing-retry"
+            onClick={() => void loadMembers()}
           >
             {t("dailyBriefing.admin.retry")}
           </Button>
-        </div>
-      )}
+        )}
+        {!settingsLoading && settingsLoadError && (
+          <div className="flex flex-col items-start gap-2">
+            <ErrorNotice
+              message={settingsLoadError}
+              data-testid="daily-briefing-settings-load-error"
+            />
+            <Button
+              type="button"
+              variant="outline"
+              data-testid="daily-briefing-settings-retry"
+              onClick={() => void loadSettings()}
+            >
+              {t("dailyBriefing.admin.retry")}
+            </Button>
+          </div>
+        )}
 
-      <div hidden={tab !== "schedule"} data-testid="daily-briefing-schedule-workspace">
-        <BriefingScheduleTab
-          membersLoadFailed={membersLoadFailed}
-          members={members}
-          optIns={optIns}
-          pendingOptInIds={pendingOptIns}
-          optInLocked={generatingAll || workspaceBusy}
-          onOptInChange={(id, enabled) => void setOptIn(id, enabled)}
-          schedules={settings?.schedules ?? null}
-          automation={settings?.automation ?? null}
-          onAutomationSaved={(automation) => setSettings((s) => s && { ...s, automation })}
-          date={date}
-          today={today}
-          onDateChange={setDate}
-          generatingAll={generatingAll}
-          canGenerateAll={optedIn.length > 0 && !hasPendingOptIns && !workspaceBusy}
-          generateAllInfo={generateAllInfo}
-          onGenerateAll={() => void generateAll()}
-          results={results}
-          onOpen={(memberId, target) => {
-            selectMember(memberId);
-            setTab(target);
-          }}
-        />
-      </div>
-
-      <div hidden={tab === "schedule"} className="flex flex-col gap-6">
-        {members.length === 0 ? (
-          !membersLoadFailed && (
-            <p className="text-control text-muted-foreground">
-              {t("dailyBriefing.management.noActiveMembers")}
-            </p>
-          )
-        ) : (
-          <BriefingMemberBar
+        <TabsContent
+          value="schedule"
+          forceMount
+          hidden={tab !== "schedule"}
+          data-testid="daily-briefing-schedule-workspace"
+        >
+          <BriefingScheduleTab
+            membersLoadFailed={membersLoadFailed}
             members={members}
             optIns={optIns}
-            selectedId={selectedId}
-            onSelect={selectMember}
-            onOpenSchedule={() => setTab("schedule")}
+            pendingOptInIds={pendingOptIns}
+            optInLocked={generatingAll || workspaceBusy}
+            onOptInChange={(id, enabled) => void setOptIn(id, enabled)}
+            schedules={settings?.schedules ?? null}
+            automation={settings?.automation ?? null}
+            onAutomationSaved={(automation) => setSettings((s) => s && { ...s, automation })}
+            date={date}
+            today={today}
+            onDateChange={setDate}
+            generatingAll={generatingAll}
+            canGenerateAll={optedIn.length > 0 && !hasPendingOptIns && !workspaceBusy}
+            generateAllInfo={generateAllInfo}
+            onGenerateAll={() => void generateAll()}
+            results={results}
+            onOpen={(memberId, target) => {
+              selectMember(memberId);
+              setTab(target);
+            }}
           />
-        )}
+        </TabsContent>
 
-        {selected && selectedOn && (
-          <>
-            <div
-              hidden={tab !== "blocks"}
-              data-testid="daily-briefing-blocks-workspace"
-              className="flex flex-col gap-4"
-            >
-              {settings && (
-                <p className="text-sm text-muted-foreground">
-                  {interpolate(t("dailyBriefing.admin.blocksCaption"), {
-                    name: selected.displayName,
-                  })}
-                </p>
-              )}
-              {settingsChanged && (
-                <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-warning px-4 py-3 text-control text-warning-foreground">
-                  <p role="status" aria-live="polite" data-testid="daily-briefing-settings-changed">
-                    {t("dailyBriefing.admin.settingsChanged")}
+        <div hidden={tab === "schedule"} className="flex flex-col gap-6">
+          {members.length === 0 ? (
+            !membersLoadFailed && (
+              <p className="text-control text-muted-foreground">
+                {t("dailyBriefing.management.noActiveMembers")}
+              </p>
+            )
+          ) : (
+            <BriefingMemberBar
+              members={members}
+              optIns={optIns}
+              selectedId={selectedId}
+              onSelect={selectMember}
+              onOpenSchedule={() => setTab("schedule")}
+            />
+          )}
+
+          {selected && selectedOn && (
+            <>
+              <TabsContent
+                value="blocks"
+                forceMount
+                hidden={tab !== "blocks"}
+                data-testid="daily-briefing-blocks-workspace"
+                className="flex flex-col gap-4"
+              >
+                {settings && (
+                  <p className="text-sm text-muted-foreground">
+                    {interpolate(t("dailyBriefing.admin.blocksCaption"), {
+                      name: selected.displayName,
+                    })}
                   </p>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    data-testid="daily-briefing-settings-changed-open"
-                    onClick={() => setTab("preview")}
-                  >
-                    {t("dailyBriefing.admin.openBriefings")}
-                  </Button>
-                </div>
-              )}
-              <ErrorNotice message={blocksError} data-testid="daily-briefing-blocks-error" />
-              {!settings && settingsLoading && (
-                <p className="text-control text-muted-foreground">
-                  {t("dailyBriefing.admin.settingsLoading")}
-                </p>
-              )}
-              {settings && (
-                <BlockMatrix
-                  memberName={selected.displayName}
-                  blockOrder={settings.blockOrder}
-                  resolve={(type) =>
-                    resolveMemberBlockSettings(settings.blockSettings, selected.id, type)
-                  }
-                  schedule={settings.schedules[selected.id] ?? CANONICAL_WEEKDAY_ORDER}
-                  savingTypes={savingTypes}
-                  scheduleSaving={scheduleSaving}
-                  orderSaving={orderSaving}
-                  onToggleCell={(type, day) =>
-                    void saveBlock(
-                      type,
-                      cellToggleInput(
-                        resolveMemberBlockSettings(settings.blockSettings, selected.id, type),
-                        day
+                )}
+                {settingsChanged && (
+                  <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-warning px-4 py-3 text-control text-warning-foreground">
+                    <p
+                      role="status"
+                      aria-live="polite"
+                      data-testid="daily-briefing-settings-changed"
+                    >
+                      {t("dailyBriefing.admin.settingsChanged")}
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      data-testid="daily-briefing-settings-changed-open"
+                      onClick={() => setTab("preview")}
+                    >
+                      {t("dailyBriefing.admin.openBriefings")}
+                    </Button>
+                  </div>
+                )}
+                <ErrorNotice message={blocksError} data-testid="daily-briefing-blocks-error" />
+                {!settings && settingsLoading && (
+                  <p className="text-control text-muted-foreground">
+                    {t("dailyBriefing.admin.settingsLoading")}
+                  </p>
+                )}
+                {settings && (
+                  <BlockMatrix
+                    memberName={selected.displayName}
+                    blockOrder={settings.blockOrder}
+                    resolve={(type) =>
+                      resolveMemberBlockSettings(settings.blockSettings, selected.id, type)
+                    }
+                    schedule={settings.schedules[selected.id] ?? CANONICAL_WEEKDAY_ORDER}
+                    savingTypes={savingTypes}
+                    scheduleSaving={scheduleSaving}
+                    orderSaving={orderSaving}
+                    onToggleCell={(type, day) =>
+                      void saveBlock(
+                        type,
+                        cellToggleInput(
+                          resolveMemberBlockSettings(settings.blockSettings, selected.id, type),
+                          day
+                        )
                       )
-                    )
-                  }
-                  onToggleRow={(type) =>
-                    void saveBlock(
-                      type,
-                      rowToggleInput(
-                        resolveMemberBlockSettings(settings.blockSettings, selected.id, type)
+                    }
+                    onToggleRow={(type) =>
+                      void saveBlock(
+                        type,
+                        rowToggleInput(
+                          resolveMemberBlockSettings(settings.blockSettings, selected.id, type)
+                        )
                       )
-                    )
-                  }
-                  onParamChange={(type, patch) => {
-                    const current = resolveMemberBlockSettings(
-                      settings.blockSettings,
-                      selected.id,
-                      type
+                    }
+                    onParamChange={(type, patch) => {
+                      const current = resolveMemberBlockSettings(
+                        settings.blockSettings,
+                        selected.id,
+                        type
+                      );
+                      void saveBlock(type, { params: { ...current.params, ...patch } });
+                    }}
+                    onToggleDay={(day) => void toggleDay(day)}
+                    onReorder={(a, o) => void reorder(a, o)}
+                  />
+                )}
+              </TabsContent>
+              <TabsContent
+                value="preview"
+                forceMount
+                hidden={tab !== "preview"}
+                data-testid="daily-briefing-preview-workspace"
+              >
+                <BriefingWorkspace
+                  key={selected.id}
+                  member={selected}
+                  briefingDays={settings?.schedules[selected.id]}
+                  date={date}
+                  today={today}
+                  onDateChange={setDate}
+                  active={tab === "preview"}
+                  blocked={generatingAll || hasPendingOptIns || workspaceBusy}
+                  refreshKey={refreshKey}
+                  onBusyChange={setWorkspaceBusy}
+                  onOpenBlocks={() => setTab("blocks")}
+                  onGenerated={(briefing) => {
+                    // On "today" with no known household today (spec A2), the result belongs to
+                    // the shown date, which the Schedule tab keys as null.
+                    const resultDate = date === null && today === null ? null : briefing.date;
+                    resultsVersion.current += 1;
+                    setResults((previous) =>
+                      previous && previous.date === resultDate
+                        ? {
+                            ...previous,
+                            statuses: {
+                              ...previous.statuses,
+                              [briefing.memberId]: briefing.status,
+                            },
+                          }
+                        : { date: resultDate, statuses: { [briefing.memberId]: briefing.status } }
                     );
-                    void saveBlock(type, { params: { ...current.params, ...patch } });
+                    setSettingsChanged(false);
+                    setGenerateAllInfo(null);
                   }}
-                  onToggleDay={(day) => void toggleDay(day)}
-                  onReorder={(a, o) => void reorder(a, o)}
                 />
-              )}
-            </div>
-            <div hidden={tab !== "preview"} data-testid="daily-briefing-preview-workspace">
-              <BriefingWorkspace
-                key={selected.id}
-                member={selected}
-                briefingDays={settings?.schedules[selected.id]}
-                date={date}
-                today={today}
-                onDateChange={setDate}
-                active={tab === "preview"}
-                blocked={generatingAll || hasPendingOptIns || workspaceBusy}
-                refreshKey={refreshKey}
-                onBusyChange={setWorkspaceBusy}
-                onOpenBlocks={() => setTab("blocks")}
-                onGenerated={(briefing) => {
-                  // On "today" with no known household today (spec A2), the result belongs to
-                  // the shown date, which the Schedule tab keys as null.
-                  const resultDate = date === null && today === null ? null : briefing.date;
-                  resultsVersion.current += 1;
-                  setResults((previous) =>
-                    previous && previous.date === resultDate
-                      ? {
-                          ...previous,
-                          statuses: { ...previous.statuses, [briefing.memberId]: briefing.status },
-                        }
-                      : { date: resultDate, statuses: { [briefing.memberId]: briefing.status } }
-                  );
-                  setSettingsChanged(false);
-                  setGenerateAllInfo(null);
-                }}
-              />
-            </div>
-          </>
-        )}
-      </div>
+              </TabsContent>
+            </>
+          )}
+        </div>
+      </Tabs>
     </AdminPanel>
   );
 }

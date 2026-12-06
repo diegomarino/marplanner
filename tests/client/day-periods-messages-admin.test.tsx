@@ -69,7 +69,7 @@ const CENSUS_CONTROL_SELECTOR = [
   '[role="menuitemcheckbox"]',
   '[role="option"]',
   '[role="tab"]',
-  '[tabindex]:not([tabindex="-1"])',
+  '[tabindex]:not([tabindex="-1"]):not([role="tablist"]):not([role="tabpanel"])',
 ].join(", ");
 
 function countInteractiveControls(container: Document | Element): number {

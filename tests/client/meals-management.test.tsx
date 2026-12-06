@@ -144,7 +144,7 @@ function renderSurface() {
 
 /** The admin meals panels are tabs (Preview, Meal plans, Recipes): open the one a query targets. */
 async function openTab(name: "Preview" | "Meal plans" | "Recipes") {
-  fireEvent.click(await screen.findByRole("tab", { name }));
+  fireEvent.mouseDown(await screen.findByRole("tab", { name }));
 }
 
 /** Census helper (independent, round 2, item 1): mirrors `density.ts`'s own
@@ -171,7 +171,7 @@ const CENSUS_CONTROL_SELECTOR = [
   '[role="menuitemcheckbox"]',
   '[role="option"]',
   '[role="tab"]',
-  '[tabindex]:not([tabindex="-1"])',
+  '[tabindex]:not([tabindex="-1"]):not([role="tablist"]):not([role="tabpanel"])',
 ].join(", ");
 
 function countInteractiveControls(container: Document | Element): number {
@@ -531,11 +531,11 @@ describe("MealsManagement — WEEKDAY_LABEL_KEYS maps each weekday to its own tr
     mockBackend({ settings: () => json({ locale: { timezone: "UTC", language: "es" } }) });
     renderSurface();
 
-    fireEvent.click(await screen.findByRole("tab", { name: "Recetas" }));
+    fireEvent.mouseDown(await screen.findByRole("tab", { name: "Recetas" }));
     await screen.findByRole("heading", { name: RECIPE.name });
     await screen.findByTestId("meals-plan-card");
 
-    fireEvent.click(screen.getByRole("tab", { name: "Planes de comidas" }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Planes de comidas" }));
     fireEvent.click(screen.getByTestId("meals-plan-add-recurring"));
     const weekdayGroup = (await screen.findByTestId("meals-recurring-weekday-mon")).closest(
       '[role="radiogroup"]'
@@ -922,12 +922,12 @@ describe("MealsManagement — tabs and origins", () => {
     expect(screen.getByTestId("meal-plan-grid")).toBeVisible();
     expect(await screen.findByTestId("meals-plan-card")).not.toBeVisible();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Recipes" }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Recipes" }));
     fireEvent.click(await screen.findByRole("button", { name: "Edit" }));
     fireEvent.change(await screen.findByTestId("meals-recipe-edit-name"), {
       target: { value: "Half typed" },
     });
-    fireEvent.click(screen.getByRole("tab", { name: "Meal plans" }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Meal plans" }));
     expect(screen.getByRole("tab", { name: "Meal plans" })).toHaveAttribute(
       "aria-selected",
       "true"
@@ -938,9 +938,9 @@ describe("MealsManagement — tabs and origins", () => {
     fireEvent.change(await screen.findByTestId("meals-plan-rename-input"), {
       target: { value: "Renamed half" },
     });
-    fireEvent.click(screen.getByRole("tab", { name: "Recipes" }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Recipes" }));
     expect(screen.getByTestId("meals-recipe-edit-name")).toHaveValue("Half typed");
-    fireEvent.click(screen.getByRole("tab", { name: "Meal plans" }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Meal plans" }));
     expect(screen.getByTestId("meals-plan-rename-input")).toHaveValue("Renamed half");
   });
 
@@ -974,7 +974,7 @@ describe("MealsManagement — tabs and origins", () => {
     const pills = await screen.findByRole("group", { name: "Show where meals come from" });
     fireEvent.click(await within(pills).findByRole("checkbox", { name: PLAN.name }));
     plans = [{ ...PLAN, active: false }];
-    fireEvent.click(screen.getByRole("tab", { name: "Meal plans" }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Meal plans" }));
     fireEvent.click(
       within(await screen.findByTestId("meals-plan-card")).getByRole("button", {
         name: PLAN.name,
@@ -984,7 +984,7 @@ describe("MealsManagement — tabs and origins", () => {
     await waitFor(() =>
       expect(within(pills).queryByRole("checkbox", { name: PLAN.name })).toBeNull()
     );
-    fireEvent.click(screen.getByRole("tab", { name: "Preview" }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Preview" }));
     fireEvent.click(screen.getAllByRole("button", { name: /^Add breakfast on/ })[0]);
     expect(
       within(await screen.findByRole("dialog")).getByRole("radio", { name: "Only this date" })

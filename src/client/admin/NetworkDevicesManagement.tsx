@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "@/i18n";
 import { AdminPanel } from "@/components/AdminPanel";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useNetworkDevicesData } from "./network-devices/data";
 import { DiscoverDevices } from "./network-devices/DiscoverDevices";
 import { RegisteredDevices } from "./network-devices/RegisteredDevices";
@@ -52,30 +53,25 @@ export function NetworkDevicesManagement() {
         ) : undefined
       }
     >
-      <div
-        role="tablist"
-        aria-label={t("networkDevices.tabs.label")}
-        className="flex w-fit gap-1 rounded-lg border bg-muted p-1"
-      >
-        {tabs.map((entry) => (
-          <Button
-            key={entry.id}
-            type="button"
-            role="tab"
-            variant={tab === entry.id ? "default" : "ghost"}
-            aria-selected={tab === entry.id}
-            data-testid={`network-devices-tab-${entry.id}`}
-            onClick={() => setTab(entry.id)}
-          >
-            {entry.label}
-          </Button>
-        ))}
-      </div>
-      {tab === "registered" ? (
-        <RegisteredDevices data={data} onAdd={() => setTab("add")} />
-      ) : (
-        <DiscoverDevices data={data} onRegistered={() => setTab("registered")} />
-      )}
+      <Tabs value={tab} onValueChange={(value) => setTab(value as typeof tab)} className="gap-4">
+        <TabsList aria-label={t("networkDevices.tabs.label")}>
+          {tabs.map((entry) => (
+            <TabsTrigger
+              key={entry.id}
+              value={entry.id}
+              data-testid={`network-devices-tab-${entry.id}`}
+            >
+              {entry.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value="registered">
+          <RegisteredDevices data={data} onAdd={() => setTab("add")} />
+        </TabsContent>
+        <TabsContent value="add">
+          <DiscoverDevices data={data} onRegistered={() => setTab("registered")} />
+        </TabsContent>
+      </Tabs>
     </AdminPanel>
   );
 }

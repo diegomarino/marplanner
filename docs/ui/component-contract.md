@@ -19,7 +19,7 @@ This contract defines the shared token, primitive, density and accessibility pro
 density exists.
 
 **What a consumer must not do**: fix a control's height or text size independently. That silently
-opts out of the guarantee. Shared Button, Input, Textarea, Select controls and the built-in Dialog close consume the density tokens.
+opts out of the guarantee. Shared Button, Input, Textarea, Select and Tabs controls and the built-in Dialog close consume the density tokens.
 
 ---
 

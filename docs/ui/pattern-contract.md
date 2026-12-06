@@ -51,7 +51,17 @@ Member badges keep white text on every member colour, a deliberate exception to 
 the household recognises each child by the familiar badge, and the six lighter colours sit
 between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
 
-## 3. Type
+## 3. Navigation inside a page
+
+- **N-8 Tabs** switch between sections of one page through the shared `Tabs`, `TabsList`,
+  `TabsTrigger` and `TabsContent` primitives (Radix, vendored from shadcn). One look everywhere: a
+  neutral muted track with the selected segment raised on the card surface. Tabs are never amber
+  (that means a selected option) or olive (that means the primary action). Arrow keys move between
+  tabs. A page that keeps each section's state while it is hidden mounts its panels with
+  `forceMount` and hides the inactive ones. **[enforced: `ui-policy/tabs` rejects
+  `role="tablist"`, `role="tab"` and `role="tabpanel"` outside `components/ui/tabs.tsx`]**
+
+## 4. Type
 
 - **Y-1** Every screen uses one sans family, Inter, self-hosted from `@fontsource/inter` so each
   device renders the same face without a network request. Serif and display faces are not used.
@@ -60,7 +70,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   server renderer bundles. **[enforced: `ui-policy/typeface` rejects `font-serif` and
   `font-display` in `src/client`]**
 
-## 4. Changing this contract
+## 5. Changing this contract
 
 - A new interaction pattern, or an exception to a rule, is added here first, with its reason, in
   the same pull request that introduces it.

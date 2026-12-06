@@ -5,7 +5,7 @@
 import { useState } from "react";
 
 import { AdminPanel } from "@/components/AdminPanel";
-import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useT } from "@/i18n";
 import { PrinterDiagnosticsTab } from "./printer/PrinterDiagnosticsTab";
 import { PrinterSettingsTab } from "./printer/PrinterSettingsTab";
@@ -26,28 +26,21 @@ export function PrintingManagement(): React.JSX.Element {
       description={t("admin.printer.description")}
       data-testid="printing-management"
     >
-      <div
-        role="tablist"
-        aria-label={t("admin.printer.tabs")}
-        className="bg-muted flex w-fit gap-1 rounded-lg border p-1"
-      >
-        {tabs.map((entry) => (
-          <Button
-            key={entry.id}
-            type="button"
-            role="tab"
-            variant={tab === entry.id ? "default" : "ghost"}
-            aria-selected={tab === entry.id}
-            data-testid={`printing-tab-${entry.id}`}
-            onClick={() => setTab(entry.id)}
-          >
-            {entry.label}
-          </Button>
-        ))}
-      </div>
-      <div role="tabpanel" aria-label={tabs.find((entry) => entry.id === tab)?.label}>
-        {tab === "settings" ? <PrinterSettingsTab /> : <PrinterDiagnosticsTab />}
-      </div>
+      <Tabs value={tab} onValueChange={(value) => setTab(value as PrinterTab)} className="gap-4">
+        <TabsList aria-label={t("admin.printer.tabs")}>
+          {tabs.map((entry) => (
+            <TabsTrigger key={entry.id} value={entry.id} data-testid={`printing-tab-${entry.id}`}>
+              {entry.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value="settings">
+          <PrinterSettingsTab />
+        </TabsContent>
+        <TabsContent value="diagnostics">
+          <PrinterDiagnosticsTab />
+        </TabsContent>
+      </Tabs>
     </AdminPanel>
   );
 }

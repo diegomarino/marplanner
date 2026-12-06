@@ -89,7 +89,9 @@ export const KIOSK_MIN_FONT_SIZE_PX = 18;
 
 /** Interactive controls, per Key Entities > "Density": anything a
  * family member can operate. Deliberately broad — a selector that is too
- * narrow would let a real control silently escape obligation 3.
+ * narrow would let a real control silently escape obligation 3. A tab list and a tab panel
+ * take tabindex="0" for keyboard navigation (roving focus, WAI-ARIA tabs) but are containers,
+ * not controls; their tabs are counted through role="tab".
  */
 const INTERACTIVE_CONTROL_SELECTOR = [
   "button",
@@ -105,7 +107,7 @@ const INTERACTIVE_CONTROL_SELECTOR = [
   '[role="menuitemcheckbox"]',
   '[role="option"]',
   '[role="tab"]',
-  '[tabindex]:not([tabindex="-1"])',
+  '[tabindex]:not([tabindex="-1"]):not([role="tablist"]):not([role="tabpanel"])',
 ].join(", ");
 
 /** Base class for every failure this helper raises. Never caught silently. */

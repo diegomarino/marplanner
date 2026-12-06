@@ -3939,6 +3939,7 @@
             "B0 foundation primitives uses canonical weekday order for multi selections and preserves the group name",
             "scales the localized built-in dialog close in both densities and closes the portal",
             "closes the dialog from a caller-supplied DialogClose action",
+            "switches tabs from a press or the arrow keys and keeps triggers at the active density",
             "renders every interactive primitive in the density census and exposes new omissions"
           ],
           "tests/client/foundation-settings.test.tsx": [
@@ -6269,7 +6270,7 @@
           "lines": 216,
           "statements": 251,
           "functions": 62,
-          "branches": 184
+          "branches": 182
         },
         "minimumRates": {
           "lines": 83.38,
@@ -6389,7 +6390,7 @@
           "lines": 12,
           "statements": 12,
           "functions": 6,
-          "branches": 10
+          "branches": 6
         },
         "minimumRates": {
           "lines": 91.66,
@@ -6401,10 +6402,10 @@
       "src/client/admin/PrintingManagement.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 7,
-          "statements": 7,
-          "functions": 4,
-          "branches": 4
+          "lines": 6,
+          "statements": 6,
+          "functions": 3,
+          "branches": 0
         },
         "minimumRates": {
           "lines": 100,
@@ -7175,6 +7176,21 @@
           "lines": 70,
           "statements": 70,
           "functions": 70,
+          "branches": 100
+        }
+      },
+      "src/client/components/ui/tabs.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 4,
+          "statements": 4,
+          "functions": 4,
+          "branches": 0
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
           "branches": 100
         }
       },

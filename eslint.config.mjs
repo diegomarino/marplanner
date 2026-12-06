@@ -68,6 +68,29 @@ const uiPolicy = {
         };
       },
     },
+    tabs: {
+      meta: { type: "problem", schema: [] },
+      create(context) {
+        // Sections of one page switch through the shared Tabs primitive (pattern contract N-8).
+        if (context.filename.endsWith("/components/ui/tabs.tsx")) return {};
+        return {
+          JSXAttribute(node) {
+            if (node.name?.name !== "role") return;
+            const value =
+              node.value?.type === "Literal"
+                ? node.value.value
+                : node.value?.expression?.type === "Literal"
+                  ? node.value.expression.value
+                  : null;
+            if (value === "tablist" || value === "tab" || value === "tabpanel")
+              context.report({
+                node,
+                message: `N-8: role="${value}" — use Tabs, TabsList, TabsTrigger and TabsContent from @/ui.`,
+              });
+          },
+        };
+      },
+    },
     accent: {
       meta: { type: "problem", schema: [] },
       create(context) {
@@ -494,6 +517,7 @@ export default [
       "ui-policy/layers": "error",
       "ui-policy/typeface": "error",
       "ui-policy/accent": "error",
+      "ui-policy/tabs": "error",
     },
   },
   // Stale suppressions are errors, including when ESLint is invoked directly.

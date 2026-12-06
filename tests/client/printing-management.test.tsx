@@ -58,7 +58,7 @@ describe("PrintingManagement", () => {
       false
     );
 
-    fireEvent.click(screen.getByTestId("printing-tab-diagnostics"));
+    fireEvent.mouseDown(screen.getByTestId("printing-tab-diagnostics"));
     await flush();
     expect(screen.getByTestId("printing-tab-diagnostics")).toHaveAttribute("aria-selected", "true");
     expect(screen.getByTestId("printing-jobs-empty")).toBeInTheDocument();
