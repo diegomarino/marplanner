@@ -259,12 +259,48 @@ it("toggles a switch, names it by its item and keeps it at the active density", 
   }
 });
 
+it("asks in an alert dialog that starts on Cancel, ignores outside taps and meets kiosk density", async () => {
+  const { ConfirmDialog } = await import("@/ui");
+  const { injectDensityStyles } = await import("./helpers/densityStyles");
+  const { assertKioskDensityCompliant } = await import("./helpers/density");
+  const uninject = await injectDensityStyles({ extraCandidates: ["text-control"] });
+  try {
+    const onOpenChange = vi.fn();
+    const onConfirm = vi.fn();
+    render(
+      <ConfirmDialog
+        open
+        onOpenChange={onOpenChange}
+        title="Delete Weeknights?"
+        description="Its recurring meals go with it."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        onConfirm={onConfirm}
+      />
+    );
+    const dialog = screen.getByRole("alertdialog", { name: "Delete Weeknights?" });
+    expect(dialog).toHaveAccessibleDescription("Its recurring meals go with it.");
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+    fireEvent.pointerDown(document.body);
+    expect(onOpenChange).not.toHaveBeenCalled();
+    document.documentElement.setAttribute("data-density", "kiosk");
+    assertKioskDensityCompliant(document.body);
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  } finally {
+    uninject();
+    document.documentElement.removeAttribute("data-density");
+  }
+});
+
 it("renders every interactive primitive in the density census and exposes new omissions", async () => {
   const { readdirSync, readFileSync } = await import("node:fs");
   const { Input, Textarea } = await import("@/ui");
   const { injectDensityStyles } = await import("./helpers/densityStyles");
   const { assertKioskDensityCompliant, DensityViolationError } = await import("./helpers/density");
   const census = {
+    "alert-dialog.tsx": "foundation-primitives.test.tsx",
     "button.tsx": "foundation-primitives.test.tsx",
     "input.tsx": "foundation-primitives.test.tsx",
     "textarea.tsx": "foundation-primitives.test.tsx",

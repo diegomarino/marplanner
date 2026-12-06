@@ -432,14 +432,20 @@ test("Admin journey keeps source controls distinct and highlight order observabl
       )
     ).toHaveLength(1);
     await firstRuleCard.getByRole("button", { name: "Delete rule" }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+    await page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: "Delete", exact: true })
+      .click();
     await expect.poll(async () => (await readRules()).map((rule) => rule.emoji)).toEqual(["⭐"]);
 
     await sourceCard.getByRole("button", { name: "Delete source" }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "Cancel" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Cancel" }).click();
     expect((await listSources(baseUrl, cookie)).map((item) => item.id)).toContain(created.id);
     await sourceCard.getByRole("button", { name: "Delete source" }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+    await page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: "Delete", exact: true })
+      .click();
     await expect
       .poll(async () => (await listSources(baseUrl, cookie)).map((item) => item.id))
       .not.toContain(created.id);

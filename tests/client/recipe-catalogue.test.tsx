@@ -30,7 +30,7 @@ describe("RecipeCatalogue", () => {
     expect(screen.getByTestId("recipe-slot-badge-lunch")).toHaveTextContent("Lunch");
     expect(screen.getByTestId("recipe-slot-badge-dinner")).toHaveTextContent("Dinner");
     expect(screen.getAllByTestId("recipe-slot-icon")).toHaveLength(2);
-    expect(screen.getByRole("button", { name: "New Recipe" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add recipe" })).toBeInTheDocument();
     expect(screen.getByTestId("recipe-card-recipe-1")).toHaveClass("py-3");
     expect(screen.queryByRole("button", { name: "Delete Recipe" })).not.toBeInTheDocument();
   });

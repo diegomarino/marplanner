@@ -169,7 +169,7 @@ describe("DeviceCredentialsManagement", () => {
     renderPanel();
 
     fireEvent.click(await screen.findByTestId("access-keys-revoke-kitchen"));
-    const dialog = await screen.findByRole("dialog");
+    const dialog = await screen.findByRole("alertdialog");
     expect(dialog).toHaveTextContent("Revoke “Kitchen tablet”?");
     expect(dialog).toHaveTextContent(/stops working on its next request/);
     fireEvent.click(screen.getByTestId("access-keys-revoke-cancel"));
@@ -190,7 +190,7 @@ describe("DeviceCredentialsManagement", () => {
     renderPanel();
 
     fireEvent.click(await screen.findByTestId("access-keys-revoke-kitchen"));
-    expect(await screen.findByRole("dialog")).toHaveTextContent(`Revoke “${label}”?`);
+    expect(await screen.findByRole("alertdialog")).toHaveTextContent(`Revoke “${label}”?`);
   });
 
   it("warns before revoking this device and logs the screen out afterwards", async () => {
@@ -206,7 +206,7 @@ describe("DeviceCredentialsManagement", () => {
     renderPanel();
 
     fireEvent.click(await screen.findByTestId("access-keys-revoke-admin"));
-    expect(await screen.findByRole("dialog")).toHaveTextContent(
+    expect(await screen.findByRole("alertdialog")).toHaveTextContent(
       /the device you are using now\. Revoking it logs this screen out/
     );
     const confirm = screen.getByTestId("access-keys-revoke-confirm");

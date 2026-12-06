@@ -568,7 +568,6 @@ export function BackupsManagement() {
                         type="button"
                         variant="link"
                         size="sm"
-                        className="text-destructive hover:text-destructive/80"
                         data-testid={`backups-delete-${backup.filename}`}
                         disabled={deletingFilenames.has(backup.filename)}
                         onClick={() => setDeleteTarget(backup.filename)}

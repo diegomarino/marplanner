@@ -71,7 +71,7 @@ export function SortableChoreRow({
         type="button"
         variant="ghost"
         size="icon"
-        className="text-destructive shrink-0"
+        className="text-muted-foreground hover:text-destructive shrink-0"
         aria-label={named("routines.admin.deleteChoreAria")}
         title={named("routines.admin.deleteChoreAria")}
         disabled={busy}

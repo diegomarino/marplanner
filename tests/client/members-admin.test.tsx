@@ -329,7 +329,7 @@ describe("MembersManagement — kiosk density (SC-001, SC-002)", () => {
 
     try {
       const { container } = renderManagement();
-      const refreshButton = await screen.findByRole("button", { name: "New Member" });
+      const refreshButton = await screen.findByRole("button", { name: "Add member" });
 
       // A real control from this surface, not a synthetic fixture.
       refreshButton.style.height = "10px";

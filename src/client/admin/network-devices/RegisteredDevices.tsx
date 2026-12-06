@@ -259,7 +259,7 @@ export function RegisteredDevices({
                     </Button>
                     <Button
                       type="button"
-                      variant="destructive"
+                      variant="outline"
                       disabled={isBusy}
                       onClick={() => setDeleting(device)}
                       data-testid={`network-devices-delete-${device.id}`}

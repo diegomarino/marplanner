@@ -314,7 +314,7 @@ export function DeviceCredentialsManagement() {
                     {!isRevoked && (
                       <Button
                         type="button"
-                        variant="destructive"
+                        variant="outline"
                         disabled={isBusy || credential.configuredBootstrap}
                         onClick={() => setRevoking(credential)}
                         data-testid={`access-keys-revoke-${credential.id}`}

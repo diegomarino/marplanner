@@ -165,7 +165,9 @@ test("meals admin: edit the week menu and see recurring entries inside their pla
     // 4. Delete the one-off from the grid through the confirmation.
     await grid.getByRole("button", { name: oneOff }).click();
     await page.getByRole("dialog").getByRole("button", { name: m["meals.action.delete"] }).click();
-    const confirm = page.getByRole("dialog").filter({ hasText: m["meals.entries.deleteConfirm"] });
+    const confirm = page
+      .getByRole("alertdialog")
+      .filter({ hasText: m["meals.entries.deleteConfirm"] });
     await confirm.getByRole("button", { name: m["meals.action.delete"] }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(grid.getByRole("button", { name: oneOff })).toHaveCount(0);

@@ -459,15 +459,17 @@ test("backups admin visibly restores data and deletes only the confirmed snapsho
 
     await page.getByTestId(`backups-delete-${secondSnapshot}`).click();
     await expect(page.getByTestId("backups-delete-confirm")).toBeVisible();
-    await expect(page.getByRole("dialog").getByText(secondSnapshot, { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("alertdialog").getByText(secondSnapshot, { exact: true })
+    ).toBeVisible();
     expect(deleteRequests).toBe(0);
     await page.getByTestId("backups-delete-cancel").click();
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByRole("alertdialog")).toHaveCount(0);
     await expect(page.getByTestId(`backups-row-${secondSnapshot}`)).toBeVisible();
     expect(deleteRequests).toBe(0);
 
     await page.getByTestId(`backups-delete-${secondSnapshot}`).click();
-    const confirmedDeleteDialog = page.getByRole("dialog");
+    const confirmedDeleteDialog = page.getByRole("alertdialog");
     await expect(confirmedDeleteDialog.getByText(secondSnapshot, { exact: true })).toBeVisible();
     await confirmedDeleteDialog.getByTestId("backups-delete-confirm").click();
     await expect(page.getByTestId(`backups-row-${secondSnapshot}`)).toHaveCount(0);

@@ -818,7 +818,6 @@ function RecipeCard({ recipe, t, onSave, onPrepareDelete, onConfirmDelete }: Rec
             </Button>
             <Button
               variant="link"
-              className="text-destructive hover:text-destructive/80"
               onClick={() => {
                 void (async () => {
                   const message = await onPrepareDelete();
@@ -1347,11 +1346,7 @@ function PlanEntryRow({ t, entry, recipes, onSave, onDelete }: PlanEntryRowProps
             <Button variant="link" onClick={startEdit}>
               {t("meals.action.edit")}
             </Button>
-            <Button
-              variant="link"
-              className="text-destructive hover:text-destructive/80"
-              onClick={() => setConfirmDeleteOpen(true)}
-            >
+            <Button variant="link" onClick={() => setConfirmDeleteOpen(true)}>
               {t("meals.action.delete")}
             </Button>
           </div>

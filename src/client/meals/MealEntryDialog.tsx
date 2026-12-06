@@ -255,7 +255,7 @@ export function MealEntryDialog({
             {editing && !item?.isTombstone && (
               <Button
                 type="button"
-                variant="destructive"
+                variant="outline"
                 disabled={saving}
                 onClick={() => setConfirmDelete(true)}
               >

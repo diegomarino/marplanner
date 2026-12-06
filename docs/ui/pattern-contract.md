@@ -69,7 +69,19 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   canonical state, such as a plugin's "Needs attention") beside it. The change saves at once, with
   no Save button. A field inside a form that is saved with the form keeps its checkbox.
 
-## 5. Type
+## 5. Actions
+
+- **A-1 Create.** The action that creates an item is named "Add …" ("Añadir …") with a plus icon:
+  Add member, Add routine, Add chore, Add event, Add recipe, Add rule, Add source, Add device,
+  Add announcement. A dialog that creates an item keeps its own title ("New event") and a submit
+  button naming the result.
+- **A-3 Delete.** The control that starts a deletion is neutral: a muted trash icon (red only on
+  hover) or an outline/link button in the row or dialog footer. The confirmation is a
+  `ConfirmDialog`, built on the shadcn `AlertDialog` (`role="alertdialog"`, focus on Cancel, a tap
+  outside does not dismiss it), and its confirm button is the only red element. Revoking an
+  access key and deleting a network device follow the same rule.
+
+## 6. Type
 
 - **Y-1** Every screen uses one sans family, Inter, self-hosted from `@fontsource/inter` so each
   device renders the same face without a network request. Serif and display faces are not used.
@@ -78,7 +90,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   server renderer bundles. **[enforced: `ui-policy/typeface` rejects `font-serif` and
   `font-display` in `src/client`]**
 
-## 6. Changing this contract
+## 7. Changing this contract
 
 - A new interaction pattern, or an exception to a rule, is added here first, with its reason, in
   the same pull request that introduces it.

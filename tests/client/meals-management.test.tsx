@@ -270,14 +270,16 @@ describe("MealsManagement — kiosk density (SC-001, SC-002, SC-003, FR-011)", (
       await waitFor(() => expect(screen.queryByTestId("meals-recipe-edit-name")).toBeNull());
 
       fireEvent.click(within(recipe).getByRole("button", { name: "Delete" }));
-      await screen.findByRole("dialog");
+      await screen.findByRole("alertdialog");
 
       expect(countInteractiveControls(document.body)).toBe(PHASE_3_COUNT);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
 
       // Phase 4 — the week grid's entry dialog, opened from an empty cell and switched to
       // "Every <weekday>" so the Repeat pills and the plan select are measured too.
-      fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancel" }));
+      fireEvent.click(
+        within(screen.getByRole("alertdialog")).getByRole("button", { name: "Cancel" })
+      );
       await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
       await openTab("Preview");
       fireEvent.click(screen.getAllByRole("button", { name: /^Add breakfast on/ })[0]);
@@ -429,7 +431,7 @@ describe("MealsManagement — ConfirmDialog replaces window.confirm for recipe/e
     await screen.findByRole("heading", { name: RECIPE.name });
     fireEvent.click(within(recipeCard()).getByRole("button", { name: "Delete" }));
 
-    const dialog = await screen.findByRole("dialog");
+    const dialog = await screen.findByRole("alertdialog");
     expect(dialog).toHaveTextContent("Delete this recipe?");
 
     // Cancel first — no DELETE must have fired.
@@ -443,7 +445,7 @@ describe("MealsManagement — ConfirmDialog replaces window.confirm for recipe/e
 
     // Now confirm.
     fireEvent.click(within(recipeCard()).getByRole("button", { name: "Delete" }));
-    const dialogAgain = await screen.findByRole("dialog");
+    const dialogAgain = await screen.findByRole("alertdialog");
     fireEvent.click(within(dialogAgain).getByRole("button", { name: "Delete" }));
 
     await waitFor(() => {
@@ -467,7 +469,7 @@ describe("MealsManagement — ConfirmDialog replaces window.confirm for recipe/e
     const entryRow = await screen.findByTestId("meals-plan-entry-row");
 
     fireEvent.click(within(entryRow).getByRole("button", { name: "Delete" }));
-    const dialog = await screen.findByRole("dialog");
+    const dialog = await screen.findByRole("alertdialog");
     expect(dialog).toHaveTextContent("Delete this entry?");
 
     // Cancel first — no DELETE must have fired.
@@ -482,7 +484,7 @@ describe("MealsManagement — ConfirmDialog replaces window.confirm for recipe/e
 
     // Now confirm.
     fireEvent.click(within(entryRow).getByRole("button", { name: "Delete" }));
-    const dialogAgain = await screen.findByRole("dialog");
+    const dialogAgain = await screen.findByRole("alertdialog");
     fireEvent.click(within(dialogAgain).getByRole("button", { name: "Delete" }));
 
     await waitFor(() => {

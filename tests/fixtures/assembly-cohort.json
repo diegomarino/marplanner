@@ -3941,6 +3941,7 @@
             "closes the dialog from a caller-supplied DialogClose action",
             "switches tabs from a press or the arrow keys and keeps triggers at the active density",
             "toggles a switch, names it by its item and keeps it at the active density",
+            "asks in an alert dialog that starts on Cancel, ignores outside taps and meets kiosk density",
             "renders every interactive primitive in the density census and exposes new omissions"
           ],
           "tests/client/foundation-settings.test.tsx": [
@@ -6959,9 +6960,9 @@
       "src/client/components/ConfirmDialog.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 9,
-          "statements": 9,
-          "functions": 5,
+          "lines": 7,
+          "statements": 7,
+          "functions": 4,
           "branches": 9
         },
         "minimumRates": {
@@ -11629,6 +11630,21 @@
           "statements": 2,
           "functions": 1,
           "branches": 12
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
+        }
+      },
+      "src/client/components/ui/alert-dialog.tsx": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 8,
+          "statements": 8,
+          "functions": 8,
+          "branches": 0
         },
         "minimumRates": {
           "lines": 100,

@@ -70,7 +70,7 @@ describe("routines-i18n-parity", () => {
     expect(messages.en["routines.action.close"]).toBe("Close");
     expect(messages.en["routines.chores.title"]).toBe("Chores");
     expect(messages.en["routines.chores.placeholder"]).toBe("Chore name");
-    expect(messages.en["routines.action.createChore"]).toBe("Add Chore");
+    expect(messages.en["routines.action.createChore"]).toBe("Add chore");
     expect(messages.en["routines.chores.error"]).toBe("Failed to load chores.");
     expect(messages.en["routines.chores.deleteConfirm"]).toBe("Delete this chore?");
     expect(messages.en["routines.assignments.createForRoutine"]).toBe("Assign routine to member");
@@ -133,7 +133,7 @@ describe("routines-i18n-parity", () => {
     expect(messages.es["routines.action.close"]).toBe("Cerrar");
     expect(messages.es["routines.chores.title"]).toBe("Tareas");
     expect(messages.es["routines.chores.placeholder"]).toBe("Nombre de tarea");
-    expect(messages.es["routines.action.createChore"]).toBe("Añadir Tarea");
+    expect(messages.es["routines.action.createChore"]).toBe("Añadir tarea");
     expect(messages.es["routines.chores.error"]).toBe("Error al cargar tareas.");
     expect(messages.es["routines.chores.deleteConfirm"]).toBe("¿Eliminar esta tarea?");
     expect(messages.es["routines.assignments.createForRoutine"]).toBe("Asignar rutina a miembro");

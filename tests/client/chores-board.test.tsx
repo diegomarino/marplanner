@@ -192,7 +192,7 @@ describe("ChoresBoard — kiosk density (SC-001, SC-002, SC-003)", () => {
       // walks ancestors — so all six board controls stay counted alongside the dialog's two
       // buttons.
       fireEvent.click(uncompleteToggle);
-      await screen.findByRole("dialog");
+      await screen.findByRole("alertdialog");
 
       expect(countInteractiveControls(document.body)).toBe(8);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
@@ -297,7 +297,7 @@ describe("ChoresBoard — the ConfirmDialog guards the UN-complete direction ONL
     expect(toggle).toHaveAttribute("aria-pressed", "true");
 
     fireEvent.click(toggle);
-    const dialog = await screen.findByRole("dialog");
+    const dialog = await screen.findByRole("alertdialog");
     expect(dialog).toHaveTextContent("Undo this chore?");
 
     // Cancel first — no DELETE must have fired.
@@ -312,7 +312,7 @@ describe("ChoresBoard — the ConfirmDialog guards the UN-complete direction ONL
 
     // Now confirm.
     fireEvent.click(toggle);
-    await screen.findByRole("dialog");
+    await screen.findByRole("alertdialog");
     fireEvent.click(screen.getByTestId("chores-uncomplete-confirm"));
 
     await waitFor(() => {
