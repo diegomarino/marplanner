@@ -226,17 +226,36 @@ describe("Day periods — rows and writes", () => {
   });
 
   it("writes each changed start with one PATCH and stops at the first refusal", async () => {
+    const changed = vi.fn();
+    window.addEventListener("marplanner:day-periods-changed", changed);
     const { patches } = stubPeriods();
     await saveDayPeriods(PERIODS, { morning: "12:30", afternoon: "13:00" });
     expect(patches).toEqual([
       ["afternoon", { start: "13:00" }],
       ["morning", { start: "12:30" }],
     ]);
+    expect(changed).toHaveBeenCalledTimes(1);
 
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => jsonResponse({ message: "no" }, 400))
     );
     await expect(saveDayPeriods(PERIODS, { night: "22:00" })).rejects.toThrow();
+    // Nothing was written, so nothing is announced.
+    expect(changed).toHaveBeenCalledTimes(1);
+
+    // A write that lands before a refusal is announced, so night dimming follows it.
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        ++calls === 1 ? jsonResponse(PERIODS[1]) : jsonResponse({ message: "no" }, 400)
+      )
+    );
+    await expect(
+      saveDayPeriods(PERIODS, { morning: "12:30", afternoon: "13:00" })
+    ).rejects.toThrow();
+    expect(changed).toHaveBeenCalledTimes(2);
+    window.removeEventListener("marplanner:day-periods-changed", changed);
   });
 });

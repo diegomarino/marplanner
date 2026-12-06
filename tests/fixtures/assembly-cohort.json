@@ -4695,7 +4695,8 @@
             "SettingsManagement writes moved day periods with the other changes, in an order the server accepts",
             "SettingsManagement says why out-of-order day periods cannot be saved, before any request",
             "SettingsManagement keeps a refused day period edit and says what was saved",
-            "SettingsManagement offers the changes kept when the page went away without saving, day periods included"
+            "SettingsManagement offers the changes kept when the page went away without saving, day periods included",
+            "SettingsManagement retries only the day periods when they failed, keeping edits to the other settings"
           ],
           "tests/client/settings-timezones.test.ts": [
             "timeZoneGroups lists UTC first and the curated groups in order",

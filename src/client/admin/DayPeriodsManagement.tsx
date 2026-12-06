@@ -119,21 +119,27 @@ export function dayPeriodSaveOrder(periods: DayPeriodDTO[], drafts: DayPeriodDra
 }
 
 /** Writes the edited start times. Resolves once every write succeeded; rejects on the first
- * failure, after which the periods written so far stay written. */
+ * failure, after which the periods written so far stay written. Whatever was written is
+ * announced, so the screen's night dimming follows the stored periods even after a failure. */
 export async function saveDayPeriods(
   periods: DayPeriodDTO[],
   drafts: DayPeriodDrafts
 ): Promise<void> {
-  for (const id of dayPeriodSaveOrder(periods, drafts)) {
-    const response = await authFetch(`/api/day-periods/${id}`, {
-      method: "PATCH",
-      credentials: "include",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ start: (drafts[id] ?? "").trim() }),
-    });
-    if (!response.ok) throw new Error(`update day-period: ${response.status}`);
+  let wrote = false;
+  try {
+    for (const id of dayPeriodSaveOrder(periods, drafts)) {
+      const response = await authFetch(`/api/day-periods/${id}`, {
+        method: "PATCH",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ start: (drafts[id] ?? "").trim() }),
+      });
+      if (!response.ok) throw new Error(`update day-period: ${response.status}`);
+      wrote = true;
+    }
+  } finally {
+    if (wrote) window.dispatchEvent(new Event(DAY_PERIODS_CHANGED_EVENT));
   }
-  window.dispatchEvent(new Event(DAY_PERIODS_CHANGED_EVENT));
 }
 
 /** The stored periods, reloaded on demand, and the one active now in the household time zone. */

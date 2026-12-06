@@ -188,11 +188,14 @@ export function SettingsManagement() {
     clearDraft();
   }
 
+  // Retry only what failed: reloading the settings would replace edits already made to them.
   function retryLoad() {
-    setLoadFailed(false);
     setError(null);
-    setAttempt((value) => value + 1);
-    void dayPeriods.reload();
+    if (loadFailed) {
+      setLoadFailed(false);
+      setAttempt((value) => value + 1);
+    }
+    if (dayPeriods.loadFailed) void dayPeriods.reload();
   }
 
   async function putObject(

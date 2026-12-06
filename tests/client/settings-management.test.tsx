@@ -558,4 +558,26 @@ describe("SettingsManagement", () => {
     expect(saveButton()).toHaveTextContent("Save 3 changes");
     expect(screen.queryByTestId("admin-draft-notice")).not.toBeInTheDocument();
   });
+
+  it("retries only the day periods when they failed, keeping edits to the other settings", async () => {
+    let periodCalls = 0;
+    let settingsCalls = 0;
+    vi.mocked(globalThis.fetch).mockImplementation(async (input) => {
+      if (String(input) === "/api/day-periods") {
+        periodCalls += 1;
+        return periodCalls === 1 ? jsonResponse({}, 500) : jsonResponse(PERIODS);
+      }
+      settingsCalls += 1;
+      return jsonResponse(SETTINGS);
+    });
+    renderSettings();
+    await screen.findByTestId("settings-columns");
+    fireEvent.click(screen.getByTestId("settings-week-start-0"));
+    fireEvent.click(screen.getByTestId("settings-retry"));
+
+    await screen.findByTestId("day-period-night");
+    expect(settingsCalls).toBe(1);
+    expect(screen.getByTestId("settings-week-start-0")).toBeChecked();
+    expect(saveButton()).toHaveTextContent("Save 1 change");
+  });
 });
