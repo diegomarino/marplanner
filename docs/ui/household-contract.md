@@ -155,7 +155,11 @@ the browser's prompt. When the page goes away without asking (admin locking itse
 inactivity, the browser's back button, the tab closing anyway) its changes are kept in this
 browser for a day and offered when the page opens again.
 
-While locked, the Admin tap and PIN flow is the only route to content. The keypad submits the PIN
+While locked, the Admin tap and PIN flow is the only route to content. The PIN gate is in the
+household language: a title, "Type the 4 to 6 digit PIN", one dot per digit typed (red after a
+wrong PIN, with the error in one line), a full keypad of 76px keys (1–9, Delete, 0, Enter, the two
+icons drawn at a 2.75 stroke), Cancel, and on a device with a mouse a reminder that the keyboard
+works too. The keypad submits the PIN
 by itself once it has 4, 5 or 6 digits; 4- and 5-digit rejections are silent (no error, digits
 kept, nothing announced) so a longer PIN can be finished, while a 6-digit or manual (Unlock
 button, Enter) rejection shows the error and clears the digits. Verifications are sequential. The pathname is

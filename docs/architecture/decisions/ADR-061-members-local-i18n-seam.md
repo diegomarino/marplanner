@@ -44,6 +44,16 @@ ADR-015's accepted English initial default; no policy change is implied here.
 - Dynamic-key declarations and locale-resolution behavior require their own
   boundary tests before the full localization contract is declared complete.
 
+## Amendment: the PIN gate
+
+Amended 2026-12-07. The admin PIN gate, shown before admin unlocks, renders in the household
+language like the rest of the shell. It reads the language from the shell's household settings
+context, which the provisioned shell has already loaded, and falls back to English when no such
+context exists (a standalone render, before the settings arrive). It sends no request of its
+own before unlock: the no-boot-probe guarantee is unchanged, only the English-literal exemption
+is removed. Operator diagnostics on that screen, such as the public-default-PIN notice naming
+`MP_ADMIN_PIN`, keep the variable name untranslated.
+
 ## Related Decisions
 
 ADR-015 (language policy), ADR-028 (validated household settings), ADR-039 (plugin
