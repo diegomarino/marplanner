@@ -8,6 +8,7 @@ import { resolveLang, type MessageKey } from "@/i18n/messages";
 import { testVoice, voiceNameFor } from "@/time-announcements/speech";
 import { RULES_CHANGED_EVENT } from "@/time-announcements/events";
 import { cn } from "@/lib/utils";
+import { OnOffSwitch } from "@/components/OnOffSwitch";
 import { AdminPanel } from "@/components/AdminPanel";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorNotice } from "@/components/ErrorNotice";
@@ -347,22 +348,13 @@ export function TimeAnnouncementsManagement() {
                       .join(", ")}
                   </span>
                 </div>
-                {!rule.isActive && (
-                  <span className="text-muted-foreground text-xs tracking-wide uppercase">
-                    {t("timeAnnouncements.management.statusInactive")}
-                  </span>
-                )}
-                <Button
-                  type="button"
-                  variant="secondary"
+                <OnOffSwitch
                   className="ml-auto"
+                  checked={rule.isActive}
+                  onCheckedChange={() => void toggleActive(rule)}
+                  accessibleName={rule.time}
                   data-testid={`time-announcements-toggle-${rule.id}`}
-                  onClick={() => void toggleActive(rule)}
-                >
-                  {rule.isActive
-                    ? t("timeAnnouncements.management.deactivate")
-                    : t("timeAnnouncements.management.activate")}
-                </Button>
+                />
               </div>
             </li>
           ))}

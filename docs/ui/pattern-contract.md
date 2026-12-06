@@ -61,7 +61,15 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   `forceMount` and hides the inactive ones. **[enforced: `ui-policy/tabs` rejects
   `role="tablist"`, `role="tab"` and `role="tabpanel"` outside `components/ui/tabs.tsx`]**
 
-## 4. Type
+## 4. Controls
+
+- **K-2 On/off.** Turning one item on or off (a calendar feed, a highlight rule, a reminder, a meal
+  plan, a time announcement, a plugin, a member's daily briefing) uses `OnOffSwitch`: the shadcn
+  `Switch` with the item's own name as its accessible name and the word "On"/"Off" (or a richer
+  canonical state, such as a plugin's "Needs attention") beside it. The change saves at once, with
+  no Save button. A field inside a form that is saved with the form keeps its checkbox.
+
+## 5. Type
 
 - **Y-1** Every screen uses one sans family, Inter, self-hosted from `@fontsource/inter` so each
   device renders the same face without a network request. Serif and display faces are not used.
@@ -70,7 +78,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   server renderer bundles. **[enforced: `ui-policy/typeface` rejects `font-serif` and
   `font-display` in `src/client`]**
 
-## 5. Changing this contract
+## 6. Changing this contract
 
 - A new interaction pattern, or an exception to a rule, is added here first, with its reason, in
   the same pull request that introduces it.

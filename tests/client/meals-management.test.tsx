@@ -686,38 +686,32 @@ describe("MealsManagement — accessible names (MEDIUM-b, MEDIUM-c)", () => {
   });
 });
 
-// (independent, — doctrine settled AFTER shipped this call
-// site): `aria-pressed` already carries the state, so a name that ALSO changes with the state
-// (the previous `${plan.name} ${stateWord}` shape) announces it twice and re-announces the whole
-// name on every toggle. The accessible name must be STATE-INVARIANT; the visible `label` stays
-// action-shaped for sighted users. Mirrors `chores-board.test.tsx`'s identical two-fixture proof
-// for `chore.name` — an active AND an inactive plan rendered together, so each toggle's name is
-// checked against its OWN bare `plan.name`, never a state-derived string.
-describe("MealsManagement — MealPlanCard's StatusToggle accessible name is state-invariant (#781)", () => {
-  it("gives an active plan's toggle just its name as the accessible name, action-shaped visible text, and aria-pressed=true", async () => {
+// `aria-checked` carries the state, so a name that ALSO changes with it would announce the state
+// twice. An active and an inactive plan render together so each switch is checked against its own
+// bare `plan.name`, never a state-derived string.
+describe("MealsManagement — a plan card's switch has a state-invariant name (#781)", () => {
+  it("names an active plan's switch by the plan alone and reports it checked", async () => {
     mockBackend({ plans: () => json([PLAN, INACTIVE_PLAN]) });
     renderSurface();
     await openTab("Meal plans");
 
     await screen.findAllByTestId("meals-plan-card");
-    const toggle = screen.getByRole("button", { name: PLAN.name });
+    const toggle = screen.getByRole("switch", { name: PLAN.name });
 
     expect(toggle).toHaveAccessibleName(PLAN.name);
-    expect(toggle).toHaveTextContent("Deactivate");
-    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(toggle).toHaveAttribute("aria-checked", "true");
   });
 
-  it("gives an inactive plan's toggle just its OWN name — not appended with a state word — action-shaped visible text, and aria-pressed=false", async () => {
+  it("names an inactive plan's switch by its own name, without a state word, and reports it unchecked", async () => {
     mockBackend({ plans: () => json([PLAN, INACTIVE_PLAN]) });
     renderSurface();
     await openTab("Meal plans");
 
     await screen.findAllByTestId("meals-plan-card");
-    const toggle = screen.getByRole("button", { name: INACTIVE_PLAN.name });
+    const toggle = screen.getByRole("switch", { name: INACTIVE_PLAN.name });
 
     expect(toggle).toHaveAccessibleName(INACTIVE_PLAN.name);
-    expect(toggle).toHaveTextContent("Activate");
-    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(toggle).toHaveAttribute("aria-checked", "false");
   });
 });
 
@@ -805,7 +799,7 @@ describe("MealsManagement — writes keep the week grid and plan cards coherent"
     await screen.findByTestId("meal-plan-grid");
     const weekReads = calls(mockFetch, (url) => url.startsWith("/api/menu/week")).length;
     await openTab("Meal plans");
-    fireEvent.click(await screen.findByRole("button", { name: PLAN.name }));
+    fireEvent.click(await screen.findByRole("switch", { name: PLAN.name }));
 
     await waitFor(() =>
       expect(
@@ -913,6 +907,31 @@ describe("MealsManagement — writes keep the week grid and plan cards coherent"
 });
 
 describe("MealsManagement — tabs and origins", () => {
+  it("searches recipes by the trimmed text and lists all of them again when the search is cleared", async () => {
+    const mockFetch = mockBackend();
+    renderSurface();
+    fireEvent.mouseDown(await screen.findByRole("tab", { name: "Recipes" }));
+    const search = await screen.findByRole("textbox", { name: "Search recipes…" });
+    const submit = screen.getByRole("button", { name: "Search recipes…" });
+
+    fireEvent.change(search, { target: { value: "  pasta bake " } });
+    fireEvent.click(submit);
+    await waitFor(() =>
+      expect(
+        mockFetch.mock.calls.some(([input]) => String(input) === "/api/recipes?search=pasta%20bake")
+      ).toBe(true)
+    );
+
+    const before = mockFetch.mock.calls.length;
+    fireEvent.change(search, { target: { value: "   " } });
+    fireEvent.click(submit);
+    await waitFor(() =>
+      expect(
+        mockFetch.mock.calls.slice(before).some(([input]) => String(input) === "/api/recipes")
+      ).toBe(true)
+    );
+  });
+
   it("opens on Preview and switches tabs without losing an open edit", async () => {
     mockBackend();
     renderSurface();
@@ -976,9 +995,9 @@ describe("MealsManagement — tabs and origins", () => {
     plans = [{ ...PLAN, active: false }];
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Meal plans" }));
     fireEvent.click(
-      within(await screen.findByTestId("meals-plan-card")).getByRole("button", {
+      within(await screen.findByTestId("meals-plan-card")).getByRole("switch", {
         name: PLAN.name,
-        pressed: true,
+        checked: true,
       })
     );
     await waitFor(() =>

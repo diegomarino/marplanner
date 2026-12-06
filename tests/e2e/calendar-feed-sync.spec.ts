@@ -309,8 +309,8 @@ test("Admin journey keeps source controls distinct and highlight order observabl
       )
     ).toHaveLength(1);
 
-    await sourceCard.getByRole("checkbox", { name: "Enabled" }).click();
-    await expect(sourceCard.getByRole("checkbox", { name: "Enabled" })).not.toBeChecked();
+    await sourceCard.getByRole("switch").click();
+    await expect(sourceCard.getByRole("switch")).not.toBeChecked();
     expect(
       (await listSources(baseUrl, cookie)).find((item) => item.id === created.id)?.enabled
     ).toBe(false);
@@ -328,8 +328,8 @@ test("Admin journey keeps source controls distinct and highlight order observabl
     );
     expect(disabledSync.status).toBe(409);
 
-    await sourceCard.getByRole("checkbox", { name: "Enabled" }).click();
-    await expect(sourceCard.getByRole("checkbox", { name: "Enabled" })).toBeChecked();
+    await sourceCard.getByRole("switch").click();
+    await expect(sourceCard.getByRole("switch")).toBeChecked();
     expect(
       (await mergedEvents(baseUrl, cookie)).filter(
         (event) => event.title === "Synthetic tracer event"
@@ -415,13 +415,13 @@ test("Admin journey keeps source controls distinct and highlight order observabl
     ).toHaveLength(1);
 
     const firstRuleCard = page.getByTestId(`highlight-rule-${initialRules[1].id}`);
-    const enabledCheckbox = firstRuleCard.getByRole("checkbox", { name: "Enabled" });
-    await expect(enabledCheckbox).toBeEnabled();
+    const ruleSwitch = firstRuleCard.getByRole("switch");
+    await expect(ruleSwitch).toBeEnabled();
     // @dnd-kit PointerSensor retains its document click suppression for 50ms after
-    // detach, including checkbox clicks synthesized by Space. Wait for that known
-    // sensor cleanup boundary, then exercise native checkbox keyboard activation.
+    // detach, including clicks synthesized by Space. Wait for that known sensor cleanup
+    // boundary, then exercise the switch's keyboard activation.
     await page.waitForTimeout(50);
-    await enabledCheckbox.focus();
+    await ruleSwitch.focus();
     await page.keyboard.press("Space");
     await expect
       .poll(async () => (await readRules()).find((rule) => rule.id === initialRules[1].id)?.enabled)

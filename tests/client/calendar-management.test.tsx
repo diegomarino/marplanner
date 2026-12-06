@@ -136,7 +136,7 @@ describe("Admin Calendar sources", () => {
       })
     );
     renderPage();
-    const enabled = await screen.findByRole("checkbox", { name: "Enabled" });
+    const enabled = await screen.findByRole("switch", { name: "School" });
     fireEvent.click(enabled);
     await waitFor(() => expect(calls.some((call) => call.startsWith("PATCH "))).toBe(true));
     expect(calls.some((call) => call.startsWith("DELETE "))).toBe(false);
@@ -239,7 +239,7 @@ describe("Admin Calendar sources", () => {
     try {
       renderPage();
       await screen.findByTestId("external-source-source-1");
-      expect(screen.getAllByRole("checkbox", { name: "Enabled" }).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole("switch").length).toBeGreaterThan(0);
       assertKioskDensityCompliant(document.body);
     } finally {
       uninject();
@@ -358,7 +358,7 @@ describe("Admin Calendar highlights", () => {
   it("keeps toggle and confirmed delete independent and restores focus on cancel", async () => {
     renderPage();
     const row = await screen.findByTestId("highlight-rule-one");
-    fireEvent.click(within(row).getByRole("checkbox", { name: "Enabled" }));
+    fireEvent.click(within(row).getByRole("switch"));
     await waitFor(() =>
       expect(
         calls.some(

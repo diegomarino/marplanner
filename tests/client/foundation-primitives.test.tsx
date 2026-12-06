@@ -225,6 +225,40 @@ it("switches tabs from a press or the arrow keys and keeps triggers at the activ
   }
 });
 
+it("toggles a switch, names it by its item and keeps it at the active density", async () => {
+  const { OnOffSwitch } = await import("@/ui");
+  const { injectDensityStyles } = await import("./helpers/densityStyles");
+  const { assertKioskDensityCompliant } = await import("./helpers/density");
+  const uninject = await injectDensityStyles({ extraCandidates: ["text-control"] });
+  try {
+    const onCheckedChange = vi.fn();
+    const { rerender } = render(
+      <OnOffSwitch checked={false} accessibleName="Weather" onCheckedChange={onCheckedChange} />
+    );
+    const control = screen.getByRole("switch", { name: "Weather" });
+    expect(control).toHaveAttribute("aria-checked", "false");
+    expect(control.closest("label")).toHaveTextContent("Off");
+    fireEvent.click(control);
+    expect(onCheckedChange).toHaveBeenCalledWith(true);
+    rerender(
+      <OnOffSwitch checked accessibleName="Weather" busy onCheckedChange={onCheckedChange} />
+    );
+    expect(control).toHaveAttribute("aria-checked", "true");
+    expect(control).toHaveAccessibleName("Weather");
+    expect(control).toHaveAttribute("aria-busy", "true");
+    expect(control).toBeDisabled();
+    expect(control.closest("label")).toHaveTextContent("On");
+    expect(getComputedStyle(control).height).toBe("var(--control-height)");
+    expect(getComputedStyle(control).fontSize).toBe("var(--control-font-size)");
+    rerender(<OnOffSwitch checked accessibleName="Weather" onCheckedChange={onCheckedChange} />);
+    document.documentElement.setAttribute("data-density", "kiosk");
+    assertKioskDensityCompliant(document.body);
+  } finally {
+    uninject();
+    document.documentElement.removeAttribute("data-density");
+  }
+});
+
 it("renders every interactive primitive in the density census and exposes new omissions", async () => {
   const { readdirSync, readFileSync } = await import("node:fs");
   const { Input, Textarea } = await import("@/ui");
@@ -236,6 +270,7 @@ it("renders every interactive primitive in the density census and exposes new om
     "textarea.tsx": "foundation-primitives.test.tsx",
     "dialog.tsx": "foundation-primitives.test.tsx",
     "select.tsx": "select-item-density.test.tsx",
+    "switch.tsx": "foundation-primitives.test.tsx",
     "tabs.tsx": "foundation-primitives.test.tsx",
     "card.tsx": "Noninteractive layout; covered by card composition above",
     "label.tsx": "Noninteractive caption; native label association belongs to Field",

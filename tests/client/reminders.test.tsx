@@ -479,7 +479,7 @@ describe("RemindersManagement — rows name their members and days", () => {
     expect(within(gated).getByText("Match text: vet")).toBeInTheDocument();
     expect(within(gated).getByText("Ari")).toHaveClass(PILL_CLASS);
     expect(within(gated).getByText("Bea")).toHaveClass(PILL_CLASS);
-    expect(within(screen.getByTestId("reminder-r1")).getByText("Active")).toBeInTheDocument();
+    expect(screen.getByTestId("reminder-toggle-r1")).toBeChecked();
   });
 
   it("a calendar-gated rule for all members shows the neutral label, no member pill", async () => {

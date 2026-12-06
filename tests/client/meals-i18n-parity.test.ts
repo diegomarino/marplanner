@@ -127,8 +127,6 @@ describe("meals-i18n-parity", () => {
     expect(messages.en["meals.plan.error"]).toBe("Failed to load meal plans.");
     expect(messages.en["meals.plan.statusActive"]).toBe("Active");
     expect(messages.en["meals.plan.statusInactive"]).toBe("Inactive");
-    expect(messages.en["meals.plan.action.activate"]).toBe("Activate");
-    expect(messages.en["meals.plan.action.deactivate"]).toBe("Deactivate");
     expect(messages.en["meals.plan.hideEntries"]).toBe("Hide Entries");
     expect(messages.en["meals.plan.showEntries"]).toBe("Show Entries");
     expect(messages.en["meals.plan.entriesEmpty"]).toBe("No entries in this plan.");
@@ -227,8 +225,6 @@ describe("meals-i18n-parity", () => {
     expect(messages.es["meals.plan.error"]).toBe("Error al cargar los planes de comidas.");
     expect(messages.es["meals.plan.statusActive"]).toBe("Activo");
     expect(messages.es["meals.plan.statusInactive"]).toBe("Inactivo");
-    expect(messages.es["meals.plan.action.activate"]).toBe("Activar");
-    expect(messages.es["meals.plan.action.deactivate"]).toBe("Desactivar");
     expect(messages.es["meals.plan.hideEntries"]).toBe("Ocultar Entradas");
     expect(messages.es["meals.plan.showEntries"]).toBe("Mostrar Entradas");
     expect(messages.es["meals.plan.entriesEmpty"]).toBe("No hay entradas en este plan.");

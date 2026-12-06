@@ -143,12 +143,12 @@ describe("Plugin Management", () => {
     expect(briefing).toHaveTextContent("Active");
     expect(briefing).toHaveTextContent("Stopping safely…");
     expect(
-      within(briefing).getByRole("button", { name: "Daily Briefing", pressed: true })
+      within(briefing).getByRole("switch", { name: "Daily Briefing", checked: true })
     ).toBeDisabled();
     expect(within(briefing).getByText("Stopping safely…")).toHaveAttribute("aria-live", "polite");
 
     const printing = screen.getByTestId("plugin-row-printing");
-    expect(within(printing).getByRole("button", { name: "Printing", pressed: true })).toBeEnabled();
+    expect(within(printing).getByRole("switch", { name: "Printing", checked: true })).toBeEnabled();
   });
 
   it("applies the 409 plugin snapshot, announces a safe failure, and preserves control focus", async () => {
@@ -174,7 +174,7 @@ describe("Plugin Management", () => {
       );
 
     renderCatalog();
-    const button = await screen.findByRole("button", { name: "Weather", pressed: false });
+    const button = await screen.findByRole("switch", { name: "Weather", checked: false });
     button.focus();
     fireEvent.click(button);
 
@@ -198,7 +198,7 @@ describe("Plugin Management", () => {
       );
 
     renderCatalog();
-    const activate = await screen.findByRole("button", { name: "Weather", pressed: false });
+    const activate = await screen.findByRole("switch", { name: "Weather", checked: false });
     activate.focus();
     fireEvent.click(activate);
     await waitFor(() => expect(activate).toBeDisabled());
@@ -208,7 +208,7 @@ describe("Plugin Management", () => {
     expect(document.body).toHaveFocus();
     resolveTransition(response(entry("weather", "active")));
 
-    const deactivate = await screen.findByRole("button", { name: "Weather", pressed: true });
+    const deactivate = await screen.findByRole("switch", { name: "Weather", checked: true });
     await waitFor(() => expect(deactivate).toHaveFocus());
     document.body.removeAttribute("tabindex");
   });
@@ -254,7 +254,7 @@ describe("Plugin Management", () => {
     expect(catalog).toHaveClass("grid");
     expect(catalog.querySelector("table")).toBeNull();
     expect(catalog.className).toContain("min-w-0");
-    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(9);
+    expect(screen.getAllByRole("switch", { checked: false })).toHaveLength(9);
   });
 
   it("draws each plugin's state as a toggle and greys out an inactive card", async () => {
@@ -268,20 +268,23 @@ describe("Plugin Management", () => {
     renderCatalog();
 
     const weather = await screen.findByTestId("plugin-row-weather");
-    const on = within(weather).getByRole("button", { name: "Weather", pressed: true });
-    expect(on).toHaveTextContent("Active");
+    expect(within(weather).getByRole("switch", { name: "Weather", checked: true })).toBeEnabled();
+    expect(within(weather).getByTestId("plugin-state-weather")).toHaveTextContent("Active");
     expect(weather).not.toHaveClass("bg-muted");
 
     const backups = screen.getByTestId("plugin-row-backups");
-    const off = within(backups).getByRole("button", { name: "Backups", pressed: false });
-    expect(off).toHaveTextContent("Inactive");
+    expect(within(backups).getByRole("switch", { name: "Backups", checked: false })).toBeEnabled();
+    expect(within(backups).getByTestId("plugin-state-backups")).toHaveTextContent("Inactive");
     expect(backups).toHaveClass("bg-muted");
 
     // Needs attention is not merely off: it keeps the normal ground and its error notice.
     const printing = screen.getByTestId("plugin-row-printing");
     expect(
-      within(printing).getByRole("button", { name: "Printing", pressed: false })
-    ).toHaveTextContent("Needs attention");
+      within(printing).getByRole("switch", { name: "Printing", checked: false })
+    ).toBeEnabled();
+    expect(within(printing).getByTestId("plugin-state-printing")).toHaveTextContent(
+      "Needs attention"
+    );
     expect(printing).not.toHaveClass("bg-muted");
 
     // The old separate action buttons are gone.
@@ -297,10 +300,10 @@ describe("Plugin Management", () => {
       .mockResolvedValueOnce(response(entry("printing", "inactive")));
     renderCatalog();
 
-    fireEvent.click(await screen.findByRole("button", { name: "Weather", pressed: false }));
-    await screen.findByRole("button", { name: "Weather", pressed: true });
-    fireEvent.click(screen.getByRole("button", { name: "Printing", pressed: true }));
-    await screen.findByRole("button", { name: "Printing", pressed: false });
+    fireEvent.click(await screen.findByRole("switch", { name: "Weather", checked: false }));
+    await screen.findByRole("switch", { name: "Weather", checked: true });
+    fireEvent.click(screen.getByRole("switch", { name: "Printing", checked: true }));
+    await screen.findByRole("switch", { name: "Printing", checked: false });
 
     const posts = vi
       .mocked(fetch)

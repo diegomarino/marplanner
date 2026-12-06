@@ -473,7 +473,7 @@ describe("MealsManagement — view refresh coherence (rework #448)", () => {
     await screen.findByTestId(`meal-day-heading-${today}`);
     // Deactivate the plan (slow), then move to next week before the write returns.
     await openTab("Meal plans");
-    fireEvent.click(await screen.findByRole("button", { name: "Weeknights" }));
+    fireEvent.click(await screen.findByRole("switch", { name: "Weeknights" }));
     await openTab("Preview");
     fireEvent.click(screen.getByRole("button", { name: "Next week" }));
     await screen.findByTestId(`meal-day-heading-${nextWeekDate}`);

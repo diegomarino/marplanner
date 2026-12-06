@@ -2,11 +2,11 @@ import { useT } from "@/i18n";
 import { interpolate } from "@/i18n/interpolate";
 import type { MessageKey } from "@/i18n/messages";
 import { useHouseholdSettings } from "@/lib/householdSettings";
+import { OnOffSwitch } from "@/components/OnOffSwitch";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CheckboxField } from "@/components/CheckboxField";
 import { weekdayDisplayOrder, type WeekdayCode } from "@/components/WeekdayPicker";
 import { BriefingAutomationCard, type AutomationSettings } from "./BriefingAutomationCard";
 import { MemberChip } from "@/routines/admin/MemberChip";
@@ -210,14 +210,14 @@ export function BriefingScheduleTab(props: BriefingScheduleTabProps) {
                           <MemberChip member={member} className="inline-block align-middle" />
                         </th>
                         <td className={STACKED_CELL} data-label={columnBriefing}>
-                          <CheckboxField
+                          <OnOffSwitch
                             checked={on}
-                            disabled={pending || props.optInLocked}
+                            busy={pending}
+                            disabled={props.optInLocked}
+                            stateLabel={pending ? enabledText : undefined}
                             data-testid={`daily-briefing-opt-in-${member.id}`}
-                            onChange={(checked) => props.onOptInChange(member.id, checked)}
-                            label={enabledText}
-                            labelHidden
-                            aria-label={`${member.displayName}: ${enabledText}`}
+                            onCheckedChange={(checked) => props.onOptInChange(member.id, checked)}
+                            accessibleName={`${member.displayName}: ${t("dailyBriefing.management.optIn")}`}
                           />
                         </td>
                         <td

@@ -63,13 +63,12 @@ describe("scheduleSummary", () => {
 describe("BriefingScheduleTab", () => {
   it("lists every member with the opt-in, days and open buttons", () => {
     const props = renderTab();
-    expect(screen.getByRole("checkbox", { name: "Lisa: Daily briefing" })).toBeChecked();
-    expect(screen.getByRole("checkbox", { name: "Bart: Daily briefing" })).not.toBeChecked();
-    // The label names what the box controls and is hidden: the column header shows it, and an
-    // unticked box never sits next to a word that reads as its state.
-    expect(
-      screen.getByTestId("daily-briefing-opt-in-m-bart").closest("label")?.querySelector(".sr-only")
-    ).not.toBeNull();
+    expect(screen.getByRole("switch", { name: "Lisa: Daily briefing" })).toBeChecked();
+    expect(screen.getByRole("switch", { name: "Bart: Daily briefing" })).not.toBeChecked();
+    // The state word beside each switch reads On/Off, so an unticked control never sits next to a
+    // word that could read as its state.
+    expect(screen.getByTestId("daily-briefing-member-row-m-lisa")).toHaveTextContent("On");
+    expect(screen.getByTestId("daily-briefing-member-row-m-bart")).toHaveTextContent("Off");
     expect(screen.getByTestId("daily-briefing-member-days-m-lisa")).toHaveTextContent(
       "Mon, Tue, Wed, Thu, Fri"
     );
