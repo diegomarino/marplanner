@@ -16,7 +16,7 @@ This contract fixes the observable plugin UI behavior that is not expressible in
 Each of the exact nine manifest entries presents:
 
 - localized name and concise contribution description;
-- the first-party trust label, declared contribution groups, runtime/compatibility requirements, and settings-schema metadata without configured or default values;
+- under a "Technical details" disclosure, folded by default: the first-party trust label, declared contribution groups, runtime/compatibility requirements, and settings-schema metadata without configured or default values;
 - one switch, checked only when Active and named by the plugin's own label, with the canonical status label (Active, Inactive, or Needs attention) beside it; switching it activates an inactive or errored plugin and deactivates an active one;
 - a muted (grey) card ground while Inactive; Needs attention keeps the normal ground;
 - an allow-listed safe error message only for `errored`;

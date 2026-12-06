@@ -97,6 +97,12 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   `Switch` with the item's own name as its accessible name and the word "On"/"Off" (or a richer
   canonical state, such as a plugin's "Needs attention") beside it. The change saves at once, with
   no Save button. A field inside a form that is saved with the form keeps its checkbox.
+- **K-6 Long lists.** Choosing from a list (a log level, a time zone) uses the shadcn `Select`, never
+  an unstyled native `<select>` in admin pages that have been reworked.
+- **K-7 Files and widths.** A file is chosen through a drop zone with a styled, localized "Choose
+  file" button that opens the browser's picker; the browser's own file control, whose words follow
+  the browser's language, stays hidden. A value with a few named options (a thermal paper width:
+  58 mm or 80 mm) is a `ChoicePills` group, not a number field.
 
 ## 6. Actions
 

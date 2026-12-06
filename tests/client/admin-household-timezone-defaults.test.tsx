@@ -107,7 +107,7 @@ describe("admin business-date defaults", () => {
         </LanguageProvider>
       </HouseholdSettingsProvider>
     );
-    fireEvent.click(await screen.findByRole("button", { name: "Dry-run" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Test with the calendar" }));
     expect(screen.getByLabelText("Date")).toHaveValue(HOUSEHOLD_TODAY);
   });
 });

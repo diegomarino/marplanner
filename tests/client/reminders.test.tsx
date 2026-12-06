@@ -214,8 +214,8 @@ describe("RemindersManagement — kiosk density (SC-001, SC-002, SC-003, SC-009)
 
       // Phase 2 — r2's dry-run panel open: member select, date input, Run (+3) = 11.
       const cgRow = await screen.findByTestId("reminder-r2");
-      fireEvent.click(within(cgRow).getByRole("button", { name: "Dry-run" }));
-      await screen.findByText("Dry-run / explain");
+      fireEvent.click(within(cgRow).getByRole("button", { name: "Test with the calendar" }));
+      await screen.findByText("Test with the calendar");
       expect(countInteractiveControls(document.body)).toBe(11);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
 
@@ -372,8 +372,8 @@ describe("RemindersManagement — error states are announced (SC-011) and recove
     renderSurface();
 
     const row = await screen.findByTestId("reminder-r2");
-    fireEvent.click(within(row).getByRole("button", { name: "Dry-run" }));
-    await screen.findByText("Dry-run / explain");
+    fireEvent.click(within(row).getByRole("button", { name: "Test with the calendar" }));
+    await screen.findByText("Test with the calendar");
 
     mockFetch.mockImplementation((input: string | URL, init?: Parameters<typeof fetch>[1]) => {
       const url = String(input);
@@ -384,10 +384,10 @@ describe("RemindersManagement — error states are announced (SC-011) and recove
     });
 
     fireEvent.change(within(row).getByRole("combobox"), { target: { value: "m1" } });
-    fireEvent.click(within(row).getByRole("button", { name: "Run" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Test" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("Failed to run dry-run.");
+    expect(alert).toHaveTextContent("Could not run the test.");
     expect(alert).toHaveAttribute("aria-live", "assertive");
   });
 
@@ -476,7 +476,7 @@ describe("RemindersManagement — rows name their members and days", () => {
     expect(within(specific).getByText("Fri")).toBeInTheDocument();
 
     const gated = screen.getByTestId("reminder-who-r2");
-    expect(within(gated).getByText("Match text: vet")).toBeInTheDocument();
+    expect(within(gated).getByText("Text to look for: vet")).toBeInTheDocument();
     expect(within(gated).getByText("Ari")).toHaveClass(PILL_CLASS);
     expect(within(gated).getByText("Bea")).toHaveClass(PILL_CLASS);
     expect(screen.getByTestId("reminder-toggle-r1")).toBeChecked();
@@ -616,7 +616,7 @@ describe("RemindersManagement — the add/edit dialog", () => {
 
     fireEvent.click(screen.getByTestId("reminder-edit-r1"));
     const dialog = await screen.findByTestId("reminder-form-dialog");
-    expect(within(dialog).queryByLabelText("Calendar-gated")).not.toBeInTheDocument(); // kind is fixed
+    expect(within(dialog).queryByLabelText("From the calendar")).not.toBeInTheDocument(); // kind is fixed
     expect(within(dialog).getByPlaceholderText("Reminder text")).toHaveValue("Take out the trash");
 
     fireEvent.click(within(dialog).getByLabelText("Specific members"));
@@ -665,13 +665,13 @@ describe("RemindersManagement — the add/edit dialog", () => {
     mockBackend();
     renderSurface();
     const row = await screen.findByTestId("reminder-r2");
-    fireEvent.click(within(row).getByRole("button", { name: "Dry-run" }));
-    await screen.findByText("Dry-run / explain");
+    fireEvent.click(within(row).getByRole("button", { name: "Test with the calendar" }));
+    await screen.findByText("Test with the calendar");
 
     fireEvent.click(within(row).getByTestId("reminder-toggle-r2"));
     await waitFor(() => expect(screen.getByTestId("reminder-r2")).toBeInTheDocument());
     // the page never swapped to its loading panel, so the panel is still there
-    expect(screen.getByText("Dry-run / explain")).toBeInTheDocument();
+    expect(screen.getByText("Test with the calendar")).toBeInTheDocument();
     expect(screen.queryByText("Loading…")).not.toBeInTheDocument();
   });
 });
@@ -696,9 +696,9 @@ describe("RemindersManagement — the dialog's pill controls", () => {
     const { dialog } = await openCreate();
     const kind = within(dialog).getByRole("radiogroup", { name: "Kind" });
     expect(within(kind).getByRole("radio", { name: "Scheduled" })).toBeChecked();
-    expect(within(kind).getByRole("radio", { name: "Calendar-gated" })).not.toBeChecked();
+    expect(within(kind).getByRole("radio", { name: "From the calendar" })).not.toBeChecked();
 
-    fireEvent.click(within(kind).getByRole("radio", { name: "Calendar-gated" }));
+    fireEvent.click(within(kind).getByRole("radio", { name: "From the calendar" }));
     expect(
       within(dialog).getByPlaceholderText("Text to match in calendar events")
     ).toBeInTheDocument();
@@ -768,9 +768,11 @@ describe("RemindersManagement — the dialog's pill controls", () => {
     fireEvent.change(within(dialog).getByPlaceholderText("Reminder text"), {
       target: { value: "Gated" },
     });
-    fireEvent.click(within(dialog).getByRole("radio", { name: "Calendar-gated" }));
+    fireEvent.click(within(dialog).getByRole("radio", { name: "From the calendar" }));
     fireEvent.click(within(dialog).getByLabelText("Specific members"));
-    fireEvent.change(within(dialog).getByLabelText("Match text"), { target: { value: "vet" } });
+    fireEvent.change(within(dialog).getByLabelText("Text to look for"), {
+      target: { value: "vet" },
+    });
     fireEvent.click(within(dialog).getByTestId("reminders-query-field-location"));
     fireEvent.click(within(dialog).getByTestId("reminders-cg-member-m1"));
     fireEvent.click(within(dialog).getByTestId("reminder-save"));
@@ -808,9 +810,9 @@ describe("RemindersManagement — the dialog's pill controls", () => {
     fireEvent.change(within(dialog).getByPlaceholderText("Reminder text"), {
       target: { value: "Shin pads" },
     });
-    fireEvent.click(within(dialog).getByRole("radio", { name: "Calendar-gated" }));
+    fireEvent.click(within(dialog).getByRole("radio", { name: "From the calendar" }));
     fireEvent.click(within(dialog).getByLabelText("Specific members"));
-    fireEvent.change(within(dialog).getByLabelText("Match text"), {
+    fireEvent.change(within(dialog).getByLabelText("Text to look for"), {
       target: { value: "football" },
     });
     fireEvent.click(within(dialog).getByTestId("reminders-cg-member-m1"));
@@ -862,7 +864,7 @@ describe("RemindersManagement — the dialog's pill controls", () => {
     renderSurface();
     const options = async (rowId: string) => {
       const row = await screen.findByTestId(`reminder-${rowId}`);
-      fireEvent.click(within(row).getByRole("button", { name: "Dry-run" }));
+      fireEvent.click(within(row).getByRole("button", { name: "Test with the calendar" }));
       const select = await within(row).findByRole("combobox");
       return Array.from((select as HTMLSelectElement).options)
         .filter((o) => o.value !== "")
@@ -880,17 +882,17 @@ describe("RemindersManagement — the dialog's pill controls", () => {
     });
     renderSurface();
     const row = await screen.findByTestId("reminder-r2");
-    fireEvent.click(within(row).getByRole("button", { name: "Dry-run" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Test with the calendar" }));
     const select = (await within(row).findByRole("combobox")) as HTMLSelectElement;
     fireEvent.change(select, { target: { value: "m2" } });
-    expect(within(row).getByRole("button", { name: "Run" })).toBeEnabled();
+    expect(within(row).getByRole("button", { name: "Test" })).toBeEnabled();
 
     // The rule now targets Ari only; a silent refresh (here, after a toggle) keeps the panel open.
     rule = { ...TWO_MEMBER_GATED, assignments: [TWO_MEMBER_GATED.assignments[0]] };
     fireEvent.click(within(row).getByTestId("reminder-toggle-r2"));
     await waitFor(() => expect(Array.from(select.options).map((o) => o.value)).toEqual(["", "m1"]));
     expect(select.value).toBe("");
-    expect(within(row).getByRole("button", { name: "Run" })).toBeDisabled();
+    expect(within(row).getByRole("button", { name: "Test" })).toBeDisabled();
   });
 
   it("a member change while a dry-run is running frees the panel instead of leaving it on Running", async () => {
@@ -900,7 +902,7 @@ describe("RemindersManagement — the dialog's pill controls", () => {
     });
     renderSurface();
     const row = await screen.findByTestId("reminder-r2");
-    fireEvent.click(within(row).getByRole("button", { name: "Dry-run" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Test with the calendar" }));
     const select = (await within(row).findByRole("combobox")) as HTMLSelectElement;
     fireEvent.change(select, { target: { value: "m2" } });
 
@@ -911,11 +913,11 @@ describe("RemindersManagement — the dialog's pill controls", () => {
       }
       throw new Error(`unexpected fetch after override: ${url}`);
     });
-    fireEvent.click(within(row).getByRole("button", { name: "Run" }));
-    expect(await within(row).findByRole("button", { name: "Running…" })).toBeDisabled();
+    fireEvent.click(within(row).getByRole("button", { name: "Test" }));
+    expect(await within(row).findByRole("button", { name: "Testing…" })).toBeDisabled();
 
     fireEvent.change(select, { target: { value: "m1" } });
-    expect(await within(row).findByRole("button", { name: "Run" })).toBeEnabled();
+    expect(await within(row).findByRole("button", { name: "Test" })).toBeEnabled();
   });
 
   it("shows the empty message instead of an empty group when there are no active members", async () => {
@@ -924,7 +926,7 @@ describe("RemindersManagement — the dialog's pill controls", () => {
     expect(within(dialog).getByText("No active members.")).toBeInTheDocument();
     expect(within(dialog).queryByTestId(/^reminders-member-/)).not.toBeInTheDocument();
 
-    fireEvent.click(within(dialog).getByRole("radio", { name: "Calendar-gated" }));
+    fireEvent.click(within(dialog).getByRole("radio", { name: "From the calendar" }));
     expect(within(dialog).getByText("No active members.")).toBeInTheDocument();
     expect(
       within(dialog).queryByRole("group", { name: "Assigned members" })

@@ -76,7 +76,7 @@ const PANELS: PanelSpec[] = [
   {
     nav: "admin-nav-reminders-management",
     path: "/admin/reminders",
-    text: "Author scheduled reminders — apply to all members on shared weekdays, or target specific members on their own weekdays via the assignment matrix.",
+    text: "Prompts that appear on each member's daily briefing: on chosen weekdays, or on days when a calendar event matches.",
   },
   {
     nav: "admin-nav-meals-management",

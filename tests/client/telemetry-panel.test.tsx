@@ -5,6 +5,37 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TelemetryManagement } from "@/admin/TelemetryManagement";
 import { LanguageProvider } from "@/i18n";
+import { browserTimezone, householdWallTimeToInstant } from "@/lib/household-date";
+
+// The Radix select is replaced by a native input so a test can pick a level by its value.
+vi.mock("@/components/ui/select", async () => {
+  const { createContext, useContext } = await import("react");
+  type Props = { children?: import("react").ReactNode } & Record<string, unknown>;
+  const Ctx = createContext<{ value: string; onValueChange: (value: string) => void } | null>(null);
+  return {
+    Select: ({ value, onValueChange, children }: Props) => (
+      <Ctx.Provider
+        value={{ value: value as string, onValueChange: onValueChange as (v: string) => void }}
+      >
+        {children}
+      </Ctx.Provider>
+    ),
+    SelectTrigger: ({ id, "data-testid": testId }: Props) => {
+      const select = useContext(Ctx)!;
+      return (
+        <input
+          id={id as string}
+          data-testid={testId as string}
+          value={select.value}
+          onChange={(event) => select.onValueChange(event.target.value)}
+        />
+      );
+    },
+    SelectValue: () => null,
+    SelectContent: ({ children }: Props) => <ul>{children}</ul>,
+    SelectItem: ({ value, children }: Props) => <li data-option={value as string}>{children}</li>,
+  };
+});
 
 /** — TelemetryManagement panel: renders the page, filters trigger a fetch with the expected
  * query, and a hostile row (active HTML/script in BOTH `message` and `data`) renders inert — no
@@ -126,15 +157,17 @@ describe("TelemetryManagement", () => {
     });
     renderPanel();
     await screen.findByTestId("telemetry-empty");
-    fireEvent.change(screen.getByTestId("telemetry-filter-from"), { target: { value: "123" } });
-    fireEvent.click(screen.getByRole("button", { name: "Subscriber failures" }));
+    fireEvent.change(screen.getByTestId("telemetry-filter-from"), {
+      target: { value: "2026-12-06T10:00" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Show event errors" }));
     await waitFor(() =>
       expect(mockFetch).toHaveBeenCalledWith(
         expect.stringContaining("level=error&component=event-bus"),
         expect.anything()
       )
     );
-    expect(screen.getByTestId("telemetry-filter-from")).toHaveValue(null);
+    expect(screen.getByTestId("telemetry-filter-from")).toHaveValue("");
     expect(screen.getByTestId("telemetry-filter-component")).toHaveValue("event-bus");
   });
 
@@ -482,7 +515,7 @@ it.each(["en", "es"] as const)(
       fireEvent.click(screen.getByTestId("telemetry-apply-filters"));
       const notice = await screen.findByRole("alert");
       expect(notice).toHaveTextContent(
-        language === "es" ? "Error al cargar la telemetría." : "Failed to load telemetry."
+        language === "es" ? "No se pudo cargar el registro." : "Could not load the log."
       );
       expect(notice).not.toHaveTextContent("Private English");
     } finally {
@@ -492,7 +525,7 @@ it.each(["en", "es"] as const)(
   }
 );
 
-it("sends both date boundaries when applying a telemetry range", async () => {
+it("sends both picked times as household instants when applying a range", async () => {
   const requested: string[] = [];
   vi.stubGlobal(
     "fetch",
@@ -506,13 +539,19 @@ it("sends both date boundaries when applying a telemetry range", async () => {
   try {
     renderPanel();
     await waitFor(() => expect(screen.getByTestId("telemetry-apply-filters")).not.toBeDisabled());
-    fireEvent.change(screen.getByTestId("telemetry-filter-from"), { target: { value: "1000" } });
-    fireEvent.change(screen.getByTestId("telemetry-filter-to"), { target: { value: "2000" } });
+    fireEvent.change(screen.getByTestId("telemetry-filter-from"), {
+      target: { value: "2026-12-06T08:00" },
+    });
+    fireEvent.change(screen.getByTestId("telemetry-filter-to"), {
+      target: { value: "2026-12-06T09:30" },
+    });
     fireEvent.click(screen.getByTestId("telemetry-apply-filters"));
+    // No household zone in this test, so the browser's stands in for it.
+    const zone = browserTimezone();
     await waitFor(() => {
       const query = new URL(requested.at(-1)!, "http://localhost").searchParams;
-      expect(query.get("from")).toBe("1000");
-      expect(query.get("to")).toBe("2000");
+      expect(query.get("from")).toBe(String(householdWallTimeToInstant("2026-12-06T08:00", zone)));
+      expect(query.get("to")).toBe(String(householdWallTimeToInstant("2026-12-06T09:30", zone)));
     });
   } finally {
     cleanup();

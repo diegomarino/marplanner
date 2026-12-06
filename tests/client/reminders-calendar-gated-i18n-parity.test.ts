@@ -62,11 +62,11 @@ describe("reminders-calendar-gated-i18n-parity", () => {
   });
 
   it("reminders.calendarGated.*/reminders.dryRun.* keys resolve to the expected strings in both languages", () => {
-    expect(messages.en["reminders.calendarGated.queryLabel"]).toBe("Match text");
+    expect(messages.en["reminders.calendarGated.queryLabel"]).toBe("Text to look for");
     expect(messages.en["reminders.calendarGated.queryPlaceholder"]).toBe(
       "Text to match in calendar events"
     );
-    expect(messages.en["reminders.calendarGated.queryFieldsLabel"]).toBe("Match fields");
+    expect(messages.en["reminders.calendarGated.queryFieldsLabel"]).toBe("Look in");
     expect(messages.en["reminders.calendarGated.queryField.title"]).toBe("Title");
     expect(messages.en["reminders.calendarGated.queryField.description"]).toBe("Description");
     expect(messages.en["reminders.calendarGated.queryField.location"]).toBe("Location");
@@ -75,17 +75,17 @@ describe("reminders-calendar-gated-i18n-parity", () => {
     expect(messages.en["reminders.calendarGated.membersRequiredError"]).toBe(
       "Select at least one member."
     );
-    expect(messages.en["reminders.dryRun.toggleShow"]).toBe("Dry-run");
+    expect(messages.en["reminders.dryRun.toggleShow"]).toBe("Test with the calendar");
     expect(messages.en["reminders.dryRun.close"]).toBe("Close");
-    expect(messages.en["reminders.dryRun.title"]).toBe("Dry-run / explain");
+    expect(messages.en["reminders.dryRun.title"]).toBe("Test with the calendar");
     expect(messages.en["reminders.dryRun.memberLabel"]).toBe("Member");
     expect(messages.en["reminders.dryRun.selectMember"]).toBe("Select a member");
     expect(messages.en["reminders.dryRun.dateLabel"]).toBe("Date");
-    expect(messages.en["reminders.dryRun.run"]).toBe("Run");
-    expect(messages.en["reminders.dryRun.running"]).toBe("Running…");
-    expect(messages.en["reminders.dryRun.error"]).toBe("Failed to run dry-run.");
-    expect(messages.en["reminders.dryRun.wouldEmit"]).toBe("Would emit");
-    expect(messages.en["reminders.dryRun.wouldNotEmit"]).toBe("Would not emit");
+    expect(messages.en["reminders.dryRun.run"]).toBe("Test");
+    expect(messages.en["reminders.dryRun.running"]).toBe("Testing…");
+    expect(messages.en["reminders.dryRun.error"]).toBe("Could not run the test.");
+    expect(messages.en["reminders.dryRun.wouldEmit"]).toBe("Would appear on the briefing");
+    expect(messages.en["reminders.dryRun.wouldNotEmit"]).toBe("Would not appear on the briefing");
     expect(messages.en["reminders.dryRun.reason.no_assigned_events"]).toBe(
       "No events are assigned to this member on this date."
     );
@@ -100,7 +100,7 @@ describe("reminders-calendar-gated-i18n-parity", () => {
     expect(messages.es["reminders.calendarGated.queryPlaceholder"]).toBe(
       "Texto a buscar en los eventos del calendario"
     );
-    expect(messages.es["reminders.calendarGated.queryFieldsLabel"]).toBe("Campos a buscar");
+    expect(messages.es["reminders.calendarGated.queryFieldsLabel"]).toBe("Buscar en");
     expect(messages.es["reminders.calendarGated.queryField.title"]).toBe("Título");
     expect(messages.es["reminders.calendarGated.queryField.description"]).toBe("Descripción");
     expect(messages.es["reminders.calendarGated.queryField.location"]).toBe("Ubicación");
@@ -109,17 +109,17 @@ describe("reminders-calendar-gated-i18n-parity", () => {
     expect(messages.es["reminders.calendarGated.membersRequiredError"]).toBe(
       "Selecciona al menos un miembro."
     );
-    expect(messages.es["reminders.dryRun.toggleShow"]).toBe("Prueba");
+    expect(messages.es["reminders.dryRun.toggleShow"]).toBe("Probar con el calendario");
     expect(messages.es["reminders.dryRun.close"]).toBe("Cerrar");
-    expect(messages.es["reminders.dryRun.title"]).toBe("Prueba / explicación");
+    expect(messages.es["reminders.dryRun.title"]).toBe("Probar con el calendario");
     expect(messages.es["reminders.dryRun.memberLabel"]).toBe("Miembro");
     expect(messages.es["reminders.dryRun.selectMember"]).toBe("Selecciona un miembro");
     expect(messages.es["reminders.dryRun.dateLabel"]).toBe("Fecha");
-    expect(messages.es["reminders.dryRun.run"]).toBe("Ejecutar");
-    expect(messages.es["reminders.dryRun.running"]).toBe("Ejecutando…");
-    expect(messages.es["reminders.dryRun.error"]).toBe("Error al ejecutar la prueba.");
-    expect(messages.es["reminders.dryRun.wouldEmit"]).toBe("Se emitiría");
-    expect(messages.es["reminders.dryRun.wouldNotEmit"]).toBe("No se emitiría");
+    expect(messages.es["reminders.dryRun.run"]).toBe("Probar");
+    expect(messages.es["reminders.dryRun.running"]).toBe("Probando…");
+    expect(messages.es["reminders.dryRun.error"]).toBe("No se pudo hacer la prueba.");
+    expect(messages.es["reminders.dryRun.wouldEmit"]).toBe("Saldría en el resumen");
+    expect(messages.es["reminders.dryRun.wouldNotEmit"]).toBe("No saldría en el resumen");
     expect(messages.es["reminders.dryRun.reason.no_assigned_events"]).toBe(
       "No hay eventos asignados a este miembro en esta fecha."
     );

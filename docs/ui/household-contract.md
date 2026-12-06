@@ -96,7 +96,7 @@ a rule between all members and specific members. The dialog's choices are pills:
 applies-to as segmented choices, weekdays in the household's week-start order, and for specific
 members a pill in each member's colour with a weekday-pill row beneath it while selected. Deleting
 asks for confirmation. A failed load can
-be retried; a calendar-gated rule's row opens its dry-run panel. Messages (`/admin/daily-messages`)
+be retried; a rule taken from the calendar ("From the calendar") opens its "Test with the calendar" panel. Messages (`/admin/daily-messages`)
 chooses the member with member pills, keeps its 14-day editor, alternates the rows' background per
 week from the household week start (the first chunk is plain, then shaded, then plain) and offers
 Retry when a load fails.
@@ -121,8 +121,8 @@ The ordered capability table is:
    - Blocks and Briefings share one member pill bar: opted-out members are "off" pills that cannot be picked (opt-in lives only in the Schedule members table); opting the selected member out selects the first opted-in member, and with nobody opted in one line points to Schedule with a button that opens it.
    - Blocks: per-member blocks × weekdays matrix in household week-start order, with a "Briefing runs" pause row, an "Every day" column whose per-row button turns the block off on every day (or on every day when it is off on all of them) without touching the pause row, inline block parameters and drag/keyboard reorder of the household block order; "settings changed" notice links to Briefings.
    - Briefings: 30-day history, date, Generate/Regenerate, View PNG, Print to the queue, payload and image states; the paused notice links to Blocks.
-8. `/admin/telemetry` — client telemetry
-9. `/admin/backups` — backups: snapshot with success feedback, drag-and-drop .db upload, colour-coded types, relative dates, typed-filename restore, download with progress
+8. `/admin/telemetry` — Logs: what the screens reported, filtered by level (a list), component and a from/to date and time in the household time zone, with times shown in that zone; "Show event errors" filters to failed event deliveries
+9. `/admin/backups` — backups: snapshot with success feedback, a drop zone for a .db file with its own "Choose file" button, colour-coded types, relative dates, typed-filename restore, download with progress
 10. `/admin/time-announcements` — time announcements (card list; create/edit dialog; delete confirmation)
 11. `/admin/network-devices` — network devices (Registered devices and Add device tabs)
 12. `/admin/access-keys` — access keys: every API credential with its kind, state, creation and
@@ -132,7 +132,7 @@ The ordered capability table is:
     cannot be revoked and says how to rotate it. Minting stays on the bootstrap flow
 13. `/admin/screen` — This screen: keep this browser's screen on and what it does at night,
     saved in this browser the moment they change
-14. `/admin/printing` — Printer: Settings tab (plugin and auto-print state, paper width, Bluetooth
+14. `/admin/printing` — Printer: Settings tab (plugin and auto-print state, paper width as 58 mm / 80 mm pills, Bluetooth
     printer with pair/re-pair, name, device id and UUIDs, written to `printer`/`printerTransport`
     by the save bar) and
     Diagnostics tab (test print, reset today's print, recent prints)

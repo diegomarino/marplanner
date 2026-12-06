@@ -60,3 +60,28 @@ export function householdHourKey(nowMs: number, timezone: string | null | undefi
   const parts = wallClockParts(new Date(nowMs), timezone);
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}`;
 }
+
+/** The instant a household wall-clock time (`YYYY-MM-DDTHH:mm`, as a `datetime-local` input
+ * gives it) names in the household `timezone`, or null for anything else. Across a clock change
+ * the earlier of two matching instants is used, and a skipped time moves forward by the gap. */
+export function householdWallTimeToInstant(value: string, timezone: string): number | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+  if (!match) return null;
+  const [, year, month, day, hour, minute] = match.map(Number);
+  const asUtc = Date.UTC(year, month - 1, day, hour, minute);
+  // The zone's offset at a moment: what its wall clock reads, taken as UTC, minus the moment.
+  const offsetAt = (instant: number) => {
+    const parts = wallClockParts(new Date(instant), timezone);
+    return (
+      Date.UTC(
+        Number(parts.year),
+        Number(parts.month) - 1,
+        Number(parts.day),
+        Number(parts.hour),
+        Number(parts.minute)
+      ) - instant
+    );
+  };
+  const first = asUtc - offsetAt(asUtc);
+  return asUtc - offsetAt(first);
+}

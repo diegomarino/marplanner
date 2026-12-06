@@ -427,7 +427,7 @@ describe("TelemetryManagement — kiosk density across every reachable state (SC
 
     try {
       renderTelemetry();
-      await screen.findByText("Loading telemetry…");
+      await screen.findByText("Loading the log…");
 
       // Level select + component/from/to inputs + Apply + Subscriber failures — the filter row sits OUTSIDE the
       // loading branch, so it is never a zero-control phase on this surface (unlike Backups'
@@ -718,7 +718,7 @@ describe("TelemetryManagement — the load-failure state is announced through Er
     renderTelemetry();
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("Failed to load telemetry.");
+    expect(alert).toHaveTextContent("Could not load the log.");
     expectErrorNoticeIdentity(alert, "assertive");
   });
 });

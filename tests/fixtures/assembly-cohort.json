@@ -4364,7 +4364,8 @@
             "PrinterSettingsTab keeps what was typed when the server answers without the saved objects",
             "PrinterSettingsTab puts the stored printer back on Discard",
             "PrinterSettingsTab offers the printer edits kept when the tab went away without saving",
-            "PrinterSettingsTab blocks Save on an invalid width or a half-filled printer",
+            "PrinterSettingsTab offers the paper widths as 58 mm and 80 mm, keeping another stored width as its own choice",
+            "PrinterSettingsTab blocks Save on a half-filled printer",
             "PrinterSettingsTab keeps the edits and shows the error when the transport save fails after the width saved",
             "PrinterSettingsTab pairing fills the printer fields, keeps an unsaved width edit, and Save persists them",
             "PrinterSettingsTab passes the stored UUIDs as the pairing preference",
@@ -4831,7 +4832,7 @@
             "TelemetryManagement never uses dangerouslySetInnerHTML anywhere in the panel source (grep assertion)",
             "localizes filter-load failures without displaying server prose (en)",
             "localizes filter-load failures without displaying server prose (es)",
-            "sends both date boundaries when applying a telemetry range"
+            "sends both picked times as household instants when applying a range"
           ],
           "tests/client/telemetry-producers.test.ts": [
             "telemetry producers global error/unhandledrejection capture (FR-008) an uncaught error becomes a client.global/error entry with a stable message and the raw text in data (INV-03 pattern)",
@@ -6128,7 +6129,8 @@
             "lib/dates says how long ago or how far ahead an instant is",
             "lib/dates upper-cases only the first letter of a sentence",
             "lib/household-date reads the household business date, time of day and hour",
-            "lib/household-date accepts only time zones this browser can use"
+            "lib/household-date accepts only time zones this browser can use",
+            "lib/household-date turns a household wall-clock time into the instant it names, across clock changes"
           ],
           "tests/client/admin-page-names.test.ts": [
             "admin page names lists every registered page in exactly one sidebar group",
