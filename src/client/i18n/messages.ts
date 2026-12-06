@@ -315,7 +315,7 @@ export const messages = {
     "admin.overview.attention.credentialsDescription":
       "Anyone who has read the README can get in. Change them before using Marplanner at home.",
     "admin.overview.attention.credentialsSteps":
-      "Set your own MP_ACCESS_TOKEN, MP_BOOTSTRAP_KEY and MP_ADMIN_PIN on the server, then restart it.",
+      "Set your own MP_ACCESS_TOKEN, MP_BOOTSTRAP_KEY and MP_ADMIN_PIN on the server and restart it. Then provision this browser again with the new bootstrap key, which stores the new PIN, and revoke in Access keys the keys of devices you no longer trust.",
     "admin.overview.attention.credentialsHow": "How to change them",
     "admin.overview.attention.networkTitle": "Network devices have no controller",
     "admin.overview.attention.networkDescription":
@@ -1969,7 +1969,7 @@ export const messages = {
     "admin.overview.attention.credentialsDescription":
       "Cualquiera que haya leído el README puede entrar. Cámbialas antes de usar Marplanner en casa.",
     "admin.overview.attention.credentialsSteps":
-      "Pon tus propios MP_ACCESS_TOKEN, MP_BOOTSTRAP_KEY y MP_ADMIN_PIN en el servidor y reinícialo.",
+      "Pon tus propios MP_ACCESS_TOKEN, MP_BOOTSTRAP_KEY y MP_ADMIN_PIN en el servidor y reinícialo. Después vuelve a dar de alta este navegador con la nueva clave de arranque, que guarda el PIN nuevo, y revoca en Claves de acceso las claves de los dispositivos en los que ya no confíes.",
     "admin.overview.attention.credentialsHow": "Cómo cambiarlas",
     "admin.overview.attention.networkTitle": "Dispositivos de red sin controlador",
     "admin.overview.attention.networkDescription":

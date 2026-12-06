@@ -360,6 +360,8 @@ describe("AdminOverview — what needs attention comes first, each with its fix"
     expect(item).toHaveTextContent("Anyone who has read the README can get in.");
     fireEvent.click(within(item).getByRole("button", { name: "How to change them" }));
     expect(item).toHaveTextContent("MP_ADMIN_PIN");
+    // A new PIN is stored only when a browser is provisioned again.
+    expect(item).toHaveTextContent("provision this browser again with the new bootstrap key");
   });
 
   it("points to the page that fixes a missing controller, a failed backup and a failing calendar", async () => {
@@ -399,5 +401,33 @@ describe("AdminOverview — what needs attention comes first, each with its fix"
     expect(await screen.findByTestId("admin-overview-errors")).toHaveTextContent("2");
     expect(screen.getByTestId("admin-overview-backup")).toHaveTextContent("—");
     expect(screen.getByTestId("admin-overview-calendars")).toHaveTextContent("—");
+  });
+
+  it("counts the errors in the log apart from the excerpt, and says when there are more", async () => {
+    const warnings = Array.from({ length: 25 }, (_, index) =>
+      row(`w${index}`, "warn", 1000 + index)
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: Parameters<typeof globalThis.fetch>[0]) => {
+        const url = String(input);
+        if (url.includes("system-status")) return new Response(JSON.stringify(STATUS));
+        if (url.includes("level=warn")) {
+          return new Response(JSON.stringify({ rows: warnings, nextCursor: null }));
+        }
+        if (url.includes("level=error")) {
+          return new Response(
+            JSON.stringify({ rows: [row("e1", "error", 1)], nextCursor: "next" })
+          );
+        }
+        return new Response("{}", { status: 404 });
+      })
+    );
+    render(<AdminOverview onOpenTelemetry={vi.fn()} />);
+    // The newest 20 entries shown are all warnings; the older error still counts.
+    expect(await screen.findByTestId("admin-overview-errors")).toHaveTextContent("1+");
+    expect(within(screen.getByTestId("admin-overview-logs")).getAllByRole("listitem")).toHaveLength(
+      20
+    );
   });
 });

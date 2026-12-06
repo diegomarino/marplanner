@@ -66,11 +66,17 @@ async function readJson<T>(url: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-async function readLevel(level: "warn" | "error"): Promise<ClientLogRow[]> {
+/** The newest page of one level, and whether the log holds more of it. */
+async function readLevel(
+  level: "warn" | "error"
+): Promise<{ rows: ClientLogRow[]; more: boolean }> {
   const page = await readJson<Partial<ClientLogPage> | null>(
     `/api/telemetry/client-log?level=${level}`
   );
-  return Array.isArray(page?.rows) ? page.rows : [];
+  return {
+    rows: Array.isArray(page?.rows) ? page.rows : [],
+    more: typeof page?.nextCursor === "string",
+  };
 }
 
 /** Reads a fact for the overview; a failure leaves it unknown rather than blocking the page. */
@@ -202,6 +208,8 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
   const [statusError, setStatusError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const [logs, setLogs] = useState<ClientLogRow[] | null>(null);
+  // Counted from the error level on its own, not from the mixed excerpt shown below.
+  const [errorCount, setErrorCount] = useState<{ count: number; more: boolean } | null>(null);
   const [logsError, setLogsError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -226,8 +234,9 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
     }
     try {
       const [warnings, errors] = await Promise.all([readLevel("warn"), readLevel("error")]);
+      setErrorCount({ count: errors.rows.length, more: errors.more });
       setLogs(
-        [...warnings, ...errors]
+        [...warnings.rows, ...errors.rows]
           .sort((a, b) => b.receivedAt - a.receivedAt)
           .slice(0, RECENT_LOG_ROWS)
       );
@@ -255,7 +264,6 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
     printer.displayState !== "paired" &&
     printer.displayState !== "printing";
   const latestBackup = backups?.backups[0] ?? null;
-  const errorCount = logs?.filter((row) => row.level === "error").length ?? null;
 
   const attention: ReactNode[] = [];
   if (sameBuild === false) {
@@ -416,9 +424,9 @@ export function AdminOverview({ onOpenTelemetry }: { onOpenTelemetry: () => void
           <Tile label={t("admin.overview.logErrors")} testId="admin-overview-errors">
             {errorCount === null
               ? "—"
-              : errorCount === 0
+              : errorCount.count === 0
                 ? t("admin.overview.logErrorsNone")
-                : String(errorCount)}
+                : `${errorCount.count}${errorCount.more ? "+" : ""}`}
           </Tile>
         </dl>
       </section>

@@ -3359,7 +3359,8 @@
             "AdminOverview — what needs attention comes first, each with its fix asks to pair the printer from the overview",
             "AdminOverview — what needs attention comes first, each with its fix warns about the public demo credentials and says how to change them",
             "AdminOverview — what needs attention comes first, each with its fix points to the page that fixes a missing controller, a failed backup and a failing calendar",
-            "AdminOverview — what needs attention comes first, each with its fix leaves a fact unknown when its answer is not what the page expects"
+            "AdminOverview — what needs attention comes first, each with its fix leaves a fact unknown when its answer is not what the page expects",
+            "AdminOverview — what needs attention comes first, each with its fix counts the errors in the log apart from the excerpt, and says when there are more"
           ],
           "tests/client/admin-panel.test.tsx": [
             "AdminPanel renders a landmark region whose aria-labelledby points at its own heading",
