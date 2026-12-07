@@ -10,7 +10,7 @@ describe("ScheduleXWeekView event projection", () => {
     expect(formatWeekEventTime(undefined, "Europe/Madrid")).toBeNull();
   });
 
-  it("formats a retained timed event in the household timezone", () => {
+  it("shows when a retained timed event starts and ends, in the household timezone", () => {
     const event: FeedItem = {
       id: "timed-event",
       title: "Dentist",
@@ -21,7 +21,10 @@ describe("ScheduleXWeekView event projection", () => {
       assignedTo: [],
     };
 
-    expect(formatWeekEventTime(event, "Europe/Madrid")).toBe("10:00");
+    expect(formatWeekEventTime(event, "Europe/Madrid")).toBe("10:00–11:00");
+    expect(formatWeekEventTime({ ...event, occurrenceEnd: undefined }, "Europe/Madrid")).toBe(
+      "10:00"
+    );
   });
 });
 

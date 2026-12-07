@@ -67,8 +67,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-event-all-day: var(--event-all-day);
-  --color-event-all-day-border: var(--event-all-day-border);
   --color-weather-sun: var(--weather-sun);
   --color-weather-rain: var(--weather-rain);
   --color-weather-frost: var(--weather-frost);
@@ -141,9 +139,14 @@
     background: oklch(0 0 0 / 0.96);
     cursor: default;
   }
+  /* An event's member identity (pattern contract M-1): the fill from `memberEventStyle`, and a
+   * bar on the right edge, one segment per member (the border colour when nobody owns it). */
   .member-event-surface {
-    background: var(--member-event-background, var(--color-muted));
-    border-left-color: var(--member-event-border, transparent);
+    background:
+      var(--member-event-bar, linear-gradient(var(--color-border), var(--color-border))) right /
+        var(--member-event-bar-width, 4px) 100% no-repeat,
+      var(--member-event-background, var(--color-muted));
+    text-shadow: var(--member-event-halo, none);
   }
   .meal-origin-oneoff {
     --meal-origin: var(--meal-origin-oneoff);

@@ -114,7 +114,7 @@ export function CalendarMonthView({
                       data-testid="calendar-event-row"
                       data-presentation-id={presentationEventId(event)}
                       onClick={() => onEventClick(event)}
-                      className="member-event-surface focus-visible:ring-primary min-h-[var(--control-height)] w-full cursor-pointer rounded-md border border-l-4 px-2 py-1.5 text-left text-control font-medium shadow-sm hover:brightness-95 outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
+                      className="member-event-surface focus-visible:ring-primary min-h-[var(--control-height)] w-full cursor-pointer rounded-md border py-1.5 pr-3 pl-2 text-left text-control font-medium shadow-sm hover:brightness-95 outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
                       // eslint-disable-next-line ui-policy/debt -- Dynamic assignment styling passes only semantic member-token CSS custom properties.
                       style={eventStyle(event, members)}
                       title={displayTitle(event)}

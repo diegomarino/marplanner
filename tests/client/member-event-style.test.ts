@@ -6,20 +6,31 @@ describe("memberEventStyle", () => {
     expect(memberEventStyle([])).toEqual({});
   });
 
-  it("uses a soft surface and identity border for one member", () => {
+  it("fills one member's event with their tint and a one-segment bar, with no halo", () => {
     expect(memberEventStyle(["pink"])).toEqual({
       "--member-event-background":
         "color-mix(in oklch, var(--color-member-pink-500) 22%, var(--member-mix-ground))",
-      "--member-event-border": "var(--color-member-pink-500)",
+      "--member-event-bar": "linear-gradient(to bottom, var(--color-member-pink-500) 0% 100%)",
     });
   });
 
-  it("uses ordered diagonal bands for distinct member colours", () => {
+  it("stripes a shared event with every member's tint, a halo, and one bar segment each", () => {
     const style = memberEventStyle(["pink", "blue", "pink"]);
-    expect(style["--member-event-border"]).toBe("var(--color-member-pink-500)");
-    expect(style["--member-event-background"]).toContain("repeating-linear-gradient(135deg");
-    expect(style["--member-event-background"]).toContain("var(--color-member-pink-500)");
-    expect(style["--member-event-background"]).toContain("var(--color-member-blue-500)");
-    expect(style["--member-event-background"]?.match(/member-pink-500/g)).toHaveLength(1);
+    expect(style["--member-event-background"]).toBe(
+      "repeating-linear-gradient(135deg, " +
+        "color-mix(in oklch, var(--color-member-pink-500) 26%, var(--member-mix-ground)) 0px 18px, " +
+        "color-mix(in oklch, var(--color-member-blue-500) 26%, var(--member-mix-ground)) 18px 36px)"
+    );
+    expect(style["--member-event-bar"]).toBe(
+      "linear-gradient(to bottom, var(--color-member-pink-500) 0% 50%, " +
+        "var(--color-member-blue-500) 50% 100%)"
+    );
+    expect(style["--member-event-halo"]).toContain("var(--member-mix-ground)");
+  });
+
+  it("takes a wider stripe where there is room for it", () => {
+    expect(
+      memberEventStyle(["pink", "blue"], { stripe: 28 })["--member-event-background"]
+    ).toContain("28px 56px");
   });
 });

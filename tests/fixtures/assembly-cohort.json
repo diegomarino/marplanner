@@ -4120,8 +4120,9 @@
           ],
           "tests/client/member-event-style.test.ts": [
             "memberEventStyle keeps unassigned events neutral",
-            "memberEventStyle uses a soft surface and identity border for one member",
-            "memberEventStyle uses ordered diagonal bands for distinct member colours"
+            "memberEventStyle fills one member's event with their tint and a one-segment bar, with no halo",
+            "memberEventStyle stripes a shared event with every member's tint, a halo, and one bar segment each",
+            "memberEventStyle takes a wider stripe where there is room for it"
           ],
           "tests/client/member-i18n-parity.test.ts": [
             "member-i18n-parity en and es catalogs have identical keys (both directions)"
@@ -4647,7 +4648,7 @@
           ],
           "tests/client/schedule-x-week-view.test.ts": [
             "ScheduleXWeekView event projection does not format a stale portal after its event has been filtered out",
-            "ScheduleXWeekView event projection formats a retained timed event in the household timezone",
+            "ScheduleXWeekView event projection shows when a retained timed event starts and ends, in the household timezone",
             "updates actual week headings when the household language changes"
           ],
           "tests/client/screen-awake.test.tsx": [
@@ -4984,6 +4985,11 @@
             "time-announcements speech sink mirror gate (D9 — window.__mpAnnouncements, DEV/e2e-gated) caps the mirrored array at 50 entries (bounded, FIFO)"
           ],
           "tests/client/today-agenda.test.tsx": [
+            "household-day range and projection spans household midnight to the next one in Pacific/Kiritimati at 2026-12-31T11:30:00Z",
+            "household-day range and projection spans household midnight to the next one in America/Los_Angeles at 2026-09-22T01:00:00Z",
+            "household-day range and projection spans household midnight to the next one in Europe/Madrid at 2026-03-29T12:00:00Z",
+            "household-day range and projection spans household midnight to the next one in America/New_York at 2026-11-01T12:00:00Z",
+            "household-day range and projection shows ongoing multi-day and overnight events on every day they cover",
             "household-day range and projection keeps read order for ties, all-day first, and emphasizes every current interval",
             "household-day range and projection selects only the first future tie when none is in progress; all-day cannot steal next",
             "household-day range and projection orders all-day events: whole household, then each person alphabetically, then nobody's",
@@ -5002,17 +5008,12 @@
             "TodayAgenda groups all-day and scheduled events under their own labelled lists",
             "TodayAgenda omits a group that has no events",
             "TodayAgenda stacks the start time over the end time and omits a missing end",
-            "TodayAgenda paints an unowned all-day event with the all-day surface and an owned one with member identity",
+            "TodayAgenda paints an unowned event with the neutral surface and an owned one with member identity",
             "TodayAgenda keeps status and assignee names out of sight but present for assistive technology",
             "TodayAgenda keeps a pending agenda local and shows an explicit empty state on success",
             "TodayAgenda reports calendar failure locally and retries without raw diagnostics",
             "TodayAgenda reports profiles failure locally and retries without raw diagnostics",
-            "TodayAgenda renders Spanish structural copy and next-only fallback",
-            "household-day range and projection spans household midnight to the next one in Pacific/Kiritimati at 2026-12-31T11:30:00Z",
-            "household-day range and projection spans household midnight to the next one in America/Los_Angeles at 2026-09-22T01:00:00Z",
-            "household-day range and projection spans household midnight to the next one in Europe/Madrid at 2026-03-29T12:00:00Z",
-            "household-day range and projection spans household midnight to the next one in America/New_York at 2026-11-01T12:00:00Z",
-            "household-day range and projection shows ongoing multi-day and overnight events on every day they cover"
+            "TodayAgenda renders Spanish structural copy and next-only fallback"
           ],
           "tests/client/today-chores.test.tsx": [
             "TodayChores behavior keeps each child's selected period through a server-authoritative refresh",

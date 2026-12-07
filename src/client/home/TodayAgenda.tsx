@@ -9,7 +9,7 @@ import { authFetch } from "@/lib/credential";
 import { useHouseholdSettings } from "@/lib/householdSettings";
 import { cn } from "@/lib/utils";
 import { memberEventStyle } from "@/calendar/member-event-style";
-import type { FeedItem, Member, MemberColorKey } from "../../shared";
+import type { FeedItem, Member } from "../../shared";
 import { nextOccurrenceInTz } from "../../shared/householdTime";
 import {
   householdDayRange,
@@ -19,18 +19,6 @@ import {
 import { formatCalendarDate, formatInstant, sentenceCase } from "@/lib/dates";
 
 // Literal generated-token utilities keep every identity colour visible to Tailwind.
-const accentTokens: Record<MemberColorKey, string> = {
-  blue: "border-l-member-blue-500",
-  sky: "border-l-member-sky-500",
-  teal: "border-l-member-teal-500",
-  green: "border-l-member-green-500",
-  lime: "border-l-member-lime-500",
-  amber: "border-l-member-amber-500",
-  orange: "border-l-member-orange-500",
-  red: "border-l-member-red-500",
-  pink: "border-l-member-pink-500",
-  violet: "border-l-member-violet-500",
-};
 const temporalLabels: Record<AgendaPresentationItem["temporalState"], MessageKey> = {
   past: "agenda.past",
   "in-progress": "agenda.inProgress",
@@ -157,7 +145,6 @@ export function TodayAgenda(): React.JSX.Element {
   const timedItems = items.filter((item) => item.kind === "timed");
 
   const renderItem = (item: AgendaPresentationItem) => {
-    const accent = item.activeAssignees[0]?.colorKey;
     // Status and assignment are not drawn; they stay in the row for assistive technology.
     const details = [
       ...(item.kind === "timed" ? [t(temporalLabels[item.temporalState])] : []),
@@ -171,18 +158,16 @@ export function TodayAgenda(): React.JSX.Element {
         className={cn(
           // `relative` keeps the visually hidden details inside the row, so rows scrolled out
           // of the list do not extend the page.
-          "relative rounded-md border-l-4 px-3 py-2",
-          // Member identity wins; only an all-day event nobody owns takes the all-day surface.
-          item.kind === "all-day" && !accent
-            ? "bg-event-all-day border-l-event-all-day-border"
-            : "member-event-surface",
-          accent ? accentTokens[accent] : item.kind === "timed" && "border-l-transparent",
+          "member-event-surface relative rounded-md py-2 pr-4 pl-3 [--member-event-bar-width:6px]",
           item.temporalState === "past" && "text-muted-foreground",
           (item.temporalState === "in-progress" || item.temporalState === "next") &&
             "font-semibold ring-1 ring-foreground"
         )}
         // eslint-disable-next-line ui-policy/debt -- Assigned-member identity is passed through CSS custom properties into the token-based event surface.
-        style={memberEventStyle(item.activeAssignees.map((member) => member.colorKey))}
+        style={memberEventStyle(
+          item.activeAssignees.map((member) => member.colorKey),
+          { stripe: 28 }
+        )}
       >
         <div className="flex min-w-0 gap-3">
           {item.kind === "timed" && (
