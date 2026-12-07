@@ -33,9 +33,7 @@ test("household shell: all family routes, removed briefing, history and locked a
   for (const destination of [
     {
       href: "/chores",
-      target: page.getByRole("heading", {
-        name: /^(Daily Chores Board|Tablero de Tareas Diarias)$/,
-      }),
+      target: page.getByRole("heading", { level: 1, name: /^(Tasks|Tareas)\b/ }),
     },
     { href: "/meals", target: page.getByTestId("meals-board") },
     { href: "/", target: page.getByTestId("home-surface") },

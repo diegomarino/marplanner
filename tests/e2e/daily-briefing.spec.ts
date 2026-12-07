@@ -918,16 +918,8 @@ test(": morning chores done through the real UI auto-prints the daily briefing; 
       const column = page.getByTestId(`chores-board-column-${member.id}`);
       await expect(column).toBeVisible();
       const activePeriod = column.getByTestId("today-chores-active-period");
-      for (
-        let remainingEarlierPeriods = 3;
-        remainingEarlierPeriods > 0;
-        remainingEarlierPeriods--
-      ) {
-        const currentPeriod = await activePeriod.getAttribute("data-period-id");
-        if (currentPeriod === "morning") break;
-        await column.getByRole("button", { name: m["todayChores.previousPeriod"] }).click();
-        await expect(activePeriod).not.toHaveAttribute("data-period-id", currentPeriod ?? "");
-      }
+      const morning = column.locator('[data-testid^="chores-period-"][data-testid$="-morning"]');
+      if ((await morning.getAttribute("aria-expanded")) !== "true") await morning.click();
       await expect(activePeriod).toHaveAttribute("data-period-id", "morning");
     }
   };
@@ -981,7 +973,9 @@ test(": morning chores done through the real UI auto-prints the daily briefing; 
   // 3) Load the real kiosk `/chores` board — a fresh navigation, so the members seeded above
   // (created before this navigation) render immediately, no reload needed.
   await page.goto("/chores");
-  await expect(page.getByRole("heading", { name: m["chores.board.title"] })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: new RegExp(`^${m["shell.nav.tasks"]}`) })
+  ).toBeVisible();
   await expect(page.getByText(m["chores.board.loading"])).toHaveCount(0, { timeout: 15_000 });
   await expect(page.getByTestId(`chores-board-column-${boundMember.id}`)).toBeVisible({
     timeout: 10_000,
@@ -1097,7 +1091,9 @@ test(": morning chores done through the real UI auto-prints the daily briefing; 
   // printer session mounted.
   await leaveAdmin(page);
   await page.getByRole("link", { name: m["shell.nav.tasks"], exact: true }).click();
-  await expect(page.getByRole("heading", { name: m["chores.board.title"] })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: new RegExp(`^${m["shell.nav.tasks"]}`) })
+  ).toBeVisible();
 
   // The board opens each member on the household's current day period. The trigger fixtures
   // intentionally belong to `morning`, so navigate each run-local column there explicitly

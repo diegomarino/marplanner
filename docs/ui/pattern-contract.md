@@ -79,7 +79,21 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   `forceMount` and hides the inactive ones. **[enforced: `ui-policy/tabs` rejects
   `role="tablist"`, `role="tab"` and `role="tabpanel"` outside `components/ui/tabs.tsx`]**
 
-## 4. Page template
+## 4. Family views
+
+### Chore columns
+
+- **M-2** Day-period rows in a chore column never have a fill, open or closed; only chores (the
+  things you tap to complete) have one. The open period shows a down chevron and its title and
+  count in the member's 600 shade, bold (at least 4.5:1 on the card for every member colour).
+- **M-3** A chore keeps its card: a large emoji tile on top (48px) and, below, a band in the
+  member's tint with the name and the completion circle; a completed chore shows the emoji struck
+  through. Children who cannot read find their chores by the emoji, so its size is not reduced.
+- **M-4** The column header is filled with the member's colour (500) and white text. When the open
+  period's chores do not fit, pills above and below the list (never over a chore) say how many are
+  out of view and scroll towards them.
+
+## 5. Page template
 
 - **T-1** Every admin page starts with `PageHeader`, through the `AdminPage` frame: the title as
   the page's only `<h1>`, in one size, an optional one-line fact, and at most one primary action
@@ -90,7 +104,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
 - **T-3** Page content uses one horizontal inset: the admin shell sets it, and `AdminPage` adds
   none of its own.
 
-## 5. Controls
+## 6. Controls
 
 - **K-2 On/off.** Turning one item on or off (a calendar feed, a highlight rule, a reminder, a meal
   plan, a time announcement, a plugin, a member's daily briefing) uses `OnOffSwitch`: the shadcn
@@ -104,7 +118,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   the browser's language, stays hidden. A value with a few named options (a thermal paper width:
   58 mm or 80 mm) is a `ChoicePills` group, not a number field.
 
-## 6. Actions
+## 7. Actions
 
 - **A-1 Create.** The action that creates an item is named "Add …" ("Añadir …") with a plus icon:
   Add member, Add routine, Add chore, Add event, Add recipe, Add rule, Add source, Add device,
@@ -116,7 +130,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   outside does not dismiss it), and its confirm button is the only red element. Revoking an
   access key and deleting a network device follow the same rule.
 
-## 7. Saving
+## 8. Saving
 
 - **S-1** One save per page or dialog. A page edited in place (Settings, Printer settings, the
   Daily briefing schedule) writes every change through one `SaveBar`; a setting that saves the
@@ -131,7 +145,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   the tab closing anyway) its changes are kept as a draft in this browser for a day and offered
   when the page opens again.
 
-## 8. Dates and times
+## 9. Dates and times
 
 - **F-1** Dates and times become text only through `src/client/lib/dates.ts`, and calculations on
   household time (today's business date, the time of day, a usable time zone) live in
@@ -146,7 +160,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   `new Date(…).toLocaleString` and `toISOString().slice` outside those two files]**
 - **F-2** Times use the sans family with tabular figures. Monospace is not used for dates.
 
-## 9. Type
+## 10. Type
 
 - **Y-1** Every screen uses one sans family, Inter, self-hosted from `@fontsource/inter` so each
   device renders the same face without a network request. Serif and display faces are not used.
@@ -155,7 +169,7 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   server renderer bundles. **[enforced: `ui-policy/typeface` rejects `font-serif` and
   `font-display` in `src/client`]**
 
-## 10. Changing this contract
+## 11. Changing this contract
 
 - A new interaction pattern, or an exception to a rule, is added here first, with its reason, in
   the same pull request that introduces it.

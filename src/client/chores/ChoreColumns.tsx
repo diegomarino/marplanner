@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Check, ChevronDown, ChevronUp, Flame, Loader2 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, Flame, Loader2 } from "lucide-react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { StatusToggle } from "@/components/StatusToggle";
@@ -14,6 +14,7 @@ import {
 import { preloadCelebrationSound } from "@/chores/celebration-sound";
 import { useHouseholdSettings } from "@/lib/householdSettings";
 import { useTranslation } from "@/i18n";
+import { interpolate } from "@/i18n/interpolate";
 import type { MessageKey } from "@/i18n/messages";
 import { authFetch } from "@/lib/credential";
 import { cn } from "@/lib/utils";
@@ -44,7 +45,10 @@ type MemberColorProfile = {
 };
 type MemberScale = {
   column: string;
+  /** The column header: the member's colour (500) with the light avatar text. */
   badge: string;
+  /** The open period's title: one step darker (600), readable on the card for every colour. */
+  title: string;
   period: string;
   card: string;
   completeCard: string;
@@ -55,6 +59,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   blue: {
     column: "bg-member-blue-100 border-member-blue-200",
     badge: "bg-member-blue-500 text-member-avatar-foreground",
+    title: "text-member-blue-600",
     period: "bg-member-blue-200 border-member-blue-300",
     card: "border-member-blue-200 bg-member-blue-100",
     completeCard: "border-member-blue-500 bg-member-blue-300 text-member-blue-foreground",
@@ -63,6 +68,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   sky: {
     column: "bg-member-sky-100 border-member-sky-200",
     badge: "bg-member-sky-500 text-member-avatar-foreground",
+    title: "text-member-sky-600",
     period: "bg-member-sky-200 border-member-sky-300",
     card: "border-member-sky-200 bg-member-sky-100",
     completeCard: "border-member-sky-500 bg-member-sky-300 text-member-sky-foreground",
@@ -71,6 +77,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   teal: {
     column: "bg-member-teal-100 border-member-teal-200",
     badge: "bg-member-teal-500 text-member-avatar-foreground",
+    title: "text-member-teal-600",
     period: "bg-member-teal-200 border-member-teal-300",
     card: "border-member-teal-200 bg-member-teal-100",
     completeCard: "border-member-teal-500 bg-member-teal-300 text-member-teal-foreground",
@@ -79,6 +86,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   green: {
     column: "bg-member-green-100 border-member-green-200",
     badge: "bg-member-green-500 text-member-avatar-foreground",
+    title: "text-member-green-600",
     period: "bg-member-green-200 border-member-green-300",
     card: "border-member-green-200 bg-member-green-100",
     completeCard: "border-member-green-500 bg-member-green-300 text-member-green-foreground",
@@ -87,6 +95,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   lime: {
     column: "bg-member-lime-100 border-member-lime-200",
     badge: "bg-member-lime-500 text-member-avatar-foreground",
+    title: "text-member-lime-600",
     period: "bg-member-lime-200 border-member-lime-300",
     card: "border-member-lime-200 bg-member-lime-100",
     completeCard: "border-member-lime-500 bg-member-lime-300 text-member-lime-foreground",
@@ -95,6 +104,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   amber: {
     column: "bg-member-amber-100 border-member-amber-200",
     badge: "bg-member-amber-500 text-member-avatar-foreground",
+    title: "text-member-amber-600",
     period: "bg-member-amber-200 border-member-amber-300",
     card: "border-member-amber-200 bg-member-amber-100",
     completeCard: "border-member-amber-500 bg-member-amber-300 text-member-amber-foreground",
@@ -103,6 +113,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   orange: {
     column: "bg-member-orange-100 border-member-orange-200",
     badge: "bg-member-orange-500 text-member-avatar-foreground",
+    title: "text-member-orange-600",
     period: "bg-member-orange-200 border-member-orange-300",
     card: "border-member-orange-200 bg-member-orange-100",
     completeCard: "border-member-orange-500 bg-member-orange-300 text-member-orange-foreground",
@@ -111,6 +122,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   red: {
     column: "bg-member-red-100 border-member-red-200",
     badge: "bg-member-red-500 text-member-avatar-foreground",
+    title: "text-member-red-600",
     period: "bg-member-red-200 border-member-red-300",
     card: "border-member-red-200 bg-member-red-100",
     completeCard: "border-member-red-500 bg-member-red-300 text-member-red-foreground",
@@ -119,6 +131,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   pink: {
     column: "bg-member-pink-100 border-member-pink-200",
     badge: "bg-member-pink-500 text-member-avatar-foreground",
+    title: "text-member-pink-600",
     period: "bg-member-pink-200 border-member-pink-300",
     card: "border-member-pink-200 bg-member-pink-100",
     completeCard: "border-member-pink-500 bg-member-pink-300 text-member-pink-foreground",
@@ -127,6 +140,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
   violet: {
     column: "bg-member-violet-100 border-member-violet-200",
     badge: "bg-member-violet-500 text-member-avatar-foreground",
+    title: "text-member-violet-600",
     period: "bg-member-violet-200 border-member-violet-300",
     card: "border-member-violet-200 bg-member-violet-100",
     completeCard: "border-member-violet-500 bg-member-violet-300 text-member-violet-foreground",
@@ -137,6 +151,7 @@ const MEMBER_SCALES: Record<MemberColorKey, MemberScale> = {
 const NEUTRAL_SCALE: MemberScale = {
   column: "bg-muted border-border",
   badge: "bg-muted text-foreground",
+  title: "text-foreground",
   period: "bg-muted border-border",
   card: "border-border bg-card",
   completeCard: "border-foreground bg-muted text-foreground",
@@ -169,7 +184,9 @@ export function ChoreColumns({ date, layout }: ChoreColumnsProps): React.JSX.Ele
   const chores = useTodayChores(date);
   const [periods, setPeriods] = useState<DayPeriodDTO[] | null>(null);
   const [memberProfiles, setMemberProfiles] = useState<Map<string, MemberColorProfile>>(new Map());
-  const [activePeriodByMember, setActivePeriodByMember] = useState<Record<string, PeriodId>>({});
+  const [activePeriodByMember, setActivePeriodByMember] = useState<Record<string, PeriodId | null>>(
+    {}
+  );
   const { celebrationSound } = useHouseholdSettings();
   const celebration = chores.celebration;
   const celebrationProfile = celebration ? memberProfiles.get(celebration.memberId) : undefined;
@@ -234,10 +251,11 @@ export function ChoreColumns({ date, layout }: ChoreColumnsProps): React.JSX.Ele
     });
   }, [chores.columns, chores.timezone, periods]);
 
+  // One period open per column; tapping the open one closes it.
   const selectPeriod = useCallback((memberId: string, periodId: PeriodId) => {
     setActivePeriodByMember((current) => ({
       ...current,
-      [memberId]: periodId,
+      [memberId]: current[memberId] === periodId ? null : periodId,
     }));
   }, []);
 
@@ -267,7 +285,11 @@ export function ChoreColumns({ date, layout }: ChoreColumnsProps): React.JSX.Ele
               key={column.memberId}
               column={column}
               scale={memberScale(memberProfiles.get(column.memberId))}
-              activePeriod={activePeriodByMember[column.memberId] ?? column.dayPeriods[0]?.id}
+              activePeriod={
+                column.memberId in activePeriodByMember
+                  ? activePeriodByMember[column.memberId]
+                  : column.dayPeriods[0]?.id
+              }
               pending={chores.pending}
               t={t}
               onSelectPeriod={selectPeriod}
@@ -325,6 +347,51 @@ export function ChoreColumns({ date, layout }: ChoreColumnsProps): React.JSX.Ele
   );
 }
 
+/** How many chores of the open period lie above and below the visible part of its list, so the
+ * column can say "3 more below" and scroll there (pattern contract M-4). */
+function useHiddenChores(deps: readonly unknown[]) {
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const [hidden, setHidden] = useState({ above: 0, below: 0 });
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) {
+      setHidden({ above: 0, below: 0 });
+      return;
+    }
+    const measure = () => {
+      const box = list.getBoundingClientRect();
+      let above = 0;
+      let below = 0;
+      for (const item of list.querySelectorAll<HTMLElement>("[data-chore-item]")) {
+        const rect = item.getBoundingClientRect();
+        if (rect.top < box.top - 1) above += 1;
+        else if (rect.bottom > box.bottom + 1) below += 1;
+      }
+      setHidden((current) =>
+        current.above === above && current.below === below ? current : { above, below }
+      );
+    };
+    measure();
+    list.addEventListener("scroll", measure, { passive: true });
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    resize?.observe(list);
+    return () => {
+      list.removeEventListener("scroll", measure);
+      resize?.disconnect();
+    };
+    // Re-measured when the open period or its chores change (the caller's deps).
+  }, deps);
+
+  const scroll = (direction: 1 | -1) =>
+    listRef.current?.scrollBy({
+      top: direction * listRef.current.clientHeight * 0.8,
+      behavior: "smooth",
+    });
+
+  return { listRef, hidden, scroll };
+}
+
 function ChoreColumn({
   column,
   scale,
@@ -337,20 +404,16 @@ function ChoreColumn({
 }: {
   column: BoardColumn;
   scale: ResolvedMemberScale;
-  activePeriod: PeriodId | undefined;
+  activePeriod: PeriodId | null | undefined;
   pending: ReadonlySet<string>;
   t: (key: MessageKey) => string;
   onSelectPeriod: (memberId: string, periodId: PeriodId) => void;
   onToggleChore: (chore: BoardChore, memberId: string) => void;
   layout: "fit" | "scroll";
 }): React.JSX.Element {
-  const activeIndex = Math.max(
-    0,
-    column.dayPeriods.findIndex((period) => period.id === activePeriod)
-  );
-  const period = column.dayPeriods[activeIndex];
-  const canGoUp = activeIndex > 0;
-  const canGoDown = activeIndex < column.dayPeriods.length - 1;
+  const openPeriod = column.dayPeriods.find((period) => period.id === activePeriod) ?? null;
+  const { listRef, hidden, scroll } = useHiddenChores([openPeriod?.id, openPeriod?.chores.length]);
+  const listId = `chores-${layout}-${column.memberId}`;
 
   return (
     <div
@@ -360,184 +423,260 @@ function ChoreColumn({
         // 13-inch kiosk fits four children without scrolling sideways; "scroll" (Tasks board)
         // keeps the roomier 220px column.
         layout === "fit" ? "min-w-44 basis-0" : "min-w-[220px] basis-[220px]",
-        "h-full flex-1 overflow-y-auto rounded-2xl border p-3 shadow-sm [background:linear-gradient(180deg,color-mix(in_oklch,var(--member-color)_16%,var(--member-mix-ground)),color-mix(in_oklch,var(--member-color)_8%,var(--member-mix-ground)))] [border-color:color-mix(in_oklch,var(--member-color)_28%,var(--member-mix-ground))]"
+        "bg-card flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border shadow-sm"
       )}
       // eslint-disable-next-line ui-policy/debt -- The configured member identity is passed through one CSS custom property into the token layer.
       style={{ "--member-color": scale.colorVar } as CSSProperties}
     >
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      {/* The child's colour fills the header, with their name, streak and today's progress. */}
+      <header
+        className={cn(
+          "flex shrink-0 flex-wrap items-center gap-2 px-3 py-2 tabular-nums",
+          scale.badge
+        )}
+      >
         <span
           data-testid="today-chores-member-badge"
-          className={cn(
-            "min-w-0 truncate rounded-full px-3 py-1 text-lg font-semibold",
-            scale.badge
-          )}
+          className="min-w-0 flex-1 truncate text-lg font-semibold"
         >
           {column.displayName}
         </span>
-        <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2 text-sm font-semibold tabular-nums">
+        <span className="flex items-center gap-3 text-sm font-semibold">
           {column.streak !== null && (
-            <span className="inline-flex items-center gap-1 rounded-full border px-2 py-1 [background:color-mix(in_oklch,var(--member-color)_12%,var(--member-mix-ground))] [border-color:color-mix(in_oklch,var(--member-color)_34%,var(--member-mix-ground))]">
-              <Flame aria-hidden="true" className="size-4 fill-current text-selected" />
+            <span className="inline-flex items-center gap-1">
+              <Flame aria-hidden="true" className="size-4 fill-current" />
               <span className="sr-only">{t("chores.board.streakLabel")}</span> {column.streak}
             </span>
           )}
           {column.todayProgress !== null && (
-            <span className="relative inline-flex min-w-16 items-center justify-center gap-1 overflow-hidden rounded-full border px-2 py-1 [background:color-mix(in_oklch,var(--member-color)_12%,var(--member-mix-ground))] [border-color:color-mix(in_oklch,var(--member-color)_34%,var(--member-mix-ground))]">
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-[var(--today-chores-progress)] rounded-full [background:color-mix(in_oklch,var(--member-color)_50%,var(--member-mix-ground))]"
-                // eslint-disable-next-line ui-policy/debt -- Dynamic progress is passed through a CSS custom property into the token layer.
-                style={
-                  {
-                    "--today-chores-progress": `${Math.min(
-                      100,
-                      column.todayProgress.total > 0
-                        ? (column.todayProgress.completed / column.todayProgress.total) * 100
-                        : 0
-                    )}%`,
-                  } as CSSProperties
-                }
-              />
-              <Check aria-hidden="true" className="relative size-4" />
-              <span className="relative">
-                <span className="sr-only">{t("chores.board.progressLabel")}</span>{" "}
-                {column.todayProgress.completed}/{column.todayProgress.total}
-              </span>
+            <span className="inline-flex items-center gap-1">
+              <Check aria-hidden="true" className="size-4" strokeWidth={3} />
+              <span className="sr-only">{t("chores.board.progressLabel")}</span>{" "}
+              {column.todayProgress.completed}/{column.todayProgress.total}
             </span>
           )}
-        </div>
-      </div>
-      {period && (
-        <div className="mt-3 flex flex-col gap-2">
-          {canGoUp && (
-            <Button
-              type="button"
-              variant="outline"
-              aria-label={t("todayChores.previousPeriod")}
-              className="w-full"
-              onClick={() => onSelectPeriod(column.memberId, column.dayPeriods[activeIndex - 1].id)}
+        </span>
+      </header>
+
+      <div className="flex min-h-0 flex-1 flex-col p-2">
+        {column.dayPeriods.map((period) => {
+          const open = period.id === openPeriod?.id;
+          const done = period.chores.filter((chore) => chore.completed).length;
+          const complete = period.chores.length > 0 && done === period.chores.length;
+          const Chevron = open ? ChevronDown : ChevronRight;
+          return (
+            <section
+              key={period.id}
+              className={cn("flex flex-col", open && "min-h-0 flex-1")}
+              data-testid={open ? "today-chores-active-period" : undefined}
+              data-period-id={period.id}
             >
-              <ChevronUp aria-hidden="true" />
-            </Button>
-          )}
-          <section
-            data-testid="today-chores-active-period"
-            data-period-id={period.id}
-            className="rounded-xl border p-2 [background:color-mix(in_oklch,var(--member-color)_10%,var(--member-mix-ground))] [border-color:color-mix(in_oklch,var(--member-color)_25%,var(--member-mix-ground))]"
-          >
-            <header className="mb-2 flex flex-wrap items-center gap-2">
-              <h3 className="font-semibold">{t(DAY_PERIOD_LABEL_KEYS[period.id])}</h3>
-              <span className="rounded-full px-2 py-0.5 text-sm [background:color-mix(in_oklch,var(--member-color)_18%,var(--member-mix-ground))]">
-                {period.chores.filter((chore) => chore.completed).length}/{period.chores.length}
-              </span>
-            </header>
-            <ul className="m-0 flex list-none flex-col gap-2 p-0">
-              {period.chores.length === 0 ? (
-                <li className="text-muted-foreground">{t("todayChores.empty")}</li>
-              ) : (
-                period.chores.map((chore) => (
-                  <li key={chore.id}>
-                    <StatusToggle
-                      data-testid={
-                        layout === "fit"
-                          ? `today-chore-toggle-${column.memberId}-${chore.id}`
-                          : `chore-toggle-${chore.id}`
-                      }
-                      pressed={chore.completed}
-                      label={
-                        <span className="flex w-full flex-1 flex-col self-stretch">
-                          <span
-                            className={cn(
-                              "flex flex-1 items-center justify-center px-4 py-3",
-                              chore.completed
-                                ? "[background:color-mix(in_oklch,var(--member-color)_30%,var(--member-mix-ground))]"
-                                : "[background:color-mix(in_oklch,var(--member-color)_14%,var(--member-mix-ground))]"
-                            )}
-                          >
-                            <span
-                              aria-hidden="true"
-                              data-testid={`today-chore-icon-${column.memberId}-${chore.id}`}
-                              data-emoji={chore.icon ?? "📋"}
-                              className={cn(
-                                "relative flex size-12 items-center justify-center text-5xl leading-none",
-                                chore.completed && "line-through opacity-55"
-                              )}
-                            >
-                              <NotoEmoji
-                                emoji={chore.icon ?? "📋"}
-                                size={48}
-                                className="block size-12"
-                              />
-                              {chore.completed && (
-                                <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-foreground" />
-                              )}
-                            </span>
-                          </span>
-                          <span
-                            className={cn(
-                              "flex min-h-12 items-center gap-3 px-4 py-2",
-                              chore.completed
-                                ? "[background:color-mix(in_oklch,var(--member-color)_50%,var(--member-mix-ground))]"
-                                : "[background:color-mix(in_oklch,var(--member-color)_26%,var(--member-mix-ground))]"
-                            )}
-                          >
-                            <span
-                              data-testid={`today-chore-name-${column.memberId}-${chore.id}`}
-                              className={cn(
-                                "flex-1 text-left text-lg leading-tight font-semibold",
-                                chore.completed && "text-muted-foreground line-through"
-                              )}
-                            >
-                              {chore.name}
-                            </span>
-                            <span
-                              aria-hidden="true"
-                              className={cn(
-                                "flex size-7 shrink-0 items-center justify-center rounded-full border-2",
-                                chore.completed
-                                  ? "text-primary-foreground [background:color-mix(in_oklch,var(--member-color)_58%,var(--member-mix-ground))] [border-color:color-mix(in_oklch,var(--member-color)_66%,var(--member-mix-ground))]"
-                                  : "[background:color-mix(in_oklch,var(--member-color)_10%,var(--member-mix-ground))] [border-color:color-mix(in_oklch,var(--member-color)_34%,var(--member-mix-ground))]"
-                              )}
-                            >
-                              {pending.has(chore.id) ? (
-                                <Loader2 className="size-4 animate-spin text-muted-foreground" />
-                              ) : (
-                                chore.completed && <Check className="size-4" strokeWidth={3} />
-                              )}
-                            </span>
-                          </span>
-                        </span>
-                      }
-                      accessibleName={chore.name}
-                      busy={pending.has(chore.id)}
-                      onPress={() => onToggleChore(chore, column.memberId)}
-                      wrap
-                      className={cn(
-                        "min-h-[120px] w-full items-stretch overflow-hidden rounded-2xl border p-0",
-                        chore.completed
-                          ? "[border-color:color-mix(in_oklch,var(--member-color)_48%,var(--member-mix-ground))]"
-                          : "[border-color:color-mix(in_oklch,var(--member-color)_26%,var(--member-mix-ground))]"
+              {/* A period header is never filled, open or closed: only chores are (M-2). */}
+              <h3 className="m-0">
+                <Button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={open ? listId : undefined}
+                  data-testid={`chores-period-${column.memberId}-${period.id}`}
+                  onClick={() => onSelectPeriod(column.memberId, period.id)}
+                  variant="ghost"
+                  className={cn(
+                    "w-full justify-start gap-2 rounded-xl px-2 text-left",
+                    open ? cn("font-bold", scale.title) : "font-medium text-foreground"
+                  )}
+                >
+                  <Chevron aria-hidden="true" className="size-4 shrink-0" strokeWidth={2.5} />
+                  <span className="min-w-0 flex-1 truncate">
+                    {t(DAY_PERIOD_LABEL_KEYS[period.id])}
+                  </span>
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1 text-sm tabular-nums",
+                      !open && "text-muted-foreground"
+                    )}
+                  >
+                    {done}/{period.chores.length}
+                    {complete && <Check aria-hidden="true" className="size-3.5" />}
+                  </span>
+                </Button>
+              </h3>
+              {open && (
+                <>
+                  {/* The hints sit outside the list, so they never cover a chore. */}
+                  {hidden.above > 0 && (
+                    <div className="flex shrink-0 justify-center pb-1">
+                      <MorePill
+                        Icon={ArrowUp}
+                        label={interpolate(t("todayChores.moreAbove"), {
+                          count: String(hidden.above),
+                        })}
+                        onClick={() => scroll(-1)}
+                      />
+                    </div>
+                  )}
+                  <div
+                    ref={listRef}
+                    id={listId}
+                    data-testid={`chores-list-${column.memberId}`}
+                    className="min-h-0 flex-1 overflow-y-auto"
+                  >
+                    <ul className="m-0 flex list-none flex-col gap-2 p-0 pb-1">
+                      {period.chores.length === 0 ? (
+                        <li className="text-muted-foreground px-2 py-1">
+                          {t("todayChores.empty")}
+                        </li>
+                      ) : (
+                        period.chores.map((chore) => (
+                          <li key={chore.id} data-chore-item="">
+                            <ChoreCard
+                              chore={chore}
+                              memberId={column.memberId}
+                              pending={pending.has(chore.id)}
+                              layout={layout}
+                              onToggle={() => onToggleChore(chore, column.memberId)}
+                            />
+                          </li>
+                        ))
                       )}
-                    />
-                  </li>
-                ))
+                    </ul>
+                  </div>
+                  {hidden.below > 0 && (
+                    <div className="flex shrink-0 justify-center pt-1">
+                      <MorePill
+                        Icon={ArrowDown}
+                        label={interpolate(t("todayChores.moreBelow"), {
+                          count: String(hidden.below),
+                        })}
+                        onClick={() => scroll(1)}
+                      />
+                    </div>
+                  )}
+                </>
               )}
-            </ul>
-          </section>
-          {canGoDown && (
-            <Button
-              type="button"
-              variant="outline"
-              aria-label={t("todayChores.nextPeriod")}
-              className="w-full"
-              onClick={() => onSelectPeriod(column.memberId, column.dayPeriods[activeIndex + 1].id)}
-            >
-              <ChevronDown aria-hidden="true" />
-            </Button>
-          )}
-        </div>
-      )}
+            </section>
+          );
+        })}
+      </div>
     </div>
+  );
+}
+
+/** "↓ 3 more below": says how many chores are out of view and scrolls one screen towards them.
+ * Scrolling with a finger does the same; tapping a chore while the list moves never toggles it. */
+function MorePill({
+  Icon,
+  label,
+  onClick,
+}: {
+  Icon: typeof ArrowDown;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      onClick={onClick}
+      className="bg-card gap-1.5 rounded-full px-3 shadow-sm"
+    >
+      <Icon aria-hidden="true" strokeWidth={2.5} />
+      {label}
+    </Button>
+  );
+}
+
+/** A chore: a large emoji tile on top and, below, a band in the member's tint with the name and
+ * the completion circle; a completed chore shows the emoji struck through (pattern contract M-3).
+ * Children who cannot read find their chores by the emoji, so its size is never reduced. */
+function ChoreCard({
+  chore,
+  memberId,
+  pending,
+  layout,
+  onToggle,
+}: {
+  chore: BoardChore;
+  memberId: string;
+  pending: boolean;
+  layout: "fit" | "scroll";
+  onToggle: () => void;
+}) {
+  return (
+    <StatusToggle
+      data-testid={
+        layout === "fit" ? `today-chore-toggle-${memberId}-${chore.id}` : `chore-toggle-${chore.id}`
+      }
+      pressed={chore.completed}
+      label={
+        <span className="flex w-full flex-1 flex-col self-stretch">
+          <span
+            className={cn(
+              "flex flex-1 items-center justify-center px-4 py-3",
+              chore.completed
+                ? "[background:color-mix(in_oklch,var(--member-color)_30%,var(--member-mix-ground))]"
+                : "[background:color-mix(in_oklch,var(--member-color)_14%,var(--member-mix-ground))]"
+            )}
+          >
+            <span
+              aria-hidden="true"
+              data-testid={`today-chore-icon-${memberId}-${chore.id}`}
+              data-emoji={chore.icon ?? "📋"}
+              className={cn(
+                "relative flex size-12 items-center justify-center text-5xl leading-none",
+                chore.completed && "line-through opacity-55"
+              )}
+            >
+              <NotoEmoji emoji={chore.icon ?? "📋"} size={48} className="block size-12" />
+              {chore.completed && (
+                <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-foreground" />
+              )}
+            </span>
+          </span>
+          <span
+            className={cn(
+              "flex min-h-12 items-center gap-3 px-4 py-2",
+              chore.completed
+                ? "[background:color-mix(in_oklch,var(--member-color)_50%,var(--member-mix-ground))]"
+                : "[background:color-mix(in_oklch,var(--member-color)_26%,var(--member-mix-ground))]"
+            )}
+          >
+            <span
+              data-testid={`today-chore-name-${memberId}-${chore.id}`}
+              className={cn(
+                "flex-1 text-left text-lg leading-tight font-semibold",
+                chore.completed && "text-muted-foreground line-through"
+              )}
+            >
+              {chore.name}
+            </span>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "flex size-7 shrink-0 items-center justify-center rounded-full border-2",
+                chore.completed
+                  ? "text-primary-foreground [background:color-mix(in_oklch,var(--member-color)_58%,var(--member-mix-ground))] [border-color:color-mix(in_oklch,var(--member-color)_66%,var(--member-mix-ground))]"
+                  : "[background:color-mix(in_oklch,var(--member-color)_10%,var(--member-mix-ground))] [border-color:color-mix(in_oklch,var(--member-color)_34%,var(--member-mix-ground))]"
+              )}
+            >
+              {pending ? (
+                <Loader2 className="size-4 animate-spin text-muted-foreground" />
+              ) : (
+                chore.completed && <Check className="size-4" strokeWidth={3} />
+              )}
+            </span>
+          </span>
+        </span>
+      }
+      accessibleName={chore.name}
+      busy={pending}
+      onPress={onToggle}
+      wrap
+      className={cn(
+        "min-h-[120px] w-full items-stretch overflow-hidden rounded-2xl border p-0",
+        chore.completed
+          ? "[border-color:color-mix(in_oklch,var(--member-color)_48%,var(--member-mix-ground))]"
+          : "[border-color:color-mix(in_oklch,var(--member-color)_26%,var(--member-mix-ground))]"
+      )}
+    />
   );
 }

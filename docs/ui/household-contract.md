@@ -40,8 +40,15 @@ At a representative 800px-high tablet viewport the first screen makes agenda, pe
 meal strip simultaneously identifiable. Each region has its own loading, empty, retry, and failure
 boundary.
 
-Chore columns contain all configured periods. Only one period per child is expanded; changing it
-does not mutate another column. Complete is one action. Uncomplete opens the established confirmation
+Chore columns, on the dashboard and on `/chores`, open with a header in the child's colour (name,
+streak and today's progress) and list every configured period as a named row with its count. Only
+one period per child is open, the current one at first; tapping another row opens it, tapping the
+open row closes it, and neither changes another column. The open row's title is in the child's 600
+shade; no period row has a fill. The chore cards inside are unchanged: a large emoji on top, the
+name and completion circle in the child's tint below. When the open period's list does not fit,
+"↓ N more below" and "↑ N more above" say how many chores are out of view and scroll one screen
+towards them; scrolling with a finger works too. `/chores` is titled "Tasks · <day>" with the day
+stepper on the right. Complete is one action. Uncomplete opens the established confirmation
 dialog. The meals widget has no title: the whole widget is one link to `/meals` (accessible name "Today's meals — open Meals", visible focus ring, no nested interactive elements).
 
 The agenda header is the household date (display font, bold) with a right-aligned "View all ›" link to `/calendar`; the section is a region named "Today's agenda". Agenda all-day items precede timed items. Text/icon/weight identify temporal states without colour.

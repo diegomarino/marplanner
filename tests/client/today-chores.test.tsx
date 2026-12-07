@@ -112,7 +112,7 @@ describe("TodayChores behavior", () => {
 
     const ari = screen.getByTestId("today-chores-column-ari");
     const bea = screen.getByTestId("today-chores-column-bea");
-    fireEvent.click(within(ari).getByRole("button", { name: "Show next period" }));
+    fireEvent.click(within(ari).getByTestId("chores-period-ari-evening"));
     expect(within(ari).getByTestId("today-chores-active-period")).toHaveAttribute(
       "data-period-id",
       "evening"
@@ -135,7 +135,7 @@ describe("TodayChores behavior", () => {
     );
   });
 
-  it("shows one current period with previous and next jump controls", async () => {
+  it("names every period as a row and opens only the current one, one at a time", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-22T13:00:00Z"));
     renderToday([column("ari", "Ari")]);
@@ -144,16 +144,22 @@ describe("TodayChores behavior", () => {
       await Promise.resolve();
     });
     const child = screen.getByTestId("today-chores-column-ari");
-    expect(child).toHaveTextContent("Afternoon");
-    expect(child).not.toHaveTextContent("Morning");
-    expect(child).not.toHaveTextContent("Evening");
+    const row = (id: string) => within(child).getByTestId(`chores-period-ari-${id}`);
+    for (const label of ["Morning", "Afternoon", "Evening", "Night"]) {
+      expect(child).toHaveTextContent(label);
+    }
+    expect(row("afternoon")).toHaveAttribute("aria-expanded", "true");
+    expect(row("morning")).toHaveAttribute("aria-expanded", "false");
 
-    fireEvent.click(within(child).getByRole("button", { name: "Show next period" }));
-    expect(child).toHaveTextContent("Evening");
-    fireEvent.click(within(child).getByRole("button", { name: "Show next period" }));
-    expect(child).toHaveTextContent("Night");
-    expect(within(child).queryByRole("button", { name: "Show next period" })).toBeNull();
+    fireEvent.click(row("evening"));
+    expect(row("evening")).toHaveAttribute("aria-expanded", "true");
+    expect(row("afternoon")).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(row("night"));
     expect(screen.getByText("No chores in this period.")).toBeInTheDocument();
+
+    // Tapping the open period closes it, so no list is shown.
+    fireEvent.click(row("night"));
+    expect(within(child).queryByTestId("today-chores-active-period")).toBeNull();
   });
 
   it("shows the local board error while the independent day-period request still succeeds", async () => {
@@ -197,10 +203,11 @@ describe("TodayChores behavior", () => {
     });
 
     const child = screen.getByTestId("today-chores-column-ari");
-    expect(child).toHaveTextContent("Morning");
-    fireEvent.click(within(child).getByRole("button", { name: "Show next period" }));
-    fireEvent.click(within(child).getByRole("button", { name: "Show next period" }));
-    fireEvent.click(within(child).getByRole("button", { name: "Show next period" }));
+    expect(within(child).getByTestId("today-chores-active-period")).toHaveAttribute(
+      "data-period-id",
+      "morning"
+    );
+    fireEvent.click(within(child).getByTestId("chores-period-ari-night"));
     expect(screen.getByText("No chores in this period.")).toBeInTheDocument();
     expect(fetch.mock.calls.some(([input]) => String(input).includes("/api/chores/board"))).toBe(
       true
@@ -230,7 +237,7 @@ describe("TodayChores behavior", () => {
     const ari = screen.getByTestId("today-chores-column-ari");
     const bea = screen.getByTestId("today-chores-column-bea");
 
-    fireEvent.click(within(ari).getByRole("button", { name: "Show previous period" }));
+    fireEvent.click(within(ari).getByTestId("chores-period-ari-morning"));
     expect(within(ari).getByTestId("today-chores-active-period")).toHaveAttribute(
       "data-period-id",
       "morning"
@@ -452,11 +459,16 @@ describe("TodayChores", () => {
     // The region keeps its accessible name without a visible title.
     expect(screen.queryByRole("heading", { name: "Today's chores" })).not.toBeInTheDocument();
     expect(child.style.getPropertyValue("--member-color")).toBe("var(--color-member-pink-500)");
-    expect(within(child).getByTestId("today-chores-member-badge")).toHaveClass(
+    // The child's colour fills the column header, with white text on every member colour, like
+    // the member pills (owner decision 2026-10-16).
+    expect(within(child).getByTestId("today-chores-member-badge").closest("header")).toHaveClass(
       "bg-member-pink-500",
-      // White on every member colour, like the member pills (owner decision 2026-10-16).
       "text-member-avatar-foreground"
     );
+    // The open period's title is one step darker, readable on the card (M-2); headers have no fill.
+    const open = within(child).getByTestId("chores-period-ari-morning");
+    expect(open).toHaveClass("text-member-pink-600", "font-bold");
+    expect(open.className).not.toMatch(/\bbg-member/);
     // The labels are visually hidden behind the flame and check icons, but still read out.
     expect(child).toHaveTextContent("Streak: 4");
     expect(child).toHaveTextContent("Progress: 1/3");
@@ -573,5 +585,54 @@ describe("TodayChores", () => {
       )
     ).toBe("var(--color-muted-foreground)");
     expect(screen.getByTestId("today-chores-column-bea")).toBeInTheDocument();
+  });
+});
+
+describe("TodayChores — chores out of view", () => {
+  it("says how many chores are above or below the visible list and scrolls towards them", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-09-22T06:00:00Z"));
+    const chores = ["a", "b", "c", "d", "e"].map((id) => ({
+      id,
+      name: `Chore ${id}`,
+      icon: "🪥",
+      completed: false,
+    }));
+    // jsdom has no layout: the list shows 300px and each chore takes 130px, moved by `offset`.
+    let offset = 0;
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element
+    ) {
+      if (this.hasAttribute("data-chore-item")) {
+        const index = [...this.parentElement!.children].indexOf(this);
+        const top = index * 130 - offset;
+        return { top, bottom: top + 120 } as DOMRect;
+      }
+      return { top: 0, bottom: 300 } as DOMRect;
+    });
+    renderToday([column("ari", "Ari", chores)]);
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    const list = screen.getByTestId("chores-list-ari");
+    const scrollBy = vi.fn();
+    list.scrollBy = scrollBy;
+
+    // Chores c (partly), d and e are below the 300px the list shows.
+    fireEvent.scroll(list);
+    expect(screen.getByRole("button", { name: "3 more below" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /more above/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "3 more below" }));
+    expect(scrollBy).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
+
+    // Scrolled to the end: a, b and c (partly) are above, nothing below.
+    offset = 350;
+    fireEvent.scroll(list);
+    expect(screen.getByRole("button", { name: "3 more above" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /more below/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "3 more above" }));
+    expect(scrollBy).toHaveBeenCalledTimes(2);
+    vi.restoreAllMocks();
   });
 });

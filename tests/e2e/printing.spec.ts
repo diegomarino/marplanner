@@ -440,11 +440,8 @@ test("finishing the morning with print work queued and no printer prompts pairin
     await page.goto("/chores");
     const column = page.getByTestId(`chores-board-column-${member.id}`);
     await expect(column).toBeVisible({ timeout: 15_000 });
-    const activePeriod = column.getByTestId("today-chores-active-period");
-    for (let i = 0; i < 4 && (await activePeriod.getAttribute("data-period-id")) !== "morning"; i++)
-      await column
-        .getByRole("button", { name: m["todayChores.previousPeriod"], exact: true })
-        .click();
+    const morning = column.getByTestId(`chores-period-${member.id}-morning`);
+    if ((await morning.getAttribute("aria-expanded")) !== "true") await morning.click();
     await page.getByTestId(`chore-toggle-${choreIds[1]}`).click();
 
     // The celebration plays first; the prompt waits for it instead of covering it.

@@ -67,26 +67,17 @@ type BoardColumnLike = {
   dayPeriods: Array<{ id: string; chores: BoardChoreLike[] }>;
 };
 
+/** Opens a period of a child's column by its named row, unless it is already the open one. */
 async function selectPeriod(
   column: Locator,
-  periodId: "morning" | "afternoon" | "evening" | "night",
-  previousLabel: string,
-  nextLabel: string
+  periodId: "morning" | "afternoon" | "evening" | "night"
 ): Promise<void> {
-  const periodOrder = ["morning", "afternoon", "evening", "night"] as const;
-  const activePeriod = column.getByTestId("today-chores-active-period");
-
-  for (let attempt = 0; attempt < periodOrder.length; attempt += 1) {
-    const currentPeriodId = await activePeriod.getAttribute("data-period-id");
-    if (currentPeriodId === periodId) return;
-
-    const currentIndex = periodOrder.indexOf(currentPeriodId as (typeof periodOrder)[number]);
-    const targetIndex = periodOrder.indexOf(periodId);
-    const directionLabel = currentIndex > targetIndex ? previousLabel : nextLabel;
-    await column.getByRole("button", { name: directionLabel, exact: true }).click();
-  }
-
-  await expect(activePeriod).toHaveAttribute("data-period-id", periodId);
+  const row = column.locator(`[data-testid^="chores-period-"][data-testid$="-${periodId}"]`);
+  if ((await row.getAttribute("aria-expanded")) !== "true") await row.click();
+  await expect(column.getByTestId("today-chores-active-period")).toHaveAttribute(
+    "data-period-id",
+    periodId
+  );
 }
 
 test.describe.configure({ mode: "serial" });
@@ -167,7 +158,9 @@ test("chores board critical flow: configure → board → complete → streak (#
     (r) => r.url().includes("/api/chores/board") && r.request().method() === "GET"
   );
   await page.goto("/chores");
-  await expect(page.getByRole("heading", { name: m["chores.board.title"] })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: new RegExp(`^${m["shell.nav.tasks"]}`) })
+  ).toBeVisible();
   expect((await boardFetch).status()).toBe(200);
   await expect(page.getByText(m["chores.board.loading"])).toHaveCount(0, { timeout: 15_000 });
 
@@ -175,12 +168,7 @@ test("chores board critical flow: configure → board → complete → streak (#
   await expect(memberColumn).toBeVisible({
     timeout: 10_000,
   });
-  await selectPeriod(
-    memberColumn,
-    "morning",
-    m["todayChores.previousPeriod"],
-    m["todayChores.nextPeriod"]
-  );
+  await selectPeriod(memberColumn, "morning");
   const toggleA = page.getByTestId(`chore-toggle-${choreAId}`);
   await expect(toggleA).toBeVisible();
   await expect(toggleA).toHaveAttribute("aria-pressed", "false");
@@ -201,12 +189,7 @@ test("chores board critical flow: configure → board → complete → streak (#
   await page.reload();
   expect((await reloadedBoard).status()).toBe(200);
   await expect(page.getByText(m["chores.board.loading"])).toHaveCount(0, { timeout: 15_000 });
-  await selectPeriod(
-    memberColumn,
-    "morning",
-    m["todayChores.previousPeriod"],
-    m["todayChores.nextPeriod"]
-  );
+  await selectPeriod(memberColumn, "morning");
   await expect(page.getByTestId(`chore-toggle-${choreAId}`)).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -397,7 +380,6 @@ test("a long chore name wraps instead of scrolling the page horizontally, at bot
   const settingsResp = await page.request.get("/api/settings");
   const settings = await settingsResp.json();
   const tz = settings.locale.timezone as string;
-  const m = messages[resolveLang(settings.locale?.language)];
   const todayStr = todayInTimezone(tz);
   const todayCode = weekdayCode(todayStr);
 
@@ -437,12 +419,7 @@ test("a long chore name wraps instead of scrolling the page horizontally, at bot
   await expect(overflowMemberColumn).toBeVisible({
     timeout: 10_000,
   });
-  await selectPeriod(
-    overflowMemberColumn,
-    "morning",
-    m["todayChores.previousPeriod"],
-    m["todayChores.nextPeriod"]
-  );
+  await selectPeriod(overflowMemberColumn, "morning");
   await expect(page.getByTestId(`chore-toggle-${choreId}`)).toBeVisible();
 
   // Assert containment PER CONTROL, in BOTH axes — not `document.body.scrollWidth`.
@@ -577,12 +554,7 @@ test("a custom celebration set in admin plays when a child finishes a period on 
   await page.goto("/chores");
   const column = page.getByTestId(`chores-board-column-${member.id}`);
   await expect(column).toBeVisible({ timeout: 15_000 });
-  await selectPeriod(
-    column,
-    "morning",
-    m["todayChores.previousPeriod"],
-    m["todayChores.nextPeriod"]
-  );
+  await selectPeriod(column, "morning");
   await page.getByTestId(`chore-toggle-${choreIds[1]}`).click();
 
   const overlay = page.getByTestId("completion-celebration");

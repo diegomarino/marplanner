@@ -108,26 +108,17 @@ async function expectStatus(
   return response;
 }
 
+/** Opens a period of a child's column by its named row, unless it is already the open one. */
 async function selectPeriod(
   column: Locator,
-  periodId: "morning" | "afternoon" | "evening" | "night",
-  previousLabel: string,
-  nextLabel: string
+  periodId: "morning" | "afternoon" | "evening" | "night"
 ): Promise<void> {
-  const periodOrder = ["morning", "afternoon", "evening", "night"] as const;
-  const activePeriod = column.getByTestId("today-chores-active-period");
-
-  for (let attempt = 0; attempt < periodOrder.length; attempt += 1) {
-    const currentPeriodId = await activePeriod.getAttribute("data-period-id");
-    if (currentPeriodId === periodId) return;
-
-    const currentIndex = periodOrder.indexOf(currentPeriodId as (typeof periodOrder)[number]);
-    const targetIndex = periodOrder.indexOf(periodId);
-    const directionLabel = currentIndex > targetIndex ? previousLabel : nextLabel;
-    await column.getByRole("button", { name: directionLabel, exact: true }).click();
-  }
-
-  await expect(activePeriod).toHaveAttribute("data-period-id", periodId);
+  const row = column.locator(`[data-testid^="chores-period-"][data-testid$="-${periodId}"]`);
+  if ((await row.getAttribute("aria-expanded")) !== "true") await row.click();
+  await expect(column.getByTestId("today-chores-active-period")).toHaveAttribute(
+    "data-period-id",
+    periodId
+  );
 }
 
 test("household dashboard: integrated family flow remains independently usable", async ({
@@ -240,12 +231,7 @@ test("household dashboard: integrated family flow remains independently usable",
   const secondColumn = page.getByTestId(`today-chores-column-${secondChildId}`);
   await expect(firstColumn).toBeVisible();
   await expect(secondColumn).toBeVisible();
-  await selectPeriod(
-    firstColumn,
-    "morning",
-    m["todayChores.previousPeriod"],
-    m["todayChores.nextPeriod"]
-  );
+  await selectPeriod(firstColumn, "morning");
   const choreToggle = page.getByTestId(`today-chore-toggle-${firstChildId}-${choreId}`);
   const complete = page.waitForResponse(
     (response) =>
@@ -276,12 +262,7 @@ test("household dashboard: integrated family flow remains independently usable",
   await expect(agendaItem.getByText(firstChildName, { exact: true })).toBeVisible();
   await expect(agendaItem.getByText(secondChildName, { exact: true })).toBeVisible();
 
-  await selectPeriod(
-    secondColumn,
-    "evening",
-    m["todayChores.previousPeriod"],
-    m["todayChores.nextPeriod"]
-  );
+  await selectPeriod(secondColumn, "evening");
   await expect(firstColumn.getByTestId("today-chores-active-period")).toHaveAttribute(
     "data-period-id",
     "morning"
