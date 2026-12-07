@@ -81,6 +81,15 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
 
 ## 4. Family views
 
+### Events
+
+- **M-1** An event keeps a member-colour fill: one member, that member's tint; several, diagonal
+  stripes of every member's tint, shown in full, with a soft halo in the ground colour behind the
+  text so it reads over the stripes; nobody, the neutral muted surface. A bar on the right edge
+  has one segment per member, top to bottom, in each member's colour (the border colour when
+  nobody owns the event). The agenda and the week view show start and end times; the month view
+  shows the start. The week view's today marker and "now" line use the house colours.
+
 ### Chore columns
 
 - **M-2** A chore column lists only the day periods in which that child has chores that day. Its

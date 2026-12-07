@@ -54,7 +54,11 @@ stepper on the right. Complete is one action. Uncomplete opens the established c
 dialog. The meals widget has no title: the whole widget is one link to `/meals` (accessible name "Today's meals — open Meals", visible focus ring, no nested interactive elements).
 
 The agenda header is the household date (display font, bold) with a right-aligned "View all ›" link to `/calendar`; the section is a region named "Today's agenda". Agenda all-day items precede timed items. Text/icon/weight identify temporal states without colour.
-Multi-member items render every active assigned identity plus text.
+Every event on the agenda, the week view and the month view is painted by one rule (pattern
+contract M-1): the owner's tint, diagonal stripes for several owners (wider on the agenda) with a
+soft halo behind the text, or the neutral surface when nobody owns it, all-day events included;
+and a bar on the right edge with one segment per owner. Multi-member items render every active
+assigned identity plus text.
 
 ## Meals
 

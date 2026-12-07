@@ -185,8 +185,8 @@ test("member lifecycle preserves active choices, historical reads, and colour id
   await memberFilter.check();
   const eventRow = page.getByTestId("calendar-event-row").filter({ hasText: eventTitle });
   await expect(eventRow).toBeVisible();
-  expect(await inlineStyle(eventRow, "--member-event-border")).toBe(
-    `var(--color-member-${memberColour}-500)`
+  expect(await inlineStyle(eventRow, "--member-event-bar")).toBe(
+    `linear-gradient(to bottom, var(--color-member-${memberColour}-500) 0% 100%)`
   );
 
   await page.goto("/chores");

@@ -497,7 +497,9 @@ describe("TodayAgenda", () => {
     expect(
       screen.getAllByRole("listitem").map((item) => item.querySelector("h4")?.textContent)
     ).toEqual(["All day", "Past", "First tie", "Second tie", "Starting now", "Later"]);
-    expect(row("First tie")).toHaveClass("border-l-4", "border-l-member-pink-500");
+    expect(row("First tie").style.getPropertyValue("--member-event-bar")).toBe(
+      "linear-gradient(to bottom, var(--color-member-pink-500) 0% 50%, var(--color-member-blue-500) 50% 100%)"
+    );
     expect(row("First tie").style.getPropertyValue("--member-event-background")).toContain(
       "repeating-linear-gradient(135deg"
     );
@@ -592,7 +594,7 @@ describe("TodayAgenda", () => {
     ]);
   });
 
-  it("paints an unowned all-day event with the all-day surface and an owned one with member identity", async () => {
+  it("paints an unowned event with the neutral surface and an owned one with member identity", async () => {
     backend({
       calendar: async () =>
         json([
@@ -605,21 +607,22 @@ describe("TodayAgenda", () => {
     });
     mount();
     await screen.findByText("Birthday");
-    for (const title of ["Birthday", "Archived only"]) {
-      expect(row(title)).toHaveClass("bg-event-all-day", "border-l-event-all-day-border");
-      expect(row(title)).not.toHaveClass("member-event-surface");
+    // Nobody (or only an archived member) owns it: the neutral surface, with no member styles.
+    for (const title of ["Birthday", "Archived only", "Errand"]) {
+      expect(row(title)).toHaveClass("member-event-surface");
+      expect(row(title).style.getPropertyValue("--member-event-background")).toBe("");
+      expect(row(title).style.getPropertyValue("--member-event-bar")).toBe("");
     }
-    expect(row("PE")).toHaveClass("member-event-surface", "border-l-member-blue-500");
-    expect(row("PE")).not.toHaveClass("bg-event-all-day");
     expect(row("PE").style.getPropertyValue("--member-event-background")).toContain(
       "--color-member-blue-500"
     );
-    expect(row("Trip")).not.toHaveClass("bg-event-all-day");
+    expect(row("PE").style.getPropertyValue("--member-event-halo")).toBe("");
+    // A shared event is striped with the wider Home stripe, and its text gets the halo.
     expect(row("Trip").style.getPropertyValue("--member-event-background")).toContain(
       "repeating-linear-gradient(135deg"
     );
-    expect(row("Errand")).toHaveClass("member-event-surface", "border-l-transparent");
-    expect(row("Errand")).not.toHaveClass("bg-event-all-day");
+    expect(row("Trip").style.getPropertyValue("--member-event-background")).toContain("28px 56px");
+    expect(row("Trip").style.getPropertyValue("--member-event-halo")).not.toBe("");
   });
 
   it("keeps status and assignee names out of sight but present for assistive technology", async () => {

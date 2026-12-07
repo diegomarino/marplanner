@@ -43,9 +43,12 @@ function eventStyle(event: FeedItem | undefined, members: readonly Member[]) {
   );
 }
 
+/** "10:00–11:30": the week view shows when a timed event starts and ends (pattern contract M-1). */
 export function formatWeekEventTime(event: FeedItem | undefined, timezone: string): string | null {
   if (!event || event.allDay) return null;
-  return formatInstant(event.occurrenceStart, "en", timezone, "time");
+  const start = formatInstant(event.occurrenceStart, "en", timezone, "time");
+  if (!event.occurrenceEnd) return start;
+  return `${start}–${formatInstant(event.occurrenceEnd, "en", timezone, "time")}`;
 }
 
 function EventContent({
