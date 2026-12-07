@@ -3526,7 +3526,11 @@
             "Calendar date projection places timed instants by household timezone",
             "Calendar date projection orders all-day events before timed events, then orders each group deterministically",
             "Calendar date projection gives recurrence occurrences unique presentation ids and Schedule-X ids",
-            "Calendar date projection projects all-day Schedule-X ranges with an inclusive displayed end"
+            "Calendar date projection projects all-day Schedule-X ranges with an inclusive displayed end",
+            "long events counts a timed event of six hours or more inside one household day as long",
+            "long events keeps shorter, overnight, all-day and open-ended events in their columns",
+            "long events judges the day in the household timezone, not UTC",
+            "long events projects a long event as a named band over its own span"
           ],
           "tests/client/calendar-settings.test.tsx": [
             "CalendarView — household Calendar settings uses Sunday-first headers and places timed events in the household timezone",
@@ -4122,7 +4126,9 @@
             "memberEventStyle keeps unassigned events neutral",
             "memberEventStyle fills one member's event with their tint and a one-segment bar, with no halo",
             "memberEventStyle stripes a shared event with every member's tint, a halo, and one bar segment each",
-            "memberEventStyle takes a wider stripe where there is room for it"
+            "memberEventStyle takes a wider stripe where there is room for it",
+            "longEventStyle stripes the band with each owner's colour and edges it with the first",
+            "longEventStyle is grey when nobody owns the event"
           ],
           "tests/client/member-i18n-parity.test.ts": [
             "member-i18n-parity en and es catalogs have identical keys (both directions)"
@@ -4649,7 +4655,8 @@
           "tests/client/schedule-x-week-view.test.ts": [
             "ScheduleXWeekView event projection does not format a stale portal after its event has been filtered out",
             "ScheduleXWeekView event projection shows when a retained timed event starts and ends, in the household timezone",
-            "updates actual week headings when the household language changes"
+            "updates actual week headings when the household language changes",
+            "draws a long event behind the day with its name and keeps it out of the columns"
           ],
           "tests/client/screen-awake.test.tsx": [
             "screenAwake preferences defaults to off with night dimming when nothing, garbage or a non-object is stored",

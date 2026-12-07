@@ -130,6 +130,38 @@ export function toScheduleXEvent(event: FeedItem, timezone: string): CalendarEve
   return { id, title: displayTitle(event), start, end };
 }
 
+/** A timed event this long or longer is a shift: the week view draws it behind the day. */
+export const LONG_EVENT_MINUTES = 6 * 60;
+
+/**
+ * A long timed event inside one household day (a work shift, a school day) does not take a
+ * column in the week view, where it would squeeze every other event of the day; it is drawn as a
+ * soft striped background with its name instead (pattern contract M-5).
+ */
+export function isLongEvent(event: FeedItem, timezone: string): boolean {
+  if (event.allDay || !event.occurrenceEnd) return false;
+  const start = toZonedDateTime(event.occurrenceStart, timezone);
+  const end = toZonedDateTime(event.occurrenceEnd, timezone);
+  const minutes = start.until(end).total({ unit: "minutes" });
+  const lastMinute = end.subtract({ minutes: 1 });
+  return (
+    minutes >= LONG_EVENT_MINUTES &&
+    Temporal.PlainDate.compare(start.toPlainDate(), lastMinute.toPlainDate()) === 0
+  );
+}
+
+/** The week view's background band for a long event: its span and its name. */
+export function toScheduleXBackgroundEvent(
+  event: FeedItem,
+  timezone: string
+): { start: Temporal.ZonedDateTime; end: Temporal.ZonedDateTime; title: string } {
+  return {
+    start: toZonedDateTime(event.occurrenceStart, timezone),
+    end: toZonedDateTime(event.occurrenceEnd ?? event.occurrenceStart, timezone),
+    title: displayTitle(event),
+  };
+}
+
 export function filterCalendarEvents(
   events: readonly FeedItem[],
   showAllDay: boolean,

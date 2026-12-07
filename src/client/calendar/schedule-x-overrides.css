@@ -73,3 +73,23 @@
   line-height: 1.25;
   white-space: normal;
 }
+
+/* A long event drawn behind the day (pattern contract M-5): its name sits at the top of the band. */
+.sx-week-embedded .sx__time-grid-background-event {
+  pointer-events: none;
+}
+
+.sx-week-embedded .sx__time-grid-background-event::before {
+  content: attr(title);
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  right: 4px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-muted-foreground);
+}

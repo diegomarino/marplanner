@@ -58,7 +58,9 @@ Every event on the agenda, the week view and the month view is painted by one ru
 contract M-1): the owner's tint, diagonal stripes for several owners (wider on the agenda) with a
 soft halo behind the text, or the neutral surface when nobody owns it, all-day events included;
 and a bar on the right edge with one segment per owner. Multi-member items render every active
-assigned identity plus text.
+assigned identity plus text. In the week view, an event of six hours or more inside one day, such as
+a work shift, is drawn behind the day as a soft striped band with its name instead of taking a
+column (pattern contract M-5).
 
 ## Meals
 
