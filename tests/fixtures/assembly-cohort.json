@@ -4656,7 +4656,8 @@
             "ScheduleXWeekView event projection does not format a stale portal after its event has been filtered out",
             "ScheduleXWeekView event projection shows when a retained timed event starts and ends, in the household timezone",
             "updates actual week headings when the household language changes",
-            "draws a long event behind the day with its name and keeps it out of the columns"
+            "draws a long event behind the day with its name and keeps it out of the columns",
+            "colours a long event's band when the members arrive after the events"
           ],
           "tests/client/screen-awake.test.tsx": [
             "screenAwake preferences defaults to off with night dimming when nothing, garbage or a non-object is stored",

@@ -84,10 +84,50 @@ function EventContent({
   );
 }
 
+type BackgroundBand = ReturnType<typeof toScheduleXBackgroundEvent> & {
+  style: ReturnType<typeof longEventStyle>;
+};
+
 export function ScheduleXWeekView(props: ScheduleXWeekViewProps) {
   const { language } = useTranslation();
   const locale = language === "es" ? "es-ES" : "en-GB";
-  return <LocalizedWeekView key={locale} {...props} locale={locale} />;
+  const { events, members, timezone } = props;
+  // Long events (a work shift) are drawn behind the day instead of taking a column (M-5).
+  const columnEvents = useMemo(
+    () => events.filter((event) => !isLongEvent(event, timezone)),
+    [events, timezone]
+  );
+  const backgroundEvents = useMemo(
+    () =>
+      events
+        .filter((event) => isLongEvent(event, timezone))
+        .map((event) => ({
+          ...toScheduleXBackgroundEvent(event, timezone),
+          // eslint-disable-next-line ui-policy/debt -- Member-token stripes for Schedule-X's background band, which only takes a style object.
+          style: longEventStyle(ownerColours(event, members)),
+        })),
+    [events, members, timezone]
+  );
+  // Schedule-X takes background events only when the calendar is created, so the calendar is
+  // created again whenever a band changes: another member filter, or the members arriving after
+  // the events and giving the bands their colours.
+  const backgroundKey = JSON.stringify(
+    backgroundEvents.map((band) => [
+      band.title,
+      band.start.toString(),
+      band.end.toString(),
+      band.style,
+    ])
+  );
+  return (
+    <LocalizedWeekView
+      key={`${locale}|${backgroundKey}`}
+      {...props}
+      events={columnEvents}
+      backgroundEvents={backgroundEvents}
+      locale={locale}
+    />
+  );
 }
 
 function LocalizedWeekView({
@@ -95,45 +135,23 @@ function LocalizedWeekView({
   timezone,
   weekStartDay,
   events,
+  backgroundEvents,
   members,
   onEventClick,
   scrollToNowKey,
   locale,
-}: ScheduleXWeekViewProps & { locale: string }) {
+}: ScheduleXWeekViewProps & { locale: string; backgroundEvents: readonly BackgroundBand[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const eventByIdRef = useRef(new Map<string, FeedItem>());
-  // Long events (a work shift) are drawn behind the day instead of taking a column (M-5).
-  const { columnEvents, longEvents } = useMemo(
-    () => ({
-      columnEvents: events.filter((event) => !isLongEvent(event, timezone)),
-      longEvents: events.filter((event) => isLongEvent(event, timezone)),
-    }),
-    [events, timezone]
-  );
   const projected = useMemo(
-    () => columnEvents.map((event) => toScheduleXEvent(event, timezone)),
-    [columnEvents, timezone]
+    () => events.map((event) => toScheduleXEvent(event, timezone)),
+    [events, timezone]
   );
   const initialProjectedRef = useRef(projected);
   eventByIdRef.current = new Map(
-    projected.map((calendarEvent, index) => [String(calendarEvent.id), columnEvents[index]])
+    projected.map((calendarEvent, index) => [String(calendarEvent.id), events[index]])
   );
-  const backgroundEvents = useMemo(
-    () =>
-      longEvents.map((event) => ({
-        ...toScheduleXBackgroundEvent(event, timezone),
-        // eslint-disable-next-line ui-policy/debt -- Member-token stripes for Schedule-X's background band, which only takes a style object.
-        style: longEventStyle(ownerColours(event, members)),
-      })),
-    [longEvents, members, timezone]
-  );
-  // Schedule-X takes background events only when the calendar is created, so a change in them
-  // (another week, a member filter) creates it again, as a change of week already does.
-  const backgroundKey = backgroundEvents
-    .map((event) => `${event.title}@${event.start.toString()}`)
-    .join("|");
-  const backgroundEventsRef = useRef(backgroundEvents);
-  backgroundEventsRef.current = backgroundEvents;
+  const initialBackgroundRef = useRef(backgroundEvents);
 
   const config = useMemo(
     () => ({
@@ -151,10 +169,9 @@ function LocalizedWeekView({
         },
       },
       events: initialProjectedRef.current,
-      backgroundEvents: backgroundEventsRef.current,
+      backgroundEvents: [...initialBackgroundRef.current],
     }),
-    // backgroundKey stands for the background events, read through backgroundEventsRef.
-    [selectedDate, weekStartDay, timezone, onEventClick, locale, backgroundKey]
+    [selectedDate, weekStartDay, timezone, onEventClick, locale]
   );
   const plugins = useMemo(() => [createCurrentTimePlugin()], []);
   const calendarApp = useCalendarApp(config, plugins);
