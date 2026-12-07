@@ -95,7 +95,6 @@ describe("routines-i18n-parity", () => {
     expect(messages.en["routines.chores.reorderError"]).toBe(
       "Failed to save the new order. Please try again."
     );
-    expect(messages.en["chores.board.title"]).toBe("Daily Chores Board");
     expect(messages.en["chores.board.loading"]).toBe("Loading…");
     expect(messages.en["chores.board.error"]).toBe("Failed to load the board.");
     expect(messages.en["chores.board.noChildren"]).toBe(
@@ -158,7 +157,6 @@ describe("routines-i18n-parity", () => {
     expect(messages.es["routines.chores.reorderError"]).toBe(
       "No se pudo guardar el nuevo orden. Inténtalo de nuevo."
     );
-    expect(messages.es["chores.board.title"]).toBe("Tablero de Tareas Diarias");
     expect(messages.es["chores.board.loading"]).toBe("Cargando…");
     expect(messages.es["chores.board.error"]).toBe("Error al cargar el tablero.");
     expect(messages.es["chores.board.noChildren"]).toBe(

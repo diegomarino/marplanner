@@ -3617,7 +3617,7 @@
             "ChoresBoard — StatusToggle's accessible name is state-invariant (MEDIUM-3, independent review on PR #779) gives a completed chore's toggle just its name as the accessible name, with aria-pressed carrying the state",
             "ChoresBoard — StatusToggle's accessible name is state-invariant (MEDIUM-3, independent review on PR #779) gives an incomplete chore's toggle the SAME name — the accessible name does not change across the toggle",
             "ChoresBoard — chore presentation owns day navigation outside the shared columns and reloads the selected date",
-            "ChoresBoard — chore presentation shows the same one-period column interaction as the dashboard",
+            "ChoresBoard — chore presentation shows the same period rows as the dashboard, with the current one open",
             "ChoresBoard — chore presentation renders each chore icon and visually subdues completed chores",
             "ChoresBoard — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN translation key, through i18n labels every one of the four day periods with its own translated name, under a non-English household locale",
             "ChoresBoard — shared today-chores state extraction keeps the existing server-authoritative refresh after a direct completion"
@@ -5016,7 +5016,7 @@
           ],
           "tests/client/today-chores.test.tsx": [
             "TodayChores behavior keeps each child's selected period through a server-authoritative refresh",
-            "TodayChores behavior shows one current period with previous and next jump controls",
+            "TodayChores behavior names every period as a row and opens only the current one, one at a time",
             "TodayChores behavior shows the local board error while the independent day-period request still succeeds",
             "TodayChores behavior keeps board columns and manual anchors usable when day periods reject",
             "TodayChores behavior renders no-child and failed-period states without losing the usable board response",
@@ -5029,7 +5029,15 @@
             "TodayChores behavior uses household local time rather than UTC when selecting the initial period",
             "TodayChores builds each child column from the persisted member colour scale",
             "TodayChores uses member IDs and persisted keys, with neutral fallback for an unknown key",
-            "TodayChores shows a column for each active child"
+            "TodayChores shows a column for each active child",
+            "TodayChores — chores out of view says how many chores are above or below the visible list and scrolls towards them",
+            "TodayChores — the open period opens no period until the day periods say which one is current",
+            "TodayChores — the open period re-measures the chores out of view when another day shows other chores of the same count",
+            "TodayChores — periods without chores shows only the periods that have chores",
+            "TodayChores — periods without chores opens the next period with chores when the current one has none",
+            "TodayChores — periods without chores closes the period it opened in place of an empty current one when that row is tapped",
+            "TodayChores — periods without chores opens the last period that had chores when none are left later in the day",
+            "TodayChores — periods without chores opens the first period with chores when the day periods cannot be read"
           ],
           "tests/client/today-meals.test.tsx": [
             "renders exactly one tile per meal slot in chronological order",
@@ -6900,8 +6908,8 @@
       "src/client/chores/ChoresBoard.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 13,
-          "statements": 16,
+          "lines": 12,
+          "statements": 14,
           "functions": 8,
           "branches": 8
         },

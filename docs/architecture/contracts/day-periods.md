@@ -31,7 +31,7 @@ order work consistently everywhere. Core domain (ADR-029).
    none, the last (wrapping `night`) period. Wrap is UI-only; the household date stays
    the ADR-005 calendar date (midnight boundary).
 6. **DAY-PERIODS-INV-06** A routine must reference an existing period ID; chores inherit grouping via routine
-   (Routines owns this). Empty periods still render as stable anchors.
+   (Routines owns this). The board API returns every period, empty ones included.
 
 ## Behaviors
 
@@ -64,7 +64,8 @@ references map by stable ID. Labels are i18n keys, not migrated text.
 - **DAY-PERIODS-AC-03** At a time before the first start, the active period is the wrapping `night`.
 - **DAY-PERIODS-AC-04** Every instant maps to exactly one period (no gap/overlap); each period's end equals
   the next period's start.
-- **DAY-PERIODS-AC-05** Empty periods render as stable anchors in period-grouped views.
+- **DAY-PERIODS-AC-05** The board API returns every period, empty ones included; chore columns
+  show only the periods with chores for that child and day.
 
 ## Open Decisions
 

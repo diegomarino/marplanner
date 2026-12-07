@@ -29,14 +29,14 @@ import { injectDensityStyles } from "./helpers/densityStyles";
 
 type FetchCall = Parameters<typeof globalThis.fetch>;
 
-/** One column, all four fixed day periods present (FR-017 — every column always shows all
- * four, even ones with nothing scheduled), two chores: one incomplete (morning), one already
- * completed (evening) — enough to exercise both toggle directions and every period label. */
+/** One column with a chore in each of the four day periods, so every period row is shown (a
+ * period without chores is not). Morning, the open period at 06:00, holds one incomplete and one
+ * completed chore — enough to exercise both toggle directions and every period label. */
 const COLUMN = {
   memberId: "m1",
   displayName: "Ari",
   streak: 3,
-  todayProgress: { completed: 1, total: 2 },
+  todayProgress: { completed: 1, total: 5 },
   dayPeriods: [
     {
       id: "morning",
@@ -46,9 +46,21 @@ const COLUMN = {
         { id: "c2", name: "Read a book", icon: "📖", completed: true },
       ],
     },
-    { id: "afternoon", labelKey: "dayPeriod.afternoon", chores: [] },
-    { id: "evening", labelKey: "dayPeriod.evening", chores: [] },
-    { id: "night", labelKey: "dayPeriod.night", chores: [] },
+    {
+      id: "afternoon",
+      labelKey: "dayPeriod.afternoon",
+      chores: [{ id: "c3", name: "Homework", icon: "📚", completed: false }],
+    },
+    {
+      id: "evening",
+      labelKey: "dayPeriod.evening",
+      chores: [{ id: "c4", name: "Bath", icon: "🛁", completed: false }],
+    },
+    {
+      id: "night",
+      labelKey: "dayPeriod.night",
+      chores: [{ id: "c5", name: "Pyjamas", icon: "👕", completed: false }],
+    },
   ],
 };
 
@@ -177,10 +189,10 @@ describe("ChoresBoard — kiosk density (SC-001, SC-002, SC-003)", () => {
       await screen.findByTestId("chores-board-column-m1");
       const uncompleteToggle = await screen.findByTestId("chore-toggle-c2");
 
-      // Phase 1 — three page-owned date controls, two chore toggles, and the shared column's
-      // next-period control. Asserted over document.body throughout, matching the frozen
-      // helper's own SC-003 idiom, even before any dialog is open.
-      expect(countInteractiveControls(document.body)).toBe(6);
+      // Phase 1 — three page-owned date controls, two chore toggles, and the shared column's four
+      // period rows. Asserted over document.body throughout, matching the frozen helper's own
+      // SC-003 idiom, even before any dialog is open.
+      expect(countInteractiveControls(document.body)).toBe(9);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
 
       // Phase 2 — SC-003: tapping the ALREADY-completed chore opens the un-complete
@@ -189,12 +201,12 @@ describe("ChoresBoard — kiosk density (SC-001, SC-002, SC-003)", () => {
       // WRAPPING div inert (`aria-hidden="true"` on the ancestor, verified against the real
       // rendered DOM), not each control individually, and both this spec's census helper and
       // the frozen helper's own `isRenderable` check only an element's OWN attribute — neither
-      // walks ancestors — so all six board controls stay counted alongside the dialog's two
+      // walks ancestors — so all nine board controls stay counted alongside the dialog's two
       // buttons.
       fireEvent.click(uncompleteToggle);
       await screen.findByRole("alertdialog");
 
-      expect(countInteractiveControls(document.body)).toBe(8);
+      expect(countInteractiveControls(document.body)).toBe(11);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
     } finally {
       uninject();
@@ -409,7 +421,9 @@ describe("ChoresBoard — chore presentation", () => {
       await Promise.resolve();
     });
 
-    expect(screen.getByRole("heading", { name: "Friday 25 September" })).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Tasks · Friday 25 September" })
+    ).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Previous day" }));
     await act(async () => {
       await Promise.resolve();
@@ -421,14 +435,22 @@ describe("ChoresBoard — chore presentation", () => {
         String(input).includes("/api/chores/board?date=2026-09-24")
       )
     ).toBe(true);
-    expect(screen.getByRole("heading", { name: "Thursday 24 September" })).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Tasks · Thursday 24 September" })
+    ).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Next day" }));
     fireEvent.click(screen.getByRole("button", { name: "Next day" }));
-    expect(screen.getByRole("heading", { name: "Saturday 26 September" })).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Tasks · Saturday 26 September" })
+    ).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Today" }));
-    expect(screen.getByRole("heading", { name: "Friday 25 September" })).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Tasks · Friday 25 September" })
+    ).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Previous day" }));
-    expect(screen.getByRole("heading", { name: "Thursday 24 September" })).toBeVisible();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Tasks · Thursday 24 September" })
+    ).toBeVisible();
 
     fireEvent.click(screen.getByTestId("chore-toggle-c1"));
     await act(async () => {
@@ -445,7 +467,7 @@ describe("ChoresBoard — chore presentation", () => {
     });
   });
 
-  it("shows the same one-period column interaction as the dashboard", async () => {
+  it("shows the same period rows as the dashboard, with the current one open", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-25T06:00:00.000Z"));
     mockBackend();
@@ -456,13 +478,14 @@ describe("ChoresBoard — chore presentation", () => {
     });
 
     const column = screen.getByTestId("chores-board-column-m1");
-    expect(within(column).getByRole("heading", { name: "Morning" })).toBeVisible();
-    expect(within(column).queryByRole("heading", { name: "Afternoon" })).not.toBeInTheDocument();
+    const row = (id: string) => within(column).getByTestId(`chores-period-m1-${id}`);
+    expect(row("morning")).toHaveAttribute("aria-expanded", "true");
+    expect(row("afternoon")).toHaveAttribute("aria-expanded", "false");
 
-    fireEvent.click(within(column).getByRole("button", { name: "Show next period" }));
+    fireEvent.click(row("afternoon"));
 
-    expect(within(column).getByRole("heading", { name: "Afternoon" })).toBeVisible();
-    expect(within(column).queryByRole("heading", { name: "Morning" })).not.toBeInTheDocument();
+    expect(row("afternoon")).toHaveAttribute("aria-expanded", "true");
+    expect(row("morning")).toHaveAttribute("aria-expanded", "false");
   });
 
   it("renders each chore icon and visually subdues completed chores", async () => {
@@ -496,12 +519,11 @@ describe("ChoresBoard — DAY_PERIOD_LABEL_KEYS maps each day period to its OWN 
     const column = await screen.findByTestId("chores-board-column-m1");
     // Order-and-content, not a set comparison — a morning<->evening swap in the map would
     // preserve the SET of labels while breaking which period gets which one.
-    const periodHeadings = [within(column).getByRole("heading").textContent];
-    for (let index = 0; index < 3; index += 1) {
-      fireEvent.click(within(column).getByRole("button", { name: "Mostrar período siguiente" }));
-      periodHeadings.push(within(column).getByRole("heading").textContent);
-    }
-    expect(periodHeadings).toEqual(["Mañana", "Mediodía", "Tarde", "Noche"]);
+    const periodNames = ["morning", "afternoon", "evening", "night"].map(
+      (id) =>
+        within(column).getByTestId(`chores-period-m1-${id}`).querySelector(".truncate")?.textContent
+    );
+    expect(periodNames).toEqual(["Mañana", "Mediodía", "Tarde", "Noche"]);
   });
 });
 
