@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { ChoresBoard } from "@/chores/ChoresBoard";
 import { TodayChores } from "@/home/TodayChores";
 import { LanguageProvider } from "@/i18n";
 import { HouseholdSettingsProvider } from "@/lib/householdSettings";
@@ -633,6 +634,109 @@ describe("TodayChores — chores out of view", () => {
     expect(screen.queryByRole("button", { name: /more below/ })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "3 more above" }));
     expect(scrollBy).toHaveBeenCalledTimes(2);
+    vi.restoreAllMocks();
+  });
+});
+
+describe("TodayChores — the open period", () => {
+  it("opens no period until the day periods say which one is current", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-09-22T13:00:00Z"));
+    let releasePeriods: (response: Response) => void = () => {};
+    const periods = new Promise<Response>((resolve) => {
+      releasePeriods = resolve;
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: string | URL) => {
+        const url = String(input);
+        if (url.includes("/api/settings"))
+          return Promise.resolve(json({ locale: { timezone: "UTC", language: "en" } }));
+        if (url.startsWith("/api/chores/board"))
+          return Promise.resolve(json([column("ari", "Ari")]));
+        if (url.includes("/api/day-periods")) return periods;
+        return Promise.resolve(json([]));
+      })
+    );
+    render(
+      <HouseholdSettingsProvider>
+        <LanguageProvider>
+          <TodayChores />
+        </LanguageProvider>
+      </HouseholdSettingsProvider>
+    );
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    const child = screen.getByTestId("today-chores-column-ari");
+    // The rows are there, but the column does not show morning first and then jump.
+    expect(within(child).getByTestId("chores-period-ari-morning")).toBeInTheDocument();
+    expect(within(child).queryByTestId("today-chores-active-period")).toBeNull();
+
+    await act(async () => {
+      releasePeriods(json(PERIODS));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(within(child).getByTestId("today-chores-active-period")).toHaveAttribute(
+      "data-period-id",
+      "afternoon"
+    );
+  });
+
+  it("re-measures the chores out of view when another day shows other chores of the same count", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-09-22T06:00:00Z"));
+    const short = [
+      { id: "a", name: "Brush", icon: "🪥", completed: false },
+      { id: "b", name: "Dress", icon: "👕", completed: false },
+    ];
+    const long = [
+      { id: "c", name: "Tall chore", icon: "📚", completed: false },
+      { id: "d", name: "Tall chore too", icon: "📚", completed: false },
+    ];
+    // A "Tall" chore takes 200px; the list shows 300px.
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element
+    ) {
+      if (this.hasAttribute("data-chore-item")) {
+        let top = 0;
+        for (const sibling of [...this.parentElement!.children]) {
+          const height = sibling.textContent?.includes("Tall") ? 200 : 120;
+          if (sibling === this) return { top, bottom: top + height } as DOMRect;
+          top += height + 10;
+        }
+      }
+      return { top: 0, bottom: 300 } as DOMRect;
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: string | URL) => {
+        const url = String(input);
+        if (url.includes("/api/settings"))
+          return Promise.resolve(json({ locale: { timezone: "UTC", language: "en" } }));
+        if (url.startsWith("/api/chores/board"))
+          return Promise.resolve(
+            json([column("ari", "Ari", url.includes("2026-09-23") ? long : short)])
+          );
+        if (url.includes("/api/day-periods")) return Promise.resolve(json(PERIODS));
+        return Promise.resolve(json([]));
+      })
+    );
+    render(
+      <HouseholdSettingsProvider>
+        <LanguageProvider>
+          <ChoresBoard />
+        </LanguageProvider>
+      </HouseholdSettingsProvider>
+    );
+    await screen.findByTestId("chores-list-ari");
+    expect(screen.queryByRole("button", { name: /more below/ })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next day" }));
+    // No scroll happened: the hint follows the new chores by itself.
+    expect(await screen.findByRole("button", { name: "1 more below" })).toBeInTheDocument();
     vi.restoreAllMocks();
   });
 });

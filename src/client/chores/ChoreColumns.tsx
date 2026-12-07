@@ -183,6 +183,8 @@ export function ChoreColumns({ date, layout }: ChoreColumnsProps): React.JSX.Ele
   const { t } = useTranslation();
   const chores = useTodayChores(date);
   const [periods, setPeriods] = useState<DayPeriodDTO[] | null>(null);
+  // Without the day periods, the current one cannot be known: the first one opens instead.
+  const [periodsFailed, setPeriodsFailed] = useState(false);
   const [memberProfiles, setMemberProfiles] = useState<Map<string, MemberColorProfile>>(new Map());
   const [activePeriodByMember, setActivePeriodByMember] = useState<Record<string, PeriodId | null>>(
     {}
@@ -232,9 +234,12 @@ export function ChoreColumns({ date, layout }: ChoreColumnsProps): React.JSX.Ele
       .then(async (res) => {
         if (!res.ok) throw new Error(`day-periods: ${res.status}`);
         const data = await res.json();
-        if (Array.isArray(data)) setPeriods(data as DayPeriodDTO[]);
+        if (!Array.isArray(data)) throw new Error("day-periods: invalid response");
+        setPeriods(data as DayPeriodDTO[]);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!controller.signal.aborted) setPeriodsFailed(true);
+      });
     return () => controller.abort();
   }, []);
 
@@ -285,10 +290,14 @@ export function ChoreColumns({ date, layout }: ChoreColumnsProps): React.JSX.Ele
               key={column.memberId}
               column={column}
               scale={memberScale(memberProfiles.get(column.memberId))}
+              // No period opens until the current one is known, so the column never shows one
+              // period and then jumps to another.
               activePeriod={
                 column.memberId in activePeriodByMember
                   ? activePeriodByMember[column.memberId]
-                  : column.dayPeriods[0]?.id
+                  : periodsFailed
+                    ? column.dayPeriods[0]?.id
+                    : null
               }
               pending={chores.pending}
               t={t}
@@ -376,6 +385,8 @@ function useHiddenChores(deps: readonly unknown[]) {
     list.addEventListener("scroll", measure, { passive: true });
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
     resize?.observe(list);
+    // The list keeps its size while its content grows or shrinks; watch the content too.
+    if (list.firstElementChild) resize?.observe(list.firstElementChild);
     return () => {
       list.removeEventListener("scroll", measure);
       resize?.disconnect();
@@ -412,7 +423,12 @@ function ChoreColumn({
   layout: "fit" | "scroll";
 }): React.JSX.Element {
   const openPeriod = column.dayPeriods.find((period) => period.id === activePeriod) ?? null;
-  const { listRef, hidden, scroll } = useHiddenChores([openPeriod?.id, openPeriod?.chores.length]);
+  // Re-measured whenever the chores shown change, not only their number: another day can bring
+  // other chores, with longer names, in the same count.
+  const { listRef, hidden, scroll } = useHiddenChores([
+    openPeriod?.id,
+    openPeriod?.chores.map((chore) => `${chore.id}:${chore.name}`).join("|"),
+  ]);
   const listId = `chores-${layout}-${column.memberId}`;
 
   return (

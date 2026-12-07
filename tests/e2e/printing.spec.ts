@@ -441,6 +441,8 @@ test("finishing the morning with print work queued and no printer prompts pairin
     const column = page.getByTestId(`chores-board-column-${member.id}`);
     await expect(column).toBeVisible({ timeout: 15_000 });
     const morning = column.getByTestId(`chores-period-${member.id}-morning`);
+    // The current period opens once the day periods arrive; decide only after that.
+    await expect(column.getByTestId("today-chores-active-period")).toBeVisible();
     if ((await morning.getAttribute("aria-expanded")) !== "true") await morning.click();
     await page.getByTestId(`chore-toggle-${choreIds[1]}`).click();
 

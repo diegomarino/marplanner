@@ -919,6 +919,8 @@ test(": morning chores done through the real UI auto-prints the daily briefing; 
       await expect(column).toBeVisible();
       const activePeriod = column.getByTestId("today-chores-active-period");
       const morning = column.locator('[data-testid^="chores-period-"][data-testid$="-morning"]');
+      // The current period opens once the day periods arrive; decide only after that.
+      await expect(activePeriod).toBeVisible();
       if ((await morning.getAttribute("aria-expanded")) !== "true") await morning.click();
       await expect(activePeriod).toHaveAttribute("data-period-id", "morning");
     }

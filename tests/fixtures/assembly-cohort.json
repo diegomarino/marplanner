@@ -5030,7 +5030,9 @@
             "TodayChores builds each child column from the persisted member colour scale",
             "TodayChores uses member IDs and persisted keys, with neutral fallback for an unknown key",
             "TodayChores shows a column for each active child",
-            "TodayChores — chores out of view says how many chores are above or below the visible list and scrolls towards them"
+            "TodayChores — chores out of view says how many chores are above or below the visible list and scrolls towards them",
+            "TodayChores — the open period opens no period until the day periods say which one is current",
+            "TodayChores — the open period re-measures the chores out of view when another day shows other chores of the same count"
           ],
           "tests/client/today-meals.test.tsx": [
             "renders exactly one tile per meal slot in chronological order",

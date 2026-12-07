@@ -114,6 +114,8 @@ async function selectPeriod(
   periodId: "morning" | "afternoon" | "evening" | "night"
 ): Promise<void> {
   const row = column.locator(`[data-testid^="chores-period-"][data-testid$="-${periodId}"]`);
+  // The current period opens once the day periods arrive; decide only after that.
+  await expect(column.getByTestId("today-chores-active-period")).toBeVisible();
   if ((await row.getAttribute("aria-expanded")) !== "true") await row.click();
   await expect(column.getByTestId("today-chores-active-period")).toHaveAttribute(
     "data-period-id",
