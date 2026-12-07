@@ -41,9 +41,11 @@ meal strip simultaneously identifiable. Each region has its own loading, empty, 
 boundary.
 
 Chore columns, on the dashboard and on `/chores`, open with a header in the child's colour (name,
-streak and today's progress) and list every configured period as a named row with its count. Only
-one period per child is open, the current one at first; tapping another row opens it, tapping the
-open row closes it, and neither changes another column. The open row's title is in the child's 600
+streak and today's progress) and list, as named rows with their counts, the periods in which that
+child has chores that day; a child with none that day reads "No chores for this day". Only one
+period per child is open: at first the current one, or, when it has no chores, the next period
+that has some (else the last that had some); tapping another row opens it, tapping the open row
+closes it, and neither changes another column. The open row's title is in the child's 600
 shade; no period row has a fill. The chore cards inside are unchanged: a large emoji on top, the
 name and completion circle in the child's tint below. When the open period's list does not fit,
 "↓ N more below" and "↑ N more above" say how many chores are out of view and scroll one screen

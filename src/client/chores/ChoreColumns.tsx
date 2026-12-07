@@ -22,6 +22,7 @@ import {
   MEMBER_COLOR_KEYS,
   type BoardChore,
   type BoardColumn,
+  type BoardDayPeriod,
   type DayPeriodDTO,
   type MemberCelebration,
   type MemberColorKey,
@@ -256,12 +257,9 @@ export function ChoreColumns({ date, layout }: ChoreColumnsProps): React.JSX.Ele
     });
   }, [chores.columns, chores.timezone, periods]);
 
-  // One period open per column; tapping the open one closes it.
-  const selectPeriod = useCallback((memberId: string, periodId: PeriodId) => {
-    setActivePeriodByMember((current) => ({
-      ...current,
-      [memberId]: current[memberId] === periodId ? null : periodId,
-    }));
+  // One period open per column; the column passes null when the open one is tapped, to close it.
+  const selectPeriod = useCallback((memberId: string, periodId: PeriodId | null) => {
+    setActivePeriodByMember((current) => ({ ...current, [memberId]: periodId }));
   }, []);
 
   return (
@@ -403,6 +401,18 @@ function useHiddenChores(deps: readonly unknown[]) {
   return { listRef, hidden, scroll };
 }
 
+/** The period a column opens when `wanted` is asked for: `wanted` itself when it has chores, else
+ * the next period that has some, else the last one before it that had some. */
+function periodToOpen(periods: readonly BoardDayPeriod[], wanted: PeriodId): PeriodId | null {
+  const index = periods.findIndex((period) => period.id === wanted);
+  const withChores = (period: BoardDayPeriod) => period.chores.length > 0;
+  return (
+    periods.slice(Math.max(index, 0)).find(withChores)?.id ??
+    periods.slice(0, Math.max(index, 0)).reverse().find(withChores)?.id ??
+    null
+  );
+}
+
 function ChoreColumn({
   column,
   scale,
@@ -418,11 +428,14 @@ function ChoreColumn({
   activePeriod: PeriodId | null | undefined;
   pending: ReadonlySet<string>;
   t: (key: MessageKey) => string;
-  onSelectPeriod: (memberId: string, periodId: PeriodId) => void;
+  onSelectPeriod: (memberId: string, periodId: PeriodId | null) => void;
   onToggleChore: (chore: BoardChore, memberId: string) => void;
   layout: "fit" | "scroll";
 }): React.JSX.Element {
-  const openPeriod = column.dayPeriods.find((period) => period.id === activePeriod) ?? null;
+  // A period with no chores for this child on this day is not shown (pattern contract M-2).
+  const periods = column.dayPeriods.filter((period) => period.chores.length > 0);
+  const openId = activePeriod ? periodToOpen(column.dayPeriods, activePeriod) : null;
+  const openPeriod = periods.find((period) => period.id === openId) ?? null;
   // Re-measured whenever the chores shown change, not only their number: another day can bring
   // other chores, with longer names, in the same count.
   const { listRef, hidden, scroll } = useHiddenChores([
@@ -475,7 +488,10 @@ function ChoreColumn({
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col p-2">
-        {column.dayPeriods.map((period) => {
+        {periods.length === 0 && (
+          <p className="text-muted-foreground m-0 px-2 py-1">{t("todayChores.noChores")}</p>
+        )}
+        {periods.map((period) => {
           const open = period.id === openPeriod?.id;
           const done = period.chores.filter((chore) => chore.completed).length;
           const complete = period.chores.length > 0 && done === period.chores.length;
@@ -494,7 +510,7 @@ function ChoreColumn({
                   aria-expanded={open}
                   aria-controls={open ? listId : undefined}
                   data-testid={`chores-period-${column.memberId}-${period.id}`}
-                  onClick={() => onSelectPeriod(column.memberId, period.id)}
+                  onClick={() => onSelectPeriod(column.memberId, open ? null : period.id)}
                   variant="ghost"
                   className={cn(
                     "w-full justify-start gap-2 rounded-xl px-2 text-left",
@@ -537,23 +553,17 @@ function ChoreColumn({
                     className="min-h-0 flex-1 overflow-y-auto"
                   >
                     <ul className="m-0 flex list-none flex-col gap-2 p-0 pb-1">
-                      {period.chores.length === 0 ? (
-                        <li className="text-muted-foreground px-2 py-1">
-                          {t("todayChores.empty")}
+                      {period.chores.map((chore) => (
+                        <li key={chore.id} data-chore-item="">
+                          <ChoreCard
+                            chore={chore}
+                            memberId={column.memberId}
+                            pending={pending.has(chore.id)}
+                            layout={layout}
+                            onToggle={() => onToggleChore(chore, column.memberId)}
+                          />
                         </li>
-                      ) : (
-                        period.chores.map((chore) => (
-                          <li key={chore.id} data-chore-item="">
-                            <ChoreCard
-                              chore={chore}
-                              memberId={column.memberId}
-                              pending={pending.has(chore.id)}
-                              layout={layout}
-                              onToggle={() => onToggleChore(chore, column.memberId)}
-                            />
-                          </li>
-                        ))
-                      )}
+                      ))}
                     </ul>
                   </div>
                   {hidden.below > 0 && (

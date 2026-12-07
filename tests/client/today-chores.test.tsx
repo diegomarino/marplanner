@@ -43,6 +43,22 @@ function column(
   };
 }
 
+/** A column with one chore in every period, so every period row is shown. */
+function everyPeriod(memberId: string, displayName: string) {
+  const result = column(memberId, displayName);
+  for (const period of result.dayPeriods) {
+    period.chores = [
+      {
+        id: `${memberId}-${period.id}`,
+        name: `${displayName} ${period.id}`,
+        icon: null,
+        completed: false,
+      },
+    ];
+  }
+  return result;
+}
+
 function renderToday(
   columns: unknown[],
   periods: unknown = PERIODS,
@@ -84,7 +100,7 @@ describe("TodayChores behavior", () => {
     beaColumn.dayPeriods[1].chores = [
       { id: "bea-brush", name: "Bea brush", icon: null, completed: false },
     ];
-    const columns = [column("ari", "Ari"), beaColumn];
+    const columns = [everyPeriod("ari", "Ari"), beaColumn];
     let boardReads = 0;
     const fetch = vi.fn((input: string | URL, init?: Parameters<typeof globalThis.fetch>[1]) => {
       const url = String(input);
@@ -139,7 +155,7 @@ describe("TodayChores behavior", () => {
   it("names every period as a row and opens only the current one, one at a time", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-22T13:00:00Z"));
-    renderToday([column("ari", "Ari")]);
+    renderToday([everyPeriod("ari", "Ari")]);
     await act(async () => {
       await Promise.resolve();
       await Promise.resolve();
@@ -156,7 +172,7 @@ describe("TodayChores behavior", () => {
     expect(row("evening")).toHaveAttribute("aria-expanded", "true");
     expect(row("afternoon")).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(row("night"));
-    expect(screen.getByText("No chores in this period.")).toBeInTheDocument();
+    expect(within(child).getByText("Ari night")).toBeInTheDocument();
 
     // Tapping the open period closes it, so no list is shown.
     fireEvent.click(row("night"));
@@ -197,7 +213,7 @@ describe("TodayChores behavior", () => {
   it("keeps board columns and manual anchors usable when day periods reject", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-22T13:00:00Z"));
-    const fetch = renderToday([column("ari", "Ari")], new Response(null, { status: 500 }));
+    const fetch = renderToday([everyPeriod("ari", "Ari")], new Response(null, { status: 500 }));
     await act(async () => {
       await Promise.resolve();
       await Promise.resolve();
@@ -209,7 +225,7 @@ describe("TodayChores behavior", () => {
       "morning"
     );
     fireEvent.click(within(child).getByTestId("chores-period-ari-night"));
-    expect(screen.getByText("No chores in this period.")).toBeInTheDocument();
+    expect(within(child).getByText("Ari night")).toBeInTheDocument();
     expect(fetch.mock.calls.some(([input]) => String(input).includes("/api/chores/board"))).toBe(
       true
     );
@@ -230,7 +246,7 @@ describe("TodayChores behavior", () => {
   it("keeps period navigation independent between child columns", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-22T13:00:00Z"));
-    renderToday([column("ari", "Ari"), column("bea", "Bea")]);
+    renderToday([everyPeriod("ari", "Ari"), everyPeriod("bea", "Bea")]);
     await act(async () => {
       await Promise.resolve();
       await Promise.resolve();
@@ -372,7 +388,7 @@ describe("TodayChores behavior", () => {
   it("selects night before the first configured start using household time", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-22T02:00:00Z"));
-    renderToday([column("ari", "Ari")]);
+    renderToday([everyPeriod("ari", "Ari")]);
     await act(async () => {
       await Promise.resolve();
       await Promise.resolve();
@@ -387,7 +403,7 @@ describe("TodayChores behavior", () => {
   it("selects afternoon during its normal household interval", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-22T13:00:00Z"));
-    renderToday([column("ari", "Ari")]);
+    renderToday([everyPeriod("ari", "Ari")]);
     await act(async () => {
       await Promise.resolve();
       await Promise.resolve();
@@ -402,7 +418,7 @@ describe("TodayChores behavior", () => {
   it("uses household local time rather than UTC when selecting the initial period", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-22T11:00:00Z"));
-    renderToday([column("ari", "Ari")], PERIODS, () => json(null, 204), "Europe/Madrid");
+    renderToday([everyPeriod("ari", "Ari")], PERIODS, () => json(null, 204), "Europe/Madrid");
     await act(async () => {
       await Promise.resolve();
       await Promise.resolve();
@@ -586,6 +602,7 @@ describe("TodayChores", () => {
       )
     ).toBe("var(--color-muted-foreground)");
     expect(screen.getByTestId("today-chores-column-bea")).toBeInTheDocument();
+    expect(screen.getAllByText("No chores for this day.")).toHaveLength(2);
   });
 });
 
@@ -653,7 +670,7 @@ describe("TodayChores — the open period", () => {
         if (url.includes("/api/settings"))
           return Promise.resolve(json({ locale: { timezone: "UTC", language: "en" } }));
         if (url.startsWith("/api/chores/board"))
-          return Promise.resolve(json([column("ari", "Ari")]));
+          return Promise.resolve(json([everyPeriod("ari", "Ari")]));
         if (url.includes("/api/day-periods")) return periods;
         return Promise.resolve(json([]));
       })
@@ -738,5 +755,74 @@ describe("TodayChores — the open period", () => {
     // No scroll happened: the hint follows the new chores by itself.
     expect(await screen.findByRole("button", { name: "1 more below" })).toBeInTheDocument();
     vi.restoreAllMocks();
+  });
+});
+
+describe("TodayChores — periods without chores", () => {
+  async function openPeriodAt(time: string, chores: Partial<Record<string, string>>) {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(`2026-09-22T${time}:00Z`));
+    const ari = column("ari", "Ari");
+    for (const period of ari.dayPeriods) {
+      const name = chores[period.id];
+      period.chores = name ? [{ id: period.id, name, icon: null, completed: false }] : [];
+    }
+    renderToday([ari]);
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    return screen.getByTestId("today-chores-column-ari");
+  }
+
+  it("shows only the periods that have chores", async () => {
+    const child = await openPeriodAt("06:00", { morning: "Brush", evening: "Bath" });
+    expect(within(child).getByTestId("chores-period-ari-morning")).toBeInTheDocument();
+    expect(within(child).getByTestId("chores-period-ari-evening")).toBeInTheDocument();
+    expect(within(child).queryByTestId("chores-period-ari-afternoon")).toBeNull();
+    expect(within(child).queryByTestId("chores-period-ari-night")).toBeNull();
+    expect(within(child).queryByText("No chores for this day.")).toBeNull();
+  });
+
+  it("opens the next period with chores when the current one has none", async () => {
+    const child = await openPeriodAt("13:00", { morning: "Brush", evening: "Bath" });
+    expect(within(child).getByTestId("today-chores-active-period")).toHaveAttribute(
+      "data-period-id",
+      "evening"
+    );
+  });
+
+  it("closes the period it opened in place of an empty current one when that row is tapped", async () => {
+    const child = await openPeriodAt("13:00", { morning: "Brush", evening: "Bath" });
+    const evening = within(child).getByTestId("chores-period-ari-evening");
+    expect(evening).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(evening);
+    expect(evening).toHaveAttribute("aria-expanded", "false");
+    expect(within(child).queryByTestId("today-chores-active-period")).toBeNull();
+  });
+
+  it("opens the last period that had chores when none are left later in the day", async () => {
+    const child = await openPeriodAt("22:00", { morning: "Brush", afternoon: "Homework" });
+    expect(within(child).getByTestId("today-chores-active-period")).toHaveAttribute(
+      "data-period-id",
+      "afternoon"
+    );
+  });
+
+  it("opens the first period with chores when the day periods cannot be read", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-09-22T06:00:00Z"));
+    const ari = column("ari", "Ari");
+    ari.dayPeriods[2].chores = [{ id: "bath", name: "Bath", icon: null, completed: false }];
+    renderToday([ari], new Response(null, { status: 500 }));
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(screen.getByTestId("today-chores-active-period")).toHaveAttribute(
+      "data-period-id",
+      "evening"
+    );
   });
 });

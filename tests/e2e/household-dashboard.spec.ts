@@ -264,14 +264,14 @@ test("household dashboard: integrated family flow remains independently usable",
   await expect(agendaItem.getByText(firstChildName, { exact: true })).toBeVisible();
   await expect(agendaItem.getByText(secondChildName, { exact: true })).toBeVisible();
 
-  await selectPeriod(secondColumn, "evening");
+  // Each column opens and closes its own period: closing the second child's morning (their only
+  // period with chores) leaves the first child's open.
+  await selectPeriod(secondColumn, "morning");
+  await secondColumn.getByTestId(`chores-period-${secondChildId}-morning`).click();
+  await expect(secondColumn.getByTestId("today-chores-active-period")).toHaveCount(0);
   await expect(firstColumn.getByTestId("today-chores-active-period")).toHaveAttribute(
     "data-period-id",
     "morning"
-  );
-  await expect(secondColumn.getByTestId("today-chores-active-period")).toHaveAttribute(
-    "data-period-id",
-    "evening"
   );
 
   const attentionPill = page.getByTestId("printer-attention-pill");

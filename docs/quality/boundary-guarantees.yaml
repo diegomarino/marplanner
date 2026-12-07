@@ -216,7 +216,7 @@ guarantees:
     disposition: active
     owner: day-periods
     spec: day-periods
-    note: "Routine references existing period ID; chores inherit via routine (Routines owns); empty periods render as stable anchors."
+    note: "Routine references existing period ID; chores inherit via routine (Routines owns); the board API returns every period, empty ones included."
   - id: DAY-PERIODS-AC-01
     disposition: active
     owner: day-periods
@@ -241,7 +241,7 @@ guarantees:
     disposition: active
     owner: day-periods
     spec: day-periods
-    note: "Empty periods render as stable anchors in period-grouped views."
+    note: "The board API returns every period, empty ones included; chore columns show only periods with chores."
   - id: DAILY-MESSAGES-INV-01
     disposition: active
     owner: daily-messages

@@ -83,8 +83,9 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
 
 ### Chore columns
 
-- **M-2** Day-period rows in a chore column never have a fill, open or closed; only chores (the
-  things you tap to complete) have one. The open period shows a down chevron and its title and
+- **M-2** A chore column lists only the day periods in which that child has chores that day. Its
+  period rows never have a fill, open or closed; only chores (the things you tap to complete)
+  have one. The open period shows a down chevron and its title and
   count in the member's 600 shade, bold (at least 4.5:1 on the card for every member colour).
 - **M-3** A chore keeps its card: a large emoji tile on top (48px) and, below, a band in the
   member's tint with the name and the completion circle; a completed chore shows the emoji struck

@@ -32,7 +32,8 @@ latest period whose `start <= now`; before the first start of the day it wraps t
 ### Edge Cases
 
 - An instant before the first period's start resolves to the wrapping `night`.
-- An empty period (no routines grouped under it) still renders as a stable anchor.
+- The board API returns all four periods for every child, empty ones included; the chore columns
+  show only the periods in which that child has chores that day.
 - No request can add, delete, merge, or reorder the four periods.
 
 ## Requirements
@@ -49,7 +50,7 @@ latest period whose `start <= now`; before the first start of the day it wraps t
 
 - **FR-005**: Given the household wall-clock, when the active period is selected, then it MUST be the latest period whose `start <= now` in household tz (else the last, wrapping `night`), and the wrap MUST stay UI-only so the household date remains the ADR-005 calendar date. Contract: DAY-PERIODS-INV-05.
 
-- **FR-006**: Given a routine's period grouping, when it is resolved, then the routine MUST reference an existing period ID (chores inherit grouping via routine, owned by Routines), and an empty period MUST still render as a stable anchor. Contract: DAY-PERIODS-INV-06.
+- **FR-006**: Given a routine's period grouping, when it is resolved, then the routine MUST reference an existing period ID (chores inherit grouping via routine, owned by Routines), and the board API MUST return every period, empty ones included. Contract: DAY-PERIODS-INV-06.
 
 - **FR-007**: Given the catalog read interface, when it is queried, then it MUST return exactly four ordered periods, and it MUST expose no add or delete affordance. Contract: DAY-PERIODS-AC-01.
 
@@ -59,7 +60,7 @@ latest period whose `start <= now`; before the first start of the day it wraps t
 
 - **FR-010**: Given any instant in the cycle, when it is mapped to a period, then it MUST map to exactly one period with no gap or overlap, and each period's end MUST equal the next period's start. Contract: DAY-PERIODS-AC-04.
 
-- **FR-011**: Given a period with no grouped work, when a period-grouped view is rendered, then the empty period MUST still appear as a stable anchor. Contract: DAY-PERIODS-AC-05.
+- **FR-011**: Given a period with no chores for a child on a day, when the board is read, then the API MUST still return that period with an empty chore list, and the chore column MUST not show it; when the current period is empty, the column MUST open the next period with chores, else the last one that had some. Contract: DAY-PERIODS-AC-05.
 
 ### Key Entities
 
@@ -83,7 +84,7 @@ latest period whose `start <= now`; before the first start of the day it wraps t
 - Default start times and seeded stable IDs/i18n label keys are provided per ADR-011;
   Day Periods seeds four rows with no legacy import (ADR-026).
 - Routines owns chore→period grouping and routine→period references; Day Periods only
-  guarantees existing period IDs are referenceable and renders empty periods as anchors.
+  guarantees existing period IDs are referenceable and that the board API returns every period.
 - Localization of label keys is owned by i18n / Localization; Day Periods stores only
   the keys.
 - The household timezone and ADR-005 calendar-date derivation are provided as platform

@@ -5032,7 +5032,12 @@
             "TodayChores shows a column for each active child",
             "TodayChores — chores out of view says how many chores are above or below the visible list and scrolls towards them",
             "TodayChores — the open period opens no period until the day periods say which one is current",
-            "TodayChores — the open period re-measures the chores out of view when another day shows other chores of the same count"
+            "TodayChores — the open period re-measures the chores out of view when another day shows other chores of the same count",
+            "TodayChores — periods without chores shows only the periods that have chores",
+            "TodayChores — periods without chores opens the next period with chores when the current one has none",
+            "TodayChores — periods without chores closes the period it opened in place of an empty current one when that row is tapped",
+            "TodayChores — periods without chores opens the last period that had chores when none are left later in the day",
+            "TodayChores — periods without chores opens the first period with chores when the day periods cannot be read"
           ],
           "tests/client/today-meals.test.tsx": [
             "renders exactly one tile per meal slot in chronological order",

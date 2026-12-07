@@ -29,14 +29,14 @@ import { injectDensityStyles } from "./helpers/densityStyles";
 
 type FetchCall = Parameters<typeof globalThis.fetch>;
 
-/** One column, all four fixed day periods present (FR-017 — every column always shows all
- * four, even ones with nothing scheduled), two chores: one incomplete (morning), one already
- * completed (evening) — enough to exercise both toggle directions and every period label. */
+/** One column with a chore in each of the four day periods, so every period row is shown (a
+ * period without chores is not). Morning, the open period at 06:00, holds one incomplete and one
+ * completed chore — enough to exercise both toggle directions and every period label. */
 const COLUMN = {
   memberId: "m1",
   displayName: "Ari",
   streak: 3,
-  todayProgress: { completed: 1, total: 2 },
+  todayProgress: { completed: 1, total: 5 },
   dayPeriods: [
     {
       id: "morning",
@@ -46,9 +46,21 @@ const COLUMN = {
         { id: "c2", name: "Read a book", icon: "📖", completed: true },
       ],
     },
-    { id: "afternoon", labelKey: "dayPeriod.afternoon", chores: [] },
-    { id: "evening", labelKey: "dayPeriod.evening", chores: [] },
-    { id: "night", labelKey: "dayPeriod.night", chores: [] },
+    {
+      id: "afternoon",
+      labelKey: "dayPeriod.afternoon",
+      chores: [{ id: "c3", name: "Homework", icon: "📚", completed: false }],
+    },
+    {
+      id: "evening",
+      labelKey: "dayPeriod.evening",
+      chores: [{ id: "c4", name: "Bath", icon: "🛁", completed: false }],
+    },
+    {
+      id: "night",
+      labelKey: "dayPeriod.night",
+      chores: [{ id: "c5", name: "Pyjamas", icon: "👕", completed: false }],
+    },
   ],
 };
 
