@@ -347,7 +347,7 @@ describe("Shell — unprovisioned gate", () => {
     releaseCatalog();
     await screen.findByTestId("plugin-health-indicator");
     expect(screen.getByTestId("admin-pin-keypad")).toBe(keypad);
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●●");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "4");
 
     answerPin();
     await waitFor(() => expect(screen.queryByTestId("admin-pin-keypad")).not.toBeInTheDocument());

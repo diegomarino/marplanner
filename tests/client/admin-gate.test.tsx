@@ -95,7 +95,7 @@ describe("AdminGate — kiosk density across reachable states", () => {
   it("meets kiosk density for PIN entry, errors, unlocked content, and re-lock", async () => {
     mockBackend();
     const uninject = await injectDensityStyles({
-      extraCandidates: ["h-[64px]", "w-[64px]", "text-[24px]"],
+      extraCandidates: ["h-[76px]", "w-[76px]", "text-[26px]"],
     });
     document.documentElement.setAttribute("data-density", "kiosk");
     try {
@@ -131,7 +131,7 @@ describe("AdminGate — kiosk density across reachable states", () => {
   it("DELIBERATE NEGATIVE — rejects an undersized keypad control", async () => {
     mockBackend();
     const uninject = await injectDensityStyles({
-      extraCandidates: ["h-[64px]", "w-[64px]", "text-[24px]"],
+      extraCandidates: ["h-[76px]", "w-[76px]", "text-[26px]"],
     });
     document.documentElement.setAttribute("data-density", "kiosk");
     try {
@@ -165,7 +165,7 @@ describe("AdminGate — error announcements", () => {
     fireEvent.click(screen.getByTestId("admin-pin-unlock"));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("Incorrect PIN.");
+    expect(alert).toHaveTextContent("Wrong PIN. Try again.");
     expect(alert).toHaveAttribute("aria-live", "assertive");
   });
 
@@ -179,7 +179,7 @@ describe("AdminGate — error announcements", () => {
     fireEvent.click(screen.getByTestId("admin-pin-unlock"));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("Request failed.");
+    expect(alert).toHaveTextContent("The PIN could not be checked. Try again.");
     expect(alert).toHaveAttribute("aria-live", "assertive");
   });
 });

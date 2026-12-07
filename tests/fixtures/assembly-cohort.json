@@ -3293,7 +3293,8 @@
             "canonical weekday integrity identifies corrupt persisted weekday rows in every domain without rewriting data"
           ],
           "tests/client/admin-gate-no-boot-probe.test.tsx": [
-            "AdminGate — ADR-061: no boot-time /api/settings probe pre-unlock shows the PIN keypad directly without issuing GET /api/settings"
+            "AdminGate — ADR-061: no boot-time /api/settings probe pre-unlock shows the PIN keypad directly without issuing GET /api/settings",
+            "AdminGate — ADR-061: no boot-time /api/settings probe pre-unlock speaks the household language the shell already loaded, still without a request"
           ],
           "tests/client/admin-gate-panel-reset.test.tsx": [
             "AdminGate — hideAllPanels resets every panel on switch (review P1-1, table-driven) covers every registered admin-nav-* destination (fence would silently pass for an unregistered route)",
@@ -3373,7 +3374,7 @@
           ],
           "tests/client/admin-pin-keypad.test.tsx": [
             "AdminGate touch PIN keypad enters, masks, deletes, and caps the PIN at six digits without a conventional input",
-            "AdminGate touch PIN keypad draws Backspace on the same circular key surface as the digits",
+            "AdminGate touch PIN keypad draws a full keypad of 76px round keys, with Delete outlined and Enter filled",
             "AdminGate touch PIN keypad accepts hardware keyboard digits, Backspace, and Enter to submit",
             "AdminGate touch PIN keypad keeps modified keys, editing fields, and focused control activation out of global PIN entry",
             "AdminGate touch PIN keypad auto-submits at 4, 5 and 6 digits and unlocks on a match without the button",

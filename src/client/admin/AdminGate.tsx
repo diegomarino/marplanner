@@ -14,7 +14,11 @@ import {
 } from "@/components/ui/card";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { AdminRoutes } from "./AdminRoutes";
-import { LanguageProvider } from "@/i18n";
+import { Check, Delete, Loader2 } from "lucide-react";
+
+import { LanguageProvider, useT } from "@/i18n";
+import { interpolate } from "@/i18n/interpolate";
+import { cn } from "@/lib/utils";
 import { navigateHousehold } from "@/shell/routes";
 
 /* ------------------------------------------------------------------ */
@@ -45,13 +49,11 @@ const ADMIN_IDLE_LOCK_MS = 5 * 60 * 1000;
 /* ------------------------------------------------------------------ */
 /* AdminGate — touch-first PIN gate (FR-017/018) */
 /* */
-/* ADR-061 (60-66): the settings-backed LanguageProvider mounts */
-/* INSIDE the admin-unlock subtree — the shell performs no boot-time */
-/* /api probe. So the PRE-unlock PIN gate uses ENGLISH LITERALS by */
-/* design; only */
-/* the post-unlock admin content (AdminContent) is localized. */
-/* Localizing the pre-unlock chrome is deferred to the */
-/* i18n-localization domain. Guarded by */
+/* ADR-061 (amended): the PIN gate speaks the household language */
+/* that the shell's settings context already holds, and English */
+/* where there is no context yet; it never sends a request of its */
+/* own before unlock. The post-unlock admin content keeps its own */
+/* LanguageProvider. Guarded by */
 /* tests/client/admin-gate-no-boot-probe.test.tsx. */
 /* ------------------------------------------------------------------ */
 
@@ -63,7 +65,7 @@ export function AdminGate() {
   const [pin, setPin] = useState("");
   const [defaultPin] = useState(() => readPublicDefaultCredentials().adminPin);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<"mismatch" | "failed" | null>(null);
 
   /* -- auto re-lock ----------------------------------------------- */
 
@@ -169,7 +171,7 @@ export function AdminGate() {
         queuedRef.current = null;
         updateSubmitting(false);
         updatePin("");
-        setError(outcome === "mismatch" ? "Incorrect PIN." : "Request failed.");
+        setError(outcome === "mismatch" ? "mismatch" : "failed");
         return;
       }
       runVerification();
@@ -285,7 +287,7 @@ export function AdminGate() {
     );
   }
 
-  /* -- locked: PIN gate (English, pre-unlock) -------------------- */
+  /* -- locked: PIN gate, in the household language from the shell's settings context ----- */
 
   const cancelPin = () => {
     generationRef.current += 1;
@@ -303,20 +305,87 @@ export function AdminGate() {
   };
 
   return (
+    <PinGate
+      pin={pin}
+      error={error}
+      submitting={submitting}
+      defaultPin={defaultPin}
+      onDigit={addDigit}
+      onDelete={deleteDigit}
+      onSubmit={handleSubmit}
+      onCancel={cancelPin}
+    />
+  );
+}
+
+/** Icons on the keypad are 30px and drawn at a 2.75 stroke, so they weigh the same as the 26px
+ * semibold digits. */
+const ICON_STROKE = 2.75;
+
+/** The PIN gate: title, how many digits, the dots typed so far (red after a wrong PIN), a full
+ * keypad (1–9, delete, 0, enter) and Cancel. It speaks the household language the shell already
+ * loaded, and English where there is none yet, without a request of its own (ADR-061). */
+function PinGate({
+  pin,
+  error,
+  submitting,
+  defaultPin,
+  onDigit,
+  onDelete,
+  onSubmit,
+  onCancel,
+}: {
+  pin: string;
+  error: "mismatch" | "failed" | null;
+  submitting: boolean;
+  defaultPin: string | undefined;
+  onDigit: (digit: string) => void;
+  onDelete: () => void;
+  onSubmit: () => void;
+  onCancel: () => void;
+}) {
+  const t = useT();
+  const full = pin.length >= 6;
+  const digitButton = (digit: string) => (
+    <Button
+      key={digit}
+      type="button"
+      variant="secondary"
+      // eslint-disable-next-line ui-policy/sizing -- the PIN keypad deliberately exceeds both density minima (76px keys, 26px digits): it is typed at arm's length on the kiosk.
+      className="h-[76px] w-[76px] rounded-full text-[26px] font-semibold [&_svg:not([class*='size-'])]:size-[30px]"
+      aria-label={interpolate(t("admin.pin.digit"), { digit })}
+      data-testid={`admin-pin-digit-${digit}`}
+      disabled={submitting || full}
+      onClick={() => onDigit(digit)}
+    >
+      {digit}
+    </Button>
+  );
+  return (
     <div className="flex min-h-[80vh] items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="space-y-2 text-center">
-          <CardTitle>Admin PIN</CardTitle>
-          <CardDescription>Enter the admin PIN to unlock admin surfaces.</CardDescription>
+          <CardTitle>{t("admin.pin.title")}</CardTitle>
+          <CardDescription>{t("admin.pin.description")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="flex h-16 items-center justify-center">
+          <div className="flex h-8 items-center justify-center">
             <output
-              aria-label="Entered PIN"
+              aria-label={t("admin.pin.entered")}
               data-testid="admin-pin-display"
-              className="min-w-48 text-center font-mono text-4xl tracking-[0.5em]"
+              data-length={pin.length}
+              className="flex items-center gap-3"
             >
-              {"●".repeat(pin.length)}
+              <span className="sr-only">
+                {interpolate(t("admin.pin.count"), { count: String(pin.length) })}
+              </span>
+              {Array.from({ length: error ? 6 : pin.length }, (_, index) => (
+                <span
+                  key={index}
+                  aria-hidden="true"
+                  className={cn("size-4 rounded-full", error ? "bg-destructive" : "bg-foreground")}
+                />
+              ))}
             </output>
           </div>
           {defaultPin && (
@@ -325,78 +394,65 @@ export function AdminGate() {
               className="rounded-md border border-destructive px-3 py-2 text-sm"
               data-testid="admin-pin-default-notice"
             >
-              This instance uses the public default PIN <strong>{defaultPin}</strong>. Set your own
-              MP_ADMIN_PIN before sharing its address.
+              {interpolate(t("admin.pin.defaultNotice"), { pin: defaultPin })}
             </p>
           )}
-          <ErrorNotice id="admin-pin-error" message={error} />
-          <div className="mx-auto grid max-w-70 grid-cols-3 gap-4" data-testid="admin-pin-keypad">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
-              <Button
-                key={digit}
-                type="button"
-                variant="outline"
-                size="lg"
-                // eslint-disable-next-line ui-policy/sizing -- PIN keypad intentionally exceeds both density minima (64px target, 24px glyph); preserve accessible kiosk layout.
-                className="h-[64px] w-[64px] rounded-full text-[24px] font-semibold"
-                aria-label={`Digit ${digit}`}
-                data-testid={`admin-pin-digit-${digit}`}
-                disabled={submitting || pin.length >= 6}
-                onClick={() => addDigit(String(digit))}
-              >
-                {digit}
-              </Button>
-            ))}
+          <ErrorNotice
+            id="admin-pin-error"
+            className="text-center font-semibold"
+            message={
+              error === "mismatch"
+                ? t("admin.pin.mismatch")
+                : error === "failed"
+                  ? t("admin.pin.failed")
+                  : null
+            }
+          />
+          <div className="mx-auto grid w-fit grid-cols-3 gap-3.5" data-testid="admin-pin-keypad">
+            {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map(digitButton)}
             <Button
               type="button"
               variant="outline"
-              size="lg"
-              // eslint-disable-next-line ui-policy/sizing -- PIN keypad intentionally exceeds both density minima (64px target, 24px glyph); preserve accessible kiosk layout.
-              className="h-[64px] w-[64px] rounded-full text-[24px]"
-              aria-label="Backspace"
+              // eslint-disable-next-line ui-policy/sizing -- the PIN keypad deliberately exceeds both density minima (76px keys, 26px digits): it is typed at arm's length on the kiosk.
+              className="h-[76px] w-[76px] rounded-full text-[26px] font-semibold [&_svg:not([class*='size-'])]:size-[30px]"
+              aria-label={t("admin.pin.delete")}
               data-testid="admin-pin-backspace"
               disabled={submitting || pin.length === 0}
-              onClick={deleteDigit}
+              onClick={onDelete}
             >
-              ⌫
+              <Delete aria-hidden="true" strokeWidth={ICON_STROKE} />
             </Button>
+            {digitButton("0")}
             <Button
               type="button"
-              variant="outline"
-              size="lg"
-              // eslint-disable-next-line ui-policy/sizing -- PIN keypad intentionally exceeds both density minima (64px target, 24px glyph); preserve accessible kiosk layout.
-              className="h-[64px] w-[64px] rounded-full text-[24px] font-semibold"
-              aria-label="Digit 0"
-              data-testid="admin-pin-digit-0"
-              disabled={submitting || pin.length >= 6}
-              onClick={() => addDigit("0")}
-            >
-              0
-            </Button>
-            <Button
-              type="button"
-              size="lg"
-              // eslint-disable-next-line ui-policy/sizing -- PIN keypad intentionally exceeds both density minima (64px target, 24px glyph); preserve accessible kiosk layout.
-              className="h-[64px] w-[64px] rounded-full text-[24px]"
-              aria-label="Unlock Admin"
+              // eslint-disable-next-line ui-policy/sizing -- the PIN keypad deliberately exceeds both density minima (76px keys, 26px digits): it is typed at arm's length on the kiosk.
+              className="h-[76px] w-[76px] rounded-full text-[26px] font-semibold [&_svg:not([class*='size-'])]:size-[30px]"
+              aria-label={t("admin.pin.unlock")}
               data-testid="admin-pin-unlock"
               disabled={submitting || pin.length < 4 || pin.length > 6}
-              onClick={handleSubmit}
+              onClick={onSubmit}
             >
-              {submitting ? "…" : "→"}
+              {submitting ? (
+                <Loader2 aria-hidden="true" strokeWidth={ICON_STROKE} className="animate-spin" />
+              ) : (
+                <Check aria-hidden="true" strokeWidth={ICON_STROKE} />
+              )}
             </Button>
           </div>
         </CardContent>
-        <CardFooter>
+        <CardFooter className="flex-col gap-3">
           <Button
             type="button"
             variant="ghost"
             className="w-full"
             data-testid="admin-pin-cancel"
-            onClick={cancelPin}
+            onClick={onCancel}
           >
-            Cancel
+            {t("admin.pin.cancel")}
           </Button>
+          <p className="text-muted-foreground hidden text-center text-sm [@media(pointer:fine)]:block">
+            {t("admin.pin.keyboardHint")}
+          </p>
         </CardFooter>
       </Card>
     </div>

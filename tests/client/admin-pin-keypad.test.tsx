@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AdminGate } from "@/admin/AdminGate";
@@ -33,26 +33,44 @@ describe("AdminGate touch PIN keypad", () => {
     expect(screen.queryByTestId("admin-pin-input")).not.toBeInTheDocument();
     expect(document.querySelector('input[type="password"]')).not.toBeInTheDocument();
 
-    for (const digit of [1, 2, 3, 4, 5, 6, 7]) {
+    for (const digit of [1, 2, 3]) fireEvent.click(screen.getByTestId(`admin-pin-digit-${digit}`));
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "3");
+    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("3 digits typed");
+    fireEvent.click(screen.getByTestId("admin-pin-backspace"));
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "2");
+
+    for (const digit of [3, 4, 5, 6, 7]) {
       fireEvent.click(screen.getByTestId(`admin-pin-digit-${digit}`));
     }
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●●●●");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "6");
     expect(screen.getByTestId("admin-pin-digit-7")).toBeDisabled();
-
-    fireEvent.click(screen.getByTestId("admin-pin-backspace"));
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●●●");
+    // The six-digit check is running: Delete waits for its answer.
+    expect(screen.getByTestId("admin-pin-backspace")).toBeDisabled();
   });
 
-  it("draws Backspace on the same circular key surface as the digits", () => {
+  it("draws a full keypad of 76px round keys, with Delete outlined and Enter filled", () => {
     vi.stubGlobal("fetch", vi.fn());
     renderGate();
 
-    const digit = screen.getByTestId("admin-pin-digit-1");
-    const backspace = screen.getByRole("button", { name: "Backspace" });
-    expect(backspace).toHaveAttribute("data-testid", "admin-pin-backspace");
-    // Same variant, size, border and shape: every class of a digit key except the digit's weight.
-    const surface = [...digit.classList].filter((name) => name !== "font-semibold");
-    expect(backspace).toHaveClass(...surface);
+    const keys = within(screen.getByTestId("admin-pin-keypad")).getAllByRole("button");
+    expect(keys.map((key) => key.getAttribute("aria-label"))).toEqual([
+      ...["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((digit) => `Digit ${digit}`),
+      "Delete digit",
+      "Digit 0",
+      "Enter",
+    ]);
+    for (const key of keys) expect(key).toHaveClass("h-[76px]", "w-[76px]", "rounded-full");
+    // The icons weigh the same as the 26px semibold digits.
+    expect(
+      screen.getByRole("button", { name: "Delete digit" }).querySelector("svg")
+    ).toHaveAttribute("stroke-width", "2.75");
+    expect(screen.getByTestId("admin-pin-unlock").querySelector("svg")).toHaveAttribute(
+      "stroke-width",
+      "2.75"
+    );
+    expect(
+      screen.getByText("On a computer you can also type it on the keyboard.")
+    ).toBeInTheDocument();
   });
 
   it("accepts hardware keyboard digits, Backspace, and Enter to submit", async () => {
@@ -61,9 +79,9 @@ describe("AdminGate touch PIN keypad", () => {
     renderGate();
 
     for (const digit of "123") fireEvent.keyDown(window, { key: digit });
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "3");
     fireEvent.keyDown(window, { key: "Backspace" });
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "2");
     fireEvent.keyDown(window, { key: "5" });
     expect(fetchMock).not.toHaveBeenCalled();
 
@@ -71,7 +89,7 @@ describe("AdminGate touch PIN keypad", () => {
     fireEvent.keyDown(window, { key: "6" });
     fireEvent.keyDown(window, { key: "Enter" });
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("Incorrect PIN.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Wrong PIN. Try again.");
     expect(sentPins(fetchMock)).toEqual(["1256"]);
   });
 
@@ -89,12 +107,12 @@ describe("AdminGate touch PIN keypad", () => {
       fireEvent.keyDown(window, { key: "1", [modifier]: true });
     fireEvent.keyDown(screen.getByLabelText("External field"), { key: "2" });
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.getByTestId("admin-pin-display")).not.toHaveTextContent("●");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "0");
     for (const digit of "123") fireEvent.keyDown(window, { key: digit });
     const digitButton = screen.getByTestId("admin-pin-digit-5");
     fireEvent.keyDown(digitButton, { key: "Backspace" });
     fireEvent.keyDown(digitButton, { key: "Enter" });
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "3");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -134,8 +152,8 @@ describe("AdminGate touch PIN keypad", () => {
     await act(() => Promise.resolve());
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●●●");
-    expect(screen.getByTestId("admin-pin-unlock")).toHaveTextContent("→");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "5");
+    expect(screen.getByTestId("admin-pin-unlock").querySelector("svg.animate-spin")).toBeNull();
   });
 
   it("shows the error and clears the digits when the 6-digit attempt is rejected", async () => {
@@ -145,8 +163,8 @@ describe("AdminGate touch PIN keypad", () => {
 
     for (const digit of "123456") fireEvent.keyDown(window, { key: digit });
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("Incorrect PIN.");
-    expect(screen.getByTestId("admin-pin-display")).not.toHaveTextContent("●");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Wrong PIN. Try again.");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "0");
     // 12345 was still waiting behind the 1234 probe when 6 arrived, so only 123456 followed.
     expect(sentPins(fetchMock)).toEqual(["1234", "123456"]);
 
@@ -175,7 +193,7 @@ describe("AdminGate touch PIN keypad", () => {
     fireEvent.keyDown(window, { key: "9" });
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "1");
   });
 
   it("never runs two verifications at once and sends only the latest waiting digits", async () => {
@@ -190,13 +208,13 @@ describe("AdminGate touch PIN keypad", () => {
     fireEvent.keyDown(window, { key: "6" });
     // 12345 and 123456 arrived while 1234 was in flight: only the latest waits.
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId("admin-pin-unlock")).toHaveTextContent("…");
+    expect(screen.getByTestId("admin-pin-unlock").querySelector("svg.animate-spin")).not.toBeNull();
 
     pending[0](Response.json({ match: false }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(sentPins(fetchMock)).toEqual(["1234", "123456"]);
     pending[1](Response.json({ match: false }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Incorrect PIN.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Wrong PIN. Try again.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -214,7 +232,7 @@ describe("AdminGate touch PIN keypad", () => {
     await act(() => Promise.resolve());
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "3");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
@@ -228,11 +246,11 @@ describe("AdminGate touch PIN keypad", () => {
     fireEvent.keyDown(window, { key: "8" });
     fireEvent.keyDown(window, { key: "Backspace" });
     fireEvent.keyDown(window, { key: "Enter" });
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("●●●●");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "4");
     // Enter promoted the in-flight probe for the same digits instead of resending them.
     expect(fetchMock).toHaveBeenCalledTimes(1);
     pending[0](Response.json({ match: false }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Incorrect PIN.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Wrong PIN. Try again.");
   });
 
   it("keeps the Unlock button as a manual, visible submit for 4-6 digits", async () => {
@@ -255,13 +273,15 @@ describe("AdminGate touch PIN keypad", () => {
     await act(() => Promise.resolve());
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     fireEvent.click(submit);
-    expect(await screen.findByRole("alert")).toHaveTextContent("Incorrect PIN.");
-    expect(screen.getByTestId("admin-pin-display")).not.toHaveTextContent("●");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Wrong PIN. Try again.");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "0");
 
     for (const digit of [1, 2, 3, 4])
       fireEvent.click(screen.getByTestId(`admin-pin-digit-${digit}`));
     fireEvent.click(submit);
-    expect(await screen.findByRole("alert")).toHaveTextContent("Request failed.");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "The PIN could not be checked. Try again."
+    );
   });
 
   it("clears state and returns to the recorded family route on Cancel", async () => {
@@ -273,7 +293,7 @@ describe("AdminGate touch PIN keypad", () => {
     fireEvent.click(screen.getByTestId("admin-pin-digit-1"));
     fireEvent.click(screen.getByTestId("admin-pin-cancel"));
 
-    expect(screen.getByTestId("admin-pin-display")).toHaveTextContent("");
+    expect(screen.getByTestId("admin-pin-display")).toHaveAttribute("data-length", "0");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     await waitFor(() => expect(window.location.pathname).toBe("/meals"));
   });
