@@ -35,9 +35,10 @@ export interface PillControlProps {
   "data-testid"?: string;
 }
 
-/** The coloured tone. A transparent border keeps the box identical in both states. */
+/** The coloured tone. A transparent border keeps the box identical in both states; a square in
+ * the caller's colour before the label says which colour the pill will light up. */
 const COLOUR_TONE_CLASS =
-  "border-transparent bg-muted text-muted-foreground has-[:checked]:border-[var(--pill-color)] has-[:checked]:bg-[var(--pill-color-selected)] has-[:checked]:text-foreground has-[:checked]:font-semibold";
+  "border-transparent bg-muted text-muted-foreground has-[:checked]:border-[var(--pill-color)] has-[:checked]:bg-[var(--pill-color-selected)] has-[:checked]:text-foreground has-[:checked]:font-semibold before:mr-2 before:size-2.5 before:shrink-0 before:rounded-[3px] before:bg-[var(--pill-color)] before:content-['']";
 
 export function PillControl({
   type,

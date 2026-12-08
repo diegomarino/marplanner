@@ -115,7 +115,7 @@ describe("MealsBoard weekly planner", () => {
     );
     await screen.findByTestId("meal-plan-grid");
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ham" } });
-    expect(await screen.findByRole("heading", { name: "Steamed Hams" })).toBeVisible();
+    expect(await screen.findByRole("button", { name: "Details: Steamed Hams" })).toBeVisible();
   });
 
   it("renders seven dates, fixed slot rows, duplicate labels, and an add affordance", async () => {
@@ -181,7 +181,15 @@ describe("MealsBoard weekly planner", () => {
     expect(screen.getByRole("button", { name: "Previous week" })).toHaveTextContent("");
     expect(screen.getByRole("button", { name: "Next week" })).toHaveTextContent("");
     expect(screen.getByText("Slot")).toBeVisible();
-    expect(screen.getByTestId("meal-day-heading-2026-09-25")).toHaveTextContent("FRI25");
+    // "Fri 25" in sentence case, today's number in a circle.
+    expect(screen.getByTestId("meal-day-heading-2026-09-25")).toHaveTextContent("Fri25");
+    expect(within(screen.getByTestId("meal-day-heading-2026-09-25")).getByText("25")).toHaveClass(
+      "rounded-full",
+      "bg-primary"
+    );
+    expect(
+      within(screen.getByTestId("meal-day-heading-2026-09-24")).getByText("24")
+    ).not.toHaveClass("rounded-full");
     expect(screen.getByTestId("meal-day-heading-2026-09-25")).toHaveClass("bg-selected/20");
   });
 
@@ -232,7 +240,7 @@ describe("MealsBoard weekly planner", () => {
     expect(screen.getByTestId("meal-plan-grid")).toHaveClass("flex-1");
   });
 
-  it("makes the empty cell the add control and reveals its plus only on hover or focus", () => {
+  it("makes the empty cell the add control, with its plus always shown", () => {
     render(
       <LanguageProvider>
         <MealPlanGrid
@@ -253,14 +261,14 @@ describe("MealsBoard weekly planner", () => {
     expect(cell.tagName).toBe("BUTTON");
     expect(cell).toHaveAccessibleName("Add breakfast on Friday 25 September");
     expect(cell).toHaveClass("bg-selected/10");
-    expect(within(cell).getByTestId("meal-cell-add-icon")).toHaveClass(
-      "opacity-0",
-      "group-hover:opacity-100",
-      "group-focus-visible:opacity-100"
-    );
+    // A kiosk has no hover: the plus is never hidden.
+    const icon = within(cell).getByTestId("meal-cell-add-icon");
+    expect(icon).not.toHaveClass("opacity-0");
+    expect(icon.parentElement).toHaveClass("border-dashed");
   });
 
-  it("keeps multiple meals as separate warm cards in stable order", () => {
+  it("keeps multiple meals as separate cards in stable order, with the cell's free space adding another", () => {
+    const onAdd = vi.fn();
     render(
       <LanguageProvider>
         <MealPlanGrid
@@ -271,7 +279,7 @@ describe("MealsBoard weekly planner", () => {
           onPrevious={vi.fn()}
           onCurrent={vi.fn()}
           onNext={vi.fn()}
-          onAdd={vi.fn()}
+          onAdd={onAdd}
           onSelect={vi.fn()}
         />
       </LanguageProvider>
@@ -290,6 +298,13 @@ describe("MealsBoard weekly planner", () => {
     expect(cards[0]).toHaveAttribute("data-emphasis", "normal");
     expect(cards[1]).toHaveClass("meal-origin-chip", "meal-origin-oneoff");
     expect(cards[0]).not.toHaveClass("bg-selected/20");
+    // The cell under the cards is itself the add control, and its plus is never hidden.
+    const add = within(screen.getByTestId("meal-cell-2026-09-25-dinner")).getByRole("button", {
+      name: "Add dinner on Friday 25 September",
+    });
+    expect(within(add).getByTestId("meal-cell-add-icon")).not.toHaveClass("opacity-0");
+    fireEvent.click(add);
+    expect(onAdd).toHaveBeenCalledWith("2026-09-25", "dinner");
   });
 
   it("tints chips by origin, italicises free text and highlights selected origins without hiding others", () => {
@@ -321,7 +336,7 @@ describe("MealsBoard weekly planner", () => {
       </LanguageProvider>
     );
     const { rerender } = render(grid([]));
-    const group = screen.getByRole("group", { name: "Show where meals come from" });
+    const group = screen.getByRole("group", { name: "Origin" });
     expect(
       within(group)
         .getAllByRole("checkbox")
@@ -703,9 +718,7 @@ describe("MealsBoard weekly planner", () => {
     await screen.findByTestId("meal-plan-grid");
     // The grid still renders: pills offer only One-off and recurring chips use the unknown tone.
     expect(
-      within(screen.getByRole("group", { name: "Show where meals come from" })).getAllByRole(
-        "checkbox"
-      )
+      within(screen.getByRole("group", { name: "Origin" })).getAllByRole("checkbox")
     ).toHaveLength(1);
     expect(
       within(screen.getByTestId("meal-cell-2026-09-25-dinner")).getAllByTestId("meal-entry-card")[0]

@@ -64,12 +64,17 @@ column (pattern contract M-5).
 
 ## Meals
 
-`/meals` and the admin Preview share one week grid. Each meal is tinted with its origin: a warm grey
-for a one-off, and one automatic colour per meal plan by plan creation order (never stored, never
-user-chosen). Free-text meals are italic. Origin pills ("One-off" and every active plan) highlight
-and never filter: selected origins' meals take a stronger tint, solid border and semibold text, the
-rest grey out in place and stay editable. The family add dialog creates one-offs only. Today's
-meals on Home are unchanged.
+`/meals` and the admin Preview share one week grid, its days headed "Mon 7" with today's number in a
+dark circle. Meals sit on neutral chips, so the week reads as a menu (pattern contract M-6). Each
+origin has a colour: a warm grey for a one-off, and one automatic colour per meal plan by plan
+creation order (never stored, never user-chosen). The colour shows as a square on the origin pills
+("One-off" and every active plan, under the label "Origin") and on the meals only while a pill is
+selected: the selected origins' meals take its tint, a solid border and semibold text, the rest dim
+their text in place and stay editable. Pills highlight and never filter. Free-text meals are italic.
+An empty cell shows a dashed "+"; in a cell with meals, its free space adds another, with a "+" in
+the corner. Recipes are a plain list: the name and, in quiet text, the meals the recipe suits
+("Lunch · Dinner"). Below 1280px the recipes sit under the week. The family add dialog creates
+one-offs only. Today's meals on Home are unchanged.
 
 ## Administration
 

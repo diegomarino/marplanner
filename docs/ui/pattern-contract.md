@@ -95,6 +95,10 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   events of that day keep their full width. It opens from the month view and the Home agenda,
   which show it as an ordinary event.
 
+- **M-6** Meals sit on neutral chips. An origin's colour appears on the meals only while its pill
+  is selected; the pills carry a square of their colour so the mapping is visible before any is
+  selected.
+
 ### Chore columns
 
 - **M-2** A chore column lists only the day periods in which that child has chores that day. Its

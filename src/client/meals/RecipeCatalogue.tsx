@@ -1,21 +1,19 @@
 import { useState } from "react";
-import type { LucideIcon } from "lucide-react";
-import { Apple, ChefHat, ChevronRight, Coffee, Plus, Search, Utensils } from "lucide-react";
+import { ChevronRight, Plus, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/i18n";
-import { cn } from "@/lib/utils";
 import type { Recipe, RecipeEditInput, RecipeInput, Slot } from "../../shared";
 import { RecipeDialog } from "./RecipeDialog";
 
-const SLOT_BADGES: Record<Slot, { Icon: LucideIcon; className: string }> = {
-  breakfast: { Icon: Coffee, className: "bg-meal-breakfast/15 text-meal-breakfast" },
-  lunch: { Icon: Utensils, className: "bg-meal-lunch/15 text-meal-lunch" },
-  snack: { Icon: Apple, className: "bg-meal-snack/15 text-meal-snack" },
-  dinner: { Icon: ChefHat, className: "bg-meal-dinner/15 text-meal-dinner" },
-};
+const SLOT_LABEL_KEYS = {
+  breakfast: "meals.slot.breakfast",
+  lunch: "meals.slot.lunch",
+  snack: "meals.slot.snack",
+  dinner: "meals.slot.dinner",
+} as const satisfies Record<Slot, string>;
 
 interface RecipeCatalogueProps {
   recipes: Recipe[];
@@ -38,8 +36,8 @@ export function RecipeCatalogue({
   const [editing, setEditing] = useState<Recipe | null>(null);
   const [creating, setCreating] = useState(false);
   return (
-    <aside data-testid="recipe-catalogue" className="w-full min-w-0 space-y-4 lg:border-l lg:pl-6">
-      <div className="flex items-center justify-between gap-3 px-1">
+    <aside data-testid="recipe-catalogue" className="w-full min-w-0 space-y-4 xl:border-l xl:pl-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
         <h2 className="text-2xl font-bold tracking-tight">{t("meals.recipes.title")}</h2>
         <Button type="button" className="gap-2" onClick={() => setCreating(true)}>
           <Plus aria-hidden="true" />
@@ -69,72 +67,40 @@ export function RecipeCatalogue({
           </Button>
         </div>
       )}
-      <div className="max-h-[calc(100vh-16rem)] space-y-2 overflow-y-auto pr-1">
+      {/* A plain list: the name, and in quiet text the meals the recipe suits. */}
+      <div className="max-h-[calc(100vh-16rem)] overflow-y-auto pr-1">
         {recipes.length === 0 ? (
           <p className="text-muted-foreground">{t("meals.recipes.noRecipes")}</p>
         ) : (
-          recipes.map((recipe) => (
-            <article
-              key={recipe.id}
-              data-testid={`recipe-card-${recipe.id}`}
-              className="rounded-2xl border bg-card px-4 py-3 transition-colors hover:bg-muted/50"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <h3 className="text-control font-semibold break-words">{recipe.name}</h3>
-                  <div className="mt-1 flex flex-wrap gap-1 text-xs">
-                    {recipe.slots?.length ? (
-                      recipe.slots.map((slot) => {
-                        const { Icon, className } = SLOT_BADGES[slot];
-                        return (
-                          <span
-                            key={slot}
-                            data-testid={`recipe-slot-badge-${slot}`}
-                            className={cn(
-                              "inline-flex items-center gap-1 rounded-full border border-current/15 px-2 py-1",
-                              className
-                            )}
-                          >
-                            <Icon
-                              aria-hidden="true"
-                              data-testid="recipe-slot-icon"
-                              className="size-3"
-                            />
-                            {t(
-                              `meals.slot.${slot}` as
-                                | "meals.slot.breakfast"
-                                | "meals.slot.lunch"
-                                | "meals.slot.snack"
-                                | "meals.slot.dinner"
-                            )}
-                          </span>
-                        );
-                      })
-                    ) : (
-                      // No slots stored means the recipe suits every meal: say so once.
-                      <span
-                        data-testid="recipe-slot-badge-all"
-                        className="bg-muted text-muted-foreground inline-flex items-center rounded-full border border-current/15 px-2 py-1"
-                      >
-                        {t("meals.recipes.allSlots")}
-                      </span>
-                    )}
-                  </div>
-                </div>
+          <ul className="m-0 list-none divide-y border-y p-0">
+            {recipes.map((recipe) => (
+              <li key={recipe.id} data-testid={`recipe-card-${recipe.id}`}>
                 <Button
                   type="button"
                   variant="ghost"
-                  size="icon"
-                  className="text-muted-foreground"
+                  wrap
                   title={t("meals.recipes.openDetail")}
                   aria-label={`${t("meals.recipes.openDetail")}: ${recipe.name}`}
                   onClick={() => setEditing(recipe)}
+                  className="w-full items-center justify-between gap-3 rounded-none px-1 py-2.5"
                 >
-                  <ChevronRight aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="block font-semibold break-words">{recipe.name}</span>
+                    <span
+                      data-testid="recipe-slots"
+                      className="text-muted-foreground block text-sm font-normal"
+                    >
+                      {recipe.slots?.length
+                        ? recipe.slots.map((slot) => t(SLOT_LABEL_KEYS[slot])).join(" · ")
+                        : // No slots stored means the recipe suits every meal: say so once.
+                          t("meals.recipes.allSlots")}
+                    </span>
+                  </span>
+                  <ChevronRight aria-hidden="true" className="text-muted-foreground shrink-0" />
                 </Button>
-              </div>
-            </article>
-          ))
+              </li>
+            ))}
+          </ul>
         )}
       </div>
       <RecipeDialog

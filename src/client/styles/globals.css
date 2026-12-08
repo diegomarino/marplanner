@@ -72,10 +72,6 @@
   --color-weather-frost: var(--weather-frost);
   --color-weather-storm: var(--weather-storm);
   --color-weather-cloud: var(--weather-cloud);
-  --color-meal-breakfast: var(--meal-breakfast);
-  --color-meal-lunch: var(--meal-lunch);
-  --color-meal-snack: var(--meal-snack);
-  --color-meal-dinner: var(--meal-dinner);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -173,28 +169,27 @@
     --meal-origin: var(--muted-foreground);
   }
 
-  /* Chip: light tint + border in the origin colour (variant D). */
+  /* Chip: neutral, so the week reads as a menu; the origin colour appears only when its pill is
+   * selected (pattern contract M-6). */
   .meal-origin-chip {
-    background: color-mix(in oklch, var(--meal-origin) 16%, var(--card));
-    border-color: color-mix(in oklch, var(--meal-origin) 55%, var(--card));
+    background: var(--card);
+    border-color: var(--border);
     color: var(--foreground);
   }
-  /* A selected origin: stronger tint, solid border, semibold. */
+  /* A selected origin: its tint, a solid border in its colour, semibold. */
   .meal-origin-chip[data-emphasis="hit"] {
-    background: color-mix(in oklch, var(--meal-origin) 38%, var(--card));
+    background: color-mix(in oklch, var(--meal-origin) 30%, var(--card));
     border-color: var(--meal-origin);
     font-weight: 600;
   }
-  /* Another origin is selected: greyed in place, still clickable. */
+  /* Another origin is selected: the text steps back, still clickable. */
   .meal-origin-chip[data-emphasis="dim"] {
-    background: var(--muted);
-    border-color: var(--border);
     color: var(--muted-foreground);
   }
   /* Origin pill: feeds PillControl's coloured tone. */
   .meal-origin-pill {
     --pill-color: var(--meal-origin);
-    --pill-color-selected: color-mix(in oklch, var(--meal-origin) 38%, var(--card));
+    --pill-color-selected: color-mix(in oklch, var(--meal-origin) 30%, var(--card));
   }
 }
 

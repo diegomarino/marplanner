@@ -968,7 +968,7 @@ describe("MealsManagement — tabs and origins", () => {
   it("preselects the only selected plan pill when adding from a cell", async () => {
     mockBackend();
     renderSurface();
-    const pills = await screen.findByRole("group", { name: "Show where meals come from" });
+    const pills = await screen.findByRole("group", { name: "Origin" });
     fireEvent.click(await within(pills).findByRole("checkbox", { name: PLAN.name }));
     fireEvent.click(screen.getAllByRole("button", { name: /^Add breakfast on/ })[0]);
     const dialog = await screen.findByRole("dialog");
@@ -979,7 +979,7 @@ describe("MealsManagement — tabs and origins", () => {
   it("adds a one-off by default when the One-off pill is selected", async () => {
     mockBackend();
     renderSurface();
-    const pills = await screen.findByRole("group", { name: "Show where meals come from" });
+    const pills = await screen.findByRole("group", { name: "Origin" });
     await within(pills).findByRole("checkbox", { name: PLAN.name });
     fireEvent.click(within(pills).getByRole("checkbox", { name: "One-off" }));
     fireEvent.click(screen.getAllByRole("button", { name: /^Add breakfast on/ })[0]);
@@ -992,7 +992,7 @@ describe("MealsManagement — tabs and origins", () => {
     let plans = [PLAN];
     mockBackend({ plans: () => json(plans) });
     renderSurface();
-    const pills = await screen.findByRole("group", { name: "Show where meals come from" });
+    const pills = await screen.findByRole("group", { name: "Origin" });
     fireEvent.click(await within(pills).findByRole("checkbox", { name: PLAN.name }));
     plans = [{ ...PLAN, active: false }];
     fireEvent.mouseDown(screen.getByRole("tab", { name: "Meal plans" }));

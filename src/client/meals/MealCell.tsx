@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { Plus } from "lucide-react";
@@ -56,15 +55,14 @@ export function MealCell({
       <button
         type="button"
         data-testid={`meal-cell-${date}-${slot}`}
-        className={`group min-h-[var(--control-height)] border-t text-control transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${isToday ? "bg-selected/10" : ""}`}
+        className={`group flex min-h-[var(--control-height)] items-start border-t p-2 text-control transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${isToday ? "bg-selected/10" : ""}`}
         onClick={() => onAdd(date, slot)}
         aria-label={addLabel}
       >
-        <Plus
-          aria-hidden="true"
-          data-testid="meal-cell-add-icon"
-          className="mx-auto opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-        />
+        {/* Always shown: a kiosk has no hover to reveal it. */}
+        <span className="flex size-[var(--control-height)] items-center justify-center rounded-xl border border-dashed text-muted-foreground">
+          <Plus aria-hidden="true" data-testid="meal-cell-add-icon" />
+        </span>
       </button>
     );
   }
@@ -72,9 +70,20 @@ export function MealCell({
   return (
     <div
       data-testid={`meal-cell-${date}-${slot}`}
-      className={`group relative min-h-32 border-t p-2 ${isToday ? "bg-selected/10" : ""}`}
+      className={`group relative min-h-28 border-t p-2 ${isToday ? "bg-selected/10" : ""}`}
     >
-      <div className="flex min-w-0 flex-col gap-2 pb-8">
+      {/* The free space of the cell adds another meal; the "+" in its corner says so without
+          reserving a row of its own, so the week keeps its height. */}
+      {/* eslint-disable-next-line ui-policy/raw-controls -- Native surface under the meals fills the whole cell, so the touch target is the cell itself. */}
+      <button
+        type="button"
+        className="absolute inset-0 flex min-h-[var(--control-height)] items-end justify-end p-2 text-control text-muted-foreground transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        onClick={() => onAdd(date, slot)}
+        aria-label={addLabel}
+      >
+        <Plus aria-hidden="true" data-testid="meal-cell-add-icon" className="size-5" />
+      </button>
+      <div className="pointer-events-none relative flex min-w-0 flex-col gap-2 pb-6">
         {items.map((item) => {
           const originId = originIdOf(item);
           const tone = toneOf(originId, origin.tones);
@@ -93,7 +102,7 @@ export function MealCell({
               data-emphasis={emphasisOf(originId, origin.selected)}
               title={originLabel}
               className={cn(
-                "meal-origin-chip min-h-[var(--control-height)] rounded-xl border px-3 py-2 text-left text-control shadow-xs transition-shadow hover:shadow-md",
+                "meal-origin-chip pointer-events-auto min-h-[var(--control-height)] rounded-xl border px-2.5 py-2 text-left text-control leading-snug shadow-xs transition-shadow break-words hyphens-auto hover:shadow-md",
                 MEAL_ORIGIN_TONE_CLASS[tone]
               )}
               onClick={() => onSelect(date, item)}
@@ -104,16 +113,6 @@ export function MealCell({
             </button>
           );
         })}
-        <Button
-          variant="ghost"
-          size="icon"
-          type="button"
-          className="absolute right-2 bottom-2 flex h-[var(--control-height)] w-[var(--control-height)] items-center justify-center rounded-full text-control text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-accent-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-hover:opacity-100 group-focus-within:opacity-100"
-          onClick={() => onAdd(date, slot)}
-          aria-label={addLabel}
-        >
-          <Plus aria-hidden="true" />
-        </Button>
       </div>
     </div>
   );
