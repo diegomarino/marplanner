@@ -106,22 +106,24 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   events of that day keep their full width. It opens from the month view and the Home agenda,
   which show it as an ordinary event.
 
-- **M-6** Meals sit on neutral chips. An origin's colour appears on the meals only while its pill
-  is selected; the pills carry a square of their colour so the mapping is visible before any is
-  selected.
-
 ### Chore columns
 
 - **M-2** A chore column lists only the day periods in which that child has chores that day. Its
   period rows never have a fill, open or closed; only chores (the things you tap to complete)
-  have one. The open period shows a down chevron and its title and
-  count in the member's 600 shade, bold (at least 4.5:1 on the card for every member colour).
+  have one. The open period shows a down chevron and its title and count in the member's 600
+  shade, bold (at least 4.5:1 on the card for every member colour).
 - **M-3** A chore keeps its card: a large emoji tile on top (48px) and, below, a band in the
   member's tint with the name and the completion circle; a completed chore shows the emoji struck
   through. Children who cannot read find their chores by the emoji, so its size is not reduced.
 - **M-4** The column header is filled with the member's colour (500) and white text. When the open
   period's chores do not fit, pills above and below the list (never over a chore) say how many are
   out of view and scroll towards them.
+
+### Meals
+
+- **M-6** Meals sit on neutral chips. An origin's colour appears on the meals only while its pill
+  is selected; the pills carry a square of their colour so the mapping is visible before any is
+  selected.
 
 ## 5. Page template
 
