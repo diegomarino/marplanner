@@ -83,7 +83,10 @@ export function EmojiPicker({
         <div
           role="dialog"
           aria-label={dialogLabel ?? t(labels.title)}
-          className="bg-card absolute top-full left-0 z-50 mt-2 w-max rounded-2xl border p-3 shadow-xl"
+          // Eight columns where they fit (8 × 44px + gaps + padding ≈ 26rem); on a narrow screen
+          // the popover stops 5rem short of the viewport width, which leaves room for the dialog's
+          // margin and padding to its left, and the grid drops columns instead of overflowing.
+          className="bg-card absolute top-full left-0 z-50 mt-2 w-[min(26rem,calc(100vw-5rem))] rounded-2xl border p-3 shadow-xl"
         >
           <Input
             value={search}
@@ -98,7 +101,7 @@ export function EmojiPicker({
                 <h4 className="text-muted-foreground mb-1 text-xs font-semibold uppercase tracking-wide">
                   {t(category.name)}
                 </h4>
-                <div className="grid grid-cols-[repeat(8,var(--control-height))] gap-1">
+                <div className="grid grid-cols-[repeat(auto-fill,var(--control-height))] gap-1">
                   {category.items.map((item) => (
                     <Button
                       key={`${category.id}-${item.emoji}`}
