@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { AUTO_PRINT_CHANGED_EVENT } from "@/printing/printerStatus";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DailyBriefingManagement } from "@/admin/DailyBriefingManagement";
@@ -130,12 +131,17 @@ describe("DailyBriefingManagement — admin settings-layer extensions", () => {
 
     await screen.findByTestId("daily-briefing-admin-generation-time");
     await changeGenerationTime("07:30");
+    // The top bar's printer slot hears about the saved setting.
+    const autoPrintChanged = vi.fn();
+    window.addEventListener(AUTO_PRINT_CHANGED_EVENT, autoPrintChanged);
     await setTriggerBinding(true);
     fireEvent.click(screen.getByTestId("daily-briefing-admin-settings-save"));
 
     await waitFor(() => {
       expect(putBody).toEqual({ generationTime: "07:30", autoPrintTrigger: "morning_complete" });
     });
+    await waitFor(() => expect(autoPrintChanged).toHaveBeenCalledTimes(1));
+    window.removeEventListener(AUTO_PRINT_CHANGED_EVENT, autoPrintChanged);
     // Saved: the draft equals the stored values again, so the save bar is gone until the next
     // change.
     await waitFor(() => {

@@ -4339,6 +4339,7 @@
             "PrinterAttention stays closed when the wake finds nothing waiting for a printer",
             "PrinterAttention waits for an on-screen celebration to finish before prompting",
             "PrinterAttention reads the auto-print setting again when the screen comes back into view",
+            "PrinterAttention reads the auto-print setting again when it is saved on this screen",
             "PrinterAttention treats an unreadable briefing setting as auto-print off",
             "PrinterAttention renders nothing outside a printer session",
             "PrinterAttention says a printer was paired before (\"Kitchen printer\") and offers to reconnect it",

@@ -85,6 +85,7 @@ function ExecutorSessionProbe() {
           )}
         </button>
       )}
+      <output data-testid="print-executor-pairing-prompt">{session.pairingPromptId}</output>
       <output data-testid="print-executor-paired-device">
         {session.pairedDevice?.deviceId ?? ""}
       </output>
@@ -384,6 +385,8 @@ describe("PrintExecutor", () => {
 
     expect(ackCall).toBeUndefined();
     expect(failCall).toBeDefined();
+    // The connection survived the failure: the job retries on this printer, no prompt.
+    expect(screen.getByTestId("print-executor-pairing-prompt")).toHaveTextContent("0");
     const failInit = failCall![1] as { body: string };
     const failBody = JSON.parse(failInit.body) as { leaseToken: string; reason: string };
     expect(failBody.leaseToken).toBe("lease-abc");
@@ -405,6 +408,8 @@ describe("PrintExecutor", () => {
 
     expect(screen.getByTestId("print-executor-state")).toHaveTextContent("Disconnected");
     expect(screen.getByTestId("print-executor-pair-button")).toHaveTextContent("Re-pair printer");
+    // The failed job went back to the queue with no printer left: it asks for one.
+    expect(screen.getByTestId("print-executor-pairing-prompt")).toHaveTextContent("1");
 
     // Poll must have paused again (disconnected is not "paired") — no further claim calls even
     // after several would-be poll intervals' worth of elapsed time.

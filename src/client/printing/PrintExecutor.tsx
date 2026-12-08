@@ -209,6 +209,8 @@ export function PrintExecutor({
   const [connection, setConnection] = useState<Connection>("unpaired");
   const [activity, setActivity] = useState<Activity>("idle");
   const [lastError, setLastError] = useState<string | null>(null);
+  // Bumped each time work is found waiting with no printer to print it (see `PrinterSession`).
+  const [pairingPromptId, setPairingPromptId] = useState(0);
   const [pairedDevice, setPairedDevice] = useState<PrinterTransportSettings | null>(null);
   const busyRef = useRef(false); // guards overlapping poll ticks
   const wakePendingRef = useRef(false);
@@ -386,6 +388,9 @@ export function PrintExecutor({
           // explicit re-pair gesture).
           if (!transport.isReady()) {
             setConnection("disconnected");
+            // The job goes back to the queue and the printer is gone: work now waits for a
+            // printer, so ask for one as for any job queued with no printer connected.
+            if (failBody.permanentCode === null) setPairingPromptId((id) => id + 1);
           }
           return;
         }
@@ -505,7 +510,6 @@ export function PrintExecutor({
 
   // Work enqueued while no printer is connected (the morning briefing, printed when the last
   // morning chore is ticked) asks for a pairing instead of waiting silently in the queue.
-  const [pairingPromptId, setPairingPromptId] = useState(0);
   const promptEligible = pluginActive && showPairAffordance;
   const timezone = useHouseholdSettingsContext()?.timezone;
   useEffect(() => {

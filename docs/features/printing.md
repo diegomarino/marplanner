@@ -34,7 +34,9 @@ When a local action can enqueue work (ticking a chore, which can complete the mo
 and auto-print the daily briefing) and this browser has no connected printer, the executor reads
 the queue; if a `pending` or `retrying` job is waiting, the top bar's printer slot turns red and
 its dialog opens by itself with "ready to print" copy and a large pair button. It waits for any chore celebration on
-screen to finish first, so the prompt never covers the confetti.
+screen to finish first, so the prompt never covers the confetti. A job whose printing fails
+because the printer dropped goes back to the queue and is treated the same way: the slot turns red
+and the prompt asks for the printer.
 
 ### User Story 3 — Regenerate and re-print a superseded output
 

@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CompletionCelebration } from "@/chores/CompletionCelebration";
 import { PrinterAttention } from "@/printing/PrinterAttention";
 import { PrinterSessionProvider } from "@/printing/PrinterSession";
+import { AUTO_PRINT_CHANGED_EVENT } from "@/printing/printerStatus";
 import { notifyPrintIntentEnqueued } from "@/printing/queueWakeup";
 import { REMEMBERED_PRINTER_KEY } from "@/printing/rememberedPrinter";
 import { createFakePrintTransport, PrintTransportError } from "@/printing/transport";
@@ -300,6 +301,46 @@ describe("PrinterAttention", () => {
     autoPrint = true;
     act(() => {
       document.dispatchEvent(new Event("visibilitychange"));
+    });
+    expect(await screen.findByTestId("printer-attention-pill")).toHaveAttribute(
+      "data-status",
+      "needed"
+    );
+  });
+
+  it("reads the auto-print setting again when it is saved on this screen", async () => {
+    window.localStorage.clear();
+    let autoPrint = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string) =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify(
+              url === "/api/printing/status"
+                ? { active: true }
+                : url === "/api/daily-briefing/settings"
+                  ? briefingSettings(autoPrint)
+                  : { registered: true }
+            )
+          )
+        )
+      )
+    );
+    render(
+      <PrinterSessionProvider transport={createFakePrintTransport()}>
+        <PrinterAttention />
+      </PrinterSessionProvider>
+    );
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    expect(screen.queryByTestId("printer-attention-pill")).not.toBeInTheDocument();
+
+    // Saved in admin on this same screen, which keeps the top bar mounted.
+    autoPrint = true;
+    act(() => {
+      window.dispatchEvent(new Event(AUTO_PRINT_CHANGED_EVENT));
     });
     expect(await screen.findByTestId("printer-attention-pill")).toHaveAttribute(
       "data-status",

@@ -9,6 +9,10 @@
  * - `"waiting"` (red): something is already queued and no printer is connected. */
 export type PrinterStatus = "hidden" | "busy" | "needed" | "waiting";
 
+/** Dispatched on `window` when the daily briefing's auto-print setting is saved on this screen,
+ * so the printer slot reads it again without waiting for a visibility change. */
+export const AUTO_PRINT_CHANGED_EVENT = "marplanner:auto-print-changed";
+
 export interface PrinterStatusFacts {
   /** The printing plugin is active on this screen. */
   active: boolean;

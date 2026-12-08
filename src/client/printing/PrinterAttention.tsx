@@ -18,12 +18,12 @@ import { interpolate } from "@/i18n/interpolate";
 import { authFetch } from "@/lib/credential";
 import { cn } from "@/lib/utils";
 import { usePrinterSession } from "./PrinterSession";
-import { printerStatus } from "./printerStatus";
+import { AUTO_PRINT_CHANGED_EVENT, printerStatus } from "./printerStatus";
 import { loadRememberedPrinter } from "./rememberedPrinter";
 
-/** Whether the daily briefing prints by itself after the morning chores. Read again whenever the
- * screen's visibility changes, so a change made in admin shows without a reload; an unreachable or
- * disabled briefing reads as off. */
+/** Whether the daily briefing prints by itself after the morning chores. Read again when it is
+ * saved on this screen and whenever the screen's visibility changes (a change from another
+ * device), without a reload; an unreachable or disabled briefing reads as off. */
 function useAutoPrint(enabled: boolean): boolean {
   const [autoPrint, setAutoPrint] = useState(false);
   useEffect(() => {
@@ -39,7 +39,11 @@ function useAutoPrint(enabled: boolean): boolean {
     };
     read();
     document.addEventListener("visibilitychange", read);
-    return () => document.removeEventListener("visibilitychange", read);
+    window.addEventListener(AUTO_PRINT_CHANGED_EVENT, read);
+    return () => {
+      document.removeEventListener("visibilitychange", read);
+      window.removeEventListener(AUTO_PRINT_CHANGED_EVENT, read);
+    };
   }, [enabled]);
   return autoPrint;
 }
