@@ -97,7 +97,7 @@ test("family Meals workspace authors and refreshes entries without Admin", async
   createdRecipeIds.push(((await createdRecipeResponse.json()) as { id: string }).id);
   await expect(page.getByText(recipeName)).toBeVisible();
 
-  const recipeCard = page.locator("article", { hasText: recipeName });
+  const recipeCard = page.locator('[data-testid^="recipe-card-"]', { hasText: recipeName });
   // The card's detail action opens the editable recipe.
   await recipeCard
     .getByRole("button", { name: `${m["meals.recipes.openDetail"]}: ${recipeName}` })
@@ -109,12 +109,15 @@ test("family Meals workspace authors and refreshes entries without Admin", async
   const dinnerCellTestId = `meal-cell-${today}-dinner`;
   const dinnerCell = page.getByTestId(dinnerCellTestId);
   for (const note of [firstNote, secondNote]) {
-    await page
+    // An empty cell is itself the add control; a cell with meals has it under them, as its
+    // direct child, and its "+" sits in the bottom-right corner, where a person taps it.
+    const addControl = page
       .locator(
-        `[data-testid="${dinnerCellTestId}"]:is(button), [data-testid="${dinnerCellTestId}"] button`
+        `[data-testid="${dinnerCellTestId}"]:is(button), [data-testid="${dinnerCellTestId}"] > button`
       )
-      .last()
-      .click();
+      .first();
+    const box = (await addControl.boundingBox())!;
+    await addControl.click({ position: { x: box.width - 16, y: box.height - 16 } });
     await page.getByRole("radio", { name: m["meals.entries.contentModeNote"] }).click();
     await page.getByRole("textbox", { name: m["meals.entries.contentModeNote"] }).fill(note);
     const createEntryResponse = page.waitForResponse(

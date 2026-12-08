@@ -12,7 +12,8 @@ import { formatCalendarDate, formatCalendarRange } from "@/lib/dates";
 const SLOTS: Slot[] = ["breakfast", "lunch", "snack", "dinner"];
 
 function formatWeekday(date: string, language: string): string {
-  return formatCalendarDate(date, language, "weekdayShort").replace(/\.$/, "").toUpperCase();
+  const weekday = formatCalendarDate(date, language, "weekdayShort").replace(/\.$/, "");
+  return weekday.charAt(0).toLocaleUpperCase(language) + weekday.slice(1);
 }
 
 function dayNumber(date: string): string {
@@ -118,23 +119,34 @@ export function MealPlanGrid({
         data-testid="meal-plan-grid"
         className="flex-1 overflow-x-auto rounded-3xl border bg-card shadow-xs"
       >
-        <div className="grid min-w-[56rem] grid-cols-[7rem_repeat(7,minmax(0,1fr))]">
-          <div className="flex items-center justify-center border-r p-3 text-sm font-semibold text-muted-foreground">
+        <div className="grid min-w-[44rem] grid-cols-[6rem_repeat(7,minmax(0,1fr))]">
+          <div className="flex items-center border-r px-3 py-2 text-sm font-semibold text-muted-foreground">
             {t("meals.week.slot")}
           </div>
-          {weekDates.map((date) => (
-            <div
-              key={date}
-              data-testid={`meal-day-heading-${date}`}
-              className={`flex flex-col items-center justify-center border-r p-3 text-sm font-semibold tracking-wide last:border-r-0 ${todayDate === date ? "bg-selected/20 text-selected-foreground" : "text-muted-foreground"}`}
-            >
-              <span>{formatWeekday(date, language)}</span>
-              <span className="mt-0.5 text-xs opacity-75">{dayNumber(date)}</span>
-            </div>
-          ))}
+          {weekDates.map((date) => {
+            const today = todayDate === date;
+            return (
+              <div
+                key={date}
+                data-testid={`meal-day-heading-${date}`}
+                className={`flex items-center justify-center gap-1.5 border-r px-2 py-2 text-control font-medium last:border-r-0 ${today ? "bg-selected/20 text-foreground" : "text-muted-foreground"}`}
+              >
+                <span>{formatWeekday(date, language)}</span>
+                <span
+                  className={
+                    today
+                      ? "bg-primary text-primary-foreground inline-flex size-7 items-center justify-center rounded-full font-semibold tabular-nums"
+                      : "font-semibold text-foreground tabular-nums"
+                  }
+                >
+                  {dayNumber(date)}
+                </span>
+              </div>
+            );
+          })}
           {SLOTS.map((slot) => (
             <div key={slot} data-slot-row={slot} className="contents">
-              <div className="flex min-h-32 items-center justify-center border-r border-t bg-muted/30 p-3 text-sm font-medium text-muted-foreground">
+              <div className="flex min-h-28 items-start border-r border-t bg-muted/30 px-3 py-3 text-control font-semibold">
                 {t(
                   `meals.slot.${slot}` as
                     | "meals.slot.breakfast"

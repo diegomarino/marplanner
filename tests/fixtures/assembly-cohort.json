@@ -4046,8 +4046,8 @@
             "MealsBoard weekly planner uses the week range as the main title with compact navigation and v1 day headings",
             "MealsBoard weekly planner renders the week range as an h3 below a page heading when asked",
             "MealsBoard weekly planner fills the available height with the rounded meal-plan shell",
-            "MealsBoard weekly planner makes the empty cell the add control and reveals its plus only on hover or focus",
-            "MealsBoard weekly planner keeps multiple meals as separate warm cards in stable order",
+            "MealsBoard weekly planner makes the empty cell the add control, with its plus always shown",
+            "MealsBoard weekly planner keeps multiple meals as separate cards in stable order, with the cell's free space adding another",
             "MealsBoard weekly planner tints chips by origin, italicises free text and highlights selected origins without hiding others",
             "MealsBoard weekly planner shows a visible retry after an initial week failure and recovers the interactive grid",
             "MealsBoard weekly planner keeps a recipe failure local to the catalogue and retries it",
@@ -4523,10 +4523,9 @@
             "RadioField meets kiosk density"
           ],
           "tests/client/recipe-catalogue.test.tsx": [
-            "RecipeCatalogue adapts the v1 divided catalogue with icon search, slot badges, and icon actions",
+            "RecipeCatalogue lists recipes plainly: the name, the meals it suits in quiet text, and one action",
             "RecipeCatalogue says once that a recipe with no stored slots suits every meal",
-            "RecipeCatalogue gives every meal slot its own colour",
-            "RecipeCatalogue opens the editable recipe from the card's detail action, not from its title"
+            "RecipeCatalogue opens the editable recipe from its row"
           ],
           "tests/client/recipe-dialog.test.tsx": [
             "RecipeDialog normalizes the form at the UI seam and preserves values after a failed save",
@@ -7967,8 +7966,8 @@
       "src/client/meals/RecipeCatalogue.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 14,
-          "statements": 14,
+          "lines": 13,
+          "statements": 13,
           "functions": 9,
           "branches": 8
         },

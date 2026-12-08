@@ -100,7 +100,7 @@ not-found, and any racing read renders a tombstone rather than erroring.
 
 - **FR-024**: Given a consumer (Daily Briefing or dashboard), when it requests a slot's resolved labels, then it MUST receive a per-slot resolved-label list and the briefing MUST freeze that list verbatim at generation time. Contract: MEALS-RECIPES-AC-10.
 - **FR-025**: Given a derived menu item (day, slot-filtered or week read), then it MUST carry `planId`: the id of the meal plan whose recurring entry produced it, or `null` for a one-off, derived on read with no stored column and no backfill. Contract: none (admin parity).
-- **FR-026**: Given the week grid on `/meals` or the admin Preview, then each meal MUST be tinted with its origin colour (one-off warm grey; each plan an automatic colour by plan creation order), free-text meals MUST render in italics, and origin pills ("One-off" plus every active plan) MUST highlight the selected origins' meals and grey the rest in place without hiding, reordering or disabling any meal. Contract: none (admin parity).
+- **FR-026**: Given the week grid on `/meals` or the admin Preview, then each meal MUST sit on a neutral chip, each origin MUST have a colour (one-off warm grey; each plan an automatic colour by plan creation order) shown on its pill, free-text meals MUST render in italics, and origin pills ("One-off" plus every active plan) MUST tint the selected origins' meals in their colour and dim the rest in place without hiding, reordering or disabling any meal. Contract: none (admin parity).
 
 ### Key Entities
 
