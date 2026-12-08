@@ -6249,7 +6249,8 @@
           "tests/e2e/household-dashboard.spec.ts": ["eb78110fe65c730c199a-43307ac1bcc6bb344601"],
           "tests/e2e/household-shell-skeleton.spec.ts": [
             "d9d6d5f7b5326a65c25a-27293a825cd7de2a689f",
-            "d9d6d5f7b5326a65c25a-d11feac865bb92b95c2f"
+            "d9d6d5f7b5326a65c25a-d11feac865bb92b95c2f",
+            "d9d6d5f7b5326a65c25a-16a08d970c8db63f6bf6"
           ],
           "tests/e2e/meals.spec.ts": ["ec8eabeeaf87d344ec9c-e0e395b44f2a7a7fb88a"],
           "tests/e2e/member-lifecycle.spec.ts": ["cb0261c338a4acc9123a-5070457c32bb9bbf1935"],

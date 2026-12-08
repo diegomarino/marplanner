@@ -31,7 +31,9 @@ export function HomeSurface(): React.JSX.Element {
         </div>
         <div
           data-testid="home-chores-region"
-          className="min-h-0 lg:col-start-2 lg:row-start-1 lg:overflow-hidden"
+          // `min-w-0` keeps a grid item from growing to its widest content: on a phone the chore
+          // columns then scroll sideways inside their own row instead of widening the page.
+          className="min-h-0 min-w-0 lg:col-start-2 lg:row-start-1 lg:overflow-hidden"
         >
           <HomeWidgetBoundary title={t("todayChores.title")} errorMessage={t("home.widgetError")}>
             <TodayChores />
@@ -40,7 +42,7 @@ export function HomeSurface(): React.JSX.Element {
         <PluginContribution pluginId="meals-recipes" group="widgets" contributionId="today-meals">
           <div
             data-testid="home-meals-region"
-            className="min-h-0 lg:col-start-2 lg:row-start-2 lg:overflow-hidden"
+            className="min-h-0 min-w-0 lg:col-start-2 lg:row-start-2 lg:overflow-hidden"
           >
             <HomeWidgetBoundary title={t("todayMeals.title")} errorMessage={t("home.widgetError")}>
               <TodayMeals />

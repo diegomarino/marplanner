@@ -281,7 +281,9 @@ export function ChoreColumns({ date, layout }: ChoreColumnsProps): React.JSX.Ele
       {chores.columns && chores.columns.length > 0 && (
         <div
           data-testid="chore-columns"
-          className="flex min-h-0 flex-1 items-stretch gap-4 overflow-x-auto pb-1"
+          // `relative` makes this scroller the containing block of the visually hidden labels in
+          // the column headers, so the columns it scrolls never widen the page on a phone.
+          className="relative flex min-h-0 flex-1 items-stretch gap-4 overflow-x-auto pb-1 max-sm:snap-x max-sm:snap-mandatory"
         >
           {chores.columns.map((column) => (
             <ChoreColumn
@@ -451,7 +453,10 @@ function ChoreColumn({
         // "fit" (Home) shares the width equally, down to a compact floor that still reads, so a
         // 13-inch kiosk fits four children without scrolling sideways; "scroll" (Tasks board)
         // keeps the roomier 220px column.
-        layout === "fit" ? "min-w-44 basis-0" : "min-w-[220px] basis-[220px]",
+        // On a phone each column takes most of the width and snaps into place when swiped, so a
+        // chore name reads whole and the next child peeks in at the edge.
+        layout === "fit" ? "min-w-44 basis-0 max-sm:min-w-[85%]" : "min-w-[220px] basis-[220px]",
+        "snap-start",
         "bg-card flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border shadow-sm"
       )}
       // eslint-disable-next-line ui-policy/debt -- The configured member identity is passed through one CSS custom property into the token layer.

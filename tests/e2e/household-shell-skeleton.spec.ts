@@ -186,3 +186,48 @@ test("household top bar: below 720px the context takes its own row and the bar n
     }
   }
 });
+
+test("home on a phone: the chore columns scroll inside their row and the page never scrolls sideways", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByTestId("access-gate-form")
+    .locator('input[name="token"]')
+    .fill(process.env.MP_ACCESS_TOKEN ?? "mpg-e2e-access-token");
+  await page.getByRole("button", { name: "Enter", exact: true }).click();
+  await page
+    .getByLabel("Bootstrap key")
+    .fill(process.env.MP_BOOTSTRAP_KEY ?? "mpk-e2e-bootstrap-key");
+  await page.getByRole("button", { name: "Provision device" }).click();
+  await expect(page.getByTestId("home-surface")).toBeVisible();
+
+  // Three children are more than a phone can show side by side.
+  const runId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+  const memberIds: string[] = [];
+  try {
+    for (const name of ["A", "B", "C"]) {
+      const response = await page.request.post("/api/members", {
+        data: { displayName: `Phone child ${name} ${runId}`, role: "child" },
+      });
+      expect(response.status()).toBe(201);
+      memberIds.push(((await response.json()) as { id: string }).id);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    for (const id of memberIds)
+      await expect(page.getByTestId(`today-chores-column-${id}`)).toBeAttached();
+
+    const pageOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(pageOverflow).toBeLessThanOrEqual(0);
+    const columns = page.getByTestId("chore-columns");
+    const rowOverflow = await columns.evaluate(
+      (element) => element.scrollWidth - element.clientWidth
+    );
+    expect(rowOverflow).toBeGreaterThan(0);
+  } finally {
+    for (const id of memberIds) await page.request.post(`/api/members/${id}/archive`);
+  }
+});
