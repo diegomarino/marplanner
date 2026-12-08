@@ -136,6 +136,9 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
 
 ## 6. Controls
 
+- **K-1 Size.** Every control is at least 44px tall in the comfortable density and 48px in kiosk,
+  through `--control-height`, so a finger hits it on a wall tablet.
+  **[enforced: token tests pin 44px; kiosk density tests check 48px on every surface]**
 - **K-2 On/off.** Turning one item on or off (a calendar feed, a highlight rule, a reminder, a meal
   plan, a time announcement, a plugin, a member's daily briefing) uses `OnOffSwitch`: the shadcn
   `Switch` with the item's own name as its accessible name and the word "On"/"Off" (or a richer

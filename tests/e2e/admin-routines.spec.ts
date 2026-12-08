@@ -70,6 +70,17 @@ test("routines admin: create, add a chore, assign a child and move to another pe
   // Chore — Enter submits.
   await detail.getByTestId("routine-add-chore").click();
   const choreDialog = page.getByTestId("chore-form-dialog");
+  // On a phone the emoji picker drops columns instead of running off the right edge.
+  const viewport = page.viewportSize()!;
+  await page.setViewportSize({ width: 414, height: 896 });
+  await choreDialog.getByRole("button", { name: m["routines.emojiPicker.select"] }).click();
+  const picker = page.getByRole("dialog", { name: m["routines.emojiPicker.title"] });
+  await expect(picker).toBeVisible();
+  const pickerBox = (await picker.boundingBox())!;
+  expect(pickerBox.x + pickerBox.width).toBeLessThanOrEqual(414);
+  await choreDialog.getByRole("button", { name: m["routines.emojiPicker.select"] }).click();
+  await expect(picker).toBeHidden();
+  await page.setViewportSize(viewport);
   await choreDialog.getByTestId("chore-form-name").fill("Feed the cat");
   await choreDialog.getByTestId("chore-form-name").press("Enter");
   await expect(choreDialog).toBeHidden();

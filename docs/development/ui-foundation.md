@@ -59,7 +59,7 @@ kiosk contract + v1's product design and are **not** provisional:
 - **Landscape-primary, orientation-adaptive.** Support both, but design for landscape first. v1 uses
   real `portrait` / `landscape` Tailwind variants driving layout — reuse that pattern when a screen
   is orientation-sensitive.
-- **Large touch targets.** Controls are finger-sized: the document-wide `--control-height` is 48px in kiosk and 36px in comfortable mode.
+- **Large touch targets.** Controls are finger-sized: the document-wide `--control-height` is 48px in kiosk and 44px in comfortable mode.
   Every shared control variant consumes that token; intentionally larger layouts require review.
 - **Distance-legible.** Readable from kitchen viewing distance — density-driven control type (18px kiosk, 14px comfortable) and high enough contrast.
   A separate display font and heading scale are not currently implemented.
