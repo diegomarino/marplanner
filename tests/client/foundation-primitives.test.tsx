@@ -153,7 +153,7 @@ it("scales the localized built-in dialog close in both densities and closes the 
     ).toMatch(/\bsize-6\b/);
     expect(getComputedStyle(close).fontSize).toBe("var(--control-font-size)");
     expect(getComputedStyle(close).height).toBe("var(--control-height)");
-    expect(getComputedStyle(close).getPropertyValue("--control-height").trim()).toBe("36px");
+    expect(getComputedStyle(close).getPropertyValue("--control-height").trim()).toBe("44px");
     document.documentElement.setAttribute("data-density", "kiosk");
     assertKioskDensityCompliant(document.body);
     fireEvent.click(close);
@@ -385,7 +385,7 @@ it("renders every interactive primitive in the density census and exposes new om
     expect(() => assertKioskDensityCompliant(document.body)).toThrow(DensityViolationError);
     notes.removeAttribute("style");
     document.documentElement.removeAttribute("data-density");
-    expect(getComputedStyle(notes).getPropertyValue("--control-height").trim()).toBe("36px");
+    expect(getComputedStyle(notes).getPropertyValue("--control-height").trim()).toBe("44px");
     expect(getComputedStyle(notes).getPropertyValue("--control-font-size").trim()).toBe("14px");
   } finally {
     uninject();

@@ -57,6 +57,6 @@
   --meal-origin-plan-5: oklch(0.52 0.08 200); /* lagoon */
   --meal-origin-plan-6: oklch(0.5 0.07 60); /* umber */
   /* Comfortable density — kiosk overrides live in globals.css. */
-  --control-height: 36px;
+  --control-height: 44px;
   --control-font-size: 14px;
 }

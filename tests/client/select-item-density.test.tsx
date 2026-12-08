@@ -118,7 +118,7 @@ describe("SelectItem — kiosk density on the rendered popover options (#790)", 
       expect(style.fontSize).toBe("var(--control-font-size)");
 
       // The referenced custom property itself resolves to the COMFORTABLE value here...
-      expect(style.getPropertyValue("--control-height").trim()).toBe("36px");
+      expect(style.getPropertyValue("--control-height").trim()).toBe("44px");
       expect(style.getPropertyValue("--control-font-size").trim()).toBe("14px");
 
       //...and to the KIOSK value once the SAME already-rendered option is re-measured after
