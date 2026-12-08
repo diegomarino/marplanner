@@ -25,14 +25,19 @@ administration PIN. The PIN only
 guards `/admin/**` against accidental settings or destructive administration changes; it is not a
 security boundary.
 
-The printer attention pill is visible by default when existing printing capability is active. It
-reads as a discreet printer status while the session is paired or printing, and as an attention
-request otherwise. It opens one focus-managed dialog, whether tapped or opened by queued print work
+The top bar has one printer slot (pattern contract N-2). It is empty while a paired printer is idle,
+or while no printer is paired and nothing prints by itself. It shows a neutral "Printing…" or
+"Pairing…" while that happens, an amber "Printer not connected" when the daily briefing prints by
+itself after the morning chores (read again whenever the screen comes back into view) or the last
+job failed and no printer is ready, and a red "Connect the printer" as soon as queued work finds no
+connected printer. Pairing is also offered on the admin overview. The slot opens one focus-managed
+dialog, whether tapped or opened by queued print work
 that finds no connected printer (then only after any completion celebration on screen has ended,
 with "ready to print" copy). The dialog says whether this screen had a printer before (by name when
 known) or never paired one, offers a full-width pair or reconnect button somewhat larger than a
 normal control, and a link to `/admin/printing`. It closes with the corner X, Escape or a tap
-outside; closing returns focus to the trigger.
+outside; closing returns focus to the trigger. Below 720px the weather (or, in admin, the
+breadcrumb) takes its own row under the navigation, so the bar never overflows.
 
 ## Dashboard
 

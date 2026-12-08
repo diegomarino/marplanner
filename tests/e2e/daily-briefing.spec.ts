@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 // `test` comes from./printer-session (extended again below), NOT from @playwright/test: the
 // printer-pairing mutex fixture must wrap every test in this file, including the one that
 // shares the run with printing.spec.ts.
-import { test as printerSessionTest, expect } from "./printer-session";
+import { test as printerSessionTest, expect, needPrinter } from "./printer-session";
 import { messages, resolveLang } from "../../src/client/i18n/messages";
 import { FIXTURE_QUOTE_AUTHOR, FIXTURE_QUOTE_TEXT } from "./quote-onthisday-fixture-server";
 import { unlockAdmin } from "./admin-unlock";
@@ -989,6 +989,9 @@ test(": morning chores done through the real UI auto-prints the daily briefing; 
 
   // 5) Pair through the compact shared-session presentation (printing.spec.ts's precedent).
   // The same-document admin transition above preserves both the session and transport hook.
+  // The notice asks for a printer once the briefing prints by itself; this spec binds that
+  // trigger below anyway, and its teardown unbinds it.
+  await needPrinter(page);
   const attentionPill = page.getByTestId("printer-attention-pill");
   await expect(attentionPill).toBeVisible();
   const hookPresent = await page.evaluate(() => typeof window.__mpPrintTransport !== "undefined");

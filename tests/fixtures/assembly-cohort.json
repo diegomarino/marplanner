@@ -4333,16 +4333,20 @@
           ],
           "tests/client/printer-attention.test.tsx": [
             "PrinterAttention opens with dialog focus, uses the shared pair action, and returns focus after Escape",
-            "PrinterAttention marks an unpaired session as destructive, stays open on a failed pair and closes after a successful one",
+            "PrinterAttention turns amber while the briefing would print by itself with no printer, stays open on a failed pair and goes away once paired",
             "PrinterAttention does not render the attention pill when the real plugin-status boundary reports inactive",
             "PrinterAttention opens the pairing prompt by itself when queued work finds no paired printer",
             "PrinterAttention stays closed when the wake finds nothing waiting for a printer",
             "PrinterAttention waits for an on-screen celebration to finish before prompting",
+            "PrinterAttention reads the auto-print setting again when the screen comes back into view",
+            "PrinterAttention treats an unreadable briefing setting as auto-print off",
             "PrinterAttention renders nothing outside a printer session",
             "PrinterAttention says a printer was paired before (\"Kitchen printer\") and offers to reconnect it",
             "PrinterAttention says a printer was paired before (\"\") and offers to reconnect it",
-            "PrinterAttention names the connected printer while healthy",
-            "PrinterAttention closes an automatic prompt when a gesture-free reconnect succeeds meanwhile"
+            "PrinterAttention shows nothing while a remembered printer is connected and idle",
+            "PrinterAttention shows nothing with no printer when nothing prints by itself, and turns red once work waits",
+            "PrinterAttention closes an automatic prompt when a gesture-free reconnect of \"Kitchen printer\" succeeds meanwhile",
+            "PrinterAttention closes an automatic prompt when a gesture-free reconnect of \"\" succeeds meanwhile"
           ],
           "tests/client/printer-diagnostics-tab.test.tsx": [
             "PrinterDiagnosticsTab — recent prints renders member, source, status, attempts and failure reason per job",
@@ -4385,8 +4389,8 @@
             "PrintExecutor — FR-013 hiding (issue #691) stays hidden when the status read reports active: false",
             "PrintExecutor — FR-013 hiding (issue #691) stays hidden (never flashes the UI) when the status read fails at the network level",
             "PrintExecutor — FR-013 hiding (issue #691) stays hidden when the status read answers a non-2xx status — even with an active:true body",
-            "PrintExecutor — FR-013 hiding (issue #691) labels the pill as an attention request while the printer is not paired",
-            "PrintExecutor — FR-013 hiding (issue #691) turns the pill discreet once a remembered printer reconnects"
+            "PrintExecutor — FR-013 hiding (issue #691) says the printer is not connected while the briefing would print by itself",
+            "PrintExecutor — FR-013 hiding (issue #691) takes no room once a remembered printer reconnects"
           ],
           "tests/client/printing-executor.test.tsx": [
             "PrintExecutor exposes the paired device identity after a successful pair",
@@ -6171,6 +6175,18 @@
             "drafts offers a draft once and keeps none after leaving on purpose or discarding it",
             "drafts keeps the changes when the tab is closed anyway",
             "drafts drops a draft older than a day and survives storage that refuses it"
+          ],
+          "tests/client/printer-status.test.ts": [
+            "printerStatus when the printing plugin is off: { active: false, autoPrint: true, …(1) }",
+            "printerStatus when a printer is paired and idle: { displayState: 'paired', …(1) }",
+            "printerStatus when no printer and nothing prints by itself: {}",
+            "printerStatus when the printer is printing: { displayState: 'printing' }",
+            "printerStatus when a pairing is under way: { displayState: 'pairing', …(1) }",
+            "printerStatus when the briefing prints by itself and no printer is paired: { autoPrint: true }",
+            "printerStatus when the printer dropped while auto-print is on: { displayState: 'disconnected', …(1) }",
+            "printerStatus when the last job failed: { displayState: 'error' }",
+            "printerStatus when work is waiting and no printer is connected: { workWaiting: true }",
+            "printerStatus when work is waiting even with auto-print on: { workWaiting: true, autoPrint: true }"
           ]
         }
       },
@@ -6225,7 +6241,8 @@
           "tests/e2e/host-api-skeleton.spec.ts": ["f0b208043a5751e043b8-cc9bdad38df2fe52b37e"],
           "tests/e2e/household-dashboard.spec.ts": ["eb78110fe65c730c199a-43307ac1bcc6bb344601"],
           "tests/e2e/household-shell-skeleton.spec.ts": [
-            "d9d6d5f7b5326a65c25a-27293a825cd7de2a689f"
+            "d9d6d5f7b5326a65c25a-27293a825cd7de2a689f",
+            "d9d6d5f7b5326a65c25a-d11feac865bb92b95c2f"
           ],
           "tests/e2e/meals.spec.ts": ["ec8eabeeaf87d344ec9c-e0e395b44f2a7a7fb88a"],
           "tests/e2e/member-lifecycle.spec.ts": ["cb0261c338a4acc9123a-5070457c32bb9bbf1935"],
@@ -8165,6 +8182,21 @@
           "statements": 1,
           "functions": 1,
           "branches": 0
+        },
+        "minimumRates": {
+          "lines": 100,
+          "statements": 100,
+          "functions": 100,
+          "branches": 100
+        }
+      },
+      "src/client/printing/printerStatus.ts": {
+        "layer": "client",
+        "minimumTotals": {
+          "lines": 5,
+          "statements": 9,
+          "functions": 1,
+          "branches": 14
         },
         "minimumRates": {
           "lines": 100,

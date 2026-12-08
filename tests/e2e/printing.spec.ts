@@ -3,7 +3,7 @@ import { openAdminSection } from "./admin-nav";
 import { existsSync } from "node:fs";
 import Database from "better-sqlite3";
 import { type Page, type APIRequestContext } from "@playwright/test";
-import { test as base, expect } from "./printer-session";
+import { test as base, expect, needPrinter } from "./printer-session";
 import { messages, resolveLang } from "../../src/client/i18n/messages";
 import { unlockAdmin } from "./admin-unlock";
 import { hashKey } from "../../src/server/auth/credentials";
@@ -171,6 +171,7 @@ test("admin test-print → claim → degrade → retry → ack → printed; re-t
   // 2) The one printer session is mounted globally (Shell.tsx — ABOVE the admin-unlock branch),
   // so its compact recovery entry point is visible before admin unlock. Confirm the e2e transport
   // hook is really the mechanism in play before scripting anything through it.
+  const restoreAutoPrint = await needPrinter(page);
   const attentionPill = page.getByTestId("printer-attention-pill");
   await expect(attentionPill).toBeVisible();
   const hookPresent = await page.evaluate(() => typeof window.__mpPrintTransport !== "undefined");
@@ -185,6 +186,7 @@ test("admin test-print → claim → degrade → retry → ack → printed; re-t
   await expect(attentionState).toHaveAttribute("data-state", "paired", { timeout: 10_000 });
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("printer-attention-dialog")).toHaveCount(0);
+  await restoreAutoPrint();
 
   // 4) Script a ONE-SHOT transport failure BEFORE any job exists — see the module doc above for
   // why this, not a second job, is how this single spec proves both the happy path AND

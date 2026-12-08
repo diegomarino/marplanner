@@ -53,6 +53,17 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
 
 ## 3. Navigation
 
+### Family shell
+
+- **N-2** One printer slot in the top bar, empty while printing works or is not needed: nothing
+  for a paired idle printer, or for no printer while nothing prints by itself; a neutral
+  "Printing…" (or "Pairing…") while it happens; amber "Printer not connected" when the briefing
+  prints by itself after the morning chores, or the last job failed, and no printer is ready; red
+  "Connect the printer" when something is already waiting to print with no printer connected.
+- **N-3** Below 720px CSS width the context item (the weather, or the admin breadcrumb) moves to
+  its own row under the navigation and the actions; the bar never overflows its width.
+  **[enforced: e2e at 390px, 640×400 and 1280px]**
+
 ### Admin shell
 
 - **N-4** An admin page has one name, from one message key: its sidebar entry, its breadcrumb step

@@ -2,7 +2,7 @@ import os from "node:os";
 import path from "node:path";
 import { mkdirSync, rmSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
-import type { TestInfo } from "@playwright/test";
+import type { Page, TestInfo } from "@playwright/test";
 
 /** Shared mutual-exclusion fixture for e2e specs that pair a REAL print executor
  * (`window.__mpPrintTransport`) against the shared `webServer`.
@@ -110,3 +110,29 @@ export const test = base.extend<{ printerSession: void }>({
 });
 
 export { expect };
+
+/** The top bar's printer notice asks for a printer only when something would print by itself:
+ * with no printer paired it shows once the daily briefing prints after the morning chores
+ * (pattern contract N-2). A spec that pairs through that notice turns auto-print on, nudges the
+ * open page to read the setting again, and gets back a best-effort function that restores the
+ * previous setting. */
+export async function needPrinter(page: Page): Promise<() => Promise<void>> {
+  const settings = "/api/daily-briefing/settings";
+  const before = (await (await page.request.get(settings)).json()) as {
+    autoPrintTrigger?: string | null;
+  };
+  const response = await page.request.put(settings, {
+    data: { autoPrintTrigger: "morning_complete" },
+  });
+  expect(response.status()).toBe(200);
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  return async () => {
+    try {
+      await page.request.put(settings, {
+        data: { autoPrintTrigger: before.autoPrintTrigger ?? null },
+      });
+    } catch {
+      /* best-effort cleanup */
+    }
+  };
+}

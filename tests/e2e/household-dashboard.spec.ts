@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 import { messages, resolveLang } from "../../src/client/i18n/messages";
+import { needPrinter } from "./printer-session";
 
 const ACCESS_TOKEN = process.env.MP_ACCESS_TOKEN ?? "mpg-e2e-access-token";
 const BOOTSTRAP_KEY = process.env.MP_BOOTSTRAP_KEY ?? "mpk-e2e-bootstrap-key";
@@ -274,12 +275,15 @@ test("household dashboard: integrated family flow remains independently usable",
     "morning"
   );
 
+  // With no printer paired, the notice shows once the briefing would print by itself.
+  const restoreAutoPrint = await needPrinter(page);
   const attentionPill = page.getByTestId("printer-attention-pill");
   await expect(attentionPill).toBeVisible();
   await attentionPill.click();
   await expect(page.getByTestId("printer-attention-dialog")).toBeVisible();
   await page.getByRole("button", { name: m["printing.attention.dismiss"], exact: true }).click();
   await expect(attentionPill).toBeFocused();
+  await restoreAutoPrint();
 
   const nav = page.getByRole("navigation", { name: m["shell.nav.label"] });
   for (const destination of ["/calendar", "/chores", "/meals", "/"] as const) {
