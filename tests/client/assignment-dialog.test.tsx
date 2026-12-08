@@ -66,7 +66,7 @@ describe("AssignmentDialog", () => {
     expect(names(row)).toEqual(["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
     fireEvent.click(within(row).getByRole("checkbox", { name: "Wed" }));
     fireEvent.click(within(row).getByRole("checkbox", { name: "Mon" }));
-    fireEvent.click(within(row).getByRole("button", { name: "Save Assignment" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Save assignment" }));
     expect(onSave).toHaveBeenCalledWith("m1", ["mon", "wed"]);
   });
 

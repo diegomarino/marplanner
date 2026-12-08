@@ -285,7 +285,7 @@ describe("MealsManagement — kiosk density (SC-001, SC-002, SC-003, FR-011)", (
       fireEvent.click(screen.getAllByRole("button", { name: /^Add breakfast on/ })[0]);
       const entryDialog = await screen.findByRole("dialog");
       fireEvent.click(within(entryDialog).getByRole("radio", { name: /^Every / }));
-      await within(entryDialog).findByRole("combobox", { name: "Meal Plan" });
+      await within(entryDialog).findByRole("combobox", { name: "Meal plan" });
 
       expect(countInteractiveControls(document.body)).toBe(PHASE_4_COUNT);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
@@ -847,7 +847,7 @@ describe("MealsManagement — writes keep the week grid and plan cards coherent"
     fireEvent.change(within(dialog).getByRole("textbox", { name: "Free text" }), {
       target: { value: "Soup" },
     });
-    fireEvent.click(within(dialog).getByRole("button", { name: "Add Entry" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Add meal" }));
 
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("Failed to add entry.");
     expect(screen.getByRole("dialog")).toBeInTheDocument();
@@ -879,7 +879,7 @@ describe("MealsManagement — writes keep the week grid and plan cards coherent"
     fireEvent.change(within(cards[1]).getByTestId("meals-recurring-note-input"), {
       target: { value: "Pancakes" },
     });
-    fireEvent.click(within(cards[1]).getByRole("button", { name: "Add Recurring Entry" }));
+    fireEvent.click(within(cards[1]).getByRole("button", { name: "Add a recurring meal" }));
     await waitFor(() =>
       expect(within(cards[1]).queryByTestId("meals-recurring-note-input")).toBeNull()
     );
@@ -900,7 +900,7 @@ describe("MealsManagement — writes keep the week grid and plan cards coherent"
     fireEvent.change(within(planCard()).getByTestId("meals-recurring-note-input"), {
       target: { value: "Pancakes" },
     });
-    fireEvent.click(within(planCard()).getByRole("button", { name: "Add Recurring Entry" }));
+    fireEvent.click(within(planCard()).getByRole("button", { name: "Add a recurring meal" }));
 
     expect(await within(planCard()).findByRole("alert")).toHaveTextContent("Failed to add entry.");
     // The form stays open with the typed note.
@@ -973,7 +973,7 @@ describe("MealsManagement — tabs and origins", () => {
     fireEvent.click(screen.getAllByRole("button", { name: /^Add breakfast on/ })[0]);
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByRole("radio", { name: /^Every / })).toBeChecked();
-    expect(within(dialog).getByRole("combobox", { name: "Meal Plan" })).toHaveValue(PLAN.id);
+    expect(within(dialog).getByRole("combobox", { name: "Meal plan" })).toHaveValue(PLAN.id);
   });
 
   it("adds a one-off by default when the One-off pill is selected", async () => {

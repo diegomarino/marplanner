@@ -54,7 +54,7 @@ test("calendar critical flow: create/read (recurrence-expanded) → assign+membe
   await page.getByTestId("access-gate-form").locator('input[name="token"]').fill(ACCESS_TOKEN);
   await page.getByRole("button", { name: "Enter" }).click();
   await page.getByLabel("Bootstrap key").fill(BOOTSTRAP_KEY);
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible();
 
   // 2) API-seed a member + a weekly recurring event (device cookie carried by context).

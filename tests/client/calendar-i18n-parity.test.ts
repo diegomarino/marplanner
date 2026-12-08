@@ -30,8 +30,7 @@ describe("calendar-i18n-parity", () => {
     expect(messages.en["calendar.startDate"]).toBe("Start date");
     expect(messages.en["calendar.endDate"]).toBe("End date");
     expect(messages.en["calendar.allDay"]).toBe("All-day event");
-    expect(messages.en["calendar.placeholderTime"]).toBe("--:--");
-    expect(messages.en["calendar.createEvent"]).toBe("Create Event");
+    expect(messages.en["calendar.createEvent"]).toBe("Create event");
     expect(messages.en["calendar.cancel"]).toBe("Cancel");
     expect(messages.en["calendar.creating"]).toBe("Creating…");
     expect(messages.en["calendar.edit"]).toBe("Edit");
@@ -41,10 +40,6 @@ describe("calendar-i18n-parity", () => {
     expect(messages.en["calendar.editError"]).toBe("Failed to save changes.");
     expect(messages.en["calendar.deleteError"]).toBe("Failed to delete event.");
     expect(messages.en["calendar.deleting"]).toBe("Deleting…");
-    expect(messages.en["calendar.assignTo"]).toBe("Assign to member");
-    expect(messages.en["calendar.editAssignment"]).toBe("Edit assignment");
-    expect(messages.en["calendar.noAssignments"]).toBe("Unassigned");
-    expect(messages.en["calendar.selectMember"]).toBe("Select member…");
     expect(messages.en["calendar.save"]).toBe("Save");
     expect(messages.en["calendar.updating"]).toBe("Updating…");
     expect(messages.en["calendar.loadingMembers"]).toBe("Loading members…");
@@ -67,8 +62,7 @@ describe("calendar-i18n-parity", () => {
     expect(messages.es["calendar.startDate"]).toBe("Fecha de inicio");
     expect(messages.es["calendar.endDate"]).toBe("Fecha de finalización");
     expect(messages.es["calendar.allDay"]).toBe("Evento de día completo");
-    expect(messages.es["calendar.placeholderTime"]).toBe("--:--");
-    expect(messages.es["calendar.createEvent"]).toBe("Crear Evento");
+    expect(messages.es["calendar.createEvent"]).toBe("Crear evento");
     expect(messages.es["calendar.cancel"]).toBe("Cancelar");
     expect(messages.es["calendar.creating"]).toBe("Creando…");
     expect(messages.es["calendar.edit"]).toBe("Editar");
@@ -78,10 +72,6 @@ describe("calendar-i18n-parity", () => {
     expect(messages.es["calendar.editError"]).toBe("Error al guardar los cambios.");
     expect(messages.es["calendar.deleteError"]).toBe("Error al eliminar el evento.");
     expect(messages.es["calendar.deleting"]).toBe("Eliminando…");
-    expect(messages.es["calendar.assignTo"]).toBe("Asignar a miembro");
-    expect(messages.es["calendar.editAssignment"]).toBe("Editar asignación");
-    expect(messages.es["calendar.noAssignments"]).toBe("Sin asignar");
-    expect(messages.es["calendar.selectMember"]).toBe("Seleccionar miembro…");
     expect(messages.es["calendar.save"]).toBe("Guardar");
     expect(messages.es["calendar.updating"]).toBe("Actualizando…");
     expect(messages.es["calendar.loadingMembers"]).toBe("Cargando miembros…");
@@ -101,7 +91,6 @@ describe("calendar-i18n-parity", () => {
       "calendar.admin.emojiHighlights",
       "calendar.admin.sourceName",
       "calendar.admin.feedUrl",
-      "calendar.admin.provider",
       "calendar.admin.providerGeneric",
       "calendar.admin.providerGoogle",
       "calendar.admin.providerMicrosoft",

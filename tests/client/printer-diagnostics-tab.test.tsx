@@ -165,7 +165,7 @@ describe("PrinterDiagnosticsTab — test print", () => {
     [json({ enqueued: true, jobId: "j9" }), "Test print enqueued.", false],
     [
       json({ enqueued: false, jobId: "j9", alreadyPrinted: true }),
-      "Already printed for today — not re-enqueued.",
+      "Already printed today, so it was not sent again.",
       false,
     ],
     [json({ error: "plugin_inactive" }, 409), "The Printing plugin is inactive.", true],

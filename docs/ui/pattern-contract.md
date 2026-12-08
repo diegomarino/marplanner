@@ -202,7 +202,33 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   server renderer bundles. **[enforced: `ui-policy/typeface` rejects `font-serif` and
   `font-display` in `src/client`]**
 
-## 11. Changing this contract
+## 11. Copy
+
+- **W-1** Sentence case in both languages, including dates; CSS never recases copy.
+  **[enforced: `ui-policy/copy` rejects the `capitalize` class; `messages-copy.test.ts` rejects
+  Title Case values, acronyms and proper names aside]**
+- **W-2** One term per concept:
+
+  | Concept                 | English           | Español                                 |
+  | ----------------------- | ----------------- | --------------------------------------- |
+  | Recurring kid task      | Chore             | Tarea                                   |
+  | Group of chores         | Routine           | Rutina                                  |
+  | Part of the day         | Day period        | Franja (mañana, mediodía, tarde, noche) |
+  | Person in the household | Member            | Miembro                                 |
+  | Printed morning slip    | Daily briefing    | Resumen diario                          |
+  | Spoken time             | Time announcement | Aviso de hora                           |
+
+- **W-3** No subtitle that restates the title or lists the page's tabs; no helper text that says
+  something works. A note says what is not obvious, or why something cannot be done.
+- **W-4** No internal terms in household or admin copy (job, queue, snapshot, controller presence,
+  dry-run, ids). Technical detail goes behind a "Technical details" disclosure on technical pages
+  only. Where something is not set up, the message says where it is set up.
+- **W-5** No em dashes in UI strings, and at most two facts joined by "·".
+  **[enforced: `messages-copy.test.ts`]**
+- **W-6** One way to start an action on a page: a tab that opens a view is not repeated as a
+  header button or an empty-state link.
+
+## 12. Changing this contract
 
 - A new interaction pattern, or an exception to a rule, is added here first, with its reason, in
   the same pull request that introduces it.

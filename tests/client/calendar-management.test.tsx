@@ -68,8 +68,8 @@ describe("Admin Calendar sources", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Calendars" })).toBeInTheDocument();
     const grid = screen.getByTestId("calendar-admin-grid");
     expect(grid.className).toContain("lg:grid-cols-2");
-    expect(within(grid).getByRole("region", { name: "External Calendars" })).toBeInTheDocument();
-    expect(within(grid).getByRole("region", { name: "Emoji Highlights" })).toBeInTheDocument();
+    expect(within(grid).getByRole("region", { name: "External calendars" })).toBeInTheDocument();
+    expect(within(grid).getByRole("region", { name: "Emoji highlights" })).toBeInTheDocument();
     expect(screen.queryByLabelText(/poll.*interval/i)).not.toBeInTheDocument();
   });
 

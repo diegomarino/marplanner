@@ -267,7 +267,7 @@ test("network devices lifecycle: seed live client -> register from picker -> blo
       .toBe("fresh");
 
     // --- Add tab: discovery table, sort, register in a dialog ---
-    await page.getByTestId("network-devices-empty-add").click();
+    await page.getByTestId("network-devices-tab-add").click();
     await expect(page.getByTestId("network-devices-picker")).toBeVisible();
 
     const macLower = mac.toLowerCase();

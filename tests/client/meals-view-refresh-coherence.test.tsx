@@ -250,7 +250,7 @@ describe("MealsManagement — view refresh coherence (rework #448)", () => {
     fireEvent.change(within(dialog).getByRole("textbox", { name: "Free text" }), {
       target: { value: "Weeknight note" },
     });
-    fireEvent.click(within(dialog).getByRole("button", { name: "Add Entry" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Add meal" }));
 
     await waitFor(() => {
       expect(
@@ -313,7 +313,7 @@ describe("MealsManagement — view refresh coherence (rework #448)", () => {
     fireEvent.change(within(card).getByTestId("meals-recurring-note-input"), {
       target: { value: "Oatmeal" },
     });
-    fireEvent.click(within(card).getByRole("button", { name: "Add Recurring Entry" }));
+    fireEvent.click(within(card).getByRole("button", { name: "Add a recurring meal" }));
 
     await waitFor(() => {
       expect(
@@ -372,12 +372,12 @@ describe("MealsManagement — view refresh coherence (rework #448)", () => {
     const dialog = await screen.findByRole("dialog");
     fireEvent.click(within(dialog).getByRole("radio", { name: `Every ${weekdayName}` }));
     // The single active plan is preselected.
-    expect(within(dialog).getByRole("combobox", { name: "Meal Plan" })).toHaveValue("p1");
+    expect(within(dialog).getByRole("combobox", { name: "Meal plan" })).toHaveValue("p1");
     fireEvent.click(within(dialog).getByRole("radio", { name: "Free text" }));
     fireEvent.change(within(dialog).getByRole("textbox", { name: "Free text" }), {
       target: { value: "Soup" },
     });
-    fireEvent.click(within(dialog).getByRole("button", { name: "Add Entry" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Add meal" }));
 
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await openTab("Meal plans");

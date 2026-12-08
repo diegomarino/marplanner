@@ -19,12 +19,12 @@ afterEach(() => {
 describe("Field", () => {
   it("associates the label with the wrapped control via matching htmlFor/id", () => {
     render(
-      <Field label="Display Name">
+      <Field label="Name">
         <Input data-testid="name-input" />
       </Field>
     );
     const input = screen.getByTestId("name-input");
-    const label = screen.getByText("Display Name");
+    const label = screen.getByText("Name");
     expect(label.tagName.toLowerCase()).toBe("label");
     expect(label).toHaveAttribute("for", input.id);
     expect(input.id).toBeTruthy();
@@ -32,7 +32,7 @@ describe("Field", () => {
 
   it("wires the hint into aria-describedby when there is no error", () => {
     render(
-      <Field label="Display Name" hint="Shown on the chores board.">
+      <Field label="Name" hint="Shown on the chores board.">
         <Input data-testid="name-input" />
       </Field>
     );
@@ -44,7 +44,7 @@ describe("Field", () => {
 
   it("sets aria-invalid and includes the error id in aria-describedby when an error is present", () => {
     render(
-      <Field label="Display Name" hint="Shown on the chores board." error="Name is required.">
+      <Field label="Name" hint="Shown on the chores board." error="Name is required.">
         <Input data-testid="name-input" />
       </Field>
     );
@@ -57,7 +57,7 @@ describe("Field", () => {
 
   it("deliberate negative — no error means no aria-invalid and no rendered alert", () => {
     render(
-      <Field label="Display Name">
+      <Field label="Name">
         <Input data-testid="name-input" />
       </Field>
     );
@@ -88,7 +88,7 @@ describe("Field", () => {
     document.documentElement.setAttribute("data-density", "kiosk");
     try {
       const { container } = render(
-        <Field label="Display Name">
+        <Field label="Name">
           <Input data-testid="name-input" />
         </Field>
       );

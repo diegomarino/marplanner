@@ -25,13 +25,7 @@ interface EditDraft {
 
 /** The registry list: row actions, the edit Dialog and the delete ConfirmDialog.
  * A raw MAC is never rendered here (FR-015 / NETWORK-DEVICES-INV-07): rows use household aliases. */
-export function RegisteredDevices({
-  data,
-  onAdd,
-}: {
-  data: NetworkDevicesData;
-  onAdd: () => void;
-}) {
+export function RegisteredDevices({ data }: { data: NetworkDevicesData }) {
   const { t } = useTranslation();
   const { devices, members } = data;
   const listError = data.listErrorKey ? t(data.listErrorKey) : null;
@@ -190,19 +184,9 @@ export function RegisteredDevices({
           list error alongside an empty array rendered BOTH "failed to load" AND "no devices
           registered yet", which reads as a contradiction. */}
       {!listError && devices.length === 0 ? (
-        <div className="flex flex-col items-start gap-1">
-          <p className="text-muted-foreground text-control" data-testid="network-devices-empty">
-            {t("networkDevices.management.empty")}
-          </p>
-          <Button
-            type="button"
-            variant="link"
-            onClick={onAdd}
-            data-testid="network-devices-empty-add"
-          >
-            {t("networkDevices.management.emptyAdd")}
-          </Button>
-        </div>
+        <p className="text-muted-foreground text-control" data-testid="network-devices-empty">
+          {t("networkDevices.management.empty")}
+        </p>
       ) : listError ? null : (
         <ul className="flex flex-col gap-2" data-testid="network-devices-list">
           {devices.map((device) => {

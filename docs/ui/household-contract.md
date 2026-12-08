@@ -149,7 +149,8 @@ The ordered capability table is:
 8. `/admin/telemetry` — Logs: what the screens reported, filtered by level (a list), component and a from/to date and time in the household time zone, with times shown in that zone; "Show event errors" filters to failed event deliveries
 9. `/admin/backups` — backups: snapshot with success feedback, a drop zone for a .db file with its own "Choose file" button, colour-coded types, relative dates, typed-filename restore, download with progress
 10. `/admin/time-announcements` — time announcements (card list; create/edit dialog; delete confirmation)
-11. `/admin/network-devices` — network devices (Registered devices and Add device tabs)
+11. `/admin/network-devices` — network devices (Registered devices and Add device tabs; adding a
+    device starts only from its tab, and the empty list says to use it)
 12. `/admin/access-keys` — access keys: every API credential with its kind, state, creation and
     expiry dates and a "This device" badge on the one in use; revoked keys are hidden behind a
     "Show revoked" filter and dimmed when shown. Rename opens a dialog; Revoke asks for

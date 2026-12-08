@@ -98,11 +98,11 @@ test("chores board critical flow: configure → board → complete → streak (#
   await expect(page.getByTestId("access-gate-form")).toBeVisible();
   await page.getByTestId("access-gate-form").locator('input[name="token"]').fill(ACCESS_TOKEN);
   await page.getByRole("button", { name: "Enter" }).click();
-  await expect(page.getByRole("button", { name: "Provision Device" })).toBeVisible({
+  await expect(page.getByRole("button", { name: "Provision device" })).toBeVisible({
     timeout: 15_000,
   });
   await page.getByLabel("Bootstrap key").fill(BOOTSTRAP_KEY);
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible({ timeout: 15_000 });
 
   // Locale-robust text assertions below key off the LIVE settings response,
@@ -372,11 +372,11 @@ test("a long chore name wraps instead of scrolling the page horizontally, at bot
   await expect(page.getByTestId("access-gate-form")).toBeVisible();
   await page.getByTestId("access-gate-form").locator('input[name="token"]').fill(ACCESS_TOKEN);
   await page.getByRole("button", { name: "Enter" }).click();
-  await expect(page.getByRole("button", { name: "Provision Device" })).toBeVisible({
+  await expect(page.getByRole("button", { name: "Provision device" })).toBeVisible({
     timeout: 15_000,
   });
   await page.getByLabel("Bootstrap key").fill(BOOTSTRAP_KEY);
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible({ timeout: 15_000 });
 
   const settingsResp = await page.request.get("/api/settings");
@@ -493,7 +493,7 @@ test("a custom celebration set in admin plays when a child finishes a period on 
   await page.getByTestId("access-gate-form").locator('input[name="token"]').fill(ACCESS_TOKEN);
   await page.getByRole("button", { name: "Enter" }).click();
   await page.getByLabel("Bootstrap key").fill(BOOTSTRAP_KEY);
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible({ timeout: 15_000 });
 
   const settings = await (await page.request.get("/api/settings")).json();

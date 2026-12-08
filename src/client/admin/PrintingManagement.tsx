@@ -21,11 +21,7 @@ export function PrintingManagement(): React.JSX.Element {
   ];
 
   return (
-    <AdminPage
-      title={t("admin.page.printing")}
-      description={t("admin.printer.description")}
-      data-testid="printing-management"
-    >
+    <AdminPage title={t("admin.page.printing")} data-testid="printing-management">
       <Tabs value={tab} onValueChange={(value) => setTab(value as PrinterTab)} className="gap-4">
         <TabsList aria-label={t("admin.printer.tabs")}>
           {tabs.map((entry) => (

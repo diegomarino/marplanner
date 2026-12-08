@@ -73,19 +73,18 @@ describe("reminders-i18n-parity", () => {
     );
     expect(messages.en["reminders.management.loading"]).toBe("Loading…");
     expect(messages.en["reminders.management.error"]).toBe("Failed to load reminders.");
-    expect(messages.en["reminders.management.createTitle"]).toBe("Create Reminder");
+    expect(messages.en["reminders.management.createTitle"]).toBe("Create reminder");
     expect(messages.en["reminders.management.textPlaceholder"]).toBe("Reminder text");
     expect(messages.en["reminders.management.list"]).toBe("Reminders");
     expect(messages.en["reminders.management.noReminders"]).toBe("No reminders found.");
     expect(messages.en["reminders.management.targetingApplyToAll"]).toBe("All members");
     expect(messages.en["reminders.management.targetingSpecific"]).toBe("Specific members");
-    expect(messages.en["reminders.action.create"]).toBe("Create Reminder");
+    expect(messages.en["reminders.action.create"]).toBe("Create reminder");
     expect(messages.en["reminders.action.edit"]).toBe("Edit");
     expect(messages.en["reminders.action.save"]).toBe("Save");
     expect(messages.en["reminders.action.cancel"]).toBe("Cancel");
     expect(messages.en["reminders.action.delete"]).toBe("Delete");
     expect(messages.en["reminders.action.deleteConfirm"]).toBe("Delete this reminder?");
-    expect(messages.en["reminders.status.inactive"]).toBe("Inactive");
     expect(messages.en["reminders.weekday.mon"]).toBe("Mon");
     expect(messages.en["reminders.weekday.tue"]).toBe("Tue");
     expect(messages.en["reminders.weekday.wed"]).toBe("Wed");
@@ -93,19 +92,7 @@ describe("reminders-i18n-parity", () => {
     expect(messages.en["reminders.weekday.fri"]).toBe("Fri");
     expect(messages.en["reminders.weekday.sat"]).toBe("Sat");
     expect(messages.en["reminders.weekday.sun"]).toBe("Sun");
-    expect(messages.en["reminders.matrix.title"]).toBe("Who and on which days");
-    expect(messages.en["reminders.matrix.toggleShow"]).toBe("Assignments");
-    expect(messages.en["reminders.matrix.close"]).toBe("Close");
-    expect(messages.en["reminders.matrix.member"]).toBe("Member");
     expect(messages.en["reminders.matrix.noActiveMembers"]).toBe("No active members.");
-    expect(messages.en["reminders.matrix.save"]).toBe("Save Assignments");
-    expect(messages.en["reminders.matrix.error"]).toBe("Failed to save assignments.");
-    expect(messages.en["reminders.matrix.emptySetError"]).toBe(
-      "Select at least one weekday for at least one member."
-    );
-    expect(messages.en["reminders.matrix.weekdaysRequiredError"]).toBe(
-      "Select at least one weekday."
-    );
 
     expect(messages.es["admin.page.reminders"]).toBe("Recordatorios");
     expect(messages.es["admin.page.reminders"]).toBe("Recordatorios");
@@ -114,7 +101,7 @@ describe("reminders-i18n-parity", () => {
     );
     expect(messages.es["reminders.management.loading"]).toBe("Cargando…");
     expect(messages.es["reminders.management.error"]).toBe("Error al cargar recordatorios.");
-    expect(messages.es["reminders.management.createTitle"]).toBe("Crear Recordatorio");
+    expect(messages.es["reminders.management.createTitle"]).toBe("Crear recordatorio");
     expect(messages.es["reminders.management.textPlaceholder"]).toBe("Texto del recordatorio");
     expect(messages.es["reminders.management.list"]).toBe("Recordatorios");
     expect(messages.es["reminders.management.noReminders"]).toBe(
@@ -122,13 +109,12 @@ describe("reminders-i18n-parity", () => {
     );
     expect(messages.es["reminders.management.targetingApplyToAll"]).toBe("Todos los miembros");
     expect(messages.es["reminders.management.targetingSpecific"]).toBe("Miembros específicos");
-    expect(messages.es["reminders.action.create"]).toBe("Crear Recordatorio");
+    expect(messages.es["reminders.action.create"]).toBe("Crear recordatorio");
     expect(messages.es["reminders.action.edit"]).toBe("Editar");
     expect(messages.es["reminders.action.save"]).toBe("Guardar");
     expect(messages.es["reminders.action.cancel"]).toBe("Cancelar");
     expect(messages.es["reminders.action.delete"]).toBe("Eliminar");
     expect(messages.es["reminders.action.deleteConfirm"]).toBe("¿Eliminar este recordatorio?");
-    expect(messages.es["reminders.status.inactive"]).toBe("Inactivo");
     expect(messages.es["reminders.weekday.mon"]).toBe("Lun");
     expect(messages.es["reminders.weekday.tue"]).toBe("Mar");
     expect(messages.es["reminders.weekday.wed"]).toBe("Mié");
@@ -136,18 +122,6 @@ describe("reminders-i18n-parity", () => {
     expect(messages.es["reminders.weekday.fri"]).toBe("Vie");
     expect(messages.es["reminders.weekday.sat"]).toBe("Sáb");
     expect(messages.es["reminders.weekday.sun"]).toBe("Dom");
-    expect(messages.es["reminders.matrix.title"]).toBe("Quién y qué días");
-    expect(messages.es["reminders.matrix.toggleShow"]).toBe("Asignaciones");
-    expect(messages.es["reminders.matrix.close"]).toBe("Cerrar");
-    expect(messages.es["reminders.matrix.member"]).toBe("Miembro");
     expect(messages.es["reminders.matrix.noActiveMembers"]).toBe("No hay miembros activos.");
-    expect(messages.es["reminders.matrix.save"]).toBe("Guardar Asignaciones");
-    expect(messages.es["reminders.matrix.error"]).toBe("Error al guardar las asignaciones.");
-    expect(messages.es["reminders.matrix.emptySetError"]).toBe(
-      "Selecciona al menos un día de la semana para al menos un miembro."
-    );
-    expect(messages.es["reminders.matrix.weekdaysRequiredError"]).toBe(
-      "Selecciona al menos un día de la semana."
-    );
   });
 });

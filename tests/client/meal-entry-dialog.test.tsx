@@ -55,13 +55,13 @@ describe("MealEntryDialog", () => {
       />
     );
 
-    expect(screen.getByRole("button", { name: "Add Entry" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Add meal" })).toBeDisabled();
     expect(screen.getByText("Select a recipe or enter free text.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: "Free text" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Free text" }), {
       target: { value: "Soup" },
     });
-    expect(screen.getByRole("button", { name: "Add Entry" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Add meal" })).toBeEnabled();
   });
 
   it("creates a one-off recipe entry for the selected date and slot", async () => {
@@ -80,7 +80,7 @@ describe("MealEntryDialog", () => {
     fireEvent.change(screen.getByRole("combobox", { name: "Recipe" }), {
       target: { value: "recipe-1" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Add Entry" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add meal" }));
     await waitFor(() =>
       expect(onCreate).toHaveBeenCalledWith({
         kind: "oneoff",
@@ -224,14 +224,14 @@ describe("MealEntryDialog", () => {
     expect(within(repeat).getByRole("radio", { name: "Only this date" })).toBeChecked();
     fireEvent.click(within(repeat).getByRole("radio", { name: "Every Friday" }));
     // Only active plans are offered; the single active one is preselected.
-    const planSelect = screen.getByRole("combobox", { name: "Meal Plan" });
+    const planSelect = screen.getByRole("combobox", { name: "Meal plan" });
     expect(planSelect).toHaveValue("p1");
     expect(within(planSelect).queryByText("Summer")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: "Free text" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Free text" }), {
       target: { value: "Pizza night" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Add Entry" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add meal" }));
     await waitFor(() =>
       expect(onCreate).toHaveBeenCalledWith({
         kind: "recurring",
@@ -249,7 +249,7 @@ describe("MealEntryDialog", () => {
     fireEvent.change(screen.getByRole("combobox", { name: "Recipe" }), {
       target: { value: "recipe-1" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Add Entry" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add meal" }));
     await waitFor(() =>
       expect(onCreate).toHaveBeenCalledWith(
         expect.objectContaining({ kind: "recurring", weekday: "sun", recipeId: "recipe-1" })
@@ -317,12 +317,12 @@ describe("MealEntryDialog", () => {
       />
     );
     expect(screen.getByRole("radio", { name: /^Every / })).toBeChecked();
-    expect(screen.getByRole("combobox", { name: "Meal Plan" })).toHaveValue("plan-b");
+    expect(screen.getByRole("combobox", { name: "Meal plan" })).toHaveValue("plan-b");
     fireEvent.click(screen.getByRole("radio", { name: "Free text" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Free text" }), {
       target: { value: "Soup" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Add Entry" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add meal" }));
     await waitFor(() =>
       expect(onCreate).toHaveBeenCalledWith({
         kind: "recurring",

@@ -200,25 +200,24 @@ describe("NetworkDevicesManagement — kiosk density (SC-001, SC-002)", () => {
       const { container } = renderNetworkDevices();
       await screen.findByText("Kid's Tablet");
 
-      // Phase A: collapsed list — Add device + the two tabs + (Edit, Block/Unblock, Delete) per
-      // device (2 devices).
-      expect(countControls(container)).toBe(9);
+      // Phase A: collapsed list — the two tabs + (Edit, Block/Unblock, Delete) per device (2
+      // devices). Adding a device is the "Add device" tab; there is no second button for it.
+      expect(countControls(container)).toBe(8);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
 
       // Phase B: the edit Dialog open. It renders in a portal under document.body, so the census
-      // reads the body: the 9 page controls (unchanged, now behind the dialog) + the dialog's
+      // reads the body: the 8 page controls (unchanged, now behind the dialog) + the dialog's
       // alias input, member select, Save, Cancel and its close button.
       fireEvent.click(screen.getByTestId("network-devices-edit-d1"));
       await screen.findByTestId("network-devices-save-d1");
-      expect(countControls(document.body)).toBe(14);
+      expect(countControls(document.body)).toBe(13);
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
       fireEvent.click(screen.getByTestId("network-devices-cancel-edit-d1"));
       await waitFor(() => expect(screen.queryByTestId("network-devices-save-d1")).toBeNull());
 
-      // Phase C: the Add tab, before a client is selected — the "Add device" header button is
-      // hidden on this tab, leaving the two tabs + Refresh + the two sort headers + one Select
-      // button per live client (one fixture).
-      fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+      // Phase C: the Add tab, before a client is selected — the two tabs + Refresh + the two
+      // sort headers + one Select button per live client (one fixture).
+      fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
       await screen.findByTestId("network-devices-picker");
       await screen.findByTestId(`network-devices-picker-client-${LIVE_CLIENT_PHONE.mac}`);
       expect(countControls(container)).toBe(6);
@@ -235,14 +234,14 @@ describe("NetworkDevicesManagement — kiosk density (SC-001, SC-002)", () => {
     }
   });
 
-  it("DELIBERATE NEGATIVE — forcing this surface's own Register button below the kiosk minimum makes the assertion fail", async () => {
+  it("DELIBERATE NEGATIVE — forcing this surface's own Add device tab below the kiosk minimum makes the assertion fail", async () => {
     mockNetworkDevicesBackend();
     const uninject = await injectDensityStyles();
     document.documentElement.setAttribute("data-density", "kiosk");
 
     try {
       const { container } = renderNetworkDevices();
-      const registerButton = await screen.findByTestId("network-devices-open-picker");
+      const registerButton = await screen.findByTestId("network-devices-tab-add");
 
       // A real control from this surface, not a synthetic fixture.
       registerButton.style.height = "10px";
@@ -276,9 +275,9 @@ describe("NetworkDevicesManagement — kiosk density (SC-001, SC-002)", () => {
     const { container } = renderNetworkDevices();
     await screen.findByText("Kid's Tablet");
 
-    expect(countControls(container)).toBe(9);
-    screen.getByTestId("network-devices-delete-d2").remove();
     expect(countControls(container)).toBe(8);
+    screen.getByTestId("network-devices-delete-d2").remove();
+    expect(countControls(container)).toBe(7);
   });
 });
 
@@ -345,7 +344,7 @@ describe("NetworkDevicesManagement — every error channel is announced (SC-011)
     renderNetworkDevices();
 
     await screen.findByText("Kid's Tablet");
-    fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
     fireEvent.click(
       await screen.findByTestId(`network-devices-picker-select-${LIVE_CLIENT_PHONE.mac}`)
     );
@@ -366,7 +365,7 @@ describe("NetworkDevicesManagement — every error channel is announced (SC-011)
     renderNetworkDevices();
 
     await screen.findByText("Kid's Tablet");
-    fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
 
     // The picker mounts in its "loading" phase FIRST (same testid, different text) before the
     // mocked fetch rejects — `findByText` polls past that transient state to the settled error.

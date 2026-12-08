@@ -136,7 +136,7 @@ function Probe() {
   const { timezone } = useHouseholdSettings();
   return (
     <div data-testid="shell-service-probe">
-      {t("admin.nav.memberCreate")}::{String(timezone)}
+      {t("shell.nav.tasks")}::{String(timezone)}
     </div>
   );
 }
@@ -217,11 +217,11 @@ describe("Shell — US0 service mount point", () => {
 
       render(<Shell />);
 
-      // "Crear Miembro" is the es translation of admin.nav.memberCreate — proves the
+      // "Tareas" is the es translation of shell.nav.tasks — proves the
       // probe renders UNDER the hoisted LanguageProvider, not the English default.
       await waitFor(() => {
         expect(screen.getByTestId("shell-service-probe")).toHaveTextContent(
-          "Crear Miembro::America/New_York"
+          "Tareas::America/New_York"
         );
       });
     });
@@ -246,7 +246,7 @@ describe("Shell — US0 service mount point", () => {
 
       await waitFor(() => {
         expect(screen.getByTestId("shell-service-probe")).toHaveTextContent(
-          "Member Create::America/New_York"
+          "Tasks::America/New_York"
         );
       });
 
@@ -308,7 +308,7 @@ describe("Shell — US0 service mount point", () => {
 
     render(<Shell />);
 
-    expect(screen.getByRole("button", { name: "Provision Device" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Provision device" })).toBeInTheDocument();
     expect(screen.queryByTestId("shell-service-probe")).not.toBeInTheDocument();
     expect(mockFetch).not.toHaveBeenCalled();
   });

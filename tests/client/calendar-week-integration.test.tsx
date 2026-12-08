@@ -116,7 +116,7 @@ describe("CalendarView — Week integration", () => {
     fireEvent.click(screen.getByText("External week"));
     expect(
       await screen.findByText(
-        "From an external calendar — its title, time, location and description are read only."
+        "From an external calendar: its title, time, location and description are read only."
       )
     ).toBeInTheDocument();
     expect(screen.queryByTestId("calendar-edit-btn")).not.toBeInTheDocument();

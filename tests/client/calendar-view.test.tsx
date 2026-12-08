@@ -281,7 +281,7 @@ describe("CalendarView — provisioned Calendar authoring", () => {
     const dialog = within(await screen.findByTestId("calendar-event-detail"));
     expect(
       dialog.getByText(
-        "From an external calendar — its title, time, location and description are read only."
+        "From an external calendar: its title, time, location and description are read only."
       )
     ).toBeInTheDocument();
     expect(dialog.queryByTestId("calendar-edit-btn")).not.toBeInTheDocument();

@@ -138,7 +138,7 @@ it("keeps the strip read-only while providing the full meals destination", async
   mockTodayMealsBackend(() => new Response(JSON.stringify([menuItem("e1", "Pasta")])));
   const { container } = renderTodayMeals();
 
-  const link = await screen.findByRole("link", { name: "Today's meals — open Meals" });
+  const link = await screen.findByRole("link", { name: "Today's meals: open Meals" });
   expect(link.getAttribute("href")).toBe("/meals");
   expect(screen.queryByRole("heading")).toBeNull();
   expect(container.querySelectorAll("a")).toHaveLength(1);
@@ -151,7 +151,7 @@ it("renders an empty day as four empty slots, with no empty-state sentence", asy
 
   expect(await screen.findAllByTestId("today-meals-empty-slot")).toHaveLength(4);
   expect(screen.queryByText("No meals planned for today.")).not.toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Today's meals — open Meals" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Today's meals: open Meals" })).toHaveAttribute(
     "href",
     "/meals"
   );
