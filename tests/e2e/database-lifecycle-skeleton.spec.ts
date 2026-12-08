@@ -19,7 +19,7 @@ test("database lifecycle skeleton boots, reads publicly, and reports its declare
   await page
     .getByLabel("Bootstrap key")
     .fill(process.env.MP_BOOTSTRAP_KEY ?? "mpk-e2e-bootstrap-key");
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible();
 
   const settings = await page.request.get("/api/settings");

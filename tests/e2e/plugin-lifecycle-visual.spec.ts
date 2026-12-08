@@ -169,7 +169,7 @@ async function provisionWithKeyboard(page: Page, origin: string): Promise<Copy> 
   await bootstrapInput.waitFor({ state: "visible" });
   await tabTo(page, bootstrapInput);
   await page.keyboard.type(BOOTSTRAP_KEY);
-  const provision = page.getByRole("button", { name: "Provision Device", exact: true });
+  const provision = page.getByRole("button", { name: "Provision device", exact: true });
   await tabTo(page, provision);
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("home-surface")).toBeVisible({ timeout: 15_000 });
@@ -241,7 +241,10 @@ async function expectCatalogOrderAndActions(
   ).toEqual(PLUGIN_IDS);
   for (const pluginId of PLUGIN_IDS) {
     const label = copy[LABEL_KEYS[pluginId]];
-    await expect(page.getByRole("heading", { name: label, exact: true })).toBeVisible();
+    // Scoped to the row: "Daily briefing" is also a group heading in the admin sidebar.
+    await expect(
+      page.getByTestId(`plugin-row-${pluginId}`).getByRole("heading", { name: label, exact: true })
+    ).toBeVisible();
     await expect(page.getByTestId(`plugin-state-${pluginId}`)).toHaveText(
       copy[`plugins.state.${expectedState}`]
     );

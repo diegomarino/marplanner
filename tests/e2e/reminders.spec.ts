@@ -66,11 +66,11 @@ test("reminders admin author→read: apply_to_all + specific-with-matrix (US1/US
   await expect(page.getByTestId("access-gate-form")).toBeVisible();
   await page.getByTestId("access-gate-form").locator('input[name="token"]').fill(ACCESS_TOKEN);
   await page.getByRole("button", { name: "Enter" }).click();
-  await expect(page.getByRole("button", { name: "Provision Device" })).toBeVisible({
+  await expect(page.getByRole("button", { name: "Provision device" })).toBeVisible({
     timeout: 15_000,
   });
   await page.getByLabel("Bootstrap key").fill(BOOTSTRAP_KEY);
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible({ timeout: 15_000 });
 
   // --- 2) Resolve the active locale (default en, ADR-015) for post-unlock t lookups ---

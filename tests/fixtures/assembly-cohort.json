@@ -4249,7 +4249,7 @@
             "NetworkDevicesManagement — reworked page a 403 on the list shows the generic load error, Retry, and keeps the add button",
             "NetworkDevicesManagement — reworked page Retry reloads the list after a failure",
             "NetworkDevicesManagement — reworked page the page heading equals the sidebar label",
-            "NetworkDevicesManagement — reworked page the empty state links to the Add tab",
+            "NetworkDevicesManagement — reworked page the empty state points to the Add tab without repeating it as a button",
             "NetworkDevicesManagement — reworked page shows a green/red/muted dot or a warning glyph per state, with the text label still present",
             "NetworkDevicesManagement — reworked page Add tab: already-registered MACs (compared case-insensitively) are dimmed with an Already added badge and no Add button",
             "NetworkDevicesManagement — reworked page Add tab: sorting by name then MAC reorders the rows and toggles aria-sort",
@@ -4262,7 +4262,7 @@
           ],
           "tests/client/network-weather-admin.test.tsx": [
             "NetworkDevicesManagement — kiosk density (SC-001, SC-002) meets kiosk density across the collapsed list, an open edit row, and the registration picker (both before and after selecting a client)",
-            "NetworkDevicesManagement — kiosk density (SC-001, SC-002) DELIBERATE NEGATIVE — forcing this surface's own Register button below the kiosk minimum makes the assertion fail",
+            "NetworkDevicesManagement — kiosk density (SC-001, SC-002) DELIBERATE NEGATIVE — forcing this surface's own Add device tab below the kiosk minimum makes the assertion fail",
             "NetworkDevicesManagement — kiosk density (SC-001, SC-002) the collapsed-list census count reacts to a control's removal (proves the count is not vacuous)",
             "NetworkDevicesManagement — adopts the AdminPanel L2 frame (per-batch DoD) wraps the surface in a landmark region labelled by its own title, anchored on LOADED content",
             "NetworkDevicesManagement — every error channel is announced (SC-011) announces a devices-list load failure through ErrorNotice's live region",
@@ -6188,6 +6188,12 @@
             "printerStatus when the last job failed: { displayState: 'error' }",
             "printerStatus when work is waiting and no printer is connected: { workWaiting: true }",
             "printerStatus when work is waiting even with auto-print on: { workWaiting: true, autoPrint: true }"
+          ],
+          "tests/client/messages-copy.test.ts": [
+            "message catalogue copy rules spots Title Case and leaves sentence case, acronyms and names alone",
+            "message catalogue copy rules writes every value in sentence case",
+            "message catalogue copy rules uses no em dash (a lone dash for missing data excepted)",
+            "message catalogue copy rules chains at most two facts with a middle dot"
           ]
         }
       },
@@ -6484,10 +6490,10 @@
       "src/client/admin/NetworkDevicesManagement.tsx": {
         "layer": "client",
         "minimumTotals": {
-          "lines": 12,
-          "statements": 12,
-          "functions": 6,
-          "branches": 6
+          "lines": 10,
+          "statements": 10,
+          "functions": 4,
+          "branches": 4
         },
         "minimumRates": {
           "lines": 91.66,

@@ -10,7 +10,7 @@ describe("AdminRoutes", () => {
     render(<AdminRoutes pathname="/admin/printing" onLock={() => {}} />);
 
     expect(screen.getByTestId("printing-management")).toBeInTheDocument();
-    expect(screen.queryByText("Create Member")).not.toBeInTheDocument();
+    expect(screen.queryByText("Add a member")).not.toBeInTheDocument();
   });
 
   it("keeps the complete ordered sixteen-destination inventory", () => {

@@ -12,8 +12,11 @@ import {
   type ScreenAwakePreferences,
 } from "@/shell/screenAwakePreferences";
 
-const SUPPORT_KEYS: Record<ReturnType<typeof screenAwakeSupport>, MessageKey> = {
-  supported: "admin.device.screenAwake.supported",
+/** Why the screen cannot be kept on; nothing is said when it can. */
+const UNSUPPORTED_KEYS: Record<
+  Exclude<ReturnType<typeof screenAwakeSupport>, "supported">,
+  MessageKey
+> = {
   "insecure-context": "admin.device.screenAwake.insecure",
   unsupported: "admin.device.screenAwake.unsupported",
 };
@@ -62,13 +65,15 @@ export function DeviceScreenSettings(): React.JSX.Element {
               },
             ]}
           />
-          <p
-            className="text-muted-foreground text-control"
-            data-support={support}
-            data-testid="device-screen-awake-support"
-          >
-            {t(SUPPORT_KEYS[support])}
-          </p>
+          {support !== "supported" && (
+            <p
+              className="text-muted-foreground text-control"
+              data-support={support}
+              data-testid="device-screen-awake-support"
+            >
+              {t(UNSUPPORTED_KEYS[support])}
+            </p>
+          )}
         </div>
         <div className="flex flex-col gap-1">
           <span className="text-control font-semibold">{nightLabel}</span>

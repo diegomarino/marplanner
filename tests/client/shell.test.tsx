@@ -164,7 +164,7 @@ describe("Shell — unprovisioned gate", () => {
     expect(
       screen.getByText(/Enter the bootstrap key to provision this device/)
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Provision Device" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Provision device" })).toBeInTheDocument();
     // FR-031: the pre-provisioning screen makes NO authenticated settings probe.
     expect(mockFetch).not.toHaveBeenCalled();
   });
@@ -175,12 +175,12 @@ describe("Shell — unprovisioned gate", () => {
     );
     render(<Shell />);
     fireEvent.change(screen.getByLabelText("Bootstrap key"), { target: { value: "wrong" } });
-    fireEvent.click(screen.getByRole("button", { name: "Provision Device" }));
+    fireEvent.click(screen.getByRole("button", { name: "Provision device" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Too many failed attempts. Wait at least 2 seconds before trying again."
     );
     expect(mockFetch).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("button", { name: "Provision Device" })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: "Provision device" })).not.toBeDisabled();
   });
 
   it.each([null, "garbage", "0", "-1", "1.5", "9007199254740993"])(
@@ -194,7 +194,7 @@ describe("Shell — unprovisioned gate", () => {
       );
       render(<Shell />);
       fireEvent.change(screen.getByLabelText("Bootstrap key"), { target: { value: "wrong" } });
-      fireEvent.click(screen.getByRole("button", { name: "Provision Device" }));
+      fireEvent.click(screen.getByRole("button", { name: "Provision device" }));
       expect(await screen.findByRole("alert")).toHaveTextContent(
         "Too many failed attempts. Wait before trying again."
       );
@@ -214,7 +214,7 @@ describe("Shell — unprovisioned gate", () => {
     render(<Shell />);
     await screen.findByTestId("plugin-health-indicator");
     expect(screen.getByTestId("home-surface")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Provision Device" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Provision device" })).not.toBeInTheDocument();
   });
 
   it("marks the current family destination and makes Options the Admin affordance while Admin is its only entry", async () => {
@@ -457,7 +457,7 @@ describe("Shell — unprovisioned gate", () => {
     window.history.pushState({}, "", "/calendar");
     try {
       render(<Shell />);
-      expect(screen.getByRole("button", { name: "Provision Device" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Provision device" })).toBeInTheDocument();
       // FR-031: no authenticated probe pre-provisioning, even on the /calendar path.
       expect(mockFetch).not.toHaveBeenCalled();
     } finally {
@@ -525,7 +525,7 @@ describe("Shell — stale mp_provisioned marker recovery (FR-013)", () => {
     // FR-013: on the rejected authenticated call, the shell returns to the
     // access-gate/provisioning screen — no manual refresh required.
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: "Provision Device" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Provision device" })).toBeInTheDocument();
     });
     expect(screen.queryByText("Do authenticated thing")).not.toBeInTheDocument();
 
@@ -549,7 +549,7 @@ describe("Shell — stale mp_provisioned marker recovery (FR-013)", () => {
     fireEvent.click(await screen.findByText("Do authenticated thing"));
 
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: "Provision Device" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Provision device" })).toBeInTheDocument();
     });
   });
 
@@ -571,7 +571,7 @@ describe("Shell — stale mp_provisioned marker recovery (FR-013)", () => {
     // Give any (absent) state transition a tick to happen, then assert it didn't.
     await Promise.resolve();
     expect(screen.getByText("Do authenticated thing")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Provision Device" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Provision device" })).not.toBeInTheDocument();
   });
 });
 
@@ -602,7 +602,7 @@ describe("ProvisioningScreen — action exists", () => {
     const input = screen.getByLabelText("Bootstrap key");
     fireEvent.change(input, { target: { value: "mpk-test-key" } });
 
-    fireEvent.click(screen.getByRole("button", { name: "Provision Device" }));
+    fireEvent.click(screen.getByRole("button", { name: "Provision device" }));
 
     expect(onProvision).toHaveBeenCalledWith("mpk-test-key");
   });
@@ -610,7 +610,7 @@ describe("ProvisioningScreen — action exists", () => {
   it("disables the button when no key is entered", () => {
     render(<ProvisioningScreen onProvision={vi.fn()} provisioning={false} error={false} />);
 
-    expect(screen.getByRole("button", { name: "Provision Device" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Provision device" })).toBeDisabled();
   });
 
   it("shows the one localized, friendly error copy when the error flag is set (FR-019 — no raw fetch/Error detail is ever rendered)", () => {

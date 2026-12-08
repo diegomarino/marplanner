@@ -140,7 +140,7 @@ describe("ProvisioningScreen — kiosk density across every reachable state (SC-
         <ProvisioningScreen onProvision={() => {}} provisioning={false} error={false} />
       );
       expect(countInteractiveControls(document.body)).toBe(2);
-      expect(screen.getByRole("button", { name: "Provision Device" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Provision device" })).toBeDisabled();
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
 
       // Phase 2 — a key is entered: submit becomes enabled, control count is unchanged.
@@ -148,7 +148,7 @@ describe("ProvisioningScreen — kiosk density across every reachable state (SC-
         target: { value: "mpk-test-key" },
       });
       expect(countInteractiveControls(document.body)).toBe(2);
-      expect(screen.getByRole("button", { name: "Provision Device" })).not.toBeDisabled();
+      expect(screen.getByRole("button", { name: "Provision device" })).not.toBeDisabled();
       expect(() => assertKioskDensityCompliant(document.body)).not.toThrow();
 
       // Phase 3 — in-flight: `provisioning=true` disables submit again and swaps its label;
@@ -176,7 +176,7 @@ describe("ProvisioningScreen — kiosk density across every reachable state (SC-
 
     // Simulate removal the same way `density.ts`'s own `isRenderable` treats it: `hidden` takes
     // an element out of the rendered/interactive set without unmounting it.
-    const submit = screen.getByRole("button", { name: "Provision Device" });
+    const submit = screen.getByRole("button", { name: "Provision device" });
     submit.hidden = true;
 
     expect(countInteractiveControls(document.body)).toBe(1);
@@ -194,7 +194,7 @@ describe("ProvisioningScreen — kiosk density across every reachable state (SC-
       const { container } = render(
         <ProvisioningScreen onProvision={() => {}} provisioning={false} error={false} />
       );
-      const submit = screen.getByRole("button", { name: "Provision Device" });
+      const submit = screen.getByRole("button", { name: "Provision device" });
 
       // A real control from this surface, not a synthetic fixture. `Button`'s `wrap={false}`
       // default uses an EXPLICIT height (h-[var(--control-height)]), so overriding `height`
@@ -234,7 +234,7 @@ describe("ProvisioningScreen — structural copy follows the BROWSER language, b
       screen.getByText("Enter the bootstrap key to provision this device.")
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Bootstrap key")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Provision Device" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Provision device" })).toBeInTheDocument();
     expect(
       screen.getByText("Provisioning failed. Check the bootstrap key and try again.")
     ).toBeInTheDocument();
@@ -257,7 +257,7 @@ describe("ProvisioningScreen — structural copy follows the BROWSER language, b
         )
       ).toBeInTheDocument();
       // None of the ENGLISH strings leaked through as a missing-translation fallback.
-      expect(screen.queryByText("Provision Device")).not.toBeInTheDocument();
+      expect(screen.queryByText("Provision device")).not.toBeInTheDocument();
       expect(
         screen.queryByText("Enter the bootstrap key to provision this device.")
       ).not.toBeInTheDocument();
@@ -291,7 +291,7 @@ describe("ProvisioningScreen — structural copy follows the BROWSER language, b
       render(<ProvisioningScreen onProvision={() => {}} provisioning={false} error={false} />);
 
       expect(screen.getByRole("heading", { name: "Marplanner Kiosk" })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Provision Device" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Provision device" })).toBeInTheDocument();
     } finally {
       restore();
     }

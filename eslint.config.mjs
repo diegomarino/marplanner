@@ -114,6 +114,31 @@ const uiPolicy = {
         };
       },
     },
+    copy: {
+      meta: { type: "problem", schema: [] },
+      create(context) {
+        // Copy is written in sentence case in the catalogue; CSS never recases it (pattern
+        // contract W-1). `capitalize` would turn "sábado, 5 de diciembre" into "Sábado, 5 De
+        // Diciembre".
+        const capitalize = /(?:^|\s)capitalize(?:\s|$)/;
+        const check = (node, text) => {
+          if (typeof text === "string" && capitalize.test(text))
+            context.report({
+              node,
+              message:
+                "W-1: the `capitalize` class recases copy — write the message in sentence case instead.",
+            });
+        };
+        return {
+          Literal(node) {
+            check(node, node.value);
+          },
+          TemplateElement(node) {
+            check(node, node.value.cooked);
+          },
+        };
+      },
+    },
     "page-heading": {
       meta: { type: "problem", schema: [] },
       create(context) {
@@ -593,6 +618,7 @@ export default [
       "ui-policy/tabs": "error",
       "ui-policy/dates": "error",
       "ui-policy/page-heading": "error",
+      "ui-policy/copy": "error",
     },
   },
   // Stale suppressions are errors, including when ESLint is invoked directly.

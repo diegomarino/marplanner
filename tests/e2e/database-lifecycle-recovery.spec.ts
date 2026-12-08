@@ -164,7 +164,7 @@ async function provisionAndUnlock(page: Page, base: string): Promise<void> {
   await page.getByTestId("access-gate-form").locator('input[name="token"]').fill(ACCESS_TOKEN);
   await page.getByRole("button", { name: "Enter", exact: true }).click();
   await page.getByLabel("Bootstrap key").fill(BOOTSTRAP_KEY);
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible();
   await page.goto(`${base}/admin/backups`);
   await expect(page.getByTestId("admin-pin-keypad")).toBeVisible();

@@ -711,7 +711,7 @@ describe("RoutinesManagement — assignments", () => {
     expect(within(dialog).queryByText("Pat")).not.toBeInTheDocument();
     const row = within(dialog).getByTestId("routine-assignment-m1");
     fireEvent.click(within(row).getByRole("checkbox", { name: "Mon" }));
-    fireEvent.click(within(row).getByRole("button", { name: "Save Assignment" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Save assignment" }));
 
     await waitFor(() =>
       expect(callsTo(calls, "PUT", "/api/routines/r1/assignments/m1")[0]?.body).toEqual({
@@ -730,13 +730,13 @@ describe("RoutinesManagement — assignments", () => {
     const row = within(await openAssignments()).getByTestId("routine-assignment-m1");
 
     expect(within(row).queryByTestId("routine-assignment-m1-inactive")).not.toBeInTheDocument();
-    expect(within(row).getByRole("button", { name: "Save Assignment" })).toBeDisabled();
+    expect(within(row).getByRole("button", { name: "Save assignment" })).toBeDisabled();
     fireEvent.click(within(row).getByRole("checkbox", { name: "Tue" }));
-    fireEvent.click(within(row).getByRole("button", { name: "Save Assignment" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Save assignment" }));
     fireEvent.click(await screen.findByTestId("routines-assignment-m1-save-cancel"));
     expect(callsTo(calls, "PUT", "/api/routines/r1/assignments/m1")).toHaveLength(0);
 
-    fireEvent.click(within(row).getByRole("button", { name: "Save Assignment" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Save assignment" }));
     fireEvent.click(await screen.findByTestId("routines-assignment-m1-save-confirm"));
     await waitFor(() =>
       expect(callsTo(calls, "PUT", "/api/routines/r1/assignments/m1")[0]?.body).toEqual({
@@ -777,7 +777,7 @@ describe("RoutinesManagement — assignments", () => {
     expect(within(row).getByRole("checkbox", { name: "Mon" })).not.toBeChecked();
     expect(within(row).queryByRole("button", { name: "Deactivate" })).not.toBeInTheDocument();
     fireEvent.click(within(row).getByRole("checkbox", { name: "Wed" }));
-    fireEvent.click(within(row).getByRole("button", { name: "Save Assignment" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Save assignment" }));
     expect(await screen.findByTestId("routines-assignment-m1-save-confirm")).toBeInTheDocument();
   });
 
@@ -787,7 +787,7 @@ describe("RoutinesManagement — assignments", () => {
     const dialog = await openAssignments();
     const row = within(dialog).getByTestId("routine-assignment-m1");
     fireEvent.click(within(row).getByRole("checkbox", { name: "Mon" }));
-    fireEvent.click(within(row).getByRole("button", { name: "Save Assignment" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Save assignment" }));
 
     expect(await within(dialog).findByRole("alert")).toHaveTextContent(
       "Failed to update assignment."
@@ -829,7 +829,7 @@ describe("RoutinesManagement — Spanish labels", () => {
     fireEvent.click(screen.getByTestId("routines-new"));
     await screen.findByTestId("routine-form-dialog");
 
-    fireEvent.click(screen.getByRole("combobox", { name: "Período del día" }));
+    fireEvent.click(screen.getByRole("combobox", { name: "Franja del día" }));
     const options = await screen.findAllByRole("option");
     expect(options.map((option) => option.textContent)).toEqual(["Mañana", "Mediodía", "Tarde"]);
   });

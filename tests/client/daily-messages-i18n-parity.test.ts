@@ -77,19 +77,6 @@ describe("daily-messages-i18n-parity", () => {
     expect(messages.en["dailyMessages.management.selectMember"]).toBe("Member");
     expect(messages.en["dailyMessages.management.previousWindow"]).toBe("Previous 14 days");
     expect(messages.en["dailyMessages.management.nextWindow"]).toBe("Next 14 days");
-    expect(messages.en["dailyMessages.management.windowFrom"]).toBe("From");
-    expect(messages.en["dailyMessages.management.windowDays"]).toBe("Days");
-    expect(messages.en["dailyMessages.management.refresh"]).toBe("Refresh");
-    expect(messages.en["dailyMessages.management.createTitle"]).toBe("Create / Replace Message");
-    expect(messages.en["dailyMessages.management.dateLabel"]).toBe("Date");
-    expect(messages.en["dailyMessages.management.textPlaceholder"]).toBe("Message text");
-    expect(messages.en["dailyMessages.management.saving"]).toBe("Saving…");
-    expect(messages.en["dailyMessages.management.list"]).toBe("Messages");
-    expect(messages.en["dailyMessages.management.noMessages"]).toBe(
-      "No messages found for this window."
-    );
-    expect(messages.en["dailyMessages.action.save"]).toBe("Save");
-    expect(messages.en["dailyMessages.action.edit"]).toBe("Edit");
     expect(messages.en["dailyMessages.action.cancel"]).toBe("Cancel");
     expect(messages.en["dailyMessages.action.delete"]).toBe("Delete");
     expect(messages.en["dailyMessages.action.deleteConfirm"]).toBe("Delete this message?");
@@ -110,19 +97,6 @@ describe("daily-messages-i18n-parity", () => {
     expect(messages.es["dailyMessages.management.selectMember"]).toBe("Miembro");
     expect(messages.es["dailyMessages.management.previousWindow"]).toBe("14 días anteriores");
     expect(messages.es["dailyMessages.management.nextWindow"]).toBe("14 días siguientes");
-    expect(messages.es["dailyMessages.management.windowFrom"]).toBe("Desde");
-    expect(messages.es["dailyMessages.management.windowDays"]).toBe("Días");
-    expect(messages.es["dailyMessages.management.refresh"]).toBe("Actualizar");
-    expect(messages.es["dailyMessages.management.createTitle"]).toBe("Crear / Reemplazar Mensaje");
-    expect(messages.es["dailyMessages.management.dateLabel"]).toBe("Fecha");
-    expect(messages.es["dailyMessages.management.textPlaceholder"]).toBe("Texto del mensaje");
-    expect(messages.es["dailyMessages.management.saving"]).toBe("Guardando…");
-    expect(messages.es["dailyMessages.management.list"]).toBe("Mensajes");
-    expect(messages.es["dailyMessages.management.noMessages"]).toBe(
-      "No se encontraron mensajes para esta ventana."
-    );
-    expect(messages.es["dailyMessages.action.save"]).toBe("Guardar");
-    expect(messages.es["dailyMessages.action.edit"]).toBe("Editar");
     expect(messages.es["dailyMessages.action.cancel"]).toBe("Cancelar");
     expect(messages.es["dailyMessages.action.delete"]).toBe("Eliminar");
     expect(messages.es["dailyMessages.action.deleteConfirm"]).toBe("¿Eliminar este mensaje?");

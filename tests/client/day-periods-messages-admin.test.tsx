@@ -232,11 +232,11 @@ describe("Day periods / DailyMessagesManagement — each is a landmark named by 
     renderDayPeriods();
 
     // Region alone is bypassable: the group names its region via `aria-labelledby` pointing at
-    // its own heading, so a hand-rolled `<section aria-label="Day Periods">` with NO heading
+    // its own heading, so a hand-rolled `<section aria-label="Day periods">` with NO heading
     // reproduces the landmark and its name and passes. The heading is the half a substitute
     // would have to reproduce to satisfy.
-    expect(await screen.findByRole("region", { name: "Day Periods" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Day Periods" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Day periods" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Day periods" })).toBeInTheDocument();
   });
 
   it("DailyMessagesManagement wraps the surface in a landmark region labelled by its own title", async () => {

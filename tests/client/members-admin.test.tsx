@@ -187,14 +187,14 @@ describe("MembersManagement — v1-like member workspace", () => {
     });
 
     fireEvent.click(screen.getByTestId("members-add-member"));
-    const createDialog = await screen.findByRole("dialog", { name: "Create Member" });
-    expect(within(createDialog).getByLabelText("Display Name")).toBeInTheDocument();
+    const createDialog = await screen.findByRole("dialog", { name: "Add a member" });
+    expect(within(createDialog).getByLabelText("Name")).toBeInTheDocument();
     fireEvent.keyDown(createDialog, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
     fireEvent.click(within(grid).getAllByTestId(/^member-card-/)[0]);
     const editDialog = await screen.findByRole("dialog", { name: "Edit Ari" });
-    expect(within(editDialog).getByLabelText("Display Name")).toHaveValue("Ari");
+    expect(within(editDialog).getByLabelText("Name")).toHaveValue("Ari");
     const palette = within(editDialog).getByTestId("member-edit-color-palette");
     expect(palette).toHaveClass("grid-cols-5");
     expect(within(palette).getAllByRole("radio")).toHaveLength(10);
@@ -238,8 +238,8 @@ describe("MembersManagement — v1-like member workspace", () => {
     await screen.findByTestId("members-card-grid");
 
     fireEvent.click(screen.getByTestId("members-add-member"));
-    const dialog = within(await screen.findByRole("dialog", { name: "Create Member" }));
-    expect(dialog.getByLabelText("Display Name")).toHaveValue("");
+    const dialog = within(await screen.findByRole("dialog", { name: "Add a member" }));
+    expect(dialog.getByLabelText("Name")).toHaveValue("");
     expect(
       dialog.getAllByRole("radio").filter((r) => r.getAttribute("aria-checked") === "true")
     ).toHaveLength(0);
@@ -247,9 +247,9 @@ describe("MembersManagement — v1-like member workspace", () => {
     expect(dialog.queryByTestId("member-archive")).not.toBeInTheDocument();
     expect(dialog.getByTestId("member-save")).toBeDisabled();
 
-    fireEvent.change(dialog.getByLabelText("Display Name"), { target: { value: " Sam " } });
+    fireEvent.change(dialog.getByLabelText("Name"), { target: { value: " Sam " } });
     await selectComboboxOption("Role", "Child");
-    fireEvent.click(dialog.getByRole("button", { name: "Create Member" }));
+    fireEvent.click(dialog.getByRole("button", { name: "Add member" }));
 
     await waitFor(() => {
       const postCall = (mockFetch.mock.calls as FetchCall[]).find(
@@ -266,13 +266,13 @@ describe("MembersManagement — v1-like member workspace", () => {
     await screen.findByTestId("members-card-grid");
 
     fireEvent.click(screen.getByTestId("members-add-member"));
-    const dialog = within(await screen.findByRole("dialog", { name: "Create Member" }));
-    fireEvent.change(dialog.getByLabelText("Display Name"), { target: { value: "Sam" } });
+    const dialog = within(await screen.findByRole("dialog", { name: "Add a member" }));
+    fireEvent.change(dialog.getByLabelText("Name"), { target: { value: "Sam" } });
     await selectComboboxOption("Role", "Child");
-    fireEvent.click(dialog.getByRole("button", { name: "Create Member" }));
+    fireEvent.click(dialog.getByRole("button", { name: "Add member" }));
 
     expect(await dialog.findByRole("alert")).toHaveTextContent("boom");
-    expect(dialog.getByLabelText("Display Name")).toHaveValue("Sam");
+    expect(dialog.getByLabelText("Name")).toHaveValue("Sam");
   });
 
   it("opens an archived member read-only, with restoring as the only action", async () => {
@@ -283,7 +283,7 @@ describe("MembersManagement — v1-like member workspace", () => {
     fireEvent.click(screen.getByTestId("members-tab-archived"));
     fireEvent.click(await screen.findByText("Robin"));
     const dialog = within(await screen.findByRole("dialog", { name: "Robin" }));
-    expect(dialog.getByLabelText("Display Name")).toBeDisabled();
+    expect(dialog.getByLabelText("Name")).toBeDisabled();
     dialog.getAllByRole("radio").forEach((radio) => expect(radio).toBeDisabled());
     expect(dialog.queryByTestId("member-save")).not.toBeInTheDocument();
     expect(dialog.queryByTestId("member-archive")).not.toBeInTheDocument();
@@ -462,7 +462,7 @@ describe("MembersManagement — the birthdate group label is VISIBLE, not just a
     fireEvent.click((await screen.findAllByTestId(/^member-card-/))[0]);
     await screen.findByRole("button", { name: "Save" });
 
-    expect(await screen.findByText("Birth Date (optional)")).toBeInTheDocument();
+    expect(await screen.findByText("Birth date (optional)")).toBeInTheDocument();
   });
 });
 
@@ -644,11 +644,11 @@ describe("MembersManagement — curated member colours", () => {
     await screen.findByTestId("members-card-grid");
 
     fireEvent.click(screen.getByTestId("members-add-member"));
-    const createDialog = within(await screen.findByRole("dialog", { name: "Create Member" }));
-    fireEvent.change(createDialog.getByLabelText("Display Name"), { target: { value: "Sam" } });
+    const createDialog = within(await screen.findByRole("dialog", { name: "Add a member" }));
+    fireEvent.change(createDialog.getByLabelText("Name"), { target: { value: "Sam" } });
     await selectComboboxOption("Role", "Child");
     fireEvent.click(createDialog.getByRole("radio", { name: "Violet" }));
-    fireEvent.click(createDialog.getByRole("button", { name: "Create Member" }));
+    fireEvent.click(createDialog.getByRole("button", { name: "Add member" }));
 
     await waitFor(() => {
       const postCall = (mockFetch.mock.calls as FetchCall[]).find(

@@ -398,7 +398,7 @@ describe("NetworkDevicesManagement", () => {
         renderManagement();
         await screen.findByTestId("network-devices-empty");
 
-        fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+        fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
 
         await waitFor(() => {
           expect(screen.getByTestId("network-devices-picker-state")).toHaveTextContent(
@@ -423,7 +423,7 @@ describe("NetworkDevicesManagement", () => {
 
       renderManagement();
       await screen.findByTestId("network-devices-empty");
-      fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+      fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
 
       const clients = await screen.findByTestId("network-devices-picker-clients");
       expect(within(clients).getByText(new RegExp(MAC))).toBeInTheDocument();
@@ -445,7 +445,7 @@ describe("NetworkDevicesManagement", () => {
 
       renderManagement();
       await screen.findByTestId("network-devices-empty");
-      fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+      fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
 
       const clients = await screen.findByTestId("network-devices-picker-clients");
       expect(
@@ -468,7 +468,7 @@ describe("NetworkDevicesManagement", () => {
 
       renderManagement();
       await screen.findByTestId("network-devices-empty");
-      fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+      fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
       await screen.findByTestId("network-devices-picker-clients");
 
       fireEvent.click(screen.getByTestId(`network-devices-picker-select-${MAC}`));
@@ -499,7 +499,7 @@ describe("NetworkDevicesManagement", () => {
 
     renderManagement();
     await screen.findByTestId("network-devices-empty");
-    fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
     await screen.findByTestId("network-devices-picker-clients");
 
     fireEvent.click(screen.getByTestId(`network-devices-picker-select-${MAC}`));
@@ -528,7 +528,7 @@ describe("NetworkDevicesManagement", () => {
 
     renderManagement();
     await screen.findByTestId("network-devices-empty");
-    fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
     await screen.findByTestId("network-devices-picker-clients");
 
     fireEvent.click(screen.getByTestId(`network-devices-picker-select-${MAC}`));
@@ -558,7 +558,7 @@ describe("NetworkDevicesManagement", () => {
 
     renderManagement();
     await screen.findByTestId("network-devices-empty");
-    fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
     await screen.findByTestId("network-devices-picker-clients");
 
     fireEvent.click(screen.getByTestId(`network-devices-picker-select-${MAC}`));
@@ -901,7 +901,7 @@ describe("NetworkDevicesManagement", () => {
 
     renderManagement();
     await screen.findByTestId("network-devices-empty");
-    fireEvent.click(screen.getByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(screen.getByTestId("network-devices-tab-add"));
     await screen.findByTestId("network-devices-picker-clients");
 
     fireEvent.click(screen.getByTestId(`network-devices-picker-select-${MAC}`));
@@ -1018,7 +1018,7 @@ describe("NetworkDevicesManagement — reworked page", () => {
       messages.en["networkDevices.management.loadError"]
     );
     expect(screen.getByTestId("network-devices-retry")).toBeInTheDocument();
-    expect(screen.getByTestId("network-devices-open-picker")).toBeInTheDocument();
+    expect(screen.getByTestId("network-devices-tab-add")).toBeInTheDocument();
     expect(screen.queryByTestId("network-devices-empty")).not.toBeInTheDocument();
   });
 
@@ -1051,13 +1051,17 @@ describe("NetworkDevicesManagement — reworked page", () => {
     expect(messages.es["admin.page.networkDevices"]).toBe(messages.es["admin.page.networkDevices"]);
   });
 
-  it("the empty state links to the Add tab", async () => {
+  it("the empty state points to the Add tab without repeating it as a button", async () => {
     vi.mocked(globalThis.fetch).mockImplementation(
       mockRouter({ devices: [], liveClients: { state: "fresh", clients: [] } })
     );
     renderManagement();
-    fireEvent.click(await screen.findByTestId("network-devices-empty-add"));
-    expect(screen.getByTestId("network-devices-tab-add")).toHaveAttribute("aria-selected", "true");
+    expect(await screen.findByTestId("network-devices-empty")).toHaveTextContent(
+      "Pick one from the network in Add device."
+    );
+    // The tab is the one way to start adding (pattern contract W-6).
+    expect(screen.queryAllByRole("button", { name: /add (a )?device/i })).toHaveLength(0);
+    expect(screen.getByRole("tab", { name: "Add device" })).toBeInTheDocument();
   });
 
   it("shows a green/red/muted dot or a warning glyph per state, with the text label still present", async () => {
@@ -1109,7 +1113,7 @@ describe("NetworkDevicesManagement — reworked page", () => {
       })
     );
     renderManagement();
-    fireEvent.click(await screen.findByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(await screen.findByTestId("network-devices-tab-add"));
     expect(await screen.findByTestId(`network-devices-picker-added-${MAC}`)).toBeInTheDocument();
     expect(screen.queryByTestId(`network-devices-picker-select-${MAC}`)).not.toBeInTheDocument();
     expect(screen.getByTestId(`network-devices-picker-select-${OTHER_MAC}`)).toBeInTheDocument();
@@ -1129,7 +1133,7 @@ describe("NetworkDevicesManagement — reworked page", () => {
       })
     );
     renderManagement();
-    fireEvent.click(await screen.findByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(await screen.findByTestId("network-devices-tab-add"));
     await screen.findByTestId("network-devices-picker-clients");
     const nameHeader = screen.getByTestId("network-devices-sort-name").closest("th");
     const macHeader = screen.getByTestId("network-devices-sort-mac").closest("th");
@@ -1163,7 +1167,7 @@ describe("NetworkDevicesManagement — reworked page", () => {
       })
     );
     renderManagement();
-    fireEvent.click(await screen.findByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(await screen.findByTestId("network-devices-tab-add"));
     fireEvent.click(await screen.findByTestId(`network-devices-picker-select-${MAC}`));
     const dialog = await screen.findByTestId("network-devices-register-dialog");
     const alias = screen.getByTestId("network-devices-picker-alias-input");
@@ -1192,7 +1196,7 @@ describe("NetworkDevicesManagement — reworked page", () => {
       return mockRouter({ devices: [device()], members: [] })(...args);
     });
     renderManagement();
-    fireEvent.click(await screen.findByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(await screen.findByTestId("network-devices-tab-add"));
     await waitFor(() => {
       expect(screen.getByTestId("network-devices-picker-state")).toHaveTextContent(
         messages.en["networkDevices.error.pickerLoadError"]
@@ -1213,7 +1217,7 @@ describe("NetworkDevicesManagement — reworked page", () => {
       })
     );
     renderManagement();
-    fireEvent.click(await screen.findByTestId("network-devices-open-picker"));
+    fireEvent.mouseDown(await screen.findByTestId("network-devices-tab-add"));
     fireEvent.click(await screen.findByTestId(`network-devices-picker-select-${MAC}`));
     expect(await screen.findByTestId("network-devices-picker-alias-input")).toHaveValue("");
   });

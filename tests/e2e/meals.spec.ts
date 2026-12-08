@@ -62,7 +62,7 @@ test("family Meals workspace authors and refreshes entries without Admin", async
   await page.getByTestId("access-gate-form").locator('input[name="token"]').fill(ACCESS_TOKEN);
   await page.getByRole("button", { name: "Enter" }).click();
   await page.getByLabel("Bootstrap key").fill(BOOTSTRAP_KEY);
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible({ timeout: 15_000 });
 
   const settingsResponse = await page.request.get("/api/settings");

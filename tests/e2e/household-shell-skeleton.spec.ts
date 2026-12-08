@@ -12,7 +12,7 @@ test("household shell: all family routes, removed briefing, history and locked a
   await page
     .getByLabel("Bootstrap key")
     .fill(process.env.MP_BOOTSTRAP_KEY ?? "mpk-e2e-bootstrap-key");
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible();
 
   const nav = page.getByRole("navigation");
@@ -160,7 +160,7 @@ test("household top bar: below 720px the context takes its own row and the bar n
   await page
     .getByLabel("Bootstrap key")
     .fill(process.env.MP_BOOTSTRAP_KEY ?? "mpk-e2e-bootstrap-key");
-  await page.getByRole("button", { name: "Provision Device" }).click();
+  await page.getByRole("button", { name: "Provision device" }).click();
   await expect(page.getByTestId("home-surface")).toBeVisible();
 
   for (const viewport of [

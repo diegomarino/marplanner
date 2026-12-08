@@ -204,7 +204,7 @@ describe("active plugin contribution projection", () => {
     );
 
     expect(await screen.findByRole("heading", { name: "Plugin unavailable" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Return to Plugins" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Back to plugins" })).toHaveAttribute(
       "href",
       "/admin/plugins"
     );

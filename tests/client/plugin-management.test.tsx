@@ -99,7 +99,7 @@ describe("Plugin Management", () => {
 
     const rows = await screen.findAllByTestId(/^plugin-row-/);
     expect(rows.map((row) => row.getAttribute("data-plugin-id"))).toEqual(IDS);
-    expect(rows[0]).toHaveTextContent("Daily Briefing");
+    expect(rows[0]).toHaveTextContent("Daily briefing");
     expect(rows[0]).toHaveTextContent("First-party");
     expect(rows[0]).toHaveTextContent("Inactive");
     expect(rows[0]).toHaveTextContent("Routes");
@@ -149,7 +149,7 @@ describe("Plugin Management", () => {
     expect(briefing).toHaveTextContent("Active");
     expect(briefing).toHaveTextContent("Stopping safely…");
     expect(
-      within(briefing).getByRole("switch", { name: "Daily Briefing", checked: true })
+      within(briefing).getByRole("switch", { name: "Daily briefing", checked: true })
     ).toBeDisabled();
     expect(within(briefing).getByText("Stopping safely…")).toHaveAttribute("aria-live", "polite");
 

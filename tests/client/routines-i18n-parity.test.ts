@@ -50,32 +50,20 @@ describe("routines-i18n-parity", () => {
     );
     expect(messages.en["routines.management.loading"]).toBe("Loading…");
     expect(messages.en["routines.management.error"]).toBe("Failed to load data.");
-    expect(messages.en["routines.management.createTitle"]).toBe("Create Routine");
     expect(messages.en["routines.management.createNamePlaceholder"]).toBe("Routine name");
     expect(messages.en["routines.management.selectDayPeriod"]).toBe("Select day period");
-    expect(messages.en["routines.action.create"]).toBe("Create Routine");
-    expect(messages.en["routines.management.membersWithAssignments"]).toBe(
-      "Members with assignments"
-    );
-    expect(messages.en["routines.assignments.noAssignment"]).toBe("No assignment");
+    expect(messages.en["routines.action.create"]).toBe("Create routine");
     expect(messages.en["routines.management.routines"]).toBe("Routines");
     expect(messages.en["routines.management.noRoutines"]).toBe("No routines found.");
-    expect(messages.en["routines.action.save"]).toBe("Save");
     expect(messages.en["routines.action.cancel"]).toBe("Cancel");
-    expect(messages.en["routines.action.edit"]).toBe("Edit");
     expect(messages.en["routines.action.delete"]).toBe("Delete");
     expect(messages.en["routines.action.deleteConfirm"]).toBe("Delete this routine?");
     expect(messages.en["routines.action.streakWarning"]).toBe("This will change the live streak.");
-    expect(messages.en["routines.action.viewChores"]).toBe("View Chores");
-    expect(messages.en["routines.action.close"]).toBe("Close");
-    expect(messages.en["routines.chores.title"]).toBe("Chores");
     expect(messages.en["routines.chores.placeholder"]).toBe("Chore name");
     expect(messages.en["routines.action.createChore"]).toBe("Add chore");
     expect(messages.en["routines.chores.error"]).toBe("Failed to load chores.");
     expect(messages.en["routines.chores.deleteConfirm"]).toBe("Delete this chore?");
-    expect(messages.en["routines.assignments.createForRoutine"]).toBe("Assign routine to member");
-    expect(messages.en["routines.assignments.selectMember"]).toBe("Select member…");
-    expect(messages.en["routines.assignments.save"]).toBe("Save Assignment");
+    expect(messages.en["routines.assignments.save"]).toBe("Save assignment");
     expect(messages.en["routines.assignments.deactivateConfirm"]).toBe(
       "Deactivate this assignment?"
     );
@@ -88,10 +76,6 @@ describe("routines-i18n-parity", () => {
     expect(messages.en["routines.assignments.weekday.fri"]).toBe("Fri");
     expect(messages.en["routines.assignments.weekday.sat"]).toBe("Sat");
     expect(messages.en["routines.assignments.weekday.sun"]).toBe("Sun");
-    expect(messages.en["routines.chores.reorder"]).toBe("Reorder");
-    expect(messages.en["routines.chores.saveOrder"]).toBe("Save Order");
-    expect(messages.en["routines.chores.moveUp"]).toBe("Move up");
-    expect(messages.en["routines.chores.moveDown"]).toBe("Move down");
     expect(messages.en["routines.chores.reorderError"]).toBe(
       "Failed to save the new order. Please try again."
     );
@@ -112,32 +96,20 @@ describe("routines-i18n-parity", () => {
     );
     expect(messages.es["routines.management.loading"]).toBe("Cargando…");
     expect(messages.es["routines.management.error"]).toBe("Error al cargar datos.");
-    expect(messages.es["routines.management.createTitle"]).toBe("Crear Rutina");
     expect(messages.es["routines.management.createNamePlaceholder"]).toBe("Nombre de rutina");
-    expect(messages.es["routines.management.selectDayPeriod"]).toBe("Seleccionar período diario");
-    expect(messages.es["routines.action.create"]).toBe("Crear Rutina");
-    expect(messages.es["routines.management.membersWithAssignments"]).toBe(
-      "Miembros con asignaciones"
-    );
-    expect(messages.es["routines.assignments.noAssignment"]).toBe("Sin asignación");
+    expect(messages.es["routines.management.selectDayPeriod"]).toBe("Elegir franja");
+    expect(messages.es["routines.action.create"]).toBe("Crear rutina");
     expect(messages.es["routines.management.routines"]).toBe("Rutinas");
     expect(messages.es["routines.management.noRoutines"]).toBe("No se encontraron rutinas.");
-    expect(messages.es["routines.action.save"]).toBe("Guardar");
     expect(messages.es["routines.action.cancel"]).toBe("Cancelar");
-    expect(messages.es["routines.action.edit"]).toBe("Editar");
     expect(messages.es["routines.action.delete"]).toBe("Eliminar");
     expect(messages.es["routines.action.deleteConfirm"]).toBe("¿Eliminar esta rutina?");
     expect(messages.es["routines.action.streakWarning"]).toBe("Esto cambiará la racha en vivo.");
-    expect(messages.es["routines.action.viewChores"]).toBe("Ver Tareas");
-    expect(messages.es["routines.action.close"]).toBe("Cerrar");
-    expect(messages.es["routines.chores.title"]).toBe("Tareas");
     expect(messages.es["routines.chores.placeholder"]).toBe("Nombre de tarea");
     expect(messages.es["routines.action.createChore"]).toBe("Añadir tarea");
     expect(messages.es["routines.chores.error"]).toBe("Error al cargar tareas.");
     expect(messages.es["routines.chores.deleteConfirm"]).toBe("¿Eliminar esta tarea?");
-    expect(messages.es["routines.assignments.createForRoutine"]).toBe("Asignar rutina a miembro");
-    expect(messages.es["routines.assignments.selectMember"]).toBe("Seleccionar miembro…");
-    expect(messages.es["routines.assignments.save"]).toBe("Guardar Asignación");
+    expect(messages.es["routines.assignments.save"]).toBe("Guardar asignación");
     expect(messages.es["routines.assignments.deactivateConfirm"]).toBe(
       "¿Desactivar esta asignación?"
     );
@@ -150,10 +122,6 @@ describe("routines-i18n-parity", () => {
     expect(messages.es["routines.assignments.weekday.fri"]).toBe("Vie");
     expect(messages.es["routines.assignments.weekday.sat"]).toBe("Sáb");
     expect(messages.es["routines.assignments.weekday.sun"]).toBe("Dom");
-    expect(messages.es["routines.chores.reorder"]).toBe("Reordenar");
-    expect(messages.es["routines.chores.saveOrder"]).toBe("Guardar Orden");
-    expect(messages.es["routines.chores.moveUp"]).toBe("Subir");
-    expect(messages.es["routines.chores.moveDown"]).toBe("Bajar");
     expect(messages.es["routines.chores.reorderError"]).toBe(
       "No se pudo guardar el nuevo orden. Inténtalo de nuevo."
     );

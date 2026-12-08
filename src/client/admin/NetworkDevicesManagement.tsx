@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "@/i18n";
 import { AdminPage } from "@/components/AdminPage";
-import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useNetworkDevicesData } from "./network-devices/data";
 import { DiscoverDevices } from "./network-devices/DiscoverDevices";
@@ -41,17 +40,6 @@ export function NetworkDevicesManagement() {
       title={t("admin.page.networkDevices")}
       description={t("networkDevices.management.description")}
       data-testid="network-devices-management"
-      actions={
-        tab === "registered" ? (
-          <Button
-            type="button"
-            data-testid="network-devices-open-picker"
-            onClick={() => setTab("add")}
-          >
-            {t("networkDevices.action.register")}
-          </Button>
-        ) : undefined
-      }
     >
       <Tabs value={tab} onValueChange={(value) => setTab(value as typeof tab)} className="gap-4">
         <TabsList aria-label={t("networkDevices.tabs.label")}>
@@ -66,7 +54,7 @@ export function NetworkDevicesManagement() {
           ))}
         </TabsList>
         <TabsContent value="registered">
-          <RegisteredDevices data={data} onAdd={() => setTab("add")} />
+          <RegisteredDevices data={data} />
         </TabsContent>
         <TabsContent value="add">
           <DiscoverDevices data={data} onRegistered={() => setTab("registered")} />

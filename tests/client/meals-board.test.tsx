@@ -232,7 +232,7 @@ describe("MealsBoard weekly planner", () => {
       </LanguageProvider>
     );
 
-    expect(screen.getByRole("region", { name: "Week Menu" })).toHaveClass(
+    expect(screen.getByRole("region", { name: "Week menu" })).toHaveClass(
       "flex",
       "h-full",
       "flex-col"
@@ -602,7 +602,7 @@ describe("MealsBoard weekly planner", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Free text" }), {
       target: { value: "Porridge" },
     });
-    expect(screen.getByRole("button", { name: "Add Entry" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Add meal" })).toBeEnabled();
   });
 
   it("highlights the selected origin on the family board, keeps it across weeks and still opens dimmed meals", async () => {

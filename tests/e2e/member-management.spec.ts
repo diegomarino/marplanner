@@ -190,7 +190,7 @@ test("B1 members: authorization, edit, archive, restore and restart", async ({ p
     expect(gateResp?.status()).toBe(200);
     await expect(page.getByTestId("access-gate-form")).toBeVisible();
     // The provisioning shell must NOT be reachable before the gate is passed.
-    await expect(page.getByRole("button", { name: "Provision Device" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Provision device" })).toHaveCount(0);
 
     // 2. Pass the gate (FR-030): submitting the correct token sets the gate cookie,
     // after which the SPA shell is served.
@@ -199,9 +199,9 @@ test("B1 members: authorization, edit, archive, restore and restart", async ({ p
 
     // 3. Provisioning screen renders from browser defaults (FR-031): no authed
     // settings call gates this — it appears purely from the absent device marker.
-    await expect(page.getByRole("button", { name: "Provision Device" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Provision device" })).toBeVisible();
     await page.getByLabel("Bootstrap key").fill(BOOTSTRAP_KEY);
-    await page.getByRole("button", { name: "Provision Device" }).click();
+    await page.getByRole("button", { name: "Provision device" }).click();
 
     // Provision success → the family dashboard is on the provisioned shell.
     await expect(page.getByTestId("home-surface")).toBeVisible();
@@ -338,7 +338,7 @@ test("B1 members: authorization, edit, archive, restore and restart", async ({ p
     // 8. Device key survives — reload does NOT drop back to provisioning (FR-031/SC-003).
     await page.reload();
     await expect(page.getByTestId("admin-pin-keypad")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Provision Device" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Provision device" })).toHaveCount(0);
 
     // 9. Member re-read via the key-authorized GET /api/members after restart (FR-032).
     const after = await page.request.get(`${base}/api/members`);

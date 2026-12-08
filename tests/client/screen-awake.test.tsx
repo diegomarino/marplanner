@@ -338,7 +338,8 @@ describe("DeviceScreenSettings", () => {
     render(<DeviceScreenSettings />);
     const night = screen.getByTestId("device-screen-awake-night-off") as HTMLInputElement;
     expect(night.disabled).toBe(true);
-    expect(screen.getByTestId("device-screen-awake-support").dataset.support).toBe("supported");
+    // A browser that can keep the screen on needs no note saying so.
+    expect(screen.queryByTestId("device-screen-awake-support")).toBeNull();
 
     fireEvent.click(screen.getByTestId("device-screen-awake-on"));
     expect(loadScreenAwakePreferences()).toEqual({ enabled: true, night: "dim" });

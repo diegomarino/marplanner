@@ -308,9 +308,7 @@ describe("DailyBriefingManagement — Generate-all opt-in interlock (#555)", () 
     fireEvent.click(generateAll);
 
     const info = await screen.findByTestId("daily-briefing-generate-all-info");
-    expect(info).toHaveTextContent(
-      "A daily briefing generation is already running — try again shortly."
-    );
+    expect(info).toHaveTextContent("Briefings are already being generated. Try again shortly.");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.getByTestId("daily-briefing-member-status-member-ada")).toHaveTextContent("—");
 

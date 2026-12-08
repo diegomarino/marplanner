@@ -75,7 +75,7 @@ describe("BriefingScheduleTab", () => {
     expect(screen.getByTestId("daily-briefing-member-days-m-bart")).toHaveTextContent("—");
     fireEvent.click(screen.getByTestId("daily-briefing-opt-in-m-bart"));
     expect(props.onOptInChange).toHaveBeenCalledWith("m-bart", true);
-    fireEvent.click(screen.getByRole("button", { name: "Open Blocks for Bart" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open blocks for Bart" }));
     expect(props.onOpen).toHaveBeenCalledWith("m-bart", "blocks");
     fireEvent.click(screen.getByTestId("daily-briefing-open-briefings-m-lisa"));
     expect(props.onOpen).toHaveBeenCalledWith("m-lisa", "preview");

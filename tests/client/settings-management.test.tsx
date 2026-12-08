@@ -198,7 +198,7 @@ describe("SettingsManagement", () => {
     expect(columns).toContainElement(screen.getByTestId("weather-management"));
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
       "Household",
-      "Day Periods",
+      "Day periods",
       "Weather",
     ]);
     fireEvent.click(screen.getByTestId("settings-week-start-0"));

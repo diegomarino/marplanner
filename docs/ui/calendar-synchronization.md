@@ -12,8 +12,8 @@
 
 At desktop width the page renders two peer columns:
 
-1. **External Calendars** — creation form followed by source cards.
-2. **Emoji Highlights** — creation form followed by ordered draggable rule cards.
+1. **External calendars**: creation form followed by source cards.
+2. **Emoji highlights**: creation form followed by ordered draggable rule cards.
 
 At narrow width the columns stack without horizontal overflow. Loading, empty, error, active sync,
 success, failure, disabled, and confirmation states remain distinguishable without relying on color

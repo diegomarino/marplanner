@@ -72,9 +72,6 @@ describe("reminders-calendar-gated-i18n-parity", () => {
     expect(messages.en["reminders.calendarGated.queryField.location"]).toBe("Location");
     expect(messages.en["reminders.calendarGated.membershipTitle"]).toBe("Assigned members");
     expect(messages.en["reminders.calendarGated.noActiveMembers"]).toBe("No active members.");
-    expect(messages.en["reminders.calendarGated.membersRequiredError"]).toBe(
-      "Select at least one member."
-    );
     expect(messages.en["reminders.dryRun.toggleShow"]).toBe("Test with the calendar");
     expect(messages.en["reminders.dryRun.close"]).toBe("Close");
     expect(messages.en["reminders.dryRun.title"]).toBe("Test with the calendar");
@@ -106,9 +103,6 @@ describe("reminders-calendar-gated-i18n-parity", () => {
     expect(messages.es["reminders.calendarGated.queryField.location"]).toBe("Ubicación");
     expect(messages.es["reminders.calendarGated.membershipTitle"]).toBe("Miembros asignados");
     expect(messages.es["reminders.calendarGated.noActiveMembers"]).toBe("No hay miembros activos.");
-    expect(messages.es["reminders.calendarGated.membersRequiredError"]).toBe(
-      "Selecciona al menos un miembro."
-    );
     expect(messages.es["reminders.dryRun.toggleShow"]).toBe("Probar con el calendario");
     expect(messages.es["reminders.dryRun.close"]).toBe("Cerrar");
     expect(messages.es["reminders.dryRun.title"]).toBe("Probar con el calendario");
