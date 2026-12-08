@@ -59,8 +59,8 @@ export type BriefingBlockDescriptor = CorpusBlockDescriptor | NonCorpusBlockDesc
 /** Every block type, in default registry order (the order missing types are appended in at
  * generation, and the admin matrix's fallback row order).
  *
- * Language notes: `riddle` is
- * EN-only by policy; `wordSearch` has English and Spanish word lists. */
+ * Language notes: `riddle` has its own Spanish set; `wordSearch` has English and Spanish
+ * word lists. */
 export const BRIEFING_BLOCKS = [
   { type: "shotgun", scope: "shared", kind: "local", defaultEnabled: true },
   { type: "message", scope: "member", kind: "local", defaultEnabled: true },
@@ -103,7 +103,13 @@ export const BRIEFING_BLOCKS = [
     languages: ["en", "es"],
     params: { difficulty: true },
   },
-  { type: "riddle", scope: "shared", kind: "corpus", defaultEnabled: true, languages: ["en"] },
+  {
+    type: "riddle",
+    scope: "shared",
+    kind: "corpus",
+    defaultEnabled: true,
+    languages: ["en", "es"],
+  },
   {
     type: "wouldYouRather",
     scope: "member",

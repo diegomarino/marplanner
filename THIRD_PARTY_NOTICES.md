@@ -105,6 +105,11 @@ made for Marplanner and bundled for Spanish deployments; the same source and the
 absence of published terms apply. Changes: each fact translated into Spanish, same
 numbers and kinds.
 
+**`riddles.es.json`.** Written for Marplanner in Spanish from Spain: translations and
+adaptations of the traditional riddles in `riddles.json` (English puns that do not carry
+over were dropped or rewritten) plus traditional Spanish adivinanzas and new riddles in
+the same style. Covered by Marplanner's license.
+
 **`word-search-corpus.json`.** Retrieved on 2026-06-10 (`generatedAt` in the file)
 from the [Datamuse API](https://www.datamuse.com/api/), acknowledged here as its
 documentation requests for public applications. The import requests

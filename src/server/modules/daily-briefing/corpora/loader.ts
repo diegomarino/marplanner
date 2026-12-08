@@ -31,7 +31,8 @@ import type {
 import type { CorpusLanguage } from "./block-types";
 
 import jokesJson from "./jokes.json";
-import riddlesJson from "./riddles.json";
+import riddlesEnJson from "./riddles.json";
+import riddlesEsJson from "./riddles.es.json";
 import triviaQuestionsEnJson from "./trivia-questions.json";
 import triviaQuestionsEsJson from "./trivia-questions.es.json";
 import vocabularyEntriesEnJson from "./vocabulary-entries.json";
@@ -50,7 +51,6 @@ import phonicsWordsJson from "./phonics-words.json";
 
 // ── EN-only corpora ──────────────────────────────────────────────────────────
 export const dadJokesCorpus = jokesJson as TextEntry[];
-export const riddlesCorpus = riddlesJson as RiddleEntry[];
 export const phonicsCorpus = phonicsWordsJson as PhonicsWordEntry[];
 
 // ── EN + ES corpora (INV-06: language variant = the `.es.json` sibling) ─────────────
@@ -73,6 +73,10 @@ export const numberFactsCorpus: Record<CorpusLanguage, NumberFactEntry[]> = {
 export const drawingPromptsCorpus: Record<CorpusLanguage, TextEntry[]> = {
   en: drawingPromptsEnJson as TextEntry[],
   es: drawingPromptsEsJson as TextEntry[],
+};
+export const riddlesCorpus: Record<CorpusLanguage, RiddleEntry[]> = {
+  en: riddlesEnJson as RiddleEntry[],
+  es: riddlesEsJson as RiddleEntry[],
 };
 export const wouldYouRathersCorpus: Record<CorpusLanguage, WouldYouRatherEntry[]> = {
   en: wouldYouRathersEnJson as WouldYouRatherEntry[],

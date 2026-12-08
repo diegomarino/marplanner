@@ -347,7 +347,6 @@ describe("daily-briefing corpus block generators", () => {
         "dadJoke",
         () => generateDadJoke({ date: DATE, memberId: "m1", params: { language: "es" } }),
       ],
-      ["riddle", () => generateRiddle({ date: DATE, memberId: "m1", params: { language: "es" } })],
     ] as const)(
       "%s: an illegal es request throws CorpusBlockParamError, never falls back",
       (_type, run) => {
@@ -444,12 +443,19 @@ describe("daily-briefing corpus block generators", () => {
     });
   });
 
-  describe("riddle corpus sanity (EN-only by policy, not by missing translation infra)", () => {
+  describe("riddle corpus sanity", () => {
     it("the selected riddle matches the underlying corpus entry at the recipe's index", () => {
       const result = generateRiddle({ date: DATE, memberId: "m1" });
-      const found = riddlesCorpus.find((entry) => entry.question === result.question);
+      const found = riddlesCorpus.en.find((entry) => entry.question === result.question);
       expect(found).toBeDefined();
       expect(found?.answer).toBe(result.answer);
+    });
+
+    it("riddle: language es picks the Spanish corpus, never the English one", () => {
+      const es = generateRiddle({ date: DATE, memberId: "m1", params: { language: "es" } });
+      const inSpanish = riddlesCorpus.es.find((entry) => entry.question === es.question);
+      expect(inSpanish?.answer).toBe(es.answer);
+      expect(riddlesCorpus.en.some((entry) => entry.question === es.question)).toBe(false);
     });
   });
 
