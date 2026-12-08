@@ -43,16 +43,21 @@ answers the three questions every family asks each morning:
 
 - **What's happening today?** The agenda lists all-day events, then timed events in
   order. All-day events for the whole family come first, then each person's in
-  alphabetical order, then those that belong to nobody. Each event is painted in the
-  colours of the members it involves.
-- **Who still has chores to do?** There is one column per child for the current part
-  of the day, with big emoji tiles that are easy to tap. A progress badge and a
-  streak counter (🔥) sit next to each name.
+  alphabetical order, then those that belong to nobody. Each event keeps the colour of
+  the member it belongs to; one shared by several is striped in all their colours, and a
+  bar on its right edge has a segment for each of them.
+- **Who still has chores to do?** There is one column per child, headed in the child's
+  colour with their streak (🔥) and today's progress. It lists the parts of the day that
+  have chores, opens the current one, and shows its chores as big emoji tiles that are
+  easy to tap, even for a child who cannot read yet. When they do not all fit, "↓ 2 more
+  below" says so.
 - **What are we eating?** Breakfast, lunch, snack and dinner are shown straight from
   the meal plan.
 
-The top bar carries the weather pill and the printer status, and Options opens
-the admin area (see [Security for a kiosk](#11-security-for-a-kiosk)).
+The top bar carries the weather pill, and Options opens the admin area (see
+[Security for a kiosk](#11-security-for-a-kiosk)). A printer notice appears there only
+when something will not print: amber when the briefing would print by itself and no
+printer is connected, red when a print is already waiting.
 
 | Agenda                                        | Meals strip                                 |
 | --------------------------------------------- | ------------------------------------------- |
@@ -98,8 +103,9 @@ with a few exceptions.
   Week" or "School lunches", that say what you usually eat.
 - **One-off entries** cover the exceptions: "Barbecue at the Flanders'".
 - The weekly **menu** is put together from all of these each time it is viewed, and
-  nothing is ever overwritten. Adding an entry never removes another one. The
-  origin pills show where each meal comes from.
+  nothing is ever overwritten. Adding an entry never removes another one. Meals sit on
+  plain cards so the week reads like a menu; tapping an origin pill ("School lunches")
+  lights up the meals that come from it.
 
 The same menu appears on the Home screen and is copied into the printed daily
 briefing.
@@ -161,7 +167,9 @@ API: [daily briefing](../api/README.md#domains), [printing](../api/README.md#dom
 
 ![Calendar month view](../images/features/calendar-month.png)
 
-- **Month and week views**, with filters per member and for all-day events.
+- **Month and week views**, with filters per member and for all-day events. The week
+  view shows when each event starts and ends, and draws long ones (a work shift of six
+  hours or more) behind the day so the rest keep their width.
 - **Local events** are created on the tablet or in admin. **ICS feeds** (school,
   public holidays, sports fixtures, astronomy…) are subscribed to and kept in sync in
   the background.
