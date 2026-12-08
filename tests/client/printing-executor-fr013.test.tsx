@@ -43,11 +43,11 @@ async function flushMicrotasks(times = 10): Promise<void> {
 }
 
 describe("PrintExecutor — FR-013 hiding (issue #691)", () => {
-  let mockFetch: ReturnType<typeof vi.fn>;
+  let mockFetch: ReturnType<typeof vi.fn<(url: string) => Promise<Response>>>;
 
   beforeEach(() => {
     window.localStorage.clear();
-    mockFetch = vi.fn();
+    mockFetch = vi.fn<(url: string) => Promise<Response>>();
     vi.stubGlobal("fetch", mockFetch);
   });
 
@@ -64,8 +64,17 @@ describe("PrintExecutor — FR-013 hiding (issue #691)", () => {
   });
 
   it("exposes the compact attention presentation, not the removed executor card, once status reports active: true", async () => {
-    mockFetch.mockResolvedValueOnce(
-      new Response(JSON.stringify({ active: true }), { status: 200 })
+    mockFetch.mockImplementation((url: string) =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify(
+            url === "/api/printing/status"
+              ? { active: true }
+              : { generationTime: "06:00", autoPrintTrigger: "morning_complete" }
+          ),
+          { status: 200 }
+        )
+      )
     );
     renderExecutor(<PrinterAttention />);
     await flushMicrotasks();
@@ -109,19 +118,28 @@ describe("PrintExecutor — FR-013 hiding (issue #691)", () => {
     expect(screen.queryByTestId("printer-attention-pill")).not.toBeInTheDocument();
   });
 
-  it("labels the pill as an attention request while the printer is not paired", async () => {
-    mockFetch.mockResolvedValueOnce(
-      new Response(JSON.stringify({ active: true }), { status: 200 })
+  it("says the printer is not connected while the briefing would print by itself", async () => {
+    mockFetch.mockImplementation((url: string) =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify(
+            url === "/api/printing/status"
+              ? { active: true }
+              : { generationTime: "06:00", autoPrintTrigger: "morning_complete" }
+          ),
+          { status: 200 }
+        )
+      )
     );
     renderExecutor(<PrinterAttention />);
     await flushMicrotasks();
 
     const pill = screen.getByTestId("printer-attention-pill");
-    expect(pill).toHaveAttribute("data-healthy", "false");
-    expect(pill).toHaveTextContent("Check printer");
+    expect(pill).toHaveAttribute("data-status", "needed");
+    expect(pill).toHaveTextContent("Printer not connected");
   });
 
-  it("turns the pill discreet once a remembered printer reconnects", async () => {
+  it("takes no room once a remembered printer reconnects", async () => {
     window.localStorage.setItem(REMEMBERED_PRINTER_KEY, JSON.stringify(FAKE_PRINTER_IDENTITY));
     mockFetch.mockResolvedValueOnce(
       new Response(JSON.stringify({ active: true }), { status: 200 })
@@ -139,8 +157,6 @@ describe("PrintExecutor — FR-013 hiding (issue #691)", () => {
     );
     await flushMicrotasks(30);
 
-    const pill = screen.getByTestId("printer-attention-pill");
-    expect(pill).toHaveAttribute("data-healthy", "true");
-    expect(pill).toHaveTextContent("Printer · Ready");
+    expect(screen.queryByTestId("printer-attention-pill")).not.toBeInTheDocument();
   });
 });

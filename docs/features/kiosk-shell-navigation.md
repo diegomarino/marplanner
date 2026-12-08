@@ -105,8 +105,9 @@ without the API simply keeps its default screen timeout.
   Re-locks on leaving the admin subtree, on inactivity (~5 min, configurable), and on refresh.
 - **Provisioning / access-gate state**: the unprovisioned/un-gated boot states — access-token form, then
   device provisioning (raw `*` key entered manually, never via URL) → httpOnly device cookie.
-- **Global health/attention indicator**: derived from the connected-session signal; discreet when
+- **Global health/attention indicator**: derived from the connected-session signal; absent when
   healthy, prominent when action is needed; distinguishes global "no API" from per-widget failure.
+  The printer slot follows pattern contract N-2.
 
 ## Success Criteria
 

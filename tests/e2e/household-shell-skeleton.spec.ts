@@ -147,3 +147,42 @@ test("household shell: all family routes, removed briefing, history and locked a
     )
   ).toBe(true);
 });
+
+test("household top bar: below 720px the context takes its own row and the bar never overflows", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByTestId("access-gate-form")
+    .locator('input[name="token"]')
+    .fill(process.env.MP_ACCESS_TOKEN ?? "mpg-e2e-access-token");
+  await page.getByRole("button", { name: "Enter", exact: true }).click();
+  await page
+    .getByLabel("Bootstrap key")
+    .fill(process.env.MP_BOOTSTRAP_KEY ?? "mpk-e2e-bootstrap-key");
+  await page.getByRole("button", { name: "Provision Device" }).click();
+  await expect(page.getByTestId("home-surface")).toBeVisible();
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 640, height: 400 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const bar = page.getByTestId("household-menubar");
+    // The bar fits its width: no control overlaps the edge, nothing needs a sideways scroll.
+    const overflow = await bar.evaluate((element) => element.scrollWidth - element.clientWidth);
+    expect(overflow, `bar overflow at ${viewport.width}px`).toBeLessThanOrEqual(0);
+
+    const nav = (await page.getByTestId("household-nav").boundingBox())!;
+    const context = (await page.getByTestId("household-context").boundingBox())!;
+    if (viewport.width < 720) {
+      expect(context.y, `context row at ${viewport.width}px`).toBeGreaterThanOrEqual(
+        nav.y + nav.height
+      );
+      expect(context.width).toBeGreaterThan(viewport.width * 0.8);
+    } else {
+      expect(context.y).toBeLessThan(nav.y + nav.height);
+    }
+  }
+});

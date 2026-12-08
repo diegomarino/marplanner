@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { CheckboxField } from "@/components/CheckboxField";
 import { ErrorNotice } from "@/components/ErrorNotice";
 import { SaveBar } from "@/components/SaveBar";
+import { AUTO_PRINT_CHANGED_EVENT } from "@/printing/printerStatus";
 import { saveBarLabel } from "@/admin/saveBarLabel";
 import { DraftNotice, useUnsavedChanges } from "@/admin/unsavedChanges";
 
@@ -87,6 +88,8 @@ export function BriefingAutomationCard({
         generationTime: snapshot.generationTime,
         autoPrintBound: snapshot.autoPrintTrigger === "morning_complete",
       });
+      // The top bar's printer slot depends on auto-print; it stays mounted across admin.
+      window.dispatchEvent(new Event(AUTO_PRINT_CHANGED_EVENT));
     } catch (cause) {
       setError(
         cause instanceof LocalizedApiError

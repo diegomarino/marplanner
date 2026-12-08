@@ -179,8 +179,10 @@ function HouseholdChromeContent({
                 ))}
             </nav>
           )}
+          {/* Below 720px the context (weather, or the admin breadcrumb) takes its own row under the
+              navigation and the actions, so the bar never overlaps or scrolls sideways (N-3). */}
           <div
-            className="flex min-w-0 flex-1 items-center justify-center"
+            className="flex min-w-0 flex-1 items-center justify-center max-[719px]:order-last max-[719px]:basis-full"
             data-testid="household-context"
           >
             {adminMode && <AdminBreadcrumb currentPath={currentPath} />}
