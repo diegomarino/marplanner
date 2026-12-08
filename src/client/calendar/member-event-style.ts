@@ -52,3 +52,28 @@ export function memberEventStyle(
     "--member-event-halo": HALO,
   };
 }
+
+/**
+ * The background band of a long event in the week view (pattern contract M-5): thin diagonal
+ * stripes of each owner's colour over the grid, and a top edge in the first owner's colour;
+ * grey when nobody owns it.
+ */
+export function longEventStyle(colorKeys: readonly MemberColorKey[]): {
+  backgroundImage: string;
+  borderTop: string;
+} {
+  const colours = [...new Set(colorKeys)].map(memberColour);
+  const inks = colours.length > 0 ? colours : ["var(--color-muted-foreground)"];
+  const stripes = inks
+    .map(
+      (ink, index) =>
+        // eslint-disable-next-line ui-policy/debt -- The gaps between member-token stripes let the grid show through.
+        `color-mix(in oklch, ${ink} 16%, transparent) ${index * 12}px ${index * 12 + 6}px, ` +
+        `transparent ${index * 12 + 6}px ${(index + 1) * 12}px`
+    )
+    .join(", ");
+  return {
+    backgroundImage: `repeating-linear-gradient(135deg, ${stripes})`,
+    borderTop: `2px solid color-mix(in oklch, ${inks[0]} 55%, var(--color-card))`,
+  };
+}

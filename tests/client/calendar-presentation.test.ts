@@ -9,8 +9,10 @@ import {
   getEventsForCalendarDay,
   getHouseholdCalendarDate,
   getHouseholdMinuteOfDay,
+  isLongEvent,
   presentationEventId,
   shiftCalendarPeriod,
+  toScheduleXBackgroundEvent,
   toScheduleXEvent,
 } from "@/calendar/calendar-presentation";
 import type { FeedItem } from "../../src/shared";
@@ -263,5 +265,67 @@ describe("Calendar date projection", () => {
     const projected = toScheduleXEvent(multiDay, "Europe/Madrid");
     expect(projected.start.toString()).toBe("2026-09-10");
     expect(projected.end.toString()).toBe("2026-09-12");
+  });
+});
+
+describe("long events", () => {
+  const timed = (
+    start: string,
+    end: string | undefined,
+    extra: Partial<FeedItem> = {}
+  ): FeedItem => ({
+    id: "shift",
+    title: "Shift",
+    allDay: false,
+    occurrenceStart: start,
+    occurrenceEnd: end,
+    source: "local",
+    assignedTo: [],
+    ...extra,
+  });
+
+  it("counts a timed event of six hours or more inside one household day as long", () => {
+    // 09:00–15:00 and 09:00–17:00 in Madrid.
+    expect(
+      isLongEvent(timed("2026-12-07T08:00:00Z", "2026-12-07T14:00:00Z"), "Europe/Madrid")
+    ).toBe(true);
+    expect(
+      isLongEvent(timed("2026-12-07T08:00:00Z", "2026-12-07T16:00:00Z"), "Europe/Madrid")
+    ).toBe(true);
+    // An evening shift that ends exactly at midnight stays inside its day.
+    expect(
+      isLongEvent(timed("2026-12-07T17:00:00Z", "2026-12-07T23:00:00Z"), "Europe/Madrid")
+    ).toBe(true);
+  });
+
+  it("keeps shorter, overnight, all-day and open-ended events in their columns", () => {
+    expect(
+      isLongEvent(timed("2026-12-07T08:00:00Z", "2026-12-07T13:59:00Z"), "Europe/Madrid")
+    ).toBe(false);
+    // 20:00–04:00 crosses household midnight.
+    expect(
+      isLongEvent(timed("2026-12-07T19:00:00Z", "2026-12-08T03:00:00Z"), "Europe/Madrid")
+    ).toBe(false);
+    expect(isLongEvent(timed("2026-12-07", "2026-12-08", { allDay: true }), "Europe/Madrid")).toBe(
+      false
+    );
+    expect(isLongEvent(timed("2026-12-07T08:00:00Z", undefined), "Europe/Madrid")).toBe(false);
+  });
+
+  it("judges the day in the household timezone, not UTC", () => {
+    // 18:00–00:30 UTC is 13:00–19:30 in New York: one household day.
+    const event = timed("2026-12-07T18:00:00Z", "2026-12-08T00:30:00Z");
+    expect(isLongEvent(event, "America/New_York")).toBe(true);
+    expect(isLongEvent(event, "UTC")).toBe(false);
+  });
+
+  it("projects a long event as a named band over its own span", () => {
+    const band = toScheduleXBackgroundEvent(
+      timed("2026-12-07T08:00:00Z", "2026-12-07T16:00:00Z", { decoratedTitle: "⚡ Shift" }),
+      "Europe/Madrid"
+    );
+    expect(band.title).toBe("⚡ Shift");
+    expect(band.start.toString()).toBe("2026-12-07T09:00:00+01:00[Europe/Madrid]");
+    expect(band.end.toString()).toBe("2026-12-07T17:00:00+01:00[Europe/Madrid]");
   });
 });

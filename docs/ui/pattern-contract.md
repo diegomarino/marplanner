@@ -89,6 +89,11 @@ between 3.3:1 and 4.4:1 at 18px semibold, close to the large-text threshold.
   has one segment per member, top to bottom, in each member's colour (the border colour when
   nobody owns the event). The agenda and the week view show start and end times; the month view
   shows the start. The week view's today marker and "now" line use the house colours.
+- **M-5** In the week view, a timed event of six hours or more inside one household day (a work
+  shift) does not take a column: it is drawn behind the day as thin diagonal stripes in its
+  owners' colours (grey with no owner), with a top edge and its name at the top, so the other
+  events of that day keep their full width. It opens from the month view and the Home agenda,
+  which show it as an ordinary event.
 
 ### Chore columns
 
